@@ -1,0 +1,47 @@
+/*
+ * "Onde serve". A regra numa placa de vitrine; a tabela numa folha de caixa.
+ */
+
+.rule {
+  width: min(100%, 40rem);
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+}
+
+.ruleBig {
+  font-size: clamp(1.5rem, 1.1rem + 2cqi, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* A folha da tabela: sem inclinação, sem tom, linhas finas. */
+.sheet {
+  margin-top: clamp(1.25rem, 2.6cqi, 2rem);
+  padding-block: 0.5rem;
+}
+
+/* A tabela comum, em duas colunas quando há largura. As linhas dela usam a
+   cor de --page-rule; aqui, um cinza discreto. */
+.table {
+  --page-rule: #c9c7c0;
+  --page-muted: var(--mx-ink);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4cqi, 3rem);
+}
+
+/* As duas últimas linhas fecham a folha sem fio embaixo. */
+.table > li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+@container (max-width: 46rem) {
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table > li:nth-last-child(2) {
+    border-bottom: 1px solid var(--page-rule);
+  }
+}

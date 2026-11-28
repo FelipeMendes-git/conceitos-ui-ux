@@ -1,0 +1,32 @@
+/*
+ * "Para ir além". Faixa preta, texto branco: o rodapé fecha a página com a
+ * mesma placa escura que abriu.
+ */
+
+.links {
+  /* A lista comum usa estas duas variáveis para as linhas e o texto de apoio. */
+  --page-rule: rgb(255 255 255 / 0.3);
+  --page-muted: currentColor;
+
+  margin-top: clamp(1.25rem, 2.6cqi, 2rem);
+  font-size: 1.0625rem;
+}
+
+/* A coluna dos nomes é mais larga que a da lista comum: assim o nome mais
+   comprido cabe numa linha, com o "em breve" ao lado. */
+.links > li {
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+}
+
+@container (max-width: 44rem) {
+  .links > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.credit {
+  max-width: 62ch;
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+  font-size: 0.9688rem;
+  line-height: 1.55;
+}

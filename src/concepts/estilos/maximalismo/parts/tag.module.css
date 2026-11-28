@@ -1,0 +1,91 @@
+/*
+ * Etiqueta de preço. O "hanger" guarda a inclinação de repouso e o barbante;
+ * a etiqueta dentro dele é que balança, sempre em torno do alto do barbante.
+ *
+ * As etiquetas são a camada 4: o theme.css as esconde nos volumes mais baixos
+ * (--tag-display) e só as deixa balançar no volume 5 (--tag-swing).
+ */
+
+.hanger {
+  --string: 2.1rem;
+  /* O recorte da etiqueta: retângulo com os dois cantos de cima chanfrados. */
+  --shape: polygon(1.1rem 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%, 0 1.1rem);
+
+  position: relative;
+  display: var(--tag-display);
+  flex-direction: column;
+  align-items: center;
+  rotate: var(--tilt);
+  transform-origin: 50% 0;
+}
+
+/* O barbante, da peça até o furo. */
+.hanger::before {
+  content: '';
+  width: 2px;
+  height: var(--string);
+  background: var(--mx-ink);
+}
+
+/* A forma de fora, preta: sobra como contorno em volta do cartão. */
+.tag {
+  display: block;
+  padding: 2.5px;
+  background: var(--mx-ink);
+  clip-path: var(--shape);
+  /* Gira em torno do alto do barbante, que fica acima da etiqueta. */
+  transform-origin: 50% calc(-1 * var(--string));
+}
+
+/* O balanço começa quando a etiqueta aparece na janela (Tag.jsx marca esse
+   momento): quem rola a página vê cada uma balançar ao chegar nela. */
+.hanger[data-seen] .tag {
+  animation: var(--tag-swing);
+  animation-delay: var(--delay);
+}
+
+/* Vem depois da regra acima de propósito: o ponteiro recomeça o balanço. */
+.hanger:hover .tag {
+  animation: var(--tag-swing-touch);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 5.5rem;
+  padding: 1.5rem 1rem 0.75rem;
+  background: var(--mx-paper);
+  clip-path: var(--shape);
+  color: var(--mx-ink);
+  text-align: center;
+}
+
+/* O furo por onde passa o barbante. */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2.5px solid var(--mx-ink);
+  border-radius: 50%;
+  translate: -50% 0;
+  background: var(--mx-mustard);
+}
+
+.value {
+  font-family: var(--sign-font);
+  font-size: 2.125rem;
+  font-weight: var(--sign-weight, 400);
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+}

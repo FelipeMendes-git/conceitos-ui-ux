@@ -1,0 +1,58 @@
+/*
+ * A moldura da tela de Maximalismo.
+ *
+ * As seções são faixas de ponta a ponta, então a tela abre mão da largura
+ * máxima da moldura comum. Cada seção centraliza o seu conteúdo na mesma
+ * coluna (--col), com a mesma margem lateral (--gutter): em qualquer largura
+ * de janela, todos os blocos começam na mesma linha vertical.
+ */
+
+.page {
+  --col: 70rem;
+  --gutter: clamp(1.25rem, 5cqi, 4rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum (número da spec, título, frase) continua na
+   página para leitores de tela, mas não aparece: quem desenha o título aqui
+   é o letreiro da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Os links "anterior" e "próxima" entram na mesma coluna. */
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 4.5rem;
+  border-top: 0;
+}
+
+/* Em tela estreita os dois nomes, na letra de letreiro, não cabem lado a
+   lado: ficam um embaixo do outro. */
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* O rótulo acima de cada link, na letra de texto e sem caixa alta. */
+.page > nav:last-child a > span:first-child {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}

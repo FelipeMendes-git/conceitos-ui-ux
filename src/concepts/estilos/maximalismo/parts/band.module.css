@@ -1,0 +1,129 @@
+/*
+ * A faixa. Cada valor de data-field é um campo: uma tinta e, por cima, um
+ * padrão desenhado pelo navegador ou um painel de estampa.
+ *
+ * Com a estampa desligada (volume 2 ou menos), os padrões e os painéis somem
+ * e fica só a tinta; no volume 0, a tinta vira branco.
+ */
+
+.band {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(3rem, 9vh, 5.25rem) clamp(3.5rem, 10vh, 5.75rem);
+  border-bottom: 1px solid var(--mx-rule);
+  background-color: var(--field, var(--mx-mustard));
+  color: var(--mx-ink);
+}
+
+/* ---------- Campos com padrão desenhado ---------- */
+
+.band[data-field='teal'] {
+  --field: var(--mx-teal);
+  background-image: var(--pattern-gingham);
+  background-size: 2.75rem 2.75rem;
+}
+
+.band[data-field='blue'] {
+  --field: var(--mx-blue);
+  background-image: var(--pattern-dots-light);
+  background-size: 1.6rem 1.6rem;
+}
+
+.band[data-field='pink'] {
+  --field: var(--mx-pink);
+  background-image: var(--pattern-gingham);
+  background-size: 2.75rem 2.75rem;
+}
+
+.band[data-field='petrol'] {
+  --field: var(--mx-petrol);
+  background-image: var(--pattern-dots-light);
+  background-size: 1.6rem 1.6rem;
+}
+
+.band[data-field='red'] {
+  --field: var(--mx-red);
+  background-image: var(--pattern-gingham);
+  background-size: 2.75rem 2.75rem;
+}
+
+.band[data-field='ink'] {
+  --field: var(--plate-dark, var(--mx-ink));
+  color: var(--plate-dark-ink, var(--mx-paper));
+}
+
+/* Nos campos escuros, o que fica direto sobre a faixa (o título, quando o
+   letreiro está desligado) é branco: preto ali não teria contraste. No volume
+   0 a faixa é branca e o texto volta a ser preto. */
+.band[data-field='blue'],
+.band[data-field='petrol'],
+.band[data-field='red'] {
+  color: var(--plate-dark-ink, var(--mx-paper));
+}
+
+/* ---------- Campos com painel de estampa ----------
+   A estampa cobre o alto da faixa, na proporção do próprio arquivo, e termina
+   num fio. O resto da faixa segue na tinta. Assim a imagem nunca é esticada
+   para cobrir uma faixa alta, o que a deixaria borrada. */
+
+.band[data-field='leaves'] {
+  --field: var(--mx-orange);
+  --print: var(--print-leaves);
+}
+
+.band[data-field='eyes'] {
+  --field: var(--mx-mustard);
+  --print: var(--print-eyes);
+}
+
+.band[data-field='leaves']::before,
+.band[data-field='eyes']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  /* A largura é sempre a da faixa. A altura segue a proporção dos recortes
+     (1100 por 611), com um mínimo para o celular; nesse caso a imagem é
+     cortada dos lados, sem esticar. */
+  width: 100%;
+  aspect-ratio: 1100 / 611;
+  min-height: 24rem;
+  max-height: 100%;
+  border-bottom: var(--print-edge);
+  background-position: center;
+  background-size: cover;
+}
+
+/* A imagem só é pedida quando a faixa se aproxima da janela. */
+.band[data-near]::before {
+  background-image: var(--print);
+}
+
+/* ---------- Coluna e título ---------- */
+
+.column {
+  position: relative;
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  container-type: inline-size;
+  background-image: var(--mx-grid);
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.title {
+  font-size: clamp(2.5rem, 8.2cqi, 6.25rem);
+}
+
+/* O título sobre estampa vai numa placa preta, como o da abertura. */
+.titlePlate {
+  width: fit-content;
+  max-width: 100%;
+  padding: clamp(0.9rem, 2cqi, 1.5rem) clamp(1rem, 2.6cqi, 2rem) clamp(1.1rem, 2.6cqi, 1.9rem);
+  border: 1px solid var(--mx-rule);
+  background: var(--plate-dark, var(--mx-ink));
+  color: var(--plate-dark-ink, var(--mx-paper));
+  rotate: var(--tilt-a);
+}

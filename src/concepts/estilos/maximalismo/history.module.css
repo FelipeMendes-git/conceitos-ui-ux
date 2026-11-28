@@ -1,0 +1,71 @@
+/*
+ * "De onde vem". Uma coluna de cinco entradas, do ano mais antigo ao mais
+ * novo. As do lado "menos" recuam para a esquerda e ficam em branco; as do
+ * "mais" avançam para a direita, com tinta e letreiro. O vaivém da coluna é
+ * o próprio pêndulo.
+ */
+
+.list {
+  display: grid;
+  gap: clamp(0.6rem, 1.4cqi, 1rem);
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr);
+  gap: 0.25rem clamp(1rem, 3cqi, 2rem);
+  align-items: center;
+  width: min(100%, 46rem);
+  font-size: 1.0313rem;
+  line-height: 1.45;
+}
+
+/* "Menos": à esquerda, branca, reta, tudo na letra de texto. */
+.entry[data-side='menos'] {
+  justify-self: start;
+}
+
+/* "Mais": à direita, com tinta; o ano vira letreiro. */
+.entry[data-side='mais'] {
+  justify-self: end;
+}
+
+.year {
+  font-size: clamp(1.75rem, 1.2rem + 2.4cqi, 2.5rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.entry[data-side='mais'] .year {
+  font-family: var(--sign-font);
+  font-weight: var(--sign-weight, 400);
+  font-size: clamp(2rem, 1.3rem + 3cqi, 3rem);
+}
+
+.entryTitle {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* De que lado do pêndulo a entrada está: dito em texto, não só pela cor. */
+.side {
+  font-weight: 500;
+}
+
+.entryTitle + p {
+  margin-top: 0.2rem;
+}
+
+.note {
+  width: min(100%, 42rem);
+  margin-top: clamp(1.25rem, 2.6cqi, 2rem);
+  font-weight: 600;
+}
+
+@container (max-width: 34rem) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

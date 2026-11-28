@@ -1,0 +1,59 @@
+/*
+ * A placa. Tons claros para ler (texto preto, contraste acima de 10:1),
+ * preta para frases curtas de destaque, e "outline" para as peças de uso.
+ */
+
+.plate {
+  position: relative;
+  padding: clamp(1.1rem, 2.4cqi, 1.75rem) clamp(1.1rem, 2.6cqi, 2rem);
+  border: 1px solid var(--mx-rule);
+  background: var(--mx-paper);
+  color: var(--mx-ink);
+  font-size: clamp(1.0625rem, 0.98rem + 0.45cqi, 1.1875rem);
+  line-height: 1.5;
+}
+
+.plate[data-tone='pink'] {
+  background: var(--mx-pink-soft);
+}
+
+.plate[data-tone='teal'] {
+  background: var(--mx-teal-soft);
+}
+
+.plate[data-tone='orange'] {
+  background: var(--mx-orange-soft);
+}
+
+.plate[data-tone='blue'] {
+  background: var(--mx-blue-soft);
+}
+
+.plate[data-tone='mustard'] {
+  background: var(--mx-mustard-soft);
+}
+
+.plate[data-tone='ink'] {
+  background: var(--plate-dark, var(--mx-ink));
+  color: var(--plate-dark-ink, var(--mx-paper));
+}
+
+.plate[data-tone='outline'] {
+  border: 3px solid var(--mx-ink);
+}
+
+.plate[data-tilt='a'] {
+  rotate: var(--tilt-a);
+}
+
+.plate[data-tilt='b'] {
+  rotate: var(--tilt-b);
+}
+
+.plate[data-tilt='c'] {
+  rotate: var(--tilt-c);
+}
+
+.plate p + p {
+  margin-top: 0.7em;
+}

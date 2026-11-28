@@ -1,0 +1,139 @@
+/*
+ * "Na prática". As placas dos sites ficam sobre o painel de estampa e sobre a
+ * tinta laranja que continua embaixo dele; a etiqueta de preço de cada uma
+ * traz o peso medido.
+ */
+
+.intro {
+  width: min(100%, 42rem);
+  margin-top: clamp(1.25rem, 2.6cqi, 2rem);
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* A fileira de baixo desce para as etiquetas da de cima terem onde pender. */
+  gap: 8.25rem clamp(0.9rem, 2cqi, 1.5rem);
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+  margin-bottom: 8.25rem;
+}
+
+.site {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.name a {
+  /* A folga em cima e embaixo leva o alvo de toque a 44 px de altura; a
+     margem negativa devolve o espaço, para o nome não descer na placa. */
+  display: inline-block;
+  padding-block: 0.55rem;
+  margin-block: -0.55rem;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+.name a:hover {
+  text-decoration-thickness: 6px;
+}
+
+.sells {
+  font-weight: 600;
+}
+
+/* Os dois números medidos, lado a lado. No código o nome vem antes do
+   número (dt, dd); na tela, o número fica em cima. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem 0.6rem;
+  border: 2px solid currentColor;
+}
+
+.stat dd {
+  font-family: var(--sign-font);
+  font-size: clamp(1.25rem, 3.4cqi, 2rem);
+  font-weight: var(--sign-weight, 400);
+  line-height: 1.05;
+  text-transform: var(--sign-case);
+}
+
+.stat dd[data-word] {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.75;
+  text-transform: none;
+}
+
+.stat dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lesson {
+  margin-top: 0.25rem;
+}
+
+.noWeight {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* A etiqueta do peso pende da beirada de baixo da placa. */
+.weight {
+  position: absolute;
+  top: calc(100% - 0.25rem);
+  right: 9%;
+  z-index: 2;
+}
+
+.systems {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(0.9rem, 2cqi, 1.5rem);
+  align-items: start;
+}
+
+.systemName {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.systemName + p {
+  margin-top: 0.35rem;
+}
+
+@container (max-width: 58rem) {
+  .sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 38rem) {
+  .sites,
+  .systems {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

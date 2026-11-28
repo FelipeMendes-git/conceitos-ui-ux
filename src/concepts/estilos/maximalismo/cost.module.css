@@ -1,0 +1,95 @@
+/*
+ * "Quanto custa". Quatro colunas de preço, brancas e retas: é uma peça de
+ * consulta, então segue a regra do caixa em silêncio. O "preço" de cada uma
+ * vai na letra de letreiro, sobre uma faixa da tinta da coluna.
+ */
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.4cqi, 1rem);
+  align-items: stretch;
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  --price-ink: var(--mx-orange-soft);
+}
+
+.price:nth-child(2) {
+  --price-ink: var(--mx-pink-soft);
+}
+
+.price:nth-child(3) {
+  --price-ink: var(--mx-teal-soft);
+}
+
+.price:nth-child(4) {
+  --price-ink: var(--mx-blue-soft);
+}
+
+.name {
+  padding: 1rem 1.1rem 0;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* O preço: grande, na letra de letreiro, sobre a tinta clara da coluna. */
+.amount {
+  padding: 0.7rem 1.1rem 0.75rem;
+  border-block: 3px solid var(--mx-ink);
+  background: var(--price-ink);
+  font-family: var(--sign-font);
+  font-size: clamp(1.25rem, 0.9rem + 1.5cqi, 1.75rem);
+  font-weight: var(--sign-weight, 400);
+  line-height: 1.1;
+  text-transform: var(--sign-case);
+  /* Altura de duas linhas reservada: os quatro preços alinham. */
+  min-height: calc(2.2em + 1.45rem + 6px);
+  display: flex;
+  align-items: center;
+}
+
+.text {
+  padding: 0 1.1rem 1.2rem;
+}
+
+.sales {
+  width: min(100%, 44rem);
+  margin-top: clamp(1.25rem, 2.6cqi, 2rem);
+  margin-left: auto;
+}
+
+.salesTitle {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.salesTitle + p {
+  margin-top: 0.35rem;
+}
+
+@container (max-width: 58rem) {
+  .prices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .prices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .amount {
+    min-height: 0;
+  }
+}

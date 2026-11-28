@@ -1,0 +1,427 @@
+/*
+ * "As cinco camadas". Uma faixa de cor de ponta a ponta, com padrão de
+ * bolinhas desenhado pelo navegador, e as placas por cima.
+ */
+
+.band {
+  position: relative;
+  padding-block: clamp(3rem, 9vh, 5.5rem) clamp(3.5rem, 10vh, 6rem);
+  border-bottom: 1px solid var(--mx-rule);
+  background-color: var(--mx-mustard);
+  background-image: var(--pattern-dots);
+  background-size: 1.6rem 1.6rem;
+}
+
+.column {
+  position: relative;
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  container-type: inline-size;
+  background-image: var(--mx-grid);
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.title {
+  font-size: clamp(2.5rem, 8.2cqi, 6.25rem);
+}
+
+/* ---------- A placa de apresentação ---------- */
+
+.intro {
+  width: min(100%, 40rem);
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+  padding: clamp(1.25rem, 2.4cqi, 1.9rem) clamp(1.25rem, 2.6cqi, 2.1rem);
+  border: 1px solid var(--mx-rule);
+  background: var(--mx-teal-soft);
+  rotate: var(--tilt-c);
+  font-size: clamp(1.0625rem, 0.98rem + 0.45cqi, 1.25rem);
+  line-height: 1.5;
+}
+
+.intro p + p {
+  margin-top: 0.8em;
+}
+
+/* ---------- O volume ---------- */
+
+.volume {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(1.5rem, 3cqi, 2.5rem);
+  padding: clamp(1.25rem, 2.6cqi, 2rem);
+  border: 3px solid var(--mx-ink);
+  background: var(--mx-paper);
+}
+
+.volumeTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dial {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: stretch;
+  margin-top: 0.9rem;
+}
+
+/* "Menos" e "Mais": botões comuns, brancos, com contorno. */
+.nudge {
+  min-width: 5.25rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--mx-ink);
+  background: var(--mx-paper);
+  color: var(--mx-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.nudge:hover:not([aria-disabled='true']) {
+  background: var(--mx-ink);
+  color: var(--mx-paper);
+}
+
+.nudge:active:not([aria-disabled='true']) {
+  translate: 0 var(--press-shift);
+}
+
+/* No fim da escala: contorno tracejado e texto mais claro. O botão continua
+   alcançável pelo teclado; só não faz nada. */
+.nudge[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--page-muted);
+  cursor: not-allowed;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.steps li {
+  display: grid;
+}
+
+/* Um passo: a caixa com o número e, embaixo, o nome da camada. A caixa
+   acende (com a tinta da camada) quando a camada está ligada. O nome fica
+   fora da caixa, sempre preto sobre branco. */
+.step {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--mx-ink);
+  text-align: center;
+  --step-ink: var(--mx-paper);
+}
+
+.step[data-level='1'] {
+  --step-ink: var(--mx-orange);
+}
+
+.step[data-level='2'] {
+  --step-ink: var(--mx-mustard);
+}
+
+.step[data-level='3'] {
+  --step-ink: var(--mx-teal);
+}
+
+.step[data-level='4'] {
+  --step-ink: var(--mx-pink);
+}
+
+.step[data-level='5'] {
+  --step-ink: var(--mx-green);
+}
+
+.stepBox {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  border: 2px solid var(--mx-ink);
+  background: var(--mx-paper);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step[data-on] .stepBox {
+  background: var(--step-ink);
+}
+
+/* O volume atual: marca além da cor (uma barra grossa embaixo da caixa e o
+   nome sublinhado). */
+.step[aria-pressed='true'] .stepBox {
+  box-shadow: inset 0 -0.5rem 0 var(--mx-ink);
+  padding-bottom: 0.5rem;
+}
+
+.step[aria-pressed='true'] .stepName {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.step:hover .stepBox {
+  outline: 2px solid var(--mx-ink);
+  outline-offset: 2px;
+}
+
+.stepName {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  color: var(--page-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* O painel do volume: à esquerda, o que mudou; à direita, os números do
+   sistema naquele volume. */
+.readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem 2.5rem;
+  align-items: start;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--mx-ink);
+  /* Altura reservada para o texto mais longo: a página não pula ao trocar
+     de volume. */
+  min-height: 8.5rem;
+}
+
+.readoutText {
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.readoutNow {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.readoutNow + p {
+  margin-top: 0.35rem;
+}
+
+.systemTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(5.5rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* O número em cima, o nome embaixo; no código, o nome vem antes (dt, dd). */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem 0.65rem;
+  border: 2px solid var(--mx-ink);
+}
+
+.stat dd {
+  font-family: var(--sign-font);
+  font-size: 2.125rem;
+  font-weight: var(--sign-weight, 400);
+  line-height: 1;
+}
+
+.stat dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---------- A lista das camadas ---------- */
+
+.layers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4cqi, 3.25rem);
+}
+
+/* Uma faixa de xadrez atrás das placas, de ponta a ponta: padrão sobre
+   padrão (o xadrez sobre as bolinhas do fundo). É desenhada pelo navegador;
+   com a estampa desligada, sobra a faixa de cor. */
+.layers::before {
+  content: '';
+  position: absolute;
+  top: 22%;
+  bottom: 18%;
+  left: 50%;
+  width: 200vw;
+  translate: -50% 0;
+  border-block: var(--mx-heavy-line);
+  background-color: var(--mx-pink);
+  background-image: var(--pattern-checks);
+  background-size: 3.5rem 3.5rem;
+}
+
+.layer {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid var(--mx-rule);
+  background: var(--layer-bg, var(--mx-paper));
+  color: var(--mx-ink);
+}
+
+.layer[data-level='1'] {
+  --layer-bg: var(--mx-orange-soft);
+  rotate: var(--tilt-b);
+}
+
+.layer[data-level='2'] {
+  --layer-bg: var(--mx-paper);
+  rotate: var(--tilt-c);
+  translate: 0 var(--overlap);
+}
+
+.layer[data-level='3'] {
+  --layer-bg: var(--mx-teal-soft);
+  rotate: var(--tilt-a);
+}
+
+.layer[data-level='4'] {
+  --layer-bg: var(--mx-pink-soft);
+  rotate: var(--tilt-b);
+  translate: 0 var(--overlap);
+}
+
+.layer[data-level='5'] {
+  --layer-bg: var(--mx-blue-soft);
+  rotate: var(--tilt-c);
+}
+
+/* Camada desligada: a placa perde a cor e ganha contorno tracejado. O texto
+   continua todo ali, legível. O tracejado é desenhado por cima da borda, sem
+   mudar a espessura dela: assim a placa não muda de tamanho ao desligar. */
+.layer:not([data-on]) {
+  border-color: transparent;
+  outline: 2px dashed var(--mx-ink);
+  outline-offset: -2px;
+  background: var(--mx-paper);
+}
+
+.layerNumber {
+  font-family: var(--sign-font);
+  font-size: 2.75rem;
+  font-weight: var(--sign-weight, 400);
+  line-height: 0.9;
+}
+
+.layerName {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.layerDoes {
+  font-size: 0.9688rem;
+  line-height: 1.45;
+}
+
+.layerCost {
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--mx-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.layerCostLabel {
+  font-weight: 500;
+}
+
+.layerState {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.layer:not([data-on]) .layerState {
+  color: var(--page-muted);
+}
+
+/* ---------- O resultado ---------- */
+
+.result {
+  width: min(100%, 36rem);
+  /* O espaço já conta com as placas que descem quando a sobreposição liga
+     (1,6rem, o valor de --overlap). É fixo de propósito: se acompanhasse o
+     volume, tudo o que vem abaixo pularia de lugar. */
+  margin-top: calc(clamp(1.5rem, 3cqi, 2.5rem) + 1.6rem);
+  margin-left: auto;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--mx-rule);
+  background: var(--plate-dark, var(--mx-ink));
+  color: var(--plate-dark-ink, var(--mx-paper));
+  font-size: clamp(1.0625rem, 0.98rem + 0.45cqi, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+  rotate: var(--tilt-a);
+}
+
+/* ---------- Larguras menores ---------- */
+
+@container (max-width: 62rem) {
+  .layers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .layers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No celular as placas empilham sem subir umas nas outras. */
+  .layer {
+    translate: none !important;
+  }
+
+  .dial {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .readout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,287 @@
+/*
+ * Pele da tela "Maximalismo": a vitrine.
+ *
+ * A página inteira é montada em cinco camadas, e o "volume" (um número de 0 a
+ * 5 escrito no elemento raiz pela própria tela) diz quantas estão ligadas:
+ *
+ *   0  nada: fundo branco, uma letra só
+ *   1  cor
+ *   2  letreiro (títulos enormes, em duas cores, com sombra em bloco)
+ *   3  estampa
+ *   4  etiquetas e sobreposição
+ *   5  movimento
+ *
+ * O primeiro bloco abaixo é a pele completa (volume 5). Cada bloco seguinte
+ * desliga uma camada. As peças da tela não sabem em que volume estão: elas
+ * leem estas variáveis, e é por isso que o menu acompanha sem código próprio.
+ *
+ * Truque usado em vários pontos: dar a uma variável o valor `initial` faz o
+ * navegador tratá-la como se não existisse, e a peça cai no valor reserva que
+ * ela mesma declara em var(--variavel, reserva).
+ *
+ * Duas famílias de letra, como nos sites maximalistas medidos para a tela:
+ * Bungee (letreiro, com a irmã Bungee Inline por cima) e Reddit Sans (todo o
+ * resto).
+ */
+
+/* Só o que a tela usa: a Reddit Sans vem sem itálico (41 kB a menos). */
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Reddit+Sans:wght@200..900&display=swap');
+
+[data-concept='maximalismo'] {
+  /* ---------- Tintas ----------
+     Amostradas das pranchas do álbum Papillons (E. A. Séguy, cerca de 1925),
+     de onde vêm as estampas. O preto é o das pranchas: um pouco quente. */
+  --mx-ink: #2c2b28;
+  --mx-paper: #ffffff;
+  --mx-orange: #e8763b;
+  --mx-mustard: #e3aa52;
+  --mx-pink: #d44876;
+  --mx-teal: #06998d;
+  --mx-blue: #4a6ba6;
+  --mx-red: #a94537;
+  --mx-green: #369459;
+  --mx-petrol: #027a7f;
+
+  /* Tons claros das tintas: as placas de leitura. Texto preto, acima de 10:1. */
+  --mx-orange-soft: #fbdcc9;
+  --mx-mustard-soft: #f9e6bf;
+  --mx-pink-soft: #f8d5e0;
+  --mx-teal-soft: #c7ebe6;
+  --mx-blue-soft: #d6dff0;
+
+  /* Linha fina que marca a estrutura quando a cor sai (volume 0). */
+  --mx-rule: transparent;
+  /* Fio grosso das peças de vitrine; no volume 0 vira a linha fina. */
+  --mx-heavy-line: 3px solid var(--mx-ink);
+  /* A grade de doze colunas, visível só no volume 0. */
+  --mx-grid: none;
+
+  /* ---------- Camada 2: letreiro ---------- */
+  --sign-font: 'Bungee', 'Arial Black', 'Reddit Sans', sans-serif;
+  --sign-top-font: 'Bungee Inline', 'Bungee', 'Arial Black', sans-serif;
+  --sign-top: block;
+  --sign-case: uppercase;
+  --sign-tracking: 0;
+
+  /* ---------- Camada 3: estampa ---------- */
+  --print-field: url('./images/campo-leques.jpg');
+  --print-core: url('./images/miolo-cravos.jpg');
+  --print-trim: url('./images/galao-aneis-deitado.jpg');
+  --print-strip: url('./images/galao-aneis.jpg');
+  --print-leaves: url('./images/campo-folhas.jpg');
+  --print-eyes: url('./images/campo-olhos.jpg');
+  /* O fio que arremata um painel de estampa; some junto com ela. */
+  --print-edge: var(--mx-heavy-line);
+  /* Com a estampa ligada, a tinta da letra some e deixa a estampa aparecer. */
+  --print-text: transparent;
+  /* Padrões desenhados pelo navegador: não pesam nada. Bolinhas (escuras e
+     claras), xadrez de duas tintas e vichy (duas listras claras cruzadas). */
+  --pattern-dots: radial-gradient(circle at center, rgb(44 43 40 / 0.16) 0 22%, transparent 23%);
+  --pattern-dots-light: radial-gradient(circle at center, rgb(255 255 255 / 0.2) 0 22%, transparent 23%);
+  --pattern-checks: repeating-conic-gradient(var(--mx-orange) 0 25%, var(--mx-pink) 0 50%);
+  --pattern-gingham:
+    linear-gradient(90deg, rgb(255 255 255 / 0.17) 50%, transparent 50%),
+    linear-gradient(rgb(255 255 255 / 0.17) 50%, transparent 50%);
+
+  /* ---------- Camada 4: etiquetas e sobreposição ---------- */
+  --tag-display: flex;
+  --tilt-a: -1.3deg;
+  --tilt-b: 1.2deg;
+  --tilt-c: -0.8deg;
+  --overlap: 1.6rem;
+
+  /* ---------- Camada 5: movimento ---------- */
+  --tag-swing: mx-swing 1.9s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+  --tag-swing-touch: mx-swing-touch 1.4s cubic-bezier(0.3, 0.1, 0.3, 1);
+  --press-shift: 2px;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--mx-mustard);
+  --page-fg: var(--mx-ink);
+  /* Texto de apoio: escuro o bastante para ser lido também sobre a mostarda
+     (5,3:1), onde ficam os links "anterior" e "próxima". */
+  --page-muted: #403e39;
+  --page-accent: var(--mx-ink);
+  --page-rule: var(--mx-ink);
+
+  --font-display: var(--sign-font);
+  --font-body: 'Reddit Sans', 'Segoe UI', system-ui, sans-serif;
+  /* O guia usa letra monoespaçada em rótulos pequenos; aqui ela não entra. */
+  --font-mono: 'Reddit Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Menu ----------
+     Uma placa de cor lisa com um galão de estampa na beirada. A cor lisa é a
+     camada de cima e cobre só a área de conteúdo (padding-box); os galões
+     ficam por baixo e aparecem só onde há borda. Assim o texto nunca fica
+     sobre a estampa. O galão em pé aparece na beirada direita do menu; o
+     deitado, embaixo da barra do topo que o celular mostra. */
+  --menu-edge: 1.75rem;
+  --menu-inset: 0px;
+  --menu-bg:
+    linear-gradient(var(--mx-mustard-soft), var(--mx-mustard-soft)) padding-box,
+    var(--print-strip, linear-gradient(var(--mx-pink), var(--mx-pink))) right top / var(--menu-edge) auto repeat-y border-box,
+    var(--print-trim, linear-gradient(var(--mx-pink), var(--mx-pink))) left bottom / auto var(--menu-edge) repeat-x border-box;
+  --menu-fg: var(--mx-ink);
+  --menu-muted: #5b574f;
+  /* O destaque do menu colore números pequenos: o vermelho é a tinta viva
+     que dá leitura sobre a mostarda clara (4,8:1); o rosa não dava (3,4:1). */
+  --menu-accent: var(--mx-red);
+  --menu-border: 0 solid transparent;
+  --menu-divider: var(--menu-edge) solid transparent;
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+}
+
+/* Em monitor largo, as três estampas de fundo vêm em arquivos maiores, para
+   não ficarem borradas. Só quem tem a janela larga baixa esses arquivos. */
+@media (min-width: 1700px) {
+  [data-concept='maximalismo'] {
+    --print-field: url('./images/campo-leques-largo.jpg');
+    --print-leaves: url('./images/campo-folhas-largo.jpg');
+    --print-eyes: url('./images/campo-olhos-largo.jpg');
+  }
+}
+
+/* No celular o galão é mais estreito: sobra mais largura para a página. */
+@media (max-width: 900px) {
+  [data-concept='maximalismo'] {
+    --menu-edge: 0.875rem;
+  }
+}
+
+/* O foco precisa aparecer sobre qualquer tinta: contorno duplo, preto e branco. */
+[data-concept='maximalismo'] :focus-visible {
+  outline: 3px solid var(--mx-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--mx-paper);
+}
+
+[data-concept='maximalismo'] ::selection {
+  background: var(--mx-ink);
+  color: var(--mx-paper);
+}
+
+/* Abaixo do volume máximo, uma barra fica presa ao pé da janela. Com esta
+   folga, o navegador para a rolagem antes dela ao levar o foco do teclado
+   até uma peça: nada que está em foco fica escondido atrás da barra. */
+[data-concept='maximalismo']:not([data-volume='5']) {
+  scroll-padding-bottom: 7rem;
+}
+
+/* ---------- Volume 4 e abaixo: sem movimento ---------- */
+[data-concept='maximalismo']:is([data-volume='0'], [data-volume='1'], [data-volume='2'], [data-volume='3'], [data-volume='4']) {
+  --tag-swing: none;
+  --tag-swing-touch: none;
+  --press-shift: 0px;
+}
+
+/* ---------- Volume 3 e abaixo: sem etiquetas nem sobreposição ---------- */
+[data-concept='maximalismo']:is([data-volume='0'], [data-volume='1'], [data-volume='2'], [data-volume='3']) {
+  --tag-display: none;
+  --tilt-a: 0deg;
+  --tilt-b: 0deg;
+  --tilt-c: 0deg;
+  --overlap: 0rem;
+}
+
+/* ---------- Volume 2 e abaixo: sem estampa ---------- */
+[data-concept='maximalismo']:is([data-volume='0'], [data-volume='1'], [data-volume='2']) {
+  --print-field: none;
+  --print-core: none;
+  --print-trim: none;
+  --print-leaves: none;
+  --print-eyes: none;
+  --print-edge: 0 solid transparent;
+  --print-strip: initial;
+  --print-text: initial;
+  --pattern-dots: none;
+  --pattern-dots-light: none;
+  --pattern-checks: none;
+  --pattern-gingham: none;
+}
+
+/* ---------- Volume 1 e abaixo: sem letreiro ---------- */
+[data-concept='maximalismo']:is([data-volume='0'], [data-volume='1']) {
+  --sign-font: var(--font-body);
+  --sign-top: none;
+  --sign-case: none;
+  --sign-tracking: -0.035em;
+  --sign-weight: 800;
+  /* As peças do letreiro usam estas duas como "desligado". */
+  --sign-plain: currentColor;
+  --sign-shade-off: none;
+}
+
+/* ---------- Volume 0: sem cor ----------
+   As tintas viram branco, e o que era separado por cor passa a ser separado
+   por uma linha fina. Aparece a grade de doze colunas que estava por baixo. */
+[data-concept='maximalismo'][data-volume='0'] {
+  --mx-orange: #ffffff;
+  --mx-mustard: #ffffff;
+  --mx-pink: #ffffff;
+  --mx-teal: #ffffff;
+  --mx-blue: #ffffff;
+  --mx-red: #ffffff;
+  --mx-green: #ffffff;
+  --mx-petrol: #ffffff;
+  --mx-orange-soft: #ffffff;
+  --mx-mustard-soft: #ffffff;
+  --mx-pink-soft: #ffffff;
+  --mx-teal-soft: #ffffff;
+  --mx-blue-soft: #ffffff;
+  --mx-rule: #d5d3cc;
+  --mx-heavy-line: 1px solid #d5d3cc;
+  --mx-grid: repeating-linear-gradient(
+    90deg,
+    rgb(44 43 40 / 0.05) 0 calc((100% - 11 * 1.25rem) / 12),
+    transparent 0 calc((100% - 11 * 1.25rem) / 12 + 1.25rem)
+  );
+  /* A placa do letreiro é preta nas outras camadas; aqui, branca. */
+  --plate-dark: #ffffff;
+  --plate-dark-ink: var(--mx-ink);
+
+  --menu-accent: var(--mx-ink);
+  --menu-divider: 1px solid #d5d3cc;
+  --menu-bg: #ffffff;
+}
+
+/* O balanço das etiquetas: uma rotação em torno do furo, que perde força. */
+@keyframes mx-swing {
+  0% {
+    rotate: 11deg;
+  }
+  28% {
+    rotate: -7deg;
+  }
+  52% {
+    rotate: 4deg;
+  }
+  76% {
+    rotate: -2deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* O mesmo balanço com outro nome: trocar o nome é o que faz o navegador
+   recomeçar a animação quando o ponteiro passa. */
+@keyframes mx-swing-touch {
+  0% {
+    rotate: 0deg;
+  }
+  22% {
+    rotate: 8deg;
+  }
+  48% {
+    rotate: -5deg;
+  }
+  74% {
+    rotate: 2deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}

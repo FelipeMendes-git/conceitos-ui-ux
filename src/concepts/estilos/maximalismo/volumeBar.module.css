@@ -1,0 +1,65 @@
+/*
+ * A barra do volume. Fica presa ao pé da janela enquanto a página rola
+ * (position: sticky), dentro da área de conteúdo, sem passar por cima do menu.
+ * É uma peça de uso, não de vitrine: branca, reta, com texto simples.
+ */
+
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  padding: 0.7rem var(--gutter);
+  border-top: 3px solid var(--mx-ink);
+  background: var(--mx-paper);
+  color: var(--mx-ink);
+}
+
+.now {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.button {
+  /* Alvo de toque confortável: pelo menos 44 px de altura. */
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--mx-ink);
+  background: var(--mx-paper);
+  color: var(--mx-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.button:hover:not([aria-disabled='true']) {
+  background: var(--mx-ink);
+  color: var(--mx-paper);
+}
+
+.button[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--page-muted);
+  cursor: not-allowed;
+}
+
+/* No celular estreito, botões mais justos: os três cabem numa linha só, e a
+   barra não toma a tela. */
+@container (max-width: 26rem) {
+  .buttons {
+    gap: 0.4rem;
+  }
+
+  .button {
+    padding-inline: 0.65rem;
+  }
+}

@@ -1,0 +1,113 @@
+/*
+ * O letreiro. A estrutura está em Sign.jsx; aqui ficam as camadas da letra.
+ *
+ * Quando o volume desliga a camada "letreiro", o theme.css troca a letra pela
+ * de texto e define --sign-plain e --sign-shade-off; as regras abaixo caem
+ * nesses valores e o título vira um título comum, do mesmo tamanho de linha
+ * (assim o conteúdo não pula de lugar).
+ */
+
+.sign {
+  position: relative;
+  display: block;
+  margin: 0;
+  font-family: var(--sign-font);
+  font-weight: var(--sign-weight, 400);
+  line-height: 0.98;
+  letter-spacing: var(--sign-tracking);
+  text-transform: var(--sign-case);
+  /* Combinação padrão: corpo mostarda, fio preto, sombra rosa. */
+  --body: var(--mx-mustard);
+  --wire: var(--mx-ink);
+  --shade: var(--mx-pink);
+}
+
+/*
+ * Cada tom troca as três cores do letreiro. Quem escolhe o tom é o fundo: o
+ * corpo da letra precisa de contraste de pelo menos 3:1 com ele (o mínimo
+ * para texto grande), medido no ponto mais claro ou mais escuro do padrão.
+ *
+ *   sun    sobre preto (placas e rodapé)
+ *   title  sobre preto, com o corpo recortado da estampa (título da abertura)
+ *   ink    sobre mostarda
+ *   night  sobre os campos de xadrez turquesa e rosa: corpo preto, que só
+ *          ganha contraste nos quadros claros do padrão
+ *   paper  sobre azul, azul-petróleo e vermelho: corpo branco
+ */
+.sign[data-tone='sun'] {
+  --body: var(--mx-mustard);
+  --wire: var(--mx-ink);
+  --shade: var(--mx-pink);
+}
+
+.sign[data-tone='title'] {
+  --body: var(--mx-orange);
+  --wire: var(--mx-paper);
+  --shade: var(--mx-pink);
+}
+
+.sign[data-tone='ink'] {
+  --body: var(--mx-ink);
+  --wire: var(--mx-mustard);
+  --shade: var(--mx-pink);
+}
+
+.sign[data-tone='night'] {
+  --body: var(--mx-ink);
+  --wire: var(--mx-mustard);
+  --shade: var(--mx-paper);
+}
+
+.sign[data-tone='paper'] {
+  --body: var(--mx-paper);
+  --wire: var(--mx-pink);
+  --shade: var(--mx-ink);
+}
+
+/* A cópia de baixo: o fio e a sombra em bloco. A sombra é a mesma letra
+   repetida em degraus pequenos, na diagonal. */
+.base {
+  display: block;
+  color: var(--sign-plain, var(--wire));
+  text-shadow: var(
+    --sign-shade-off,
+    0.012em 0.012em 0 var(--shade),
+    0.024em 0.024em 0 var(--shade),
+    0.036em 0.036em 0 var(--shade),
+    0.048em 0.048em 0 var(--shade),
+    0.06em 0.06em 0 var(--shade),
+    0.072em 0.072em 0 var(--shade),
+    0.084em 0.084em 0 var(--shade)
+  );
+}
+
+/* A cópia de cima: o corpo, com o fio vazado. */
+.top {
+  position: absolute;
+  inset: 0;
+  display: var(--sign-top);
+  font-family: var(--sign-top-font);
+  color: var(--body);
+}
+
+/* Corpo recortado da estampa. A ordem das duas linhas de "clip" importa: a
+   versão com prefixo vem antes, ou o otimizador da versão de produção fica
+   só com a última e o Chrome perde o efeito. */
+.sign[data-print] .top {
+  background-image: var(--print-core);
+  /* Estampa em escala maior que a letra: sobram áreas de cor inteiras dentro
+     de cada letra, e o título continua fácil de ler. */
+  background-size: 21rem auto;
+  background-position: 12% 62%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--print-text, var(--body));
+}
+
+/* Navegador que não recorta o fundo pelo texto: fica a cor do corpo. */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .sign[data-print] .top {
+    background-image: none;
+    color: var(--body);
+  }
+}

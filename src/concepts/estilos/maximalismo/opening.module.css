@@ -1,0 +1,236 @@
+/*
+ * A abertura. Um campo de estampa de ponta a ponta e, por cima, duas placas
+ * de cor lisa: a preta, do letreiro, e a clara, da frase e do botão.
+ * Nenhum texto fica direto sobre a estampa.
+ *
+ * A abertura mede a própria largura (é um "contêiner"): o arranjo estreito
+ * vale sempre que ela tem pouco espaço, seja no celular, seja num notebook
+ * em que o menu ocupa parte da janela.
+ */
+
+.hero {
+  --trim-height: 3.25rem;
+
+  container: hero / inline-size;
+  position: relative;
+  isolation: isolate;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 1px solid var(--mx-rule);
+  background-color: var(--mx-blue);
+  background-image: var(--print-field);
+  background-position: center;
+  background-size: cover;
+}
+
+/* O palco centraliza o conteúdo na altura e deixa a faixa seguinte aparecer
+   embaixo, chamando para a rolagem. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(90svh, 54rem);
+  padding-block: clamp(2rem, 6vh, 3.75rem) calc(clamp(3.5rem, 11vh, 6.5rem) + var(--trim-height));
+}
+
+/* A mesma coluna de todas as seções: no meio da área ao lado do menu. */
+.column {
+  position: relative;
+  width: 100%;
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  background-image: var(--mx-grid);
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+/* ---------- A placa do letreiro ---------- */
+
+.signPlate {
+  position: relative;
+  padding: clamp(1.1rem, 2.6cqi, 2.4rem) clamp(1.1rem, 3cqi, 2.75rem) clamp(1.4rem, 3.4cqi, 3rem);
+  border: 1px solid var(--mx-rule);
+  background: var(--plate-dark, var(--mx-ink));
+  color: var(--plate-dark-ink, var(--mx-paper));
+  rotate: var(--tilt-a);
+}
+
+/* O letreiro mede a largura da própria placa: as duas linhas têm onze
+   caracteres cada e fecham na mesma largura. */
+.lockup {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.1em;
+}
+
+/* Os divisores são a largura de cada linha medida na letra Bungee, em "em"
+   (8,06 e 6,80), com uma folga para a sombra em bloco. Assim cada linha tem
+   o tamanho exato para fechar na largura da placa. */
+.lineTitle {
+  font-size: calc(100cqi / 8.2);
+}
+
+.lineMotto {
+  font-size: calc(100cqi / 6.93);
+}
+
+/* ---------- A placa da frase ---------- */
+
+.ledePlate {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 37rem);
+  margin-top: 1.25rem;
+  margin-left: clamp(0rem, 6cqi, 5rem);
+  padding: clamp(1.25rem, 2.4cqi, 1.9rem) clamp(1.25rem, 2.6cqi, 2.1rem);
+  border: 1px solid var(--mx-rule);
+  background: var(--mx-pink-soft);
+  color: var(--mx-ink);
+  rotate: var(--tilt-b);
+  /* Com a sobreposição ligada, a placa sobe e pisa na de cima. */
+  translate: 0 calc(-1 * var(--overlap));
+}
+
+.lede {
+  max-width: 34ch;
+  font-size: clamp(1.1875rem, 0.95rem + 0.9cqi, 1.5rem);
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.4rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.85rem 1.4rem;
+  border: 2px solid var(--mx-ink);
+  background: var(--mx-paper);
+  color: var(--mx-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.button:hover {
+  background: var(--mx-ink);
+  color: var(--mx-paper);
+}
+
+.button:active {
+  translate: 0 var(--press-shift);
+}
+
+.link {
+  /* A mesma altura do botão ao lado: alvo de toque de pelo menos 44 px. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* ---------- Etiquetas ---------- */
+
+.tagInks,
+.tagFamilies,
+.tagPrints,
+.tagInksNarrow,
+.tagFamiliesNarrow {
+  position: absolute;
+  z-index: 2;
+  /* Todas pendem da beirada de baixo da sua placa. */
+  top: calc(100% - 0.25rem);
+}
+
+/* Cada par de etiquetas existe só num dos arranjos. "contents" faz o
+   invólucro sumir do layout e deixa as etiquetas se posicionarem na placa. */
+.wideOnly {
+  display: contents;
+}
+
+.narrowOnly {
+  display: none;
+}
+
+/* Arranjo largo: duas na placa do letreiro, à direita da placa da frase. */
+.tagInks {
+  right: 6%;
+}
+
+.tagFamilies {
+  right: 21%;
+}
+
+.tagPrints {
+  right: 7%;
+}
+
+/* ---------- O galão ---------- */
+
+.trim {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--trim-height);
+  border-block: var(--mx-heavy-line);
+  background-color: var(--mx-orange);
+  background-image: var(--print-trim);
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+/* ---------- Arranjo estreito ----------
+   A placa da frase ocupa a largura toda; as três etiquetas pendem dela, em
+   fila; o conteúdo começa no alto e sobra espaço embaixo para elas. */
+@container hero (max-width: 64rem) {
+  .stage {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: clamp(1.75rem, 5cqi, 3rem) calc(10rem + var(--trim-height));
+  }
+
+  .ledePlate {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .lede {
+    max-width: 44ch;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+
+  .narrowOnly {
+    display: contents;
+  }
+
+  .tagInksNarrow {
+    left: 5%;
+  }
+
+  .tagFamiliesNarrow {
+    left: clamp(36%, 30% + 2rem, 40%);
+  }
+
+  .tagPrints {
+    right: 4%;
+  }
+}
