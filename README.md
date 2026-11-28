@@ -61,7 +61,7 @@ O guia está em construção. São 83 telas planejadas em 9 temas, e eu escolho 
 | Movimento | 7 | 1 |
 | Experiência do usuário | 8 | 0 |
 
-**Prontas:** Glassmorphism; Retrô e Y2K; Regra 60-30-10; GSAP e sites premiados.
+**Prontas:** Glassmorphism; Maximalismo; Retrô e Y2K; Regra 60-30-10; GSAP e sites premiados.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
