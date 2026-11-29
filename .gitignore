@@ -8,3 +8,7 @@ dist
 CLAUDE.md
 docs/specs/
 .claude/
+# Arquivos de trabalho da revisão de design (skill Impeccable).
+.impeccable/
+/PRODUCT.md
+/DESIGN.md
