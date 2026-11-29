@@ -1,0 +1,166 @@
+/*
+ * "Quanto custa": os quatro custos à esquerda e, à direita, as barras com o
+ * peso de cada letra da página. A barra do passado em vista (e a da letra de
+ * texto, usada nos quatro) fica acesa; as outras, apagadas.
+ */
+
+.frame {
+  margin-top: clamp(1.75rem, 4cqi, 2.75rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.75rem, 4cqi, 3.25rem);
+  padding: clamp(1.5rem, 3.2cqi, 2.4rem) clamp(1.25rem, 3.4cqi, 2.6rem);
+}
+
+.costs {
+  display: grid;
+  /* A coluna não cresce além da moldura, nem por uma palavra comprida. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.cost dt {
+  font-family: var(--r-display);
+  font-size: calc(1.5rem * var(--r-title-scale));
+  font-weight: 400;
+  line-height: 1.9rem;
+  overflow-wrap: anywhere;
+}
+
+:global([data-sabor='80']) .cost dt {
+  text-shadow:
+    0 0 0.1em rgb(154 210 132 / 0.45),
+    0 0 0.4em rgb(108 94 181 / 0.9);
+}
+
+.cost dd {
+  margin: 0.3rem 0 0;
+  line-height: 1.6;
+}
+
+.fonts {
+  margin: 0;
+}
+
+.caption {
+  color: var(--r-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.bars {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.fontName {
+  display: grid;
+  min-width: 0;
+}
+
+/* O nome de cada letra, escrito nela mesma (as variáveis vêm da amostra).
+   Nunca cortado com reticências: se não couber, quebra de linha. */
+.specimen {
+  color: inherit;
+  font-family: var(--r-display, var(--font-body));
+  font-size: 1.25rem;
+  line-height: 1.6rem;
+}
+
+.specimen:not([data-amostra]) {
+  font-family: var(--font-body);
+  font-weight: 650;
+}
+
+.use {
+  color: var(--r-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--barra-raio, 0);
+  background: var(--barra-trilho);
+}
+
+.fill {
+  display: block;
+  width: calc(var(--parte) * 100%);
+  height: 100%;
+  background: var(--barra-apagada);
+}
+
+.bar[data-em-vista='true'] .fill {
+  background: var(--barra-acesa);
+}
+
+.value {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: right;
+}
+
+:global([data-sabor='70']) .bars {
+  --barra-raio: 999px;
+  --barra-trilho: #4c2c19;
+  --barra-apagada: rgb(251 230 189 / 0.35);
+  --barra-acesa: #e8ad48;
+}
+
+:global([data-sabor='80']) .bars {
+  --barra-trilho: #0e0b25;
+  --barra-apagada: rgb(201 195 238 / 0.35);
+  --barra-acesa: repeating-linear-gradient(90deg, #9ad284 0 8px, transparent 8px 10px);
+}
+
+:global([data-sabor='90']) .bars {
+  --barra-trilho: #ffffff;
+  --barra-apagada: #b5b5b5;
+  --barra-acesa: repeating-linear-gradient(-45deg, #5a5ad1 0 5px, #9a9aef 5px 10px);
+}
+
+:global([data-sabor='90']) .track {
+  box-shadow: inset 0 0 0 1px #000000;
+}
+
+:global([data-sabor='y2k']) .bars {
+  --barra-raio: 999px;
+  --barra-trilho: #e6f2f8;
+  --barra-apagada: #c3d3df;
+  --barra-acesa: linear-gradient(180deg, rgb(255 255 255 / 0.75) 0 40%, rgb(255 255 255 / 0) 42%), #9fdc1f;
+}
+
+@container (max-width: 52rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pouco espaço (celular estreito, ou letra ampliada pelo leitor, já que a
+   medida é em rem): o nome da letra ganha a linha toda, e a barra e o peso
+   vão para a linha de baixo. */
+@container (max-width: 20rem) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 0.85rem;
+  }
+
+  .fontName {
+    grid-column: 1 / -1;
+  }
+}

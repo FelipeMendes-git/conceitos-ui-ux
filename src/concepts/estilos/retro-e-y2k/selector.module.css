@@ -1,0 +1,196 @@
+/*
+ * O seletor de passado. Cada opção é uma amostra pintada no seu próprio
+ * passado: as variáveis --r-* dentro dela vêm do bloco [data-amostra] do
+ * theme.css, não do passado da página.
+ */
+
+.selector {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Cores da página, guardadas antes de entrar nas amostras: o anel da opção
+     marcada e o foco ficam sobre o fundo da página, não sobre a amostra. */
+  --pagina-tinta: var(--r-ink);
+  --pagina-foco: var(--r-focus);
+}
+
+.legend {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  color: var(--r-ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.option {
+  --amostra-raio: 18px;
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 9.75rem;
+  padding: 0.95rem 1.05rem 1rem;
+  border-radius: var(--amostra-raio);
+  background: var(--r-ground-paint);
+  color: var(--r-ink);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* O rádio continua na página para o teclado e os leitores de tela; quem
+   aparece é a amostra. */
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.big {
+  font-size: calc(2.9rem * var(--r-amostra-escala, var(--r-title-scale)));
+  line-height: 3.2rem;
+}
+
+.name {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.mood {
+  color: var(--r-ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* "Nesta página": a marca da opção em vista, em texto. */
+.current {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--r-ink);
+  color: var(--r-ground);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.current:empty {
+  display: none;
+}
+
+/* O anel da opção marcada, na tinta da página, a alguns pixels da amostra. */
+.option[data-marcado='true']::after {
+  position: absolute;
+  inset: -8px;
+  border: 3px solid var(--pagina-tinta);
+  border-radius: calc(var(--amostra-raio) + 8px);
+  content: '';
+  pointer-events: none;
+}
+
+.option:has(.radio:focus-visible) {
+  outline: 3px dashed var(--pagina-foco);
+  outline-offset: 13px;
+}
+
+/* ---------- Cada amostra no seu passado ---------- */
+
+.option[data-amostra='70'] {
+  --amostra-raio: 22px;
+  --r-amostra-escala: 1;
+  box-shadow:
+    0 0 0 3px #3a2114,
+    inset 0 0 0 5px #e8ad48,
+    inset 0 0 0 7px rgb(58 33 20 / 0.6);
+}
+
+.option[data-amostra='80'] {
+  --amostra-raio: 16px;
+  --r-amostra-escala: 1.45;
+  background: var(--r-scan), #352879;
+  box-shadow:
+    0 0 0 3px #6c5eb5,
+    inset 0 0 34px rgb(108 94 181 / 0.5);
+}
+
+.option[data-amostra='90'] {
+  --amostra-raio: 0px;
+  --r-amostra-escala: 1;
+  padding-top: 1.65rem;
+  box-shadow: 0 0 0 1px #000000;
+  image-rendering: pixelated;
+}
+
+/* A barra riscada de uma janela de sistema, em miniatura. */
+.option[data-amostra='90']::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.95rem;
+  border-bottom: 1px solid #000000;
+  background: repeating-linear-gradient(180deg, #f4f4f4 0 1px, #bcbcbc 1px 2px) center / 100% 0.55rem no-repeat, #dddddd;
+  content: '';
+}
+
+.option[data-amostra='y2k'] {
+  --amostra-raio: 20px;
+  --r-amostra-escala: 0.95;
+  box-shadow:
+    0 0 0 2px var(--r-aro),
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 8px 18px rgb(6 33 58 / 0.25);
+}
+
+/* Com a letra ampliada pelo leitor (200% num celular), duas amostras não
+   cabem lado a lado: ficam uma embaixo da outra. A medida é em rem, então
+   acompanha o tamanho de letra escolhido; com a letra normal, só valeria
+   abaixo de 288 px de largura. */
+@container (max-width: 18rem) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 26rem) {
+  .options {
+    gap: 1.25rem 1rem;
+  }
+
+  .option {
+    min-height: 8.75rem;
+    padding-inline: 0.85rem;
+  }
+
+  /* Em tela estreita a etiqueta entra no fluxo da amostra. Todas as amostras
+     reservam o lugar dela, marcadas ou não: assim a fileira tem a mesma
+     altura qualquer que seja o passado em vista. */
+  .current {
+    position: static;
+    justify-self: start;
+    min-height: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .current:empty {
+    display: block;
+    background: none;
+  }
+}

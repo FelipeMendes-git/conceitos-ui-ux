@@ -1,113 +1,63 @@
-import { useEffect, useRef } from 'react'
 import ConceptPage from '../../../shared/ConceptPage.jsx'
-import Eighties from './chapters/Eighties.jsx'
-import Nineties from './chapters/Nineties.jsx'
-import Seventies from './chapters/Seventies.jsx'
-import Today from './chapters/Today.jsx'
-import Y2k from './chapters/Y2k.jsx'
+import Custo from './Custo.jsx'
+import Dose from './Dose.jsx'
+import Fecho from './Fecho.jsx'
+import Historia from './Historia.jsx'
+import Marca from './Marca.jsx'
+import Onde from './Onde.jsx'
+import Opening from './Opening.jsx'
+import Pieces from './Pieces.jsx'
+import { useSabor } from './sabor.js'
 import './theme.css'
 import styles from './styles.module.css'
 
 /*
- * RETRÔ E Y2K (SPEC-114)
+ * RETRÔ E Y2K (SPEC-114, versão 2)
  *
- * A página é uma viagem no tempo feita pela rolagem. Começa em "hoje" e passa
- * por quatro capítulos na ordem em que aconteceram: anos 70, anos 80, anos 90
- * e Y2K. Cada capítulo é desenhado inteiro na sua época, e o menu e o fundo
- * da janela trocam de época junto.
+ * A página é um site de hoje vestido de um passado: anos 70, 80, 90 ou Y2K.
+ * O leitor troca o passado e tudo o que é pele muda junto (letra de título,
+ * cores, textura, botões, molduras, ícones, o menu e o fundo da janela),
+ * enquanto a estrutura, a ordem e o texto corrido continuam onde estão. É a
+ * lição da tela: no retrô de hoje, a época é pele; a tarefa é de hoje.
  *
- * Este arquivo tem a abertura, o índice e a troca de época. Cada capítulo
- * mora em um arquivo próprio, na pasta chapters/, com o seu próprio desenho.
- * O fechamento ("de volta a hoje") também, e a demonstração interativa dele
- * fica na pasta demos/.
+ *   Opening   abertura: o título e o seletor de passado (o laboratório)
+ *   Pieces    peça por peça: as seis peças da pele, mostradas nelas mesmas
+ *   Dose      quanto de passado: toque, tema e imersão, com sites medidos
+ *   Marca     que passado combina com a marca, com "vestir a página"
+ *   Onde      onde serve: os seis tipos de site
+ *   Custo     quanto custa, com o peso das letras desta página
+ *   Historia  de onde vem: o retrô na web, em seis marcos
+ *   Fecho     o que não é e para ir além
+ *
+ * O passado em vista fica no elemento raiz (sabor.js); as peles estão no
+ * theme.css, uma por passado; as peças comuns da tela (título, moldura,
+ * botões, ícones) estão em parts/.
+ *
+ * "atual" é o passado vestido; "escolha" é o último pedido. Os controles de
+ * troca (seletor, tabela, botões do fim) mostram a escolha na hora; a página
+ * a veste logo depois, com o freio de sabor.js entre uma troca e outra.
  */
-
-// O índice da abertura: cada faixa é vestida da sua época (ver styles.module.css).
-const ERAS = [
-  { id: '70', anchor: 'anos-70', name: 'Anos 70', years: '1970 a 1979', line: 'Quente, macio e feito à mão.' },
-  { id: '80', anchor: 'anos-80', name: 'Anos 80', years: '1980 a 1989', line: 'Elétrico, noturno e exagerado.' },
-  { id: '90', anchor: 'anos-90', name: 'Anos 90', years: '1990 a 1999', line: 'Caseiro, quadrado e cheio de avisos.' },
-  { id: 'y2k', anchor: 'y2k', name: 'Y2K', years: '1997 a 2004', line: 'Brilhante, arredondado e otimista.' },
-]
-
-/*
- * Descobre qual capítulo está no meio da janela e escreve o nome da época no
- * elemento raiz. É esse nome que o theme.css usa para vestir o menu e o fundo.
- * Fora dos capítulos (na abertura), o nome é retirado e vale a pele "hoje".
- */
-function useEraOnScroll(containerRef) {
-  useEffect(() => {
-    const root = document.documentElement
-    const chapters = containerRef.current.querySelectorAll('[data-chapter]')
-    const inView = new Set()
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) inView.add(entry.target)
-          else inView.delete(entry.target)
-        })
-        const current = [...inView][0]
-        if (current) root.dataset.era = current.dataset.chapter
-        else delete root.dataset.era
-      },
-      // A "linha de chegada" é uma faixa fina no meio da janela.
-      { rootMargin: '-50% 0px -50% 0px' },
-    )
-
-    chapters.forEach((chapter) => observer.observe(chapter))
-    return () => {
-      observer.disconnect()
-      delete root.dataset.era
-    }
-  }, [containerRef])
-}
-
 export default function RetroEY2k() {
-  const chaptersRef = useRef(null)
-  useEraOnScroll(chaptersRef)
+  const { atual, escolha, vestir, repetir, anuncio } = useSabor()
 
   return (
     <>
-      {/* Fundo de janela inteira: aparece em volta do menu e muda com a época. */}
-      <div className={styles.backdrop} aria-hidden="true" />
+      <div className={styles.ground} aria-hidden="true" />
 
-      <ConceptPage
-        lede="O passado usado de propósito."
-        className={styles.page}
-        headerClassName={styles.hero}
-      >
-        <div className={styles.intro}>
-          <p>
-            Retrô é um visual novo que imita, de propósito, o de uma época
-            passada. Esta página percorre quatro delas em ordem: role, e ela
-            muda de década, das cores e das letras até o menu. O texto
-            continua fácil de ler e nada pisca.
-          </p>
-        </div>
-
-        <nav className={styles.index} aria-label="As quatro épocas">
-          {ERAS.map((era) => (
-            <a key={era.id} href={`#${era.anchor}`} className={styles.spine} data-era={era.id}>
-              <span className={styles.spineName}>{era.name}</span>
-              <span className={styles.spineInfo}>
-                <span className={styles.spineYears}>{era.years}</span>
-                <span className={styles.spineLine}>{era.line}</span>
-              </span>
-            </a>
-          ))}
-        </nav>
-
-        <div ref={chaptersRef}>
-          <Seventies />
-          <Eighties />
-          <Nineties />
-          <Y2k />
-        </div>
-
-        {/* Fora dos capítulos, a pele volta a ser a de hoje. */}
-        <Today />
+      <ConceptPage className={styles.page} headerClassName={styles.hiddenHeader}>
+        <Opening atual={atual} escolha={escolha} vestir={vestir} />
+        <Pieces atual={atual} vestir={vestir} repetir={repetir} />
+        <Dose atual={atual} />
+        <Marca atual={atual} escolha={escolha} vestir={vestir} />
+        <Onde atual={atual} />
+        <Custo atual={atual} />
+        <Historia atual={atual} />
+        <Fecho atual={atual} escolha={escolha} vestir={vestir} />
       </ConceptPage>
+
+      <p className="sr-only" aria-live="polite">
+        {anuncio}
+      </p>
     </>
   )
 }

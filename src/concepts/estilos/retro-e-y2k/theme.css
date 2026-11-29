@@ -1,152 +1,372 @@
 /*
- * Peles da tela de Retrô e Y2K.
+ * Peles da tela "Retrô e Y2K".
  *
- * Esta tela tem cinco peles em vez de uma: "hoje" e as quatro épocas. A
- * página avisa qual capítulo está em vista escrevendo data-era no elemento
- * raiz, e o menu e o fundo da janela trocam de época junto com a rolagem.
+ * A página é um site de hoje que veste um passado inteiro. O passado em vista
+ * fica escrito no elemento raiz (data-sabor = 70, 80, 90 ou y2k, ver sabor.js),
+ * e este arquivo tem um bloco de variáveis por passado. Página, menu e fundo
+ * da janela leem as mesmas variáveis, então trocam juntos.
  *
- * Só variáveis; o desenho de cada capítulo está na pasta chapters/.
+ * As amostras do seletor mostram cada passado nelas mesmas, seja qual for o
+ * da página: por isso cada bloco vale também para [data-amostra="..."].
+ *
+ * A base não muda de um passado para o outro: a letra de texto (Geologica),
+ * a coluna, a ordem dos blocos e o espaço em volta do menu. É a lição da tela:
+ * a época é pele; a estrutura e a leitura são de hoje.
+ *
+ * Uma letra de época por passado, nunca no texto corrido:
+ *   70  Shrikhand, gorda e inclinada, no espírito da Cooper Black
+ *   80  VT323, desenhada a partir do terminal de vídeo DEC VT320; as linhas
+ *       de tela são desenhadas por cima. A Sixtyfour, do Commodore 64, foi
+ *       testada e saiu: no quadriculado de 8 por 8, o "ô" vira um "8"
+ *   90  Pixelify Sans, letra de pixel de sistema
+ *   Y2K Bagel Fat One, gorda e arredondada, para receber o cromo
  */
 
-/* Letras carregadas só quando esta tela é aberta:
-   - Fraunces macia e gorda: anos 70 (descende da mesma família da Cooper).
-   - Monoton (tubo de neon), Mr Dafoe (pincel) e Jost: anos 80.
-   - Silkscreen: letra de pixel de 1999, usada nos anos 90 e no Y2K.
-   - Unbounded: a letra larga e arredondada do Y2K.
-   O ajuste de maciez da Fraunces vem como faixa (0 a 100), e não fixo, para
-   a letra continuar igual nas outras telas do guia que também a usam. */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,0..100;1,9..144,400..900,0..100&family=Jost:ital,wght@0,400..800;1,700..900&family=Monoton&family=Mr+Dafoe&family=Silkscreen:wght@400;700&family=Unbounded:wght@500..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Geologica:wght@300..800&family=Pixelify+Sans:wght@400..700&family=Shrikhand&family=VT323&display=swap');
 
-/* ---------- Hoje: a abertura e o fim da página ---------- */
+/* ---------- A base, igual nos quatro ---------- */
 
 [data-concept='retro-e-y2k'] {
-  --page-bg: #f3f4f6;
-  --page-fg: #14161a;
-  --page-muted: #4a4f59;
-  --page-accent: #1f3fd6;
-  --page-rule: rgb(20 22 26 / 0.16);
+  --font-body: 'Geologica', 'Segoe UI', system-ui, sans-serif;
+  /* Os rótulos pequenos da casca ficam na letra de texto, não em letra
+     monoespaçada usada como enfeite. */
+  --font-mono: var(--font-body);
+  /* O nome do guia no menu e os links do pé da página usam a letra do
+     passado em vista. */
+  --font-display: var(--r-display);
 
-  --font-display: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
-
-  /* O fundo de janela inteira, visível em volta do menu. */
-  --backdrop: #f3f4f6;
-
-  /* O espaço em volta do menu é o mesmo em todas as épocas, para o conteúdo
-     não mudar de lugar quando a pele troca. */
+  /* O espaço em volta do menu é o mesmo nos quatro: nada pula ao trocar. */
   --menu-inset: 14px;
-  --menu-bg: #ffffff;
-  --menu-fg: #14161a;
-  --menu-muted: #4a4f59;
-  --menu-accent: #1f3fd6;
-  --menu-border: 1px solid rgb(20 22 26 / 0.16);
-  --menu-divider: 1px solid rgb(20 22 26 / 0.16);
-  --menu-radius: 10px;
-  --menu-shadow: none;
+  --menu-font: var(--font-body);
+
+  --page-bg: var(--r-ground);
+  --page-fg: var(--r-ink);
+  /* O texto secundário da casca (as descrições de "Para ir além") é texto
+     corrido. Onde a tinta mais clara não chega a 7:1 sobre o fundo, o
+     passado troca esta variável pela tinta principal. */
+  --page-muted: var(--r-ink-muted);
+  --page-accent: var(--r-focus);
+  --page-rule: var(--r-rule);
+
+  /* As peças que o navegador desenha sozinho também vestem o passado:
+     cursor de texto, barras de rolagem, seleção. */
+  caret-color: var(--r-caret);
+  scrollbar-color: var(--r-thumb) var(--r-track);
+}
+
+[data-concept='retro-e-y2k'] ::selection {
+  background: var(--r-select-bg);
+  color: var(--r-select-fg);
+}
+
+/* ---------- Anos 70 · aconchego ----------
+   Referência: marcas de comida que voltaram aos anos 70 (Burger King, 2021;
+   Olipop, com a Windsor). Fundo mostarda e leitura em chocolate: o creme
+   claro com serifada e destaque cor de barro é o primeiro reflexo de página
+   gerada para esse tema, e fica de fora. */
+
+[data-concept='retro-e-y2k'][data-sabor='70'],
+[data-amostra='70'] {
+  --r-display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+  --r-title-scale: 0.92;
+
+  --r-ground: #e8ad48; /* mostarda */
+  /* Chocolate escuro sobre a mostarda com grão: 8,1:1 na média e acima de
+     7:1 em 99% dos pontos do grão. O chocolate dos painéis (#3a2114) dava
+     7,1:1 na média, com quase um terço dos pontos abaixo de 7:1. */
+  --r-ink: #2a180c;
+  --r-ink-muted: #4a2a17; /* só para rótulos: 6,4:1 */
+  --page-muted: var(--r-ink);
+  --r-panel: #3a2114; /* chocolate */
+  --r-text: #fbe6bd; /* manteiga sobre chocolate: 12,7:1 */
+  --r-text-muted: #ead2a6;
+  --r-accent: #d2452b; /* tomate */
+  --r-on-accent: #fff6e8; /* sobre o tomate: 4,7:1 */
+  /* O tomate dos botões e das etiquetas de ano: com o creme por cima, 5:1. */
+  --r-accent-strong: #c23b22;
+  --r-accent-deep: #b23822;
+  --r-support: #6b7a2a; /* abacate */
+  --r-support-paint: #6b7a2a;
+  --r-link: #f5c451; /* mostarda clara sobre chocolate: 9:1 */
+  --r-rule: rgb(58 33 20 / 0.35);
+  --r-focus: #3a2114;
+  --r-focus-panel: #f5c451;
+  --r-caret: #d2452b;
+  --r-thumb: #3a2114;
+  --r-track: #e8ad48;
+  --r-select-bg: #d2452b;
+  --r-select-fg: #fff6e8;
+
+  /* Grão de impressão: ruído desenhado pelo navegador, em chocolate, com
+     menos de 1 kB. Nada de imagem baixada. */
+  --r-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.13 0 0 0 0 0.08 0.7 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --r-ground-paint: var(--r-grain), #e8ad48;
+  --r-texture: var(--r-grain) 0 0 / 90px 90px, #e8ad48;
+
+  /* Menu: chocolate, cantos de pão, contorno duplo (o segundo, por dentro). */
+  --menu-bg: #3a2114;
+  --menu-fg: #fbe6bd;
+  --menu-muted: #ead2a6;
+  --menu-accent: #f5c451;
+  --menu-border: 3px solid #3a2114;
+  --menu-divider: 3px solid #3a2114;
+  --menu-radius: 28px;
+  --menu-shadow: inset 0 0 0 5px #3a2114, inset 0 0 0 7px rgb(245 196 81 / 0.6);
   --menu-blur: none;
 }
 
-/* ---------- Anos 70: papel creme, tinta marrom ---------- */
+/* ---------- Anos 80 · tela de tubo ----------
+   Referência: a tela do Commodore 64 (1982) e o site do Balatro (uma letra
+   de pixel, efeito de tela). Cores da paleta "Pepto", a mais usada para o
+   C64. Na tela original o texto era azul-claro sobre o azul (cerca de 2,3:1);
+   aqui os títulos são claros. O azul preenche a janela inteira: a borda
+   azul-clara do aparelho ficou só no menu e nas molduras. */
 
-[data-concept='retro-e-y2k'][data-era='70'] {
-  --page-bg: #f3e4c4;
-  --page-fg: #4b2a17;
-  --page-muted: #6d4424;
-  --page-accent: #a8400f;
-  --page-rule: rgb(75 42 23 / 0.3);
+[data-concept='retro-e-y2k'][data-sabor='80'],
+[data-amostra='80'] {
+  --r-display: 'VT323', 'Courier New', monospace;
+  /* A VT323 é estreita e tem olho pequeno: o mesmo título usa um corpo maior. */
+  --r-title-scale: 1.22;
 
-  --font-display: 'Fraunces', 'Cooper Black', Georgia, serif;
-  --font-mono: 'Fraunces', Georgia, serif;
+  --r-ground: #352879; /* azul de tela */
+  --r-ink: #ffffff; /* sobre o azul: 12,3:1 */
+  --r-ink-muted: #d9d4f7;
+  --r-panel: #18133a; /* azul-noite */
+  --r-text: #f2f0ff; /* sobre o azul-noite: 16:1 */
+  --r-text-muted: #c9c3ee;
+  --r-accent: #9ad284; /* verde-claro do C64 */
+  --r-on-accent: #18133a;
+  --r-accent-deep: #6e9f5b;
+  --r-support: #6c5eb5; /* azul-claro da borda */
+  --r-support-paint: #6c5eb5;
+  --r-link: #9ad284;
+  --r-rule: rgb(108 94 181 / 0.5);
+  --r-focus: #9ad284;
+  --r-focus-panel: #9ad284;
+  --r-caret: #9ad284;
+  --r-thumb: #6c5eb5;
+  --r-track: #352879;
+  --r-select-bg: #9ad284;
+  --r-select-fg: #18133a;
 
-  --backdrop: #e9d5ac;
+  --r-scan: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.26) 0 1px, transparent 1px 3px);
+  --r-ground-paint: #352879;
+  --r-texture: var(--r-scan), radial-gradient(ellipse at 50% 40%, #4a3c99, #352879 70%);
 
-  --menu-bg: #f3e4c4;
-  --menu-fg: #4b2a17;
-  --menu-muted: #6d4424;
-  --menu-accent: #a8400f;
-  --menu-border: 3px solid #4b2a17;
-  --menu-divider: 3px solid #4b2a17;
-  --menu-radius: 26px;
-  /* A sombra deslocada lembra uma segunda cor impressa fora do lugar. */
-  --menu-shadow: 7px 7px 0 #dba032;
-  --menu-font: 'Fraunces', Georgia, serif;
+  /* Menu: o próprio aparelho, azul-noite dentro da borda azul-clara. */
+  --menu-bg: #18133a;
+  --menu-fg: #f2f0ff;
+  --menu-muted: #c9c3ee;
+  --menu-accent: #9ad284;
+  --menu-border: 3px solid #6c5eb5;
+  --menu-divider: 3px solid #6c5eb5;
+  --menu-radius: 22px;
+  --menu-shadow: inset 0 0 48px rgb(108 94 181 / 0.32);
+  --menu-blur: none;
 }
 
-/* ---------- Anos 80: preto de TV, fio de neon ---------- */
+/* ---------- Anos 90 · sistema ----------
+   Referência: o Poolsuite (área de trabalho, janelas, letra de pixel nos
+   títulos) e a interface cinza-platina de 1997 a 2001. Não é o Windows de
+   barra azul-marinho, que a versão anterior desta tela já usou. */
 
-[data-concept='retro-e-y2k'][data-era='80'] {
-  --page-bg: #0d0a24;
-  --page-fg: #f1eeff;
-  --page-muted: #bdb6e6;
-  --page-accent: #19e3ff;
-  --page-rule: rgb(241 238 255 / 0.25);
+[data-concept='retro-e-y2k'][data-sabor='90'],
+[data-amostra='90'] {
+  --r-display: 'Pixelify Sans', 'Courier New', monospace;
+  --r-title-scale: 0.94;
 
-  --font-display: 'Jost', 'Century Gothic', sans-serif;
-  --font-mono: 'Jost', 'Century Gothic', sans-serif;
+  --r-ground: #a9a9d6; /* lavanda do papel de parede */
+  --r-ink: #000000; /* preto sobre lavanda: 9:1 */
+  --r-ink-muted: #1f1f3a;
+  --r-panel: #ffffff;
+  --r-text: #000000;
+  --r-text-muted: #3d3d3d;
+  --r-accent: #0000ee; /* azul de link */
+  --r-on-accent: #ffffff;
+  --r-accent-deep: #000099;
+  --r-support: #dddddd; /* cinza-platina */
+  --r-support-paint: #dddddd;
+  --r-link: #0000ee;
+  --r-rule: rgb(0 0 0 / 0.4);
+  --r-focus: #000000;
+  --r-focus-panel: #0000ee;
+  --r-caret: #000000;
+  --r-thumb: #555555;
+  --r-track: #dddddd;
+  --r-select-bg: #ccccff;
+  --r-select-fg: #000000;
 
-  --backdrop: #07051a;
+  /* Papel de parede: um ponto escuro a cada dois, em quadriculado de 4 por 4,
+     ampliado sem borrar. */
+  --r-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='4' height='4' fill='%23a9a9d6'/%3E%3Crect width='1' height='1' fill='%238c8cc2'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%238c8cc2'/%3E%3C/svg%3E");
+  --r-ground-paint: var(--r-dither) 0 0 / 8px 8px, #a9a9d6;
+  --r-texture: var(--r-dither) 0 0 / 16px 16px, #a9a9d6;
 
-  --menu-bg: #120d30;
-  --menu-fg: #f1eeff;
-  --menu-muted: #bdb6e6;
-  --menu-accent: #19e3ff;
-  --menu-border: 2px solid #ff2e88;
-  --menu-divider: 2px solid #ff2e88;
-  --menu-radius: 0px;
-  --menu-shadow:
-    0 0 14px rgb(255 46 136 / 0.6),
-    inset 0 0 18px rgb(255 46 136 / 0.16);
-  --menu-font: 'Jost', 'Century Gothic', sans-serif;
-}
-
-/* ---------- Anos 90: cinza de programa, tudo em relevo ---------- */
-
-[data-concept='retro-e-y2k'][data-era='90'] {
-  --page-bg: #008080;
-  --page-fg: #000000;
-  --page-muted: #2b2b2b;
-  --page-accent: #000080;
-  --page-rule: #808080;
-
-  --font-display: 'Times New Roman', Times, serif;
-  --font-mono: Tahoma, Verdana, Arial, sans-serif;
-
-  --backdrop: #008080;
-
-  --menu-bg: #c0c0c0;
+  /* Menu: uma janela de platina, com a barra riscada no alto e relevo de um
+     pixel. O contorno preto é uma sombra por fora; as bordas são
+     transparentes e têm a mesma espessura das outras peles, para a barra do
+     topo do celular ter a mesma altura nos quatro passados. */
+  --menu-bg:
+    linear-gradient(#000000, #000000) 0 1.15rem / 100% 1px no-repeat,
+    repeating-linear-gradient(180deg, #f4f4f4 0 1px, #b5b5b5 1px 2px) 0 0.2rem / 100% 0.75rem no-repeat,
+    #eeeeee;
   --menu-fg: #000000;
-  --menu-muted: #2b2b2b;
-  --menu-accent: #000080;
-  /* Claro em cima e à esquerda, escuro embaixo e à direita: o relevo. */
-  --menu-border: 2px outset #f2f2f2;
-  --menu-divider: 2px outset #f2f2f2;
+  --menu-muted: #3d3d3d;
+  --menu-accent: #0000ee;
+  --menu-border: 3px solid transparent;
+  --menu-divider: 3px solid transparent;
   --menu-radius: 0px;
-  --menu-shadow: 2px 2px 0 #000000;
-  --menu-font: Tahoma, Verdana, Arial, sans-serif;
+  --menu-shadow: 0 0 0 1px #000000, inset 1px 1px 0 #ffffff, inset -1px -1px 0 #9a9a9a;
+  --menu-blur: none;
 }
 
-/* ---------- Y2K: prata e azul-gelo ---------- */
+/* ---------- Y2K · cromo e plástico ----------
+   Referência: os aparelhos de plástico colorido translúcido de 1998 a 2001, o
+   site da Bratz e a Nothing. Plástico duro e brilhante, com reflexos de borda
+   reta; nada de desfoque (é a tela de Glassmorphism) nem de forma fosca e
+   inflada (fica para Claymorphism). */
 
-[data-concept='retro-e-y2k'][data-era='y2k'] {
-  --page-bg: #dbe3ec;
-  --page-fg: #131b2e;
-  --page-muted: #3a4763;
-  --page-accent: #0b4fd6;
-  --page-rule: rgb(19 27 46 / 0.2);
+[data-concept='retro-e-y2k'][data-sabor='y2k'],
+[data-amostra='y2k'] {
+  --r-display: 'Bagel Fat One', 'Arial Rounded MT Bold', sans-serif;
+  --r-title-scale: 0.9;
 
-  --font-display: 'Unbounded', 'Arial Black', sans-serif;
-  --font-mono: Verdana, Tahoma, sans-serif;
+  /* O plástico é claro o bastante para o azul-marinho passar de 7 para 1 em
+     qualquer ponto do fundo, inclusive no pé da janela, onde ele escurece.
+     Um azul mais fechado, como o do iMac, deixava o texto abaixo de 4:1 ali
+     (apontado pela revisão da Impeccable). */
+  --r-ground: #5fcde6; /* plástico azul-piscina */
+  --r-ink: #0b2340; /* azul-marinho sobre o plástico: de 7,5:1 a 10:1 */
+  --r-ink-muted: #173a5c; /* só para rótulos: 5,5:1 no ponto mais escuro */
+  --page-muted: var(--r-ink);
+  --r-panel: #ffffff;
+  --r-text: #0b2340; /* sobre branco: 15:1 */
+  --r-text-muted: #34506b;
+  --r-accent: #b9f23f; /* verde-limão */
+  --r-on-accent: #0b2340; /* sobre o limão: 11,9:1 */
+  --r-accent-deep: #8fc71f;
+  --r-support: #9db3c6;
+  --r-support-paint: linear-gradient(180deg, #ffffff 0%, #dce8f1 30%, #8ea8bd 49%, #314d67 51%, #6f8ea8 66%, #d4e3ee 88%, #ffffff 100%);
+  --r-link: #075a72; /* azul-petróleo sobre branco: 7,7:1 */
+  --r-rule: rgb(11 35 64 / 0.3);
+  --r-focus: #0b2340;
+  --r-focus-panel: #0a6f8c;
+  --r-caret: #0b2340;
+  --r-thumb: #0e7895;
+  --r-track: #bfe9f3;
+  --r-select-bg: #b9f23f;
+  --r-select-fg: #0b2340;
 
-  --backdrop: linear-gradient(170deg, #eef2f6 0%, #c3cfdc 55%, #e3e9f0 100%);
+  /* O aro de cromo em volta das peças. O claro é enfeite (botões, etiquetas,
+     menu); o forte vai onde a borda é a única coisa que mostra a peça (o
+     campo de texto, as amostras de cor claras, o medidor): 3,4:1 sobre o
+     branco, e as regras de acessibilidade pedem 3:1. */
+  --r-aro: #8ea8bd;
+  --r-aro-forte: #6f8ea8;
 
-  --menu-bg: linear-gradient(180deg, #ffffff 0%, #dfe8f1 30%, #cfdbe8 100%);
-  --menu-fg: #131b2e;
-  --menu-muted: #3a4763;
-  --menu-accent: #d94f00;
-  --menu-border: 2px solid #ffffff;
-  --menu-divider: 2px solid #ffffff;
-  --menu-radius: 28px 10px 28px 10px;
-  --menu-shadow:
-    inset 0 0 0 4px rgb(30 107 255 / 0.28),
-    0 14px 30px rgb(19 27 46 / 0.2);
-  --menu-font: Verdana, Tahoma, sans-serif;
+  /* O cromo: céu em cima, chão embaixo e uma linha de horizonte escura no
+     meio. Sem a linha, vira só um degradê cinza. */
+  --r-chrome: linear-gradient(180deg, #ffffff 0%, #dce8f1 30%, #8ea8bd 48%, #233f5a 50%, #557591 62%, #c9dbe8 86%, #ffffff 100%);
+  /* O plástico: o azul com dois reflexos de borda reta. */
+  --r-ground-paint:
+    linear-gradient(112deg, transparent 0 14%, rgb(255 255 255 / 0.26) 14% 22%, transparent 22% 58%, rgb(255 255 255 / 0.16) 58% 61%, transparent 61%),
+    linear-gradient(180deg, #8adcef 0%, #5fcde6 55%, #46c1dd 100%);
+  --r-texture: var(--r-chrome);
+
+  /* Menu: plástico gelo translúcido com aro de cromo. */
+  --menu-bg: linear-gradient(180deg, rgb(255 255 255 / 0.65) 0 1.4rem, rgb(255 255 255 / 0) 4rem), rgb(214 241 248 / 0.95);
+  --menu-fg: #0b2340;
+  /* Mais escuro que o necessário porque a casca mostra os itens "(em breve)"
+     com 75% de opacidade: assim eles ainda passam de 4,5 para 1. */
+  --menu-muted: #1a3550;
+  --menu-accent: #0a6f8c;
+  --menu-border: 3px solid var(--r-aro);
+  --menu-divider: 3px solid var(--r-aro);
+  --menu-radius: 22px;
+  --menu-shadow: 0 0 0 5px rgb(25 163 196 / 0.55), 0 14px 30px rgb(6 33 58 / 0.28);
+  --menu-blur: none;
+}
+
+/* ---------- O movimento de troca ----------
+   Cada passado entra do seu jeito, em menos de meio segundo e sem piscar.
+   A imagem antiga fica parada embaixo; a nova entra por cima. Com o pedido de
+   menos movimento, sabor.js nem pede a transição. */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 70: entra fora de registro e se acerta, como uma segunda cor na impressão. */
+[data-troca='70']::view-transition-new(root) {
+  animation: r-registro 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes r-registro {
+  from {
+    opacity: 0.35;
+    transform: translate(14px, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 80: a tela liga. Primeiro uma linha no meio, depois a página inteira. */
+[data-troca='80']::view-transition-new(root) {
+  animation: r-tubo 420ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+@keyframes r-tubo {
+  0% {
+    clip-path: inset(50% 50% 50% 50%);
+    filter: brightness(1.7);
+  }
+  30% {
+    clip-path: inset(49.6% 0 49.6% 0);
+    filter: brightness(1.7);
+  }
+  100% {
+    clip-path: inset(0);
+    filter: brightness(1);
+  }
+}
+
+/* 90: a página se redesenha em seis faixas, de cima para baixo, sem
+   suavizar: um computador de 1998 não animava, redesenhava. */
+[data-troca='90']::view-transition-new(root) {
+  animation: r-redesenho 300ms steps(6, end) both;
+}
+
+@keyframes r-redesenho {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Y2K: um brilho de cromo atravessa a página e a deixa nova para trás. */
+[data-troca='y2k']::view-transition-new(root) {
+  -webkit-mask-image: linear-gradient(110deg, #000 42%, rgb(0 0 0 / 0.55) 48%, transparent 54%);
+  mask-image: linear-gradient(110deg, #000 42%, rgb(0 0 0 / 0.55) 48%, transparent 54%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  animation: r-cromo 460ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+@keyframes r-cromo {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    filter: brightness(1.35);
+  }
+  100% {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    filter: brightness(1);
+  }
 }

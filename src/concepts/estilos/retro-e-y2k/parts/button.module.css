@@ -1,0 +1,153 @@
+/*
+ * Os botões da página, em cada passado. Mesma altura e mesmo espaço interno
+ * nos quatro: o que muda é a pintura. Os contornos são sombras, que não
+ * ocupam lugar.
+ *
+ * As cores vêm da paleta do passado (theme.css). Escritos aqui ficam só os
+ * tons que existem apenas no desenho do botão: o verde aceso de um botão de
+ * fliperama, os cinzas do relevo de sistema, o plástico mais claro de baixo
+ * do reflexo.
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Nunca mais largo que o lugar dele: com a letra ampliada pelo leitor, o
+     texto quebra de linha e o botão cresce para baixo. A folga de cima e de
+     baixo é pequena de propósito: duas linhas de letra normal ainda cabem
+     nos 48 px, e o botão tem a mesma altura em qualquer passado. */
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0.25rem 1.4rem;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    background-color 160ms ease-out;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/* 70: pílula com contorno duplo. O tomate do botão é um pouco mais escuro
+   que o da faixa: com o creme por cima, o da faixa dá 4,2:1; este dá 5:1. */
+:global([data-sabor='70']) .button {
+  border-radius: 999px;
+}
+
+:global([data-sabor='70']) .primary {
+  --tomate: var(--r-accent-strong);
+
+  background: var(--tomate);
+  box-shadow:
+    0 0 0 3px var(--r-text),
+    inset 0 0 0 3px var(--tomate),
+    inset 0 0 0 5px rgb(255 246 232 / 0.75);
+  color: var(--r-on-accent);
+}
+
+:global([data-sabor='70']) .primary:hover {
+  --tomate: var(--r-accent-deep);
+}
+
+:global([data-sabor='70']) .secondary {
+  box-shadow: 0 0 0 3px var(--r-text);
+  color: var(--r-text);
+}
+
+:global([data-sabor='70']) .secondary:hover {
+  background: rgb(251 230 189 / 0.12);
+}
+
+/* 80: botão de fliperama. Os quatro lados saem um pouco para fora e deixam
+   os cantos vazios: é o que dá a borda em degraus de pixel. */
+:global([data-sabor='80']) .button {
+  --px: var(--r-accent);
+  --px-sombra: var(--r-accent-deep);
+
+  border-radius: 0;
+  background: var(--px);
+  box-shadow:
+    0 -4px 0 0 var(--px),
+    0 4px 0 0 var(--px),
+    -4px 0 0 0 var(--px),
+    4px 0 0 0 var(--px),
+    inset 0 -4px 0 0 var(--px-sombra);
+  color: var(--r-on-accent);
+}
+
+:global([data-sabor='80']) .button:hover {
+  --px: #b4e2a2;
+}
+
+:global([data-sabor='80']) .secondary {
+  --px: #2f2672;
+  --px-sombra: #1d1750;
+
+  color: var(--r-text);
+}
+
+:global([data-sabor='80']) .secondary:hover {
+  --px: #3c318b;
+}
+
+/* 90: botão de sistema em relevo; o principal tem o anel grosso do Enter. */
+:global([data-sabor='90']) .button {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 55%, #cfcfcf 100%);
+  box-shadow:
+    0 0 0 1px #000000,
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #8a8a8a;
+  color: var(--r-text);
+}
+
+:global([data-sabor='90']) .primary {
+  box-shadow:
+    0 0 0 1px #000000,
+    0 0 0 3px #ffffff,
+    0 0 0 5px #000000,
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #8a8a8a;
+}
+
+:global([data-sabor='90']) .button:hover {
+  background: linear-gradient(180deg, #f6f6f6 0%, #d9d9d9 55%, #c4c4c4 100%);
+}
+
+:global([data-sabor='90']) .button:active {
+  background: linear-gradient(180deg, #a9a9a9, #c9c9c9);
+  transform: none;
+}
+
+/* Y2K: plástico com um reflexo duro na metade de cima e aro de cromo. */
+:global([data-sabor='y2k']) .button {
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px var(--r-aro),
+    inset 0 -3px 6px rgb(11 35 64 / 0.2),
+    0 6px 14px rgb(6 33 58 / 0.22);
+  color: var(--r-text);
+}
+
+:global([data-sabor='y2k']) .primary {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.78) 0 44%, rgb(255 255 255 / 0) 46%), var(--r-accent);
+}
+
+:global([data-sabor='y2k']) .primary:hover {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.78) 0 44%, rgb(255 255 255 / 0) 46%), #c9f86c;
+}
+
+:global([data-sabor='y2k']) .secondary {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.8) 0 44%, rgb(255 255 255 / 0) 46%), #c6ecf5;
+}
+
+:global([data-sabor='y2k']) .secondary:hover {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.8) 0 44%, rgb(255 255 255 / 0) 46%), #ace3f0;
+}

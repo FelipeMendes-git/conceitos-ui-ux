@@ -1,0 +1,138 @@
+/*
+ * O acabamento dos títulos em cada passado. O tamanho vem de quem usa o
+ * título; aqui ficam só a letra e as camadas.
+ */
+
+.title {
+  display: inline-grid;
+  font-family: var(--r-display);
+  font-weight: 400;
+  /* As linhas quebram onde o texto manda (o título da abertura tem duas). */
+  white-space: pre-line;
+}
+
+.back,
+.mid,
+.top {
+  /* Posicionadas, as três camadas são pintadas na ordem em que aparecem.
+     Sem isso, a de baixo, que tem sombra feita com filtro, passaria por cima
+     das outras. */
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.back,
+.mid {
+  display: none;
+}
+
+/* ---------- 70: contornos em volta, como letreiro pintado ----------
+   Tomate por fora, manteiga no meio, a letra em chocolate. Cada contorno é a
+   mesma letra com um traço mais grosso por baixo; não é sombra deslocada. */
+
+.title[data-letra='70'] .back,
+.title[data-letra='70'] .mid {
+  display: block;
+}
+
+.title[data-letra='70'] .back {
+  color: #d2452b;
+  -webkit-text-stroke: 0.2em #d2452b;
+}
+
+.title[data-letra='70'] .mid {
+  color: #fbe6bd;
+  -webkit-text-stroke: 0.1em #fbe6bd;
+}
+
+.title[data-letra='70'] .top {
+  color: #3a2114;
+}
+
+/* No painel chocolate: letra manteiga, contorno chocolate, tomate por fora. */
+.title[data-letra='70'][data-sobre='painel'] .mid {
+  color: #3a2114;
+  -webkit-text-stroke-color: #3a2114;
+}
+
+.title[data-letra='70'][data-sobre='painel'] .top {
+  color: #fbe6bd;
+}
+
+/* ---------- 80: linhas de tela e brilho ----------
+   Por baixo, o brilho que vaza do tubo (sombra sem deslocamento). Por cima,
+   a letra pintada em listras: uma linha clara a cada quatro pixels, com um
+   lilás entre elas. O branco dá 12:1 sobre o azul e o lilás, 6,4:1; título
+   grande pede 3:1. */
+
+.title[data-letra='80'] .back {
+  display: block;
+  color: transparent;
+  text-shadow:
+    0 0 0.1em rgb(154 210 132 / 0.5),
+    0 0 0.4em rgb(108 94 181 / 0.95);
+}
+
+.title[data-letra='80'] .top {
+  color: #ffffff;
+  background: repeating-linear-gradient(180deg, #ffffff 0 3px, #bdb4f5 3px 4px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .title[data-letra='80'] .top {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* O cursor da tela, parado no fim do título, como no Commodore à espera de
+   um comando. Parado de propósito: nada pisca nesta página. A margem
+   negativa no alto tira o cursor da conta da altura da linha: sem ela, no
+   título grande ele passa um pixel do topo da linha e empurra a página para
+   baixo só neste passado. */
+.title[data-letra='80'] .top::after {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.72em;
+  margin-top: -0.25em;
+  margin-left: 0.14em;
+  background: #a99ff0;
+  content: '';
+}
+
+/* ---------- 90: preto de sistema, com o relevo de um pixel ---------- */
+
+.title[data-letra='90'] .top {
+  color: #000000;
+  text-shadow: 0.06em 0.06em 0 #ffffff;
+}
+
+/* ---------- Y2K: cromo ----------
+   Por baixo, a letra em azul-marinho com um contorno grosso: é ela que
+   garante o contraste contra o plástico no pior ponto do reflexo. Por cima,
+   o cromo recortado pela forma da letra. Ordem obrigatória: a versão com
+   prefixo antes da padrão, senão a versão de produção perde o efeito. */
+
+.title[data-letra='y2k'] .back {
+  display: block;
+  color: #0b2340;
+  -webkit-text-stroke: var(--contorno, 0.08em) #0b2340;
+  filter: drop-shadow(0 0.06em 0.08em rgb(6 33 58 / 0.4));
+}
+
+.title[data-letra='y2k'] .top {
+  color: #dce8f1;
+  /* Um reflexo por linha: céu, horizonte e chão em cada linha do título. */
+  background: var(--r-chrome, #dce8f1) 0 0 / 100% 1lh repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .title[data-letra='y2k'] .top {
+    -webkit-text-fill-color: currentColor;
+  }
+}

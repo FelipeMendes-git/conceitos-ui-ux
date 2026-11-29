@@ -1,0 +1,92 @@
+/*
+ * "De onde vem": uma linha do tempo direto sobre o fundo. O ano fica na
+ * letra do passado em vista; o texto, na letra de hoje.
+ */
+
+.timeline {
+  display: grid;
+  margin-top: clamp(1.75rem, 4cqi, 2.5rem);
+  color: var(--r-ink);
+}
+
+.mark {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  /* Pelo topo, não pela linha de base: cada letra de época tem a sua, e a
+     linha mudaria de altura de um passado para o outro. */
+  align-items: start;
+  gap: 0.5rem 1.75rem;
+  padding: 1rem 0;
+  border-top: 2px solid var(--r-rule);
+}
+
+:global([data-sabor='70']) .mark {
+  border-top-style: dashed;
+}
+
+/* O ano numa etiqueta de época: mesma altura nos quatro passados (a linha é
+   fixa), pintura de cada um. */
+.year {
+  justify-self: start;
+  padding: 0.15rem 0.65rem;
+  font-family: var(--r-display);
+  font-size: calc(1.45rem * var(--r-title-scale));
+  font-variant-numeric: tabular-nums;
+  line-height: 2rem;
+  white-space: nowrap;
+}
+
+/* 70: etiqueta de tomate com contorno duplo, como um selo de preço. */
+:global([data-sabor='70']) .year {
+  border-radius: 999px;
+  background: var(--r-accent-strong);
+  box-shadow:
+    0 0 0 2px var(--r-panel),
+    inset 0 0 0 2px rgb(255 246 232 / 0.6);
+  color: var(--r-on-accent);
+}
+
+/* 80: vídeo invertido, como o cursor do Commodore. */
+:global([data-sabor='80']) .year {
+  background: #9ad284;
+  color: #18133a;
+}
+
+/* 90: uma etiqueta de sistema em relevo. */
+:global([data-sabor='90']) .year {
+  background: linear-gradient(180deg, #ffffff, #dddddd);
+  box-shadow:
+    0 0 0 1px #000000,
+    inset -1px -1px 0 #8a8a8a;
+  color: #000000;
+}
+
+/* Y2K: gel verde-limão com o reflexo duro. */
+:global([data-sabor='y2k']) .year {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.7) 0 44%, rgb(255 255 255 / 0) 46%), var(--r-accent);
+  box-shadow: 0 0 0 2px var(--r-aro);
+  color: var(--r-on-accent);
+}
+
+.mark p {
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.now {
+  max-width: 62ch;
+  margin-top: 1.5rem;
+  color: var(--r-ink);
+  line-height: 1.6;
+}
+
+.now strong {
+  font-weight: 700;
+}
+
+@container (max-width: 40rem) {
+  .mark {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

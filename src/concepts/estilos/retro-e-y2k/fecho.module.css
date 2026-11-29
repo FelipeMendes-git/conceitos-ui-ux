@@ -1,0 +1,129 @@
+/*
+ * O fim da página: "O que não é" em duas colunas e "Para ir além" com a lista
+ * comum de telas relacionadas, vestida pelas variáveis do passado.
+ */
+
+.notList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4cqi, 3rem);
+  margin-top: clamp(1.5rem, 3.5cqi, 2.25rem);
+  color: var(--r-ink);
+}
+
+.notItem {
+  padding: 1rem 0 1.25rem;
+  border-top: 2px solid var(--r-rule);
+  line-height: 1.6;
+}
+
+:global([data-sabor='70']) .notItem {
+  border-top-style: dashed;
+}
+
+.notItem strong {
+  font-weight: 700;
+}
+
+.related {
+  margin-top: clamp(1.5rem, 3.5cqi, 2.25rem);
+  color: var(--r-ink);
+}
+
+/* Os nomes das telas são navegação, e navegação é tarefa: ficam na letra de
+   texto, iguais nos quatro passados, com alvo de toque de 44 px. */
+.related a,
+.related li > span:first-child {
+  color: var(--r-ink);
+}
+
+.related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* A lista comum passa a uma coluna abaixo de 640 px de janela, uma medida
+   que não acompanha a letra ampliada pelo leitor: com a letra a 200% num
+   tablet, a descrição saía da página. Aqui a medida é em rem. */
+@container (max-width: 40rem) {
+  .related li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Trocar mais uma vez ---------- */
+
+.again {
+  margin-top: clamp(2rem, 5cqi, 3rem);
+  color: var(--r-ink);
+}
+
+.again p {
+  max-width: 58ch;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.againButtons {
+  /* A tinta da página, guardada antes de entrar nas amostras: o anel do
+     botão apertado e o foco ficam sobre o fundo da página. */
+  --anel: var(--r-ink);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* Cada botão é uma amostra do seu passado (as variáveis vêm de
+   [data-amostra], no theme.css). O do passado em vista ganha um anel na
+   tinta da página. */
+.againButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 12px;
+  background: var(--r-ground-paint);
+  box-shadow: 0 0 0 2px var(--r-ink);
+  color: var(--r-ink);
+  font-family: var(--r-display);
+  font-size: calc(1.3rem * var(--r-title-scale));
+  line-height: 1;
+}
+
+.againButton[data-amostra='90'] {
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+.againButton[data-amostra='80'] {
+  background: var(--r-scan), #352879;
+}
+
+/* Três anéis que não se confundem, todos na tinta da página: contínuo no
+   botão apertado, tracejado no foco, duplo quando o foco cai no apertado.
+   As regras de foco levam o nome do grupo para vencer o foco geral da
+   página, que usaria a cor de foco da amostra (sobre o fundo da página, ela
+   quase some). */
+.againButton[aria-pressed='true'] {
+  outline: 3px solid var(--anel);
+  outline-offset: 4px;
+}
+
+.againButtons .againButton:focus-visible {
+  outline: 3px dashed var(--anel);
+  outline-offset: 4px;
+}
+
+.againButtons .againButton[aria-pressed='true']:focus-visible {
+  outline: 6px double var(--anel);
+  outline-offset: 3px;
+}
+
+@container (max-width: 44rem) {
+  .notList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

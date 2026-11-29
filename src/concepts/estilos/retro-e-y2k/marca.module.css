@@ -1,0 +1,162 @@
+/*
+ * A tabela "Que passado combina". Em tela larga, uma tabela de verdade; em
+ * tela estreita, cada linha vira um bloco com os rótulos ao lado dos dados.
+ */
+
+.frame {
+  margin-top: clamp(1.75rem, 4cqi, 2.75rem);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.table th,
+.table td {
+  padding: 1rem clamp(0.75rem, 1.6cqi, 1.25rem);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  color: var(--r-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.table tbody tr {
+  border-top: 2px solid var(--divisoria);
+}
+
+:global([data-sabor='70']) .table {
+  --divisoria: rgb(251 230 189 / 0.3);
+  --em-vista: rgb(245 196 81 / 0.1);
+}
+
+:global([data-sabor='80']) .table {
+  --divisoria: rgb(108 94 181 / 0.45);
+  --em-vista: rgb(154 210 132 / 0.08);
+}
+
+:global([data-sabor='90']) .table {
+  --divisoria: #c9c9c9;
+  --em-vista: #ccccff;
+}
+
+:global([data-sabor='y2k']) .table {
+  --divisoria: #dbe7ef;
+  --em-vista: #eaf7d3;
+}
+
+:global([data-sabor='70']) .table tbody tr {
+  border-top-style: dashed;
+}
+
+/* A linha do passado em vista. A marca também está no texto ("Nesta
+   página"), não só na cor. */
+.table tbody tr[data-em-vista='true'] {
+  background: var(--em-vista);
+}
+
+/* O nome de cada passado, na própria letra dele. */
+.pastName {
+  color: inherit;
+  font-family: var(--r-display);
+  font-size: calc(1.6rem * var(--r-title-scale));
+  font-weight: 400;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.action {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* O botão da linha em vista, desligado: parece texto, mas continua sendo o
+   mesmo botão (o foco do teclado fica nele). Mesma altura dos outros, para a
+   linha não mudar de altura conforme o passado em vista. */
+.now {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  font-weight: 650;
+  cursor: default;
+}
+
+.after {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4cqi, 3rem);
+  margin-top: clamp(1.75rem, 4cqi, 2.5rem);
+}
+
+.after p {
+  color: var(--r-ink);
+  line-height: 1.6;
+}
+
+.after strong {
+  font-weight: 700;
+}
+
+@container (max-width: 60rem) {
+  .after {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 48rem) {
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .table th[scope='row'] {
+    padding-bottom: 0.25rem;
+  }
+
+  .table td {
+    padding-block: 0.35rem;
+  }
+
+  .table td[data-rotulo]::before {
+    display: block;
+    color: var(--r-text-muted);
+    font-size: 0.875rem;
+    font-weight: 650;
+    content: attr(data-rotulo);
+  }
+
+  /* Em bloco, o nome e o botão podem quebrar de linha: sem isso, com a letra
+     ampliada pelo leitor, eles alargam a tabela e empurram tudo para fora da
+     moldura. */
+  .pastName,
+  .action {
+    white-space: normal;
+  }
+
+  .action {
+    width: auto;
+    padding-bottom: 1.1rem;
+  }
+}

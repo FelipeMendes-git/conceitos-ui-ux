@@ -1,0 +1,95 @@
+/*
+ * A abertura. O título tem duas linhas e uma altura de linha fixa: a letra de
+ * cada passado tem outro corpo e outras medidas, mas a caixa do título não
+ * muda de altura, e nada abaixo dela sai do lugar.
+ */
+
+.opening {
+  --title-line: clamp(3.8rem, 20cqi, 8rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2.25rem, 5cqi, 4.5rem);
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 11vh, 7rem) var(--gutter) clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.lead {
+  min-width: 0;
+}
+
+.title {
+  display: grid;
+  min-height: calc(var(--title-line) * 2);
+  font-size: calc(var(--title-line) * var(--r-title-scale));
+  line-height: var(--title-line);
+}
+
+.thesis {
+  max-width: 24ch;
+  margin-top: clamp(1.25rem, 3cqi, 2rem);
+  color: var(--r-ink);
+  font-size: clamp(1.25rem, 2.3cqi, 1.625rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.choose {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.note {
+  max-width: 40ch;
+  margin-top: 0.5rem;
+  color: var(--r-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--r-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.link:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* 90: a frase e a nota ficam numa placa de platina por cima do papel de
+   parede, como um rótulo de sistema. A placa é pintura (fundo e sombra),
+   não ocupa lugar: a posição do texto é a mesma dos outros passados. */
+:global([data-sabor='90']) .thesis,
+:global([data-sabor='90']) .note {
+  --placa-folga: 0.5rem;
+
+  background: #eeeeee;
+  box-shadow:
+    0 0 0 var(--placa-folga) #eeeeee,
+    0 0 0 calc(var(--placa-folga) + 1px) #000000;
+}
+
+@container (max-width: 40rem) {
+  :global([data-sabor='90']) .thesis,
+  :global([data-sabor='90']) .note {
+    --placa-folga: 0.35rem;
+  }
+}
+
+@container (max-width: 60rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}

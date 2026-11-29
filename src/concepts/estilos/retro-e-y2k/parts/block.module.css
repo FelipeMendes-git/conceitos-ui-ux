@@ -1,0 +1,59 @@
+/*
+ * Um bloco da página: a mesma coluna para todos (--col, no meio da área ao
+ * lado do menu), o título na letra do passado e a frase de abertura.
+ */
+
+.block {
+  --h2-line: clamp(2.6rem, 5.6cqi, 4rem);
+
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vh, 4rem) var(--gutter) clamp(2.5rem, 7vh, 4.5rem);
+  scroll-margin-top: 4.5rem;
+}
+
+.heading {
+  color: var(--r-ink);
+  font-family: var(--r-display);
+  font-size: calc(var(--h2-line) * 0.86 * var(--r-title-scale));
+  font-weight: 400;
+  line-height: var(--h2-line);
+}
+
+/* Em tela estreita, um título longo cabe numa linha em uma letra e quebra
+   em duas em outra. O título reserva sempre duas linhas: assim nada abaixo
+   dele sai do lugar ao trocar de passado. */
+@container (max-width: 40rem) {
+  .heading {
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(var(--h2-line) * 2);
+  }
+}
+
+.lede {
+  max-width: 58ch;
+  margin-top: 1rem;
+  color: var(--r-ink);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* 90: o texto que fica sobre o papel de parede ganha uma placa de platina,
+   como um rótulo de sistema. É pintura (fundo e sombra): não ocupa lugar, e
+   o texto fica na mesma posição dos outros passados. */
+:global([data-sabor='90']) .plate {
+  --placa-folga: 0.6rem;
+
+  background: #eeeeee;
+  box-shadow:
+    0 0 0 var(--placa-folga) #eeeeee,
+    0 0 0 calc(var(--placa-folga) + 1px) #000000;
+}
+
+/* No celular a folga diminui, para a placa não encostar na borda da tela. */
+@container (max-width: 40rem) {
+  :global([data-sabor='90']) .plate {
+    --placa-folga: 0.35rem;
+  }
+}
