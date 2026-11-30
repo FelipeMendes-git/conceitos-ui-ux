@@ -1,0 +1,36 @@
+/*
+ * Pele da página inicial: preto total, texto claro e uma letra só. A única
+ * cor da página é a luz que sai da lente da câmera.
+ *
+ * As páginas de aviso ("em breve" e "não encontrada") usam o mesmo nome de
+ * pele e, por isso, vestem estas mesmas cores.
+ *
+ * O seletor leva ":root" na frente de propósito. A página inicial é
+ * carregada junto com a casca, antes do base.css; sem esse reforço, a pele
+ * padrão, que chega depois, ganharia desta.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..500&display=swap');
+
+:root[data-concept='inicio'] {
+  --page-bg: #000000;
+  --page-fg: #f3f1ec; /* 19:1 sobre o preto */
+  --page-muted: #9a968f; /* 7:1 */
+  --page-accent: #f3f1ec;
+  --page-rule: #1e1e1e;
+
+  --font-display: 'Host Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Host Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Host Grotesk', 'Segoe UI', system-ui, sans-serif;
+
+  --menu-bg: #000000;
+  --menu-fg: #f3f1ec;
+  --menu-muted: #9a968f;
+  --menu-accent: #f3f1ec;
+  --menu-divider: 1px solid #1e1e1e;
+  --menu-font: var(--font-body);
+}
+
+:root[data-concept='inicio'] ::selection {
+  background: #f3f1ec;
+  color: #000000;
+}

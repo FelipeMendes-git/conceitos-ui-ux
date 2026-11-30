@@ -1,201 +1,220 @@
 /*
- * Pele padrão do guia: página de catálogo impresso. Papel claro, um título
- * serifado grande, linhas finas separando as partes, números em fonte
- * monoespaçada. Sem cartões, sem sombras, sem ícones.
+ * A capa: preto total, uma câmera e pouco texto. Tudo cabe numa janela.
+ *
+ * Em janela deitada, a câmera fica à direita e o texto embaixo, à esquerda.
+ * Em janela em pé ou quase quadrada, a câmera sobe para o meio e o texto
+ * fica embaixo dela.
+ *
+ * A página é uma grade. A câmera recebe um espaço reservado (.stage) e se
+ * ajusta a ele; por isso ela nunca encosta no texto nem sai da janela,
+ * qualquer que seja o tamanho.
  */
 
-/* A coluna fica no meio da área ao lado do menu: em monitores largos a
-   sobra se divide entre os dois lados. */
 .page {
-  max-width: 76rem;
-  margin-inline: auto;
-  padding: clamp(2.5rem, 9vh, 6.5rem) clamp(1.25rem, 5vw, 4.5rem) 6rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  position: relative;
+  display: grid;
+  /* Coluna 1: o título, da largura da sua linha mais comprida.
+     Coluna 2: o espaço da câmera. */
+  grid-template-columns: auto minmax(0, 1fr);
+  /* Linha 1: o que sobra da janela. Linha 2: o título. Linha 3: o resto do texto. */
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: 3rem;
+  min-height: 100dvh;
+  padding: 3.5rem var(--gutter) 3.25rem;
+  overflow: hidden;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
 }
 
-/* ---------- Abertura ---------- */
+/* O desenho da câmera ocupa a capa inteira, por baixo do texto. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 
-.eyebrow {
-  color: var(--page-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* O espaço da câmera: ao lado do título e acima do resto do texto. Ele sobe
+   um pouco além da margem da página, porque o alto da câmera é estreito (a
+   sapata do flash) e passa longe do botão de pausa, que fica no canto. */
+.stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 0;
+  margin-top: -2rem;
+  container-type: size;
+  pointer-events: none;
+}
+
+/*
+ * A boca da lente. O desenho usa a posição e o tamanho deste círculo, então
+ * é aqui que se decide onde a câmera fica.
+ *
+ * Em volta do círculo, a câmera ocupa, em diâmetros da lente: 0,72 para a
+ * esquerda, 0,70 para a direita, 0,71 para cima e 0,51 para baixo. Quando
+ * ela vira para acompanhar o ponteiro, chega a 0,75 para cima e 0,63 para
+ * baixo. As contas abaixo usam essas medidas para a câmera inteira caber no
+ * espaço: encostada à direita dele e no meio da altura.
+ */
+.lens {
+  /* Navegador sem as medidas relativas ao espaço: um tamanho fixo, seguro. */
+  --lens: 34vmin;
+  position: absolute;
+  top: min(50% + 0.1 * var(--lens), 100% - 0.63 * var(--lens));
+  right: calc(0.7 * var(--lens));
+  width: var(--lens);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: 50% -50%;
+}
+
+@supports (width: 1cqw) {
+  .lens {
+    --lens: min(100cqw / 1.46, 100cqh / 1.38);
+  }
+}
+
+/* O texto fica por cima do desenho. */
+.title,
+.rest {
+  position: relative;
 }
 
 .title {
-  max-width: 11ch;
-  margin-top: 1.5rem;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 9.5vw, 8.5rem);
-  font-weight: 350;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  /* Cresce com a janela, na largura e na altura, para manter a proporção
+     com a câmera também em monitor grande. */
+  font-size: clamp(2.5rem, min(4.4vw, 7dvh), 6rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
-/* A palavra-chave do título em itálico e na cor de destaque: é o único
-   ponto de cor da abertura, então é para onde o olho vai. */
-.title em {
-  color: var(--page-accent);
-  font-weight: 300;
+.title span {
+  display: block;
+}
+
+.rest {
+  grid-column: 1 / -1;
+  grid-row: 3;
 }
 
 .lede {
-  max-width: 34ch;
-  margin-top: 2.25rem;
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  line-height: 1.45;
+  max-width: 24em;
+  margin-top: 1.6rem;
+  font-size: clamp(1.125rem, 1.9dvh, 1.5rem);
+  line-height: 1.5;
 }
 
-/* ---------- Três princípios ---------- */
-
-.principles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(3.5rem, 10vh, 7rem);
-  border-top: 1px solid var(--page-fg);
-}
-
-.principle {
-  padding: 1.25rem 2rem 0 0;
-}
-
-.principle + .principle {
-  padding-left: 2rem;
-  border-left: 1px solid var(--page-rule);
-}
-
-.principleNumber {
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2.5rem;
+  margin-top: 2.75rem;
   color: var(--page-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: clamp(0.9375rem, 1.55dvh, 1.1875rem);
 }
 
-.principleTitle {
-  margin-top: 0.9rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+.invite {
+  color: var(--page-fg);
 }
 
-.principleText {
-  max-width: 32ch;
-  margin-top: 0.75rem;
-  color: var(--page-muted);
-  font-size: 0.9375rem;
-}
-
-/* O link para o repositório: na cor do texto principal, para se destacar do
-   parágrafo sem precisar de uma cor nova. */
-.principleText a {
+.footer a {
   color: var(--page-fg);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.24em;
 }
 
-.principleText a:hover {
-  color: var(--page-accent);
+.footer a:hover {
+  text-decoration-thickness: 2px;
 }
 
-/* ---------- Mapa ---------- */
-
-.mapHeading {
-  margin-top: clamp(4rem, 12vh, 8rem);
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--page-fg);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 17rem) minmax(0, 1fr);
-  gap: 0 2rem;
-  padding: 2rem 0 2.25rem;
-  border-bottom: 1px solid var(--page-rule);
-}
-
-.rowNumber {
-  padding-top: 0.45rem;
+.pause {
+  position: absolute;
+  z-index: 1;
+  top: 1.75rem;
+  right: var(--gutter);
   color: var(--page-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: clamp(0.875rem, 1.45dvh, 1.0625rem);
+  text-decoration: underline;
+  text-decoration-color: #3a3a3a;
+  text-underline-offset: 0.3em;
 }
 
-.rowTitle {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+.pause:hover {
+  color: var(--page-fg);
+  text-decoration-color: currentColor;
 }
 
-.rowBlurb {
-  max-width: 26ch;
-  margin-top: 0.6rem;
-  color: var(--page-muted);
-  font-size: 0.9375rem;
-}
+/* ---------- Janela em pé ou quase quadrada ----------
+   A câmera sobe para o meio e ocupa a largura toda; o título corre solto
+   embaixo dela. A segunda condição cobre a janela larga com o menu ao lado,
+   que rouba 19rem da largura. */
 
-.rowItems {
-  columns: 2;
-  column-gap: 2rem;
-  padding-top: 0.35rem;
-  font-size: 0.9375rem;
-}
-
-.rowItems li {
-  padding: 0.2rem 0;
-  break-inside: avoid;
-}
-
-.rowLink {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-}
-
-.rowLink:hover {
-  color: var(--page-accent);
-}
-
-.rowSoon {
-  color: var(--page-muted);
-}
-
-/* ---------- Telas estreitas ---------- */
-
-@media (max-width: 1100px) {
-  .row {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+@media (max-aspect-ratio: 5 / 4), (min-width: 901px) and (max-aspect-ratio: 3 / 2) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(13rem, 1fr) auto auto;
   }
 
-  .rowItems {
-    grid-column: 2;
-    margin-top: 1.25rem;
+  .stage {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+    margin-bottom: 1.75rem;
+  }
+
+  .title {
+    grid-row: 2;
+  }
+
+  .title span {
+    display: inline;
+  }
+
+  /* No meio do espaço. A câmera avança um fio mais para a esquerda da boca
+     da lente do que para a direita, e a conta desfaz essa diferença. */
+  .lens {
+    right: auto;
+    left: calc(50% + 0.012 * var(--lens));
+    translate: -50% -50%;
   }
 }
 
-@media (max-width: 640px) {
-  .principles {
-    grid-template-columns: 1fr;
+/* ---------- Telas estreitas: o menu vira gaveta ----------
+   A barra do topo da casca ocupa 3,75rem; descontá-la mantém a capa numa
+   janela só. */
+
+@media (max-width: 900px) {
+  .page {
+    min-height: calc(100dvh - 3.75rem);
+    padding: 3.25rem var(--gutter) 1.75rem;
   }
 
-  .principle,
-  .principle + .principle {
-    padding: 1.25rem 0 1.5rem;
-    border-left: 0;
+  .title {
+    font-size: clamp(2.25rem, min(10vw, 12dvh), 3.25rem);
   }
 
-  .principle + .principle {
-    border-top: 1px solid var(--page-rule);
+  .lede {
+    margin-top: 1.1rem;
+    font-size: 1.0625rem;
   }
 
-  .rowItems {
-    columns: 1;
+  .footer {
+    margin-top: 1.75rem;
+  }
+
+  .pause {
+    top: 1rem;
   }
 }

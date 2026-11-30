@@ -5,6 +5,10 @@
  */
 
 .menu {
+  /* Os textos só para leitor de tela têm posição absoluta. Sem esta linha
+     eles se soltam do menu, não rolam com ele e esticam a página para baixo:
+     numa tela de uma janela só, isso cria uma barra de rolagem para o vazio. */
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
