@@ -1,0 +1,75 @@
+.section {
+  padding-top: clamp(4rem, 10vh, 7rem);
+  /* No celular, a barra do topo cobriria o título ao chegar pelo sumário. */
+  scroll-margin-top: 4rem;
+}
+
+/* O fio de cima tem a largura da grade, não da janela. */
+.frame {
+  border-top: 1px solid var(--sw-black);
+}
+
+.head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+}
+
+.number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Com a letra ampliada, uma palavra longa não cabe na coluna estreita do
+   nome: quebra com hífen em vez de vazar para o texto ao lado. */
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+  padding-top: 2rem;
+}
+
+/* Grade de 8 e de 12: o número e o nome numa coluna estreita à esquerda (2
+   ou 3 colunas), o conteúdo nas outras. No celular, com 4 colunas, o nome
+   sobe para cima do conteúdo, e a regra "Assimetria" diz isso na página. */
+@container pagina (min-width: 40rem) {
+  .head {
+    grid-column: 1 / span 2;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .title {
+    text-wrap: balance;
+  }
+
+  .body {
+    grid-column: 3 / -1;
+    padding-top: 1.25rem;
+  }
+}
+
+@container pagina (min-width: 60rem) {
+  .head {
+    grid-column: 1 / span 3;
+  }
+
+  .body {
+    grid-column: 4 / -1;
+  }
+}

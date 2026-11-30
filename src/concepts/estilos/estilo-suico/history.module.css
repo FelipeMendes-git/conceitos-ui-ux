@@ -1,0 +1,12 @@
+/* A origem fora da web fecha a cronologia, separada por um fio. */
+.origin {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sw-rule);
+  color: var(--sw-graphite);
+}
+
+@container pagina (min-width: 60rem) {
+  .origin {
+    grid-column: 4 / -1;
+  }
+}

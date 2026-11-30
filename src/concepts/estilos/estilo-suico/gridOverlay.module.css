@@ -1,0 +1,107 @@
+/*
+ * As linhas da grade ficam presas ao topo da janela enquanto a página rola
+ * (position: sticky) e não ocupam espaço: a margem negativa devolve a altura
+ * que elas teriam. Ficam por cima do conteúdo e deixam passar os cliques.
+ *
+ * Por que não position: fixed? A página é um contêiner de consulta, e um
+ * contêiner prende os filhos fixos dentro dele. Presas por sticky, as linhas
+ * continuam dentro da página e herdam a mesma grade das seções.
+ */
+.overlay {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 100dvh;
+  margin-bottom: -100dvh;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.overlay[data-state='on'],
+.overlay[data-state='arriving'],
+.ruler[data-state='on'],
+.ruler[data-state='arriving'] {
+  visibility: visible;
+}
+
+.columns {
+  height: 100%;
+}
+
+/* Cada coluna é uma faixa vazia com um fio de cada lado: entre duas
+   colunas, os dois fios desenham o vão entre elas. */
+.column {
+  border-inline: 1px solid var(--sw-grid-line);
+  transform-origin: top;
+}
+
+/* A régua: os números das colunas, no alto da página, sobre o espaço livre
+   acima da abertura. Sem fundo: não há texto embaixo deles. */
+.ruler {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.number {
+  padding: 0.5rem 0 0 0.35rem;
+  color: var(--sw-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Com 4 ou 8 colunas, as que sobram não aparecem. */
+.column:nth-child(n + 5),
+.number:nth-child(n + 5) {
+  display: none;
+}
+
+@container pagina (min-width: 40rem) {
+  .column:nth-child(-n + 8),
+  .number:nth-child(-n + 8) {
+    display: block;
+  }
+}
+
+@container pagina (min-width: 60rem) {
+  .column:nth-child(n),
+  .number:nth-child(n) {
+    display: block;
+  }
+}
+
+/* A chegada: os fios descem coluna a coluna, ficam um instante e somem. A
+   página já está pronta por baixo; só a grade aparece e vai embora. */
+.overlay[data-state='arriving'],
+.ruler[data-state='arriving'] {
+  animation: sw-overlay-out 0.4s ease-in 1s both;
+}
+
+.overlay[data-state='arriving'] .column {
+  animation: sw-column-draw 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+@keyframes sw-column-draw {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sw-overlay-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

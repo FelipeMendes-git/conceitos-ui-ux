@@ -1,0 +1,36 @@
+/*
+ * Preso ao pé da janela enquanto a página rola (sticky, como as linhas da
+ * grade, porque a página é um contêiner e prenderia um elemento fixo dentro
+ * dela). Sem altura própria: não empurra nada no fim da página.
+ */
+.dock {
+  position: sticky;
+  /* Acima da barra de gestos dos celulares sem botão. */
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  height: 0;
+}
+
+/* O mesmo botão da abertura: retângulo preto, cantos retos, rótulo em texto,
+   encostado na linha da primeira coluna. */
+.button {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--sw-black);
+  color: var(--sw-paper);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--sw-red);
+  }
+}

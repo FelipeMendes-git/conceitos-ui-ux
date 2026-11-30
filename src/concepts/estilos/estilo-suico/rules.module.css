@@ -1,0 +1,150 @@
+/*
+ * As seis regras. O bloco herda as colunas da página (subgrade): na grade de
+ * 12, o nome de cada regra ocupa três colunas e o texto, as outras seis.
+ */
+
+.intro {
+  grid-column: 1 / -1;
+  max-width: 34ch;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.rules {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: 3rem;
+}
+
+/* Fio fino entre as regras, no lugar de caixas. */
+.rule {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 0.75rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--sw-rule);
+}
+
+.name {
+  grid-column: 1 / -1;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.text {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  hyphens: auto;
+}
+
+/* Grade de 12: o nome de cada regra em três colunas, o texto nas outras
+   seis. Com 8 ou 4, o nome fica em cima do texto. */
+@container pagina (min-width: 60rem) {
+  .name {
+    grid-column: 1 / span 3;
+  }
+
+  .text {
+    grid-column: 4 / -1;
+  }
+}
+
+.demo {
+  margin-top: 1.25rem;
+}
+
+/* Os três pesos, cada um escrito nele mesmo. */
+.weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.glyphs {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+/* Os tamanhos da página, cada um no seu tamanho, sobre a mesma linha de
+   base. */
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+}
+
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.stepName {
+  line-height: 1.1;
+}
+
+/* Sem algarismos de mesma largura: nesta letra, eles também alargam os
+   dois-pontos da nota. */
+.stepSize,
+.note {
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+}
+
+.note {
+  margin-top: 0.75rem;
+}
+
+/* Os dois vermelhos: a amostra é um retângulo de cor, e o texto fica sempre
+   sobre o branco. */
+.reds {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.red {
+  display: grid;
+  grid-template-columns: 4.5rem auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: center;
+}
+
+.swatch {
+  height: 2.75rem;
+}
+
+/* Texto pequeno escrito no próprio vermelho: a diferença de contraste que a
+   frase ao lado mede. */
+.sample {
+  font-size: 0.875rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* No celular, a frase desce para baixo da amostra. */
+@container pagina (max-width: 39.99rem) {
+  .red {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .red > span:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.out {
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sw-rule);
+  color: var(--sw-graphite);
+}

@@ -1,0 +1,117 @@
+/*
+ * Pele da tela "Estilo suíço": a grade à mostra.
+ *
+ * Papel branco, letra preta e um vermelho. Uma família de letra só, a
+ * Schibsted Grotesk, em três pesos (400, 700 e 900): o tamanho e o peso fazem
+ * a hierarquia, sem caixa, sombra nem ícone ajudando.
+ *
+ * O vermelho é sinal, nunca enfeite. Aparece no item atual do menu, na
+ * composição escolhida, nas linhas da grade e no foco do teclado. É o vermelho
+ * puro da bandeira suíça com um pouco menos de luz: o puro tem 4,0:1 sobre o
+ * branco e reprova em texto pequeno; este tem 4,8:1.
+ *
+ * A tela escreve no elemento raiz se a grade está à mostra (data-grid="on").
+ * Com ela à mostra, o menu também desenha as suas linhas, só por variáveis,
+ * sem que a tela toque no código do menu.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap');
+
+[data-concept='estilo-suico'] {
+  --sw-black: #000000;
+  --sw-paper: #ffffff;
+  /* Texto de apoio: 7,5:1 sobre o branco. */
+  --sw-graphite: #555555;
+  --sw-red: #e60000;
+  /* O vermelho da bandeira, puro (definido por lei desde 2017). Só aparece
+     como amostra, na regra "Cor como sinal". */
+  --sw-flag-red: #ff0000;
+  /* Fio entre as linhas de listas e tabelas. Não é texto. */
+  --sw-rule: #cccccc;
+  /* As linhas da grade à mostra: o vermelho, um pouco transparente, para o
+     texto por baixo continuar legível. */
+  --sw-grid-line: rgb(230 0 0 / 0.55);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--sw-paper);
+  --page-fg: var(--sw-black);
+  --page-muted: var(--sw-graphite);
+  --page-accent: var(--sw-red);
+  --page-rule: var(--sw-rule);
+
+  /* Uma família para tudo. O guia usa letra monoespaçada em rótulos
+     pequenos; aqui ela não entra. */
+  --font-display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ---------- Menu ----------
+     Mais uma coluna da grade: branco, texto preto e um fio preto separando-o
+     da página. O item atual leva o vermelho. */
+  --menu-inset: 0px;
+  --menu-bg: var(--sw-paper);
+  --menu-fg: var(--sw-black);
+  /* A casca apaga os itens "em breve" com 75% de opacidade. Com este cinza
+     por baixo, eles ficam em 4,7:1 sobre o branco, acima do mínimo de 4,5:1. */
+  --menu-muted: #444444;
+  --menu-accent: var(--sw-red);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--sw-black);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  scrollbar-color: var(--sw-black) var(--sw-paper);
+  /* Durante a troca animada de composição, a camada em que o navegador
+     desenha a transição ocupa também a faixa da barra de rolagem e criaria
+     uma rolagem lateral por meio segundo. A página nunca rola para os lados. */
+  overflow-x: clip;
+}
+
+/* Com a grade à mostra, o menu mostra as suas linhas: onde começam a marca e
+   os grupos (1,5rem), onde começam os itens (3,5rem) e onde o texto acaba.
+   Só com o menu na lateral: em janela estreita, a mesma variável pinta a
+   barra do topo, e as linhas cortariam o nome do guia. */
+@media (min-width: 901px) {
+  [data-concept='estilo-suico'][data-grid='on'] {
+    --menu-bg:
+      linear-gradient(var(--sw-grid-line) 0 0) 1.5rem 0 / 1px 100% no-repeat,
+      linear-gradient(var(--sw-grid-line) 0 0) 3.5rem 0 / 1px 100% no-repeat,
+      linear-gradient(var(--sw-grid-line) 0 0) calc(100% - 1.5rem) 0 / 1px 100% no-repeat,
+      var(--sw-paper);
+  }
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='estilo-suico'] ::selection {
+  background: var(--sw-red);
+  color: var(--sw-paper);
+}
+
+[data-concept='estilo-suico'] :focus-visible {
+  outline: 3px solid var(--sw-red);
+  outline-offset: 2px;
+}
+
+/* A troca de composição da abertura: cada bloco desliza em linha reta para a
+   nova posição, sem ricochete. O resto da página não se mexe. */
+:root[data-concept='estilo-suico']::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-concept='estilo-suico']::view-transition-old(root),
+:root[data-concept='estilo-suico']::view-transition-new(root) {
+  animation: none;
+}
+
+/* Quem pede mais contraste no aparelho: o cinza vira preto e as linhas da
+   grade ficam cheias. */
+@media (prefers-contrast: more) {
+  [data-concept='estilo-suico'] {
+    --sw-graphite: #000000;
+    --menu-muted: #000000;
+    --sw-grid-line: var(--sw-red);
+  }
+}

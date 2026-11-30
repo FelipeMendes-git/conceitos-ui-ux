@@ -1,0 +1,44 @@
+.toggle {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+/* O botão principal: um retângulo preto, cheio, de cantos retos, com o rótulo
+   em texto. Nada de sombra. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--sw-black);
+  color: var(--sw-paper);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  /* O navegador centraliza o rótulo dos botões; aqui, como todo o resto, ele
+     começa à esquerda. */
+  text-align: left;
+}
+
+/* No ponteiro, o vermelho, porque é um estado. Só onde há ponteiro de
+   verdade: no toque, o estado de "passar por cima" ficaria preso depois do
+   toque e pareceria outra coisa. */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--sw-red);
+  }
+}
+
+/* Sem algarismos de mesma largura: nesta letra, eles também alargam a
+   vírgula e os dois-pontos, e a frase ficaria cheia de buracos. */
+.measures {
+  max-width: 36ch;
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.measures[data-visible='false'] {
+  visibility: hidden;
+}

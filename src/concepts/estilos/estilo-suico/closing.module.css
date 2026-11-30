@@ -1,0 +1,64 @@
+/*
+ * A lista comum de telas vizinhas, vestida: fios finos, a mesma letra e as
+ * colunas da página (o nome em três, o porquê nas seis seguintes).
+ */
+.related {
+  grid-column: 1 / -1;
+}
+
+.related > li {
+  display: block;
+  padding: 0.75rem 0 1rem;
+  border-top: 1px solid var(--sw-rule);
+  border-bottom: 0;
+}
+
+/* A lista abre a seção: o fio preto dela já separa o primeiro item. */
+.related > li:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+.related > li > :first-child {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* O selo "em breve", no tamanho das notas e sem caixa alta, sem quebrar ao
+   meio. */
+.related > li > :first-child > span {
+  margin-left: 0.4rem;
+  white-space: nowrap;
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.related > li > :last-child {
+  display: block;
+  color: var(--sw-black);
+  font-size: 1.125rem;
+}
+
+@container pagina (min-width: 60rem) {
+  .related {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .related > li {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .related > li > :first-child {
+    grid-column: 1 / span 3;
+  }
+
+  .related > li > :last-child {
+    grid-column: 4 / -1;
+  }
+}

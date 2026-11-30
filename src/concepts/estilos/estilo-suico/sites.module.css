@@ -1,0 +1,50 @@
+.noteSpace {
+  margin-top: 0.75rem;
+}
+
+.table {
+  margin-top: 2rem;
+}
+
+/* O que é cada site, embaixo do nome, no tamanho das notas. */
+.what {
+  display: block;
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* A cor de destaque: uma barra com a cor medida, antes do nome dela. Barra,
+   e não quadrado: o quadrado cheio já quer dizer "escolhido" no seletor de
+   composição. */
+.accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  flex: none;
+  width: 1rem;
+  height: 0.5rem;
+}
+
+/* As quatro conclusões, separadas por fios, como as linhas da ficha. */
+.findings {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  margin-top: 2.5rem;
+}
+
+.findings li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--sw-black);
+}
+
+.findings li + li {
+  border-top-color: var(--sw-rule);
+}
+
+.systems {
+  margin-top: 1.5rem;
+}

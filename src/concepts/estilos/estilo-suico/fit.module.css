@@ -1,0 +1,123 @@
+/*
+ * As proporções desenhadas com os tamanhos da própria página: "Cartaz" no
+ * tamanho do título da abertura, "Sistema" no dos títulos das seções, cada um
+ * ao lado de "texto", no tamanho do texto, sobre a mesma linha de base.
+ *
+ * No celular, "Cartaz" no tamanho do título não caberia na largura: o desenho
+ * sai, e o parágrafo acima diz os números.
+ */
+.ratios {
+  grid-column: 1 / -1;
+  display: none;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+@container pagina (min-width: 40rem) {
+  .ratios {
+    display: grid;
+  }
+}
+
+.ratio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+/* O mesmo desenho do título da abertura. */
+.poster {
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+
+/* O mesmo desenho dos títulos das seções. */
+.system {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.base {
+  font-size: 1.125rem;
+}
+
+/* A legenda desce para a linha de baixo: a palavra grande e "texto" ficam
+   sempre lado a lado. */
+.caption {
+  flex-basis: 100%;
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+}
+
+/* ---------- A tabela comum dos seis tipos de site, vestida ----------
+   As peças dela vêm da casca; aqui só se troca a aparência: fios finos,
+   tamanhos da escala da página e marcas quadradas no lugar das redondas. */
+
+.verdicts {
+  grid-column: 1 / -1;
+  margin-top: 2.5rem;
+}
+
+/* Com 8 ou 4 colunas, o tipo, o veredito e o porquê um embaixo do outro,
+   todos à esquerda (a tabela comum põe o veredito na ponta direita). */
+.verdicts > li {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1rem 0 1.25rem;
+  border-top: 1px solid var(--sw-rule);
+  border-bottom: 0;
+}
+
+.verdicts > li > h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.verdicts > li > p:first-of-type {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+/* A marca do veredito: quadrado cheio, meio cheio ou vazio, com o fio da
+   mesma espessura dos quadrados do seletor de composição. */
+.verdicts > li > p:first-of-type > span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-width: 2px;
+  border-radius: 0;
+}
+
+.verdicts > li > p:last-of-type {
+  max-width: 62ch;
+  color: var(--sw-black);
+  font-size: 1.125rem;
+}
+
+/* Na grade de 12, uma linha por tipo de site: o tipo, o veredito e o porquê,
+   cada um nas suas colunas. */
+@container pagina (min-width: 60rem) {
+  .verdicts {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .verdicts > li {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .verdicts > li > h3 {
+    grid-column: 1 / span 2;
+  }
+
+  .verdicts > li > p:first-of-type {
+    grid-column: 3 / span 2;
+  }
+
+  .verdicts > li > p:last-of-type {
+    grid-column: 5 / -1;
+  }
+}

@@ -1,0 +1,453 @@
+/*
+ * A abertura: a faixa do laboratório, parada no alto, e o cartaz com as
+ * quatro composições.
+ *
+ * Tudo aqui se prende à grade da página (12, 8 ou 4 colunas). Cada composição
+ * só diz em que colunas e linhas cada peça do cartaz fica; as peças são sempre
+ * as mesmas, na mesma ordem de leitura.
+ *
+ * O tamanho do título é calculado para o texto ocupar exatamente as colunas
+ * que a composição lhe dá: largura dessas colunas dividida pela largura do
+ * texto medida em "eme" (o tamanho da própria letra). As duas larguras abaixo
+ * foram medidas no navegador com a Schibsted Grotesk no peso 900.
+ */
+
+.opening {
+  --top-pad: clamp(1.25rem, 4vh, 2.5rem);
+  --toolbar-gap: clamp(1.5rem, 4vh, 2.5rem);
+  --bottom-pad: clamp(1.5rem, 5vh, 3.5rem);
+  /* A barra do topo que a casca mostra em janela estreita. */
+  --topbar: 0px;
+  /* O cartaz fica com o que sobra da primeira janela depois da faixa (cuja
+     altura, --toolbar-h, é medida no navegador). Em janela muito baixa, ele
+     não encolhe abaixo de 20rem: passa da dobra, mas continua legível. */
+  --poster-h: max(
+    20rem,
+    100svh - var(--topbar) - var(--top-pad) - var(--toolbar-h, 0px) - var(--toolbar-gap) -
+      var(--bottom-pad)
+  );
+
+  padding-block: var(--top-pad) var(--bottom-pad);
+}
+
+@media (max-width: 900px) {
+  .opening {
+    /* Medida no navegador: cerca de 60 px. */
+    --topbar: 3.75rem;
+  }
+}
+
+/* ---------- A faixa do laboratório ----------
+   Os comandos e a explicação ficam sempre no mesmo lugar: trocar a
+   composição não tira o seletor de baixo do ponteiro. Um fio cinza a separa
+   do cartaz; os fios pretos ficam para as divisões entre seções. */
+
+.toolbar {
+  row-gap: 1rem;
+  align-items: start;
+  margin-bottom: var(--toolbar-gap);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--sw-rule);
+}
+
+.toolbar > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* No celular, a linha das medidas só ocupa lugar quando aparece. Nas grades
+   maiores, ela guarda o lugar (escondida) para a faixa não mudar de altura. */
+.toggle [data-visible='false'] {
+  display: none;
+}
+
+.compose {
+  /* Um grupo de campos, por padrão, não encolhe abaixo do conteúdo; com letra
+     ampliada, empurraria a página para os lados. */
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* O seletor mede a própria largura para decidir entre duas colunas de
+     opções e uma (abaixo). */
+  container: compor / inline-size;
+}
+
+.legend {
+  padding: 0;
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Quatro opções em dois por dois, com as colunas alinhadas, em vez de uma
+   sobrar sozinha embaixo (em qualquer largura). */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 0 1rem;
+}
+
+/* Com a letra ampliada, duas colunas não cabem: uma opção por linha. A
+   medida é em eme, o tamanho da letra, para acompanhar a ampliação: as duas
+   colunas pedem 10,8 eme ("Bandeira" e "Escada", com os quadrados e o vão),
+   medidos no navegador. */
+@container compor (max-width: 10.9em) {
+  .options {
+    grid-template-columns: minmax(0, max-content);
+  }
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+/* O botão de rádio de verdade fica invisível, mas é ele que recebe o teclado
+   (setas) e o leitor de tela; o que se vê é o nome. */
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Cada opção tem um quadrado antes do nome, sempre à vista: vazio nas
+   outras, cheio na escolhida. É o sinal de que dá para clicar, também no
+   toque, onde não existe "passar por cima". */
+.optionName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.optionName::before {
+  content: '';
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--sw-black);
+}
+
+@media (hover: hover) {
+  .option:hover .optionName::before {
+    border-color: var(--sw-red);
+  }
+}
+
+/* A composição escolhida: o quadrado cheio e o nome em vermelho. A cor não
+   fica sozinha; o quadrado cheio também marca. */
+.radio:checked + .optionName {
+  color: var(--sw-red);
+}
+
+.radio:checked + .optionName::before {
+  border-color: var(--sw-red);
+  background: var(--sw-red);
+}
+
+.radio:focus-visible + .optionName {
+  outline: 3px solid var(--sw-red);
+  outline-offset: 2px;
+}
+
+/* A explicação ocupa as colunas que a faixa lhe dá, sem medida própria: com
+   8 colunas, a legenda e a dica cabem numa linha cada. */
+.explain {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.hint {
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* "Esc" só serve a quem tem teclado; no toque, a frase sai. */
+@media (pointer: coarse) {
+  .escHint {
+    display: none;
+  }
+}
+
+/* ---------- O cartaz ---------- */
+
+.stage {
+  /* Largura do desenho das letras do título, em eme, medida no navegador: as
+     duas palavras numa linha (5,39) e a palavra mais longa sozinha (2,65).
+     Com um fio de folga, para a última letra não passar da coluna. */
+  --em-line: 5.4;
+  --em-word: 2.66;
+
+  row-gap: 1.75rem;
+  align-items: start;
+}
+
+.title {
+  /* Quantas colunas o texto ocupa e quão largo ele é; cada composição muda. */
+  --span: var(--cols);
+  --em: var(--em-word);
+  /* Em cqw, a largura física da página: no título girado, "cqi" mediria a
+     altura. */
+  --grid-w: min(100cqw - 2 * var(--margin), var(--max));
+  --col-w: calc((var(--grid-w) - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  --span-w: calc(var(--col-w) * var(--span) + (var(--span) - 1) * var(--gap));
+
+  font-size: calc(var(--span-w) / var(--em));
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.word1,
+.word2 {
+  display: inline-block;
+}
+
+/* O E tem um respiro de 0,05 eme antes da haste. Puxado para a esquerda, a
+   haste encosta na linha da grade, como o resto do texto da página. */
+.word1 {
+  margin-inline-start: -0.05em;
+}
+
+/* Cada peça do cartaz tem um nome para a troca animada: o navegador desliza
+   cada uma da posição antiga para a nova. A faixa não tem nome: não se mexe. */
+.word1 {
+  view-transition-name: sw-estilo;
+}
+
+.word2 {
+  view-transition-name: sw-suico;
+}
+
+.lede {
+  view-transition-name: sw-frase;
+}
+
+.toc {
+  view-transition-name: sw-sumario;
+}
+
+/* O tamanho de subtítulo da escala (24 px), em qualquer largura. */
+.lede {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.tocList {
+  display: grid;
+}
+
+.tocItem {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.tocNumber {
+  font-weight: 700;
+}
+
+.tocSoon {
+  color: var(--sw-graphite);
+}
+
+/* ---------- Grade de 4 colunas (celular) ----------
+   O título vem logo abaixo da faixa, para a troca de composição aparecer
+   sem rolar; a frase e o sumário vêm depois dele. */
+
+.stage > * {
+  grid-column: 1 / -1;
+}
+
+.stage[data-composition='bandeira'] .title,
+.stage[data-composition='campo'] .title {
+  white-space: normal;
+}
+
+.stage[data-composition='bandeira'] .word1,
+.stage[data-composition='bandeira'] .word2,
+.stage[data-composition='campo'] .word1,
+.stage[data-composition='campo'] .word2 {
+  display: block;
+}
+
+/* Escada: as duas palavras viram peças separadas da grade. */
+.stage[data-composition='escada'] .title {
+  --span: 3;
+  display: contents;
+}
+
+.stage[data-composition='escada'] .word1 { grid-column: 1 / span 3; grid-row: 1; }
+.stage[data-composition='escada'] .word2 { grid-column: 2 / span 3; grid-row: 2; }
+.stage[data-composition='escada'] .lede { grid-row: 3; }
+.stage[data-composition='escada'] .toc { grid-row: 4; }
+
+/* Coluna: o título sobe pela margem, girado; o tamanho cabe ao mesmo tempo
+   na largura das colunas dele e na altura que sobra para o cartaz. No
+   celular, a frase e o sumário ficam ao lado dele, nas outras três colunas. */
+.stage[data-composition='coluna'] .title {
+  --span: 1;
+  --em: var(--em-line);
+
+  grid-column: 1 / span 1;
+  grid-row: 1 / span 2;
+  justify-self: start;
+  font-size: max(3rem, min(var(--span-w) / 0.9, var(--poster-h) / var(--em)));
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.stage[data-composition='coluna'] .lede { grid-column: 2 / -1; grid-row: 1; }
+.stage[data-composition='coluna'] .toc { grid-column: 2 / -1; grid-row: 2; }
+
+/* Campo: o título desce para a direita, com um vazio de verdade em cima e à
+   esquerda dele. */
+.stage[data-composition='campo'] .title {
+  --span: 3;
+
+  grid-column: 2 / span 3;
+  margin-top: 2.5rem;
+}
+
+/* ---------- Grade de 8 colunas (tablet, notebook pequeno) ----------
+   A faixa em duas linhas: o botão e o seletor em cima, a explicação de
+   ponta a ponta embaixo, numa linha só.
+
+   O cartaz ocupa o resto da primeira janela, em três linhas: a de cima, a
+   elástica do meio (cresce até o cartaz encher a janela) e a do pé. Uma peça
+   alta (a frase, o sumário) atravessa duas delas, para não empurrar o
+   cartaz para baixo da dobra. */
+
+@container pagina (min-width: 40rem) {
+  .toggle {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+  }
+
+  .toggle [data-visible='false'] {
+    display: block;
+  }
+
+  .compose {
+    grid-column: 4 / -1;
+    grid-row: 1;
+  }
+
+  .explain {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .stage {
+    min-height: var(--poster-h);
+    grid-template-rows: auto minmax(1.5rem, 1fr) auto;
+    row-gap: 1.5rem;
+  }
+
+  /* Bandeira: o sumário e a frase em cima; o título numa linha só, de ponta
+     a ponta, no pé. */
+  .stage[data-composition='bandeira'] .title {
+    --em: var(--em-line);
+
+    grid-column: 1 / -1;
+    grid-row: 3;
+    white-space: nowrap;
+  }
+
+  .stage[data-composition='bandeira'] .word1,
+  .stage[data-composition='bandeira'] .word2 {
+    display: inline-block;
+  }
+
+  .stage[data-composition='bandeira'] .toc { grid-column: 1 / span 3; grid-row: 1; }
+  .stage[data-composition='bandeira'] .lede { grid-column: 5 / -1; grid-row: 1; }
+
+  /* Escada: "Estilo" no alto, à esquerda; "suíço" no pé, à direita. A frase
+     e o sumário ocupam os dois cantos que sobram. */
+  .stage[data-composition='escada'] .title { --span: 4; }
+  .stage[data-composition='escada'] .word1 { grid-column: 1 / span 4; grid-row: 1; }
+  .stage[data-composition='escada'] .lede { grid-column: 5 / -1; grid-row: 1 / span 2; }
+  .stage[data-composition='escada'] .toc { grid-column: 1 / span 3; grid-row: 2 / span 2; align-self: end; }
+  .stage[data-composition='escada'] .word2 { grid-column: 5 / -1; grid-row: 3; }
+
+  /* Coluna: o título sobe pela margem; a frase e o sumário, ao lado dele. */
+  .stage[data-composition='coluna'] .title {
+    --span: 2;
+
+    grid-column: 1 / span 2;
+    grid-row: 1 / -1;
+  }
+
+  .stage[data-composition='coluna'] .lede { grid-column: 3 / -1; grid-row: 1; }
+  .stage[data-composition='coluna'] .toc { grid-column: 3 / span 4; grid-row: 2; }
+
+  /* Campo: a frase no alto, à esquerda; o título e o sumário descem para o
+     pé, cada um num lado. */
+  .stage[data-composition='campo'] .title {
+    --span: 4;
+
+    grid-column: 5 / -1;
+    grid-row: 2 / span 2;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .stage[data-composition='campo'] .lede { grid-column: 1 / span 5; grid-row: 1; }
+  .stage[data-composition='campo'] .toc { grid-column: 1 / span 3; grid-row: 2 / span 2; align-self: end; }
+}
+
+/* ---------- Grade de 12 colunas (computador) ---------- */
+
+@container pagina (min-width: 60rem) {
+  /* A faixa numa linha só: o botão, o seletor e a explicação, cada um nas
+     suas colunas. A dica ganha duas linhas guardadas: mostrar a grade não
+     muda a altura da faixa. */
+  .compose {
+    grid-column: 4 / span 3;
+  }
+
+  .explain {
+    grid-column: 7 / -1;
+    grid-row: 1;
+  }
+
+  .hint {
+    min-height: 2lh;
+  }
+
+  .stage {
+    grid-template-rows: auto minmax(2rem, 1fr) auto;
+    row-gap: 1.75rem;
+  }
+
+  /* Bandeira: sumário à esquerda, a frase à direita, o título de ponta a
+     ponta no pé. */
+  .stage[data-composition='bandeira'] .lede { grid-column: 7 / span 5; }
+
+  /* Escada: o degrau atravessa o cartaz inteiro, do alto à esquerda ao pé à
+     direita. */
+  .stage[data-composition='escada'] .title { --span: 6; }
+  .stage[data-composition='escada'] .word1 { grid-column: 1 / span 6; }
+  .stage[data-composition='escada'] .lede { grid-column: 8 / span 5; }
+  .stage[data-composition='escada'] .word2 { grid-column: 7 / span 6; }
+
+  /* Coluna: o título sobe pela margem, nas duas primeiras colunas; a frase e
+     o sumário ficam no alto, e o resto do cartaz fica livre. */
+  .stage[data-composition='coluna'] .lede { grid-column: 4 / span 5; grid-row: 1; }
+  .stage[data-composition='coluna'] .toc { grid-column: 10 / span 3; grid-row: 1; }
+
+  /* Campo: o título no canto de baixo, à direita, em duas linhas; o campo
+     vazio em cima dele faz parte do desenho. */
+  .stage[data-composition='campo'] .title {
+    --span: 6;
+
+    grid-column: 7 / -1;
+  }
+}

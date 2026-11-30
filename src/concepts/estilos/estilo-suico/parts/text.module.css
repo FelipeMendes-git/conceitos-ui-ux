@@ -1,0 +1,30 @@
+/*
+ * Os textos que se repetem nas seções: a frase de abertura de cada uma, no
+ * tamanho dos subtítulos, e as notas, no menor tamanho da página.
+ */
+
+.lead {
+  grid-column: 1 / -1;
+  max-width: 34ch;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+/* Um bloco de texto corrido dentro de uma seção, na largura de leitura. */
+.body {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+}
+
+.note {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  color: var(--sw-graphite);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Distância entre a frase de abertura e o que vem depois dela. */
+.after {
+  margin-top: 2rem;
+}
