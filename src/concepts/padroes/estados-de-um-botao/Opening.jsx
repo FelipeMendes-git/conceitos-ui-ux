@@ -9,7 +9,7 @@ import styles from './opening.module.css'
  * no próprio rótulo, em que estado está. À direita, os controles que mudam
  * todos os botões da página ao mesmo tempo, menu incluído.
  */
-export default function Opening({ lab }) {
+export default function Opening({ lab, labRef }) {
   const action = useAction({ lab, wait: 1500, hold: 2400 })
   const [hover, setHover] = useState(false)
   const [focus, setFocus] = useState(false)
@@ -41,7 +41,7 @@ export default function Opening({ lab }) {
       ? 'Clique no botão grande. Ele não vai mudar.'
       : `Você clicou ${action.silentClicks} ${action.silentClicks === 1 ? 'vez' : 'vezes'} e nada mudou. Num site, ${action.silentClicks === 1 ? 'seria 1 pedido' : `seriam ${action.silentClicks} pedidos`}, ou nenhum: não dá para saber.`
     : lab.forced
-      ? 'Todos os botões da página estão no mesmo estado. Role e veja.'
+      ? 'Este botão, o menu e os da página estão no mesmo estado. Os exemplos mais abaixo mantêm os seus.'
       : action.ignored > 0
         ? `${action.ignored} ${action.ignored === 1 ? 'clique extra ignorado' : 'cliques extras ignorados'} enquanto carregava: nenhum pedido duplicado.`
         : 'Passe o mouse, clique ou chegue pelo Tab no botão grande.'
@@ -90,14 +90,14 @@ export default function Opening({ lab }) {
         </div>
       </div>
 
-      <div className={styles.lab} role="group" aria-labelledby="bt-lab-titulo">
+      <div ref={labRef} className={styles.lab} role="group" aria-labelledby="bt-lab-titulo">
         <p className={styles.eyebrow}>Laboratório</p>
         <h2 id="bt-lab-titulo" className={styles.labTitle}>
-          Mude todos os botões da página
+          Mude os botões da página
         </h2>
 
         <fieldset className={styles.group}>
-          <legend className={styles.legend}>Todos os botões em</legend>
+          <legend className={styles.legend}>Os botões da página em</legend>
           <div className={styles.options}>
             {[{ id: 'vivos', name: 'Vivos', who: 'reagem a você' }, ...STATES].map((s) => (
               <label key={s.id} className={`${styles.option} ${s.id === 'vivos' ? styles.wide : ''}`}>

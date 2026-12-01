@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from 'react'
 import ConceptPage from '../../../shared/ConceptPage.jsx'
+import { STATES } from './data.js'
 import { useButtonLab } from './lab.js'
 import Opening from './Opening.jsx'
+import Btn from './parts/Btn.jsx'
 import { Closing, Cost, Fit, Site, States, World } from './Sections.jsx'
 import './theme.css'
 import styles from './styles.module.css'
@@ -35,13 +38,28 @@ const PAGE_WEIGHT = '0,4 MB'
 
 export default function EstadosDeUmBotao() {
   const lab = useButtonLab()
+  const labRef = useRef(null)
+  const [labInView, setLabInView] = useState(true)
+
+  // Enquanto o laboratório está fora da tela, uma barra fixa mostra o que
+  // está ligado e volta tudo ao normal sem precisar rolar até o topo.
+  useEffect(() => {
+    const el = labRef.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setLabInView(e.isIntersecting), { threshold: 0.15 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const showBar = !lab.pristine && !labInView
+  const barText = lab.silent ? 'Sem estados' : STATES.find((s) => s.id === lab.force)?.name
 
   return (
     <>
       <div className={styles.ground} aria-hidden="true" />
 
       <ConceptPage className={styles.page} headerClassName={styles.hiddenHeader}>
-        <Opening lab={lab} />
+        <Opening lab={lab} labRef={labRef} />
         <States index={1} />
         <Site index={2} lab={lab} />
         <Fit index={3} />
@@ -49,6 +67,18 @@ export default function EstadosDeUmBotao() {
         <World index={5} />
         <Closing index={6} lab={lab} />
       </ConceptPage>
+
+      {showBar && (
+        <div className={styles.bar} role="region" aria-label="Laboratório">
+          <p className={styles.barText}>
+            <span>Botões da página em</span>
+            <strong>{barText}</strong>
+          </p>
+          <Btn className="bt-own" variant="secondary" onClick={lab.reset}>
+            Voltar ao normal
+          </Btn>
+        </div>
+      )}
 
       <p className="sr-only" aria-live="polite">
         {lab.announcement}

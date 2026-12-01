@@ -79,7 +79,7 @@ function Pay({ lab }) {
       how="O caso que mais custa caro. Clique várias vezes: enquanto carrega, os cliques extras não viram outra cobrança."
       uses="pressionado, carregando, concluído"
     >
-      <Btn state={a.state} onClick={a.run}>
+      <Btn className="bt-own" state={a.state} onClick={a.run}>
         {label}
       </Btn>
       <Note lab={lab} action={a} />
@@ -107,7 +107,7 @@ function Send({ lab }) {
       how="A primeira tentativa falha de propósito. O erro aparece no próprio botão, com o que fazer em seguida."
       uses="carregando, erro, concluído"
     >
-      <Btn state={a.state} onClick={a.run}>
+      <Btn className="bt-own" state={a.state} onClick={a.run}>
         {label}
       </Btn>
       <Note lab={lab} action={a} />
@@ -129,6 +129,7 @@ function Follow({ lab }) {
       uses="selecionado"
     >
       <Btn
+        className="bt-own"
         variant="secondary"
         state={on ? 'selected' : undefined}
         aria-pressed={on}
@@ -155,7 +156,7 @@ function Signup({ lab }) {
         <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
         Li e aceito os termos
       </label>
-      <Btn state={a.state} disabled={!agreed} onClick={a.run} aria-describedby="bt-signup-why">
+      <Btn className="bt-own" state={a.state} disabled={!agreed} onClick={a.run} aria-describedby="bt-signup-why">
         {label}
       </Btn>
       <Note lab={lab} action={a} extra={!agreed && !lab.silent ? 'Marque a caixa acima para continuar.' : ''} />
@@ -192,7 +193,7 @@ function Remove({ lab }) {
       how="O botão de perigo pede um segundo clique. Se você não confirmar em 4 segundos, ele volta ao normal."
       uses="perigo, carregando, concluído"
     >
-      <Btn variant={armed ? 'danger-solid' : 'danger'} state={a.state} onClick={click}>
+      <Btn className="bt-own" variant={armed ? 'danger-solid' : 'danger'} state={a.state} onClick={click}>
         {label}
       </Btn>
       <Note lab={lab} action={a} />
@@ -227,7 +228,7 @@ function Copy({ lab }) {
       how="Uma ação instantânea não precisa de carregando. Vai direto ao concluído, e o link desta página fica copiado."
       uses="pressionado, concluído"
     >
-      <Btn variant="secondary" state={done ? 'done' : undefined} onClick={click}>
+      <Btn className="bt-own" variant="secondary" state={done ? 'done' : undefined} onClick={click}>
         {done ? 'Copiado' : 'Copiar link'}
       </Btn>
       <Note lab={lab} action={{ silentClicks }} />
@@ -361,7 +362,7 @@ export function Closing({ index, lab }) {
         <div className={`${styles.card} ${styles.again}`}>
           <p className={styles.name}>Uma última vez</p>
           <p className={styles.text}>
-            Ponha todos os botões em “Desabilitado” e role até o topo. Uma página inteira dizendo “ainda não dá”, sem
+            Ponha os botões em “Desabilitado” e volte ao topo. Uma página dizendo “ainda não dá”, sem
             dizer por quê.
           </p>
           <Btn
