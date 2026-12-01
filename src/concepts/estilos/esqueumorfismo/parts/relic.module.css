@@ -1,0 +1,36 @@
+/* Os ícones-relíquia. As cores vêm do theme.css (--sk-f-*), que troca o
+   degradê com brilho por cor lisa quando a chave vai para o Plano. */
+
+.relic {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  flex: none;
+  filter: var(--sk-icon-shadow);
+  overflow: visible;
+}
+
+.plastic { fill: var(--sk-f-plastic); }
+.metal { fill: var(--sk-f-metal); stroke: rgb(0 0 0 / 0.25); stroke-width: 0.75; }
+.dark { fill: var(--sk-f-dark); }
+.paper { fill: var(--sk-f-paper); stroke: rgb(0 0 0 / 0.22); stroke-width: 0.75; }
+.red { fill: var(--sk-f-red); }
+
+.ink,
+.fold,
+.flap,
+.ridge {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ink { stroke: #8d94a0; stroke-width: 2; }
+.fold { stroke: #c9c3b4; stroke-width: 1.5; }
+.flap { stroke: #a9a291; stroke-width: 2; stroke-linejoin: round; }
+.ridge { stroke: rgb(0 0 0 / 0.22); stroke-width: 2; }
+
+/* O reflexo: some no Plano, fica fraco em Só o toque. */
+.gloss {
+  fill: #fff;
+  opacity: calc(var(--sk-gloss) * 0.4);
+}

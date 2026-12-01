@@ -1,0 +1,59 @@
+/*
+ * A ficha de fichário.
+ *
+ * Aba e ficha são duas caixas do mesmo papel; a sombra é aplicada ao
+ * conjunto (drop-shadow), para contornar o desenho inteiro, aba incluída,
+ * como faria a sombra de um papel recortado.
+ */
+
+.sheet {
+  max-width: var(--col);
+  margin: clamp(3.5rem, 9vh, 6rem) auto 0;
+  padding: 0 var(--gutter);
+  filter: var(--sk-sheet-shadow);
+}
+
+.tab {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  /* Cada aba anda um passo para a direita; no celular o passo encolhe. */
+  margin-left: calc(var(--i) * clamp(1rem, 3.6cqi, 3.2rem));
+  padding: 0.75rem 1.4rem 0.4rem;
+  border-radius: 12px 12px 0 0;
+  background: var(--sk-paper-bg);
+}
+
+.title {
+  margin: 0;
+  color: var(--sk-ink);
+  font-family: var(--sk-font-label);
+  font-size: clamp(1.4rem, 1rem + 1.6cqi, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-shadow: var(--sk-deboss);
+}
+
+.card {
+  /* A aba encosta no canto de cima da ficha só na primeira posição. */
+  border-radius: 14px;
+  padding: clamp(1.25rem, 3.5cqi, 2.75rem) clamp(1.1rem, 4cqi, 3rem) clamp(1.5rem, 4cqi, 3rem);
+  background: var(--sk-paper-bg);
+}
+
+.first .card {
+  border-top-left-radius: 0;
+}
+
+/* A linha vermelha das fichas pautadas, abaixo da frase de abertura. */
+.lede {
+  max-width: 44rem;
+  margin: 0 0 1.75rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid var(--sk-rule-red);
+  color: var(--sk-ink);
+  font-size: clamp(1.15rem, 1rem + 0.5cqi, 1.35rem);
+  line-height: 1.5;
+}

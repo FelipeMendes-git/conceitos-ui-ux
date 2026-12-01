@@ -1,0 +1,296 @@
+/*
+ * Pele da tela "Esqueumorfismo".
+ *
+ * A página é uma mesa. O fundo e o menu são de um material (couro, madeira
+ * ou feltro); o texto mora em fichas de papel pousadas sobre ela; os
+ * controles ficam numa placa de metal escovado, presa por parafusos.
+ *
+ * O laboratório (skeuo.js) escreve no elemento raiz duas escolhas:
+ *   data-sk-material   couro · madeira · feltro
+ *   data-sk-level      objeto · toque · plano (quanto de objeto a página tem)
+ *
+ * Cada peça da página usa só as variáveis --sk-*; são elas que mudam com o
+ * material e com a dose. Assim, a mesma estrutura vai do objeto inteiro de
+ * 2012 ao plano de 2013 sem nada sair do lugar.
+ *
+ * As texturas são desenhadas pelo navegador (ruído gerado num pequeno
+ * desenho vetorial), não fotografadas: nenhuma imagem é baixada.
+ *
+ * Contraste (WCAG 2), medido com as cores abaixo:
+ *   tinta no papel 14,2:1 · tinta de apoio no papel 7,9:1
+ *   letra do menu no couro 10,1:1, na madeira 7,6:1, no feltro 7,4:1
+ *   (a letra apagada dos itens "em breve": 7,7, 6,0 e 6,0)
+ *   letra branca no botão azul: 5,5:1 na cor de base; o reflexo do alto
+ *   fica fraco onde a letra passa (cerca de 4,5:1 no pior ponto)
+ *   carimbo vermelho no papel 6,6:1 · tinta na placa de metal 7,2:1
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Zilla+Slab:wght@500;600;700&display=swap');
+
+[data-concept='esqueumorfismo'] {
+  /* ---------- Texturas: ruído desenhado ---------- */
+
+  /* Fibra fina, escura: papel e poros. */
+  --sk-tx-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Grão do couro: manchas médias, irregulares. */
+  --sk-tx-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Veio da madeira: ruído esticado na horizontal. */
+  --sk-tx-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2600' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .19' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Pelo do feltro: pontos claros, finos. */
+  --sk-tx-fuzz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Fibra do papel: quase nada, só para não ser liso. */
+  --sk-tx-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---------- Material da mesa: couro, o do começo ---------- */
+  --sk-base: #5a2a1e;
+  --sk-base-dark: #33140d;
+  --sk-base-light: #7d3d2b;
+  --sk-on-desk: #f7ece1;
+  --sk-on-desk-muted: #e3cdb9;
+  --sk-stitch-color: #e2bd92;
+  --sk-tx-material: var(--sk-tx-leather);
+
+  /* ---------- Papel, tinta e metal (iguais em todos os materiais) ---------- */
+  --sk-paper: #f4f3ef;
+  --sk-ink: #202329;
+  --sk-muted: #464b55;
+  --sk-rule-red: #d4646b;
+  --sk-rule-blue: #b7cbe0;
+  --sk-stamp: #a12a2e;
+  --sk-focus: #1452b8;
+
+  --sk-font-label: 'Zilla Slab', Rockwell, 'Roboto Slab', Georgia, serif;
+  --sk-font-text: 'Alegreya', Georgia, 'Times New Roman', serif;
+
+  /* ---------- Objeto inteiro: o começo ---------- */
+  --sk-desk:
+    var(--sk-tx-fine), var(--sk-tx-material),
+    radial-gradient(ellipse 120% 80% at 35% 0%, var(--sk-base-light), transparent 65%),
+    radial-gradient(ellipse 140% 100% at 50% 50%, var(--sk-base) 40%, var(--sk-base-dark) 100%);
+  --sk-paper-bg: var(--sk-tx-paper), linear-gradient(180deg, #f8f7f3, var(--sk-paper) 40%, #eceae4);
+  --sk-sheet-shadow: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.38));
+  --sk-stitch: var(--sk-stitch-color);
+  --sk-deboss: 0 1px 0 rgb(255 255 255 / 0.85);
+  --sk-deboss-desk: 0 -1px 0 rgb(0 0 0 / 0.55);
+  --sk-tape: 1;
+  --sk-screws: 1;
+  --sk-gloss: 1;
+  --sk-tilt: 1;
+
+  /* Placa de metal escovado: riscos finos na horizontal sobre um degradê. */
+  --sk-metal:
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.12) 0 1px, rgb(0 0 0 / 0.04) 1px 2px, transparent 2px 3px),
+    radial-gradient(ellipse 90% 60% at 30% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+    linear-gradient(180deg, #e4e7eb, #c2c7ce 55%, #aab0b9);
+  --sk-metal-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 2px 2px rgb(0 0 0 / 0.35),
+    0 16px 26px -8px rgb(0 0 0 / 0.55);
+
+  /* Botão comum: plástico com reflexo partido no meio. */
+  --sk-btn:
+    linear-gradient(180deg, #ffffff 0%, #eef0f3 48%, #dde1e6 52%, #cfd4db 100%);
+  --sk-btn-shadow: inset 0 1px 0 #fff, 0 1px 0 rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.35);
+  --sk-btn-press: inset 0 2px 4px rgb(0 0 0 / 0.3);
+  --sk-btn-border: 1px solid #8c939e;
+
+  /* Botão principal: azul brilhante. O reflexo claro só cobre o alto, acima
+     das letras, e é fraco o bastante para a letra branca continuar legível. */
+  --sk-cta:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0.05) 48%, transparent 50%),
+    linear-gradient(180deg, #2f68b8 0%, #1f57a6 50%, #174a92 51%, #1c519c 100%);
+  --sk-cta-border: 1px solid #0f346c;
+  --sk-cta-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 1px 3px rgb(0 0 0 / 0.45);
+  --sk-cta-text-shadow: 0 -1px 0 rgb(0 0 0 / 0.45);
+
+  /* A fenda da chave e o cursor serrilhado. */
+  --sk-slot: linear-gradient(180deg, #26292e, #454a52);
+  --sk-slot-shadow: inset 0 2px 4px rgb(0 0 0 / 0.75), 0 1px 0 rgb(255 255 255 / 0.7);
+  --sk-thumb:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.22) 0 1px, rgb(255 255 255 / 0.5) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg, #f4f5f7, #b9bec6 60%, #8f959f);
+  --sk-thumb-shadow: inset 0 1px 0 #fff, 0 2px 3px rgb(0 0 0 / 0.6), 0 6px 10px -2px rgb(0 0 0 / 0.45);
+
+  /* Os ícones da seção 2 pintam com degradês desenhados na própria página. */
+  --sk-f-metal: url(#skg-metal);
+  --sk-f-paper: url(#skg-paper);
+  --sk-f-plastic: url(#skg-plastic);
+  --sk-f-dark: url(#skg-dark);
+  --sk-f-red: url(#skg-red);
+  --sk-icon-shadow: drop-shadow(0 1px 0 rgb(255 255 255 / 0.6)) drop-shadow(0 4px 4px rgb(0 0 0 / 0.35));
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--sk-base);
+  --page-fg: var(--sk-ink);
+  --page-muted: var(--sk-muted);
+  --page-accent: var(--sk-focus);
+  --page-rule: transparent;
+  --font-display: var(--sk-font-label);
+  --font-body: var(--sk-font-text);
+
+  /* ---------- Menu: uma capa do mesmo material, com costura ---------- */
+  --menu-inset: 14px;
+  --menu-bg:
+    var(--sk-tx-fine), var(--sk-tx-material),
+    linear-gradient(180deg, var(--sk-base), var(--sk-base-dark));
+  --menu-fg: var(--sk-on-desk);
+  --menu-muted: var(--sk-on-desk-muted);
+  --menu-accent: #ffd98a;
+  --menu-border: 1px solid rgb(0 0 0 / 0.45);
+  --menu-divider: 1px solid rgb(0 0 0 / 0.45);
+  --menu-radius: 14px;
+  --menu-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 3px rgb(0 0 0 / 0.5),
+    0 18px 30px -10px rgb(0 0 0 / 0.7);
+  --menu-blur: none;
+  --menu-font: var(--sk-font-text);
+
+  background: var(--sk-base);
+  scrollbar-color: var(--sk-base-light) var(--sk-base-dark);
+}
+
+/* ---------- Os outros dois materiais ---------- */
+
+[data-concept='esqueumorfismo'][data-sk-material='madeira'] {
+  --sk-base: #6b4224;
+  --sk-base-dark: #3b2212;
+  --sk-base-light: #92603a;
+  --sk-on-desk: #fbefdc;
+  --sk-on-desk-muted: #ead3b2;
+  /* Madeira não tem costura: a borda é chanfrada (ver o menu, abaixo). */
+  --sk-stitch-color: transparent;
+  --sk-tx-material: var(--sk-tx-wood);
+}
+
+[data-concept='esqueumorfismo'][data-sk-material='feltro'] {
+  --sk-base: #1f5b3d;
+  --sk-base-dark: #0f3322;
+  --sk-base-light: #2f7a54;
+  --sk-on-desk: #f0f7f2;
+  --sk-on-desk-muted: #cfe3d6;
+  --sk-stitch-color: transparent;
+  --sk-tx-material: var(--sk-tx-fuzz);
+}
+
+/* ---------- Só o toque: sem textura, com brilho e sombra no que se aperta ----------
+   É a dose que voltou: base lisa, profundidade só onde a pessoa toca. */
+
+[data-concept='esqueumorfismo'][data-sk-level='toque'] {
+  --sk-desk: linear-gradient(180deg, var(--sk-base), color-mix(in srgb, var(--sk-base) 80%, var(--sk-base-dark)));
+  --sk-paper-bg: var(--sk-paper);
+  --sk-sheet-shadow: drop-shadow(0 8px 14px rgb(0 0 0 / 0.28));
+  --sk-stitch: transparent;
+  --sk-deboss: none;
+  --sk-deboss-desk: none;
+  --sk-tape: 0;
+  --sk-screws: 0;
+  --sk-gloss: 0.5;
+  --sk-tilt: 0;
+
+  --sk-metal: linear-gradient(180deg, #e6e8ec, #cdd1d7);
+  --sk-metal-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 10px 22px -10px rgb(0 0 0 / 0.5);
+  --sk-btn: linear-gradient(180deg, #fbfcfd, #e3e6ea);
+  --sk-btn-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  --sk-btn-border: 1px solid #a1a7b0;
+  --sk-cta: linear-gradient(180deg, #2a63b3, #1a4f9a);
+  --sk-cta-shadow: 0 2px 6px rgb(15 52 108 / 0.4);
+  --sk-cta-text-shadow: none;
+  --sk-slot: #3a3e45;
+  --sk-slot-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+  --sk-thumb: linear-gradient(180deg, #ffffff, #d5d9df);
+  --sk-thumb-shadow: 0 2px 5px rgb(0 0 0 / 0.4);
+  --sk-icon-shadow: drop-shadow(0 3px 3px rgb(0 0 0 / 0.22));
+
+  --menu-bg: var(--sk-base-dark);
+  --menu-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  --menu-border: 0 solid transparent;
+}
+
+/* ---------- Plano: a mesma página, sem matéria nenhuma ---------- */
+
+[data-concept='esqueumorfismo'][data-sk-level='plano'] {
+  --sk-desk: var(--sk-base);
+  --sk-paper-bg: var(--sk-paper);
+  --sk-sheet-shadow: none;
+  --sk-stitch: transparent;
+  --sk-deboss: none;
+  --sk-deboss-desk: none;
+  --sk-tape: 0;
+  --sk-screws: 0;
+  --sk-gloss: 0;
+  --sk-tilt: 0;
+
+  --sk-metal: #d5d8dd;
+  --sk-metal-shadow: none;
+  --sk-btn: #e4e7eb;
+  --sk-btn-shadow: none;
+  --sk-btn-press: none;
+  --sk-btn-border: 0 solid transparent;
+  --sk-cta: #1c519c;
+  --sk-cta-border: 0 solid transparent;
+  --sk-cta-shadow: none;
+  --sk-cta-text-shadow: none;
+  --sk-slot: #3a3e45;
+  --sk-slot-shadow: none;
+  --sk-thumb: #f4f5f7;
+  --sk-thumb-shadow: none;
+  --sk-f-metal: #a9afb8;
+  --sk-f-paper: #f4f3ef;
+  --sk-f-plastic: #2b5aa0;
+  --sk-f-dark: #2b2e33;
+  --sk-f-red: #b8322f;
+  --sk-icon-shadow: none;
+
+  --menu-bg: var(--sk-base-dark);
+  --menu-shadow: none;
+  --menu-border: 0 solid transparent;
+}
+
+/* ---------- O menu: capa costurada ---------- */
+
+/* A costura: uma linha tracejada um pouco para dentro da borda. Só no couro
+   e só no objeto inteiro; nos outros casos a cor é transparente. */
+[data-concept='esqueumorfismo'] #menu {
+  outline: 2px dashed var(--sk-stitch);
+  outline-offset: -9px;
+}
+
+/* A madeira, no objeto inteiro, tem a borda chanfrada no lugar da costura. */
+[data-concept='esqueumorfismo'][data-sk-material='madeira'][data-sk-level='objeto'] {
+  --menu-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.22), inset 0 -3px 0 rgb(0 0 0 / 0.35), inset 3px 0 0 rgb(255 255 255 / 0.08),
+    inset -3px 0 0 rgb(0 0 0 / 0.25), 0 18px 30px -10px rgb(0 0 0 / 0.7);
+}
+
+/* A letra do menu parece gravada no material. */
+[data-concept='esqueumorfismo'] #menu a,
+[data-concept='esqueumorfismo'] #menu p,
+[data-concept='esqueumorfismo'] #menu span,
+[data-concept='esqueumorfismo'] #menu h2 {
+  text-shadow: var(--sk-deboss-desk);
+}
+
+/* O item atual: uma plaquinha de metal pregada na capa. */
+[data-concept='esqueumorfismo'] #menu li li > a[aria-current='page'] {
+  margin-left: -0.7rem;
+  padding: 0.35rem 0.7rem;
+  border: var(--sk-btn-border);
+  border-radius: 6px;
+  background: var(--sk-btn);
+  box-shadow: var(--sk-btn-shadow);
+  color: var(--sk-ink);
+  text-shadow: var(--sk-deboss);
+}
+
+[data-concept='esqueumorfismo'] #menu li li > a[aria-current='page']::before {
+  display: none;
+}
+
+[data-concept='esqueumorfismo'] ::selection {
+  background: #ffd98a;
+  color: var(--sk-ink);
+}
+
+[data-concept='esqueumorfismo'] :focus-visible {
+  outline: 3px solid var(--sk-focus);
+  outline-offset: 3px;
+}
