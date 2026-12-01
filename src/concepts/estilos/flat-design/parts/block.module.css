@@ -1,0 +1,85 @@
+/* Uma seção da página: uma faixa de ponta a ponta, com o conteúdo na coluna. */
+
+.band {
+  --band-bg: var(--fl-ground);
+  --band-ink: var(--fl-ink);
+  --band-muted: var(--fl-muted);
+  --band-mark: var(--fl-t1);
+  --band-mark-ink: var(--fl-t1-ink);
+  background: var(--band-bg);
+  color: var(--band-ink);
+  scroll-margin-top: 1rem;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.band[data-band='soft'] {
+  --band-bg: var(--fl-soft);
+}
+
+.band[data-band='deep'] {
+  --band-bg: var(--fl-deep);
+  --band-ink: var(--fl-deep-ink);
+  --band-muted: var(--fl-deep-muted);
+  --band-mark: var(--fl-deep-accent);
+  --band-mark-ink: var(--fl-deep);
+}
+
+/* Sem os blocos, a faixa escura vira página lisa: o número volta à cor da tinta. */
+[data-fl-off~='blocos'] .band[data-band='deep'] {
+  --band-mark: var(--fl-ink);
+  --band-mark-ink: var(--fl-ground);
+}
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: calc(4rem * var(--fl-space)) var(--gutter);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  margin-bottom: calc(2rem * var(--fl-space));
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: var(--fl-r);
+  background: var(--band-mark);
+  color: var(--band-mark-ink);
+  font-family: var(--fl-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  transition:
+    border-radius 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.title {
+  font-family: var(--fl-display);
+  font-size: calc(clamp(2rem, 5.5cqi, 3.4rem) * var(--fl-title-scale));
+  font-weight: var(--fl-title-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 0.6rem;
+  color: var(--band-muted);
+  font-size: 1.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .number {
+    transition: none;
+  }
+}
