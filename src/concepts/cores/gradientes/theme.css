@@ -1,0 +1,131 @@
+/*
+ * Pele da tela "Gradientes".
+ *
+ * A página é feita de gradientes: um degradê pinta a janela inteira, atrás do
+ * menu também, e os painéis escuros flutuam sobre ele com um contorno no
+ * mesmo degradê. O nome, os números e os botões também são degradê. Todo
+ * texto pequeno fica liso, claro sobre o escuro.
+ *
+ * O laboratório (gradient.js) escreve no elemento raiz:
+ *   --g-a, --g-b     as duas cores
+ *   --g-angle        a direção
+ *   data-g-shape     linear | radial | conic
+ *   data-g-path      oklch (pela cor) | srgb (pelo cinza)
+ *   data-g-mode      com | sem (sem = cada parte numa cor só)
+ * e daqui sai --g-fill, o gradiente que toda a página usa.
+ *
+ * Contraste: o texto claro (#f4f3f8) dá 17:1 sobre o painel (#0f0f16); o de
+ * apoio (#b9b7c9), 9,6:1. As cores das combinações dão pelo menos 4,5:1 sobre
+ * o painel, então o nome em degradê é lido de ponta a ponta.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+
+/* Registrar as cores deixa o navegador passar de uma combinação para a
+   outra devagar. Onde isso não existir, a troca é seca. */
+@property --g-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff3d6e;
+}
+
+@property --g-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffb347;
+}
+
+[data-concept='gradientes'] {
+  --g-a: #ff3d6e;
+  --g-b: #ffb347;
+  --g-angle: 135deg;
+  --g-in: in oklch;
+
+  --g-panel: #0f0f16;
+  --g-card: #181822;
+  --g-line: rgb(244 243 248 / 0.12);
+  --g-fg: #f4f3f8;
+  --g-muted: #b9b7c9;
+
+  --g-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --g-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  /* Os três desenhos possíveis. A página usa um deles em --g-fill. */
+  --g-linear: linear-gradient(var(--g-angle) var(--g-in), var(--g-a), var(--g-b));
+  --g-radial: radial-gradient(circle at 25% 20% var(--g-in), var(--g-a), var(--g-b));
+  --g-conic: conic-gradient(from var(--g-angle) var(--g-in), var(--g-a), var(--g-b), var(--g-a));
+  --g-fill: var(--g-linear);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--g-panel);
+  --page-fg: var(--g-fg);
+  --page-muted: var(--g-muted);
+  --page-accent: var(--g-b);
+  --page-rule: var(--g-line);
+
+  --font-display: var(--g-display);
+  --font-body: var(--g-body);
+  --font-mono: var(--g-body);
+
+  /* ---------- Menu: um painel escuro com contorno em degradê ---------- */
+  --menu-inset: 12px;
+  --menu-bg: linear-gradient(var(--g-panel), var(--g-panel)) padding-box, var(--g-fill) border-box;
+  --menu-fg: var(--g-fg);
+  --menu-muted: var(--g-muted);
+  --menu-accent: var(--g-b);
+  --menu-border: 2px solid transparent;
+  --menu-divider: 2px solid transparent;
+  --menu-radius: 20px;
+  --menu-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
+  --menu-blur: none;
+  --menu-font: var(--g-body);
+
+  scrollbar-color: #4a4a5c var(--g-panel);
+
+  transition:
+    --g-a 0.6s ease,
+    --g-b 0.6s ease;
+}
+
+[data-concept='gradientes'][data-g-path='srgb'] {
+  --g-in: in srgb;
+}
+
+[data-concept='gradientes'][data-g-shape='radial'] {
+  --g-fill: var(--g-radial);
+}
+
+[data-concept='gradientes'][data-g-shape='conic'] {
+  --g-fill: var(--g-conic);
+}
+
+/* Sem gradiente: cada superfície fica numa cor só, a primeira. */
+[data-concept='gradientes'][data-g-mode='sem'] {
+  --g-fill: linear-gradient(var(--g-a), var(--g-a));
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='gradientes'] ::selection {
+  background: var(--g-b);
+  color: var(--g-panel);
+}
+
+[data-concept='gradientes'] :focus-visible {
+  outline: 3px solid var(--g-fg);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='gradientes'] {
+    transition: none;
+  }
+}
+
+/* Letra pintada com o degradê da página: só em letra grande e grossa. */
+[data-concept='gradientes'] .g-text {
+  background: var(--g-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}

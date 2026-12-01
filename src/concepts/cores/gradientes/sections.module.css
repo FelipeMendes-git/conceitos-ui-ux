@@ -1,0 +1,399 @@
+/* As seções: cartões um pouco mais claros que o painel, em grades. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 60rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.3rem;
+  border: 1px solid var(--g-line);
+  border-radius: 16px;
+  background: var(--g-card);
+}
+
+.name {
+  font-family: var(--g-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.text {
+  color: var(--g-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.push {
+  margin-top: auto;
+}
+
+.label {
+  color: var(--g-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Os desenhos das peças ---------- */
+
+.drawing {
+  position: relative;
+  height: 7rem;
+  margin-bottom: 0.4rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg var(--g-in), var(--g-a), var(--g-b));
+  overflow: hidden;
+}
+
+/* As paradas: o degradê só começa depois da primeira e acaba na segunda. */
+.drawing[data-piece='paradas'] {
+  background: linear-gradient(90deg var(--g-in), var(--g-a) 12%, var(--g-b) 88%);
+  overflow: visible;
+}
+
+.stopMark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--g-fg);
+}
+
+.stopMark::after {
+  content: '';
+  position: absolute;
+  bottom: -0.45rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 3px solid var(--g-fg);
+  border-radius: 50%;
+  background: var(--g-card);
+  transform: translateX(-50%);
+}
+
+.drawing[data-piece='direcao'] {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(var(--g-angle) var(--g-in), var(--g-a), var(--g-b));
+}
+
+/* A seta aponta para onde a cor vai. Zero grau é para cima. */
+.arrow {
+  color: var(--g-panel);
+  font-family: var(--g-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  transform: rotate(calc(var(--g-angle) - 90deg));
+}
+
+.drawing[data-piece='dura'] {
+  background: linear-gradient(90deg, var(--g-a) 0 50%, var(--g-b) 50% 100%);
+}
+
+.drawing[data-piece='texto'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+}
+
+.sample {
+  color: #ffffff;
+  font-family: var(--g-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  background: none;
+}
+
+.trio span {
+  border-radius: 10px;
+}
+
+.trio [data-shape='linear'] {
+  background: linear-gradient(var(--g-angle) var(--g-in), var(--g-a), var(--g-b));
+}
+
+.trio [data-shape='radial'] {
+  background: radial-gradient(circle var(--g-in), var(--g-a), var(--g-b));
+}
+
+.trio [data-shape='conic'] {
+  background: conic-gradient(from var(--g-angle) var(--g-in), var(--g-a), var(--g-b), var(--g-a));
+}
+
+/* Dois caminhos, as mesmas cores: o de cima pode passar pelo cinza. */
+.paths {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.4rem;
+  background: none;
+}
+
+.paths span {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  color: var(--g-panel);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.paths [data-path='srgb'] {
+  background: linear-gradient(90deg in srgb, var(--g-a), var(--g-b));
+}
+
+.paths [data-path='oklch'] {
+  background: linear-gradient(90deg in oklch, var(--g-a), var(--g-b));
+}
+
+/* ---------- Dose ---------- */
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.doseBar {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.doseBar span {
+  width: 1.1rem;
+  height: 0.6rem;
+  border: 1.5px solid var(--g-muted);
+  border-radius: 3px;
+}
+
+.doseBar [data-filled='true'] {
+  border-color: transparent;
+  background: var(--g-fill);
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--g-line);
+  font-size: 0.95rem;
+}
+
+.here > span {
+  color: var(--g-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+
+@container (max-width: 48rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  padding-bottom: 0.06em;
+  font-family: var(--g-display);
+  font-size: clamp(1.6rem, 3.6cqi, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  font-weight: 700;
+}
+
+.saysList dd {
+  color: var(--g-muted);
+}
+
+/* ---------- Veredito ---------- */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+[data-verdict='ok'] .mark {
+  background: var(--g-fg);
+  color: var(--g-panel);
+}
+
+[data-verdict='warn'] .mark {
+  border: 2px solid var(--g-fg);
+  color: var(--g-fg);
+}
+
+[data-verdict='avoid'] .mark {
+  border: 2px dashed var(--g-muted);
+  color: var(--g-muted);
+}
+
+/* ---------- Números ---------- */
+
+.figure {
+  padding-bottom: 0.06em;
+  font-family: var(--g-display);
+  font-size: clamp(2rem, 4.2cqi, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.year {
+  padding-bottom: 0.06em;
+  font-family: var(--g-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ---------- O que não é ---------- */
+
+.not {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.notMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--g-fill);
+  color: var(--g-panel);
+  font-weight: 800;
+}
+
+.subhead {
+  margin: 2.25rem 0 1rem;
+  font-family: var(--g-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.related {
+  --page-rule: var(--g-line);
+  --page-muted: var(--g-muted);
+}
+
+.related a {
+  color: var(--g-fg);
+}
+
+.closing {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+@container (max-width: 48rem) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.again {
+  justify-content: flex-start;
+}
+
+.primary {
+  align-self: flex-start;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  background: var(--g-fill);
+  color: var(--g-panel);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}

@@ -30,7 +30,7 @@ export default function Opening({ lab }) {
   return (
     <div className={styles.opening}>
       <div className={styles.hero}>
-        <p className={styles.eyebrow}>Spec 501 · 3D e efeitos</p>
+        <p className={styles.eyebrow}>3D e efeitos</p>
         <div
           ref={lab.anchorRef}
           className={styles.anchor}

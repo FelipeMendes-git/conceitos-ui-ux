@@ -15,7 +15,7 @@ export default function Opening({ lab }) {
     <div className={styles.opening}>
       <Bento>
         <Tile size="hero" anchor className={styles.hero}>
-          <p className={tile.label}>Spec 110 · Estilos visuais</p>
+          <p className={tile.label}>Estilos visuais</p>
           <p className={styles.title} aria-hidden="true">
             Bento grid
           </p>

@@ -4,7 +4,7 @@ import { Link, usePath } from '../app/router.jsx'
 import styles from './concept.module.css'
 
 /*
- * Moldura comum de uma tela de conceito: cabeçalho (número, categoria, título,
+ * Moldura comum de uma tela de conceito: cabeçalho (categoria, título,
  * frase de abertura), o conteúdo e, no fim, os links para a tela anterior e a
  * próxima.
  *
@@ -12,7 +12,7 @@ import styles from './concept.module.css'
  * sua do zero. O que não é opcional é a sequência de seções descrita em
  * docs/ARQUITETURA.md.
  *
- * Título, número e categoria vêm do catálogo, a partir do endereço atual:
+ * Título e categoria vêm do catálogo, a partir do endereço atual:
  * a tela não precisa repetir essas informações.
  */
 export default function ConceptPage({ lede, className = '', headerClassName = '', children }) {
@@ -30,7 +30,7 @@ export default function ConceptPage({ lede, className = '', headerClassName = ''
       <header className={`${styles.header} ${headerClassName}`}>
         {concept && (
           <p className={styles.eyebrow}>
-            Spec {concept.spec} · {concept.category.title}
+            {concept.category.title}
           </p>
         )}
         <h1 className={styles.title}>{concept?.title}</h1>

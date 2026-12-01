@@ -12,7 +12,7 @@ import styles from './opening.module.css'
 export default function Opening({ lab }) {
   return (
     <div className={styles.opening}>
-      <p className={styles.eyebrow}>Spec 105 · Estilos visuais</p>
+      <p className={styles.eyebrow}>Estilos visuais</p>
 
       <p className={styles.title} aria-hidden="true">
         <span className={styles.word}>Brutalismo</span>{' '}

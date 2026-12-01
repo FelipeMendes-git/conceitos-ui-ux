@@ -44,7 +44,7 @@
   padding: 6.5rem var(--margem) clamp(2.5rem, 7vh, 4.5rem);
 }
 
-/* A linha de cima ("Spec 806 · Movimento") fala baixo: é ficha técnica. */
+/* A linha de cima ("Movimento") fala baixo: é ficha técnica. */
 .hero > p:first-child {
   color: var(--prata);
   font-family: var(--font-body);

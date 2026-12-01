@@ -78,7 +78,7 @@ Resultado: na tela de glassmorphism o menu vira vidro fosco; na de brutalismo ga
 
 Toda tela segue a mesma sequência, para que o leitor saiba onde encontrar cada coisa — o visual muda, a estrutura não. Tudo em linguagem de design, sem código.
 
-1. **Abertura** — nome do conceito e uma frase que o define. A própria abertura já é o conceito aplicado.
+1. **Abertura** — nome do conceito e uma frase que o define. A própria abertura já é o conceito aplicado. Acima do nome pode vir o tema ("Cores", "Estilos visuais"), **nunca o número da spec**: ele é só um código de trabalho, não diz nada a quem lê.
 2. **O que é** — explicação curta, com origem e contexto.
 3. **O que não é** — confusões comuns e contraexemplos lado a lado.
 4. **Anatomia** — as peças visuais que produzem o efeito, destacadas uma a uma e descritas pelo que se vê ("fundo desfocado", "borda de luz").
@@ -108,6 +108,8 @@ As telas não dependem umas das outras: nenhuma importa código de outra, e os l
 ## Catálogo e descoberta de telas
 
 `src/app/catalog.js` lista todas as categorias e telas do guia, prontas ou planejadas. Menu, página inicial e links "anterior/próxima" saem dele.
+
+O campo `spec` de cada tela (101, 309...) liga a tela ao documento de especificação e serve só para quem trabalha no guia. Ele não aparece em lugar nenhum da página: nem no cabeçalho, nem na abertura, nem no "em breve". Nos comentários do código, pode.
 
 `src/app/pages.js` procura as pastas `src/concepts/<categoria>/<slug>/index.jsx` e considera pronta toda tela que tiver a sua. Telas do catálogo sem pasta aparecem no menu apagadas, como "em breve".
 
