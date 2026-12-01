@@ -1,0 +1,417 @@
+/*
+ * Os quatro sinais: o painel que gruda e as quatro peças, uma por sinal.
+ */
+
+/* ---------- O painel ----------
+   Uma faixa de tinta com os quatro números. Gruda no alto do bloco e solta
+   quando o bloco acaba: é a peça mais simples de "prender", e não custa
+   rolagem nenhuma. */
+.panel {
+  position: sticky;
+  top: calc(var(--ar-top, 0px) + 0.3125rem);
+  z-index: 3;
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.9fr 1.1fr;
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cell {
+  min-width: 0;
+  padding: 0.7rem 1.1rem 0.8rem;
+}
+
+.cell + .cell {
+  border-left: 1px solid oklch(0.94 0.05 var(--h) / 0.22);
+}
+
+.cell dt {
+  color: var(--field);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cell dd {
+  margin: 0.1rem 0 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell b {
+  font-size: 1.0625rem;
+  font-weight: 750;
+}
+
+/* A pressa também vira barra: quanto mais rápido o gesto, mais cheia. */
+.meter {
+  display: block;
+  height: 0.25rem;
+  margin-top: 0.3rem;
+  background: oklch(0.94 0.05 var(--h) / 0.2);
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  background: var(--field);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Em janela estreita o painel continua numa linha só, mais baixo: preso no
+   alto, ele não pode tomar a tela de quem lê. */
+@media (max-width: 46rem) {
+  .cells {
+    grid-template-columns: 1.1fr 1fr 1fr 1.15fr;
+  }
+
+  .cell {
+    padding: 0.4rem 0.45rem 0.45rem;
+  }
+
+  .cell dt {
+    font-size: 0.75rem;
+  }
+
+  .cell b {
+    font-size: 0.8125rem;
+  }
+
+  .cell dd > span:not(.meter) {
+    display: none;
+  }
+
+  .meter {
+    margin-top: 0.2rem;
+  }
+
+  .drawer {
+    padding-inline: 0.45rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* A gaveta: fechada quando quem lê desce, aberta quando sobe. Desliza por
+   baixo do painel, sem empurrar o conteúdo. A duração é a que os testes de
+   uso recomendam para barras que deslizam: perto de um terço de segundo. */
+.drawerClip {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drawer {
+  padding: 0.5rem 1.1rem 0.55rem;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.3;
+  translate: 0 -101%;
+  transition: translate 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel[data-dir='up'] .drawer {
+  translate: 0 0;
+}
+
+/* Com o movimento reduzido, a gaveta troca de estado sem deslizar. */
+[data-ar-motion='reduced'] .drawer {
+  transition: none;
+}
+
+/* ---------- Os trechos ---------- */
+.part,
+.pair {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: clamp(4.5rem, 13vh, 7.5rem);
+}
+
+.part {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* O painel gruda no alto do bloco. Com esta folga, o navegador não esconde
+   atrás dele o botão que recebe o foco do teclado. */
+.partText :is(button, a) {
+  scroll-margin-top: 7rem;
+}
+
+.partText {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  align-content: start;
+}
+
+/* O trecho de duas colunas (texto de um lado, peça do outro) precisa de
+   largura: abaixo de 75rem, a peça vai para baixo do texto e ganha a coluna
+   inteira. */
+@media (max-width: 75rem) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 56rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Entrou na janela: as seis entradas ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* Cada cartão é a medida da própria letra: o nome da entrada cresce e
+   encolhe com a largura do cartão, e nunca sai dele. */
+.tiles > li {
+  display: flex;
+  min-width: 0;
+  min-height: 7.75rem;
+  container-type: inline-size;
+}
+
+.tile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 0.85rem 1rem 0.9rem;
+  background: var(--paper-deep);
+  line-height: 1.25;
+}
+
+.tile strong {
+  font-family: var(--font-display);
+  /* A palavra mais larga ("Cresce") mede perto de 5,3 vezes o tamanho da
+     letra; o cartão tem 2rem de margem por dentro. */
+  font-size: clamp(0.9375rem, calc((100cqi - 2rem) / 5.6), 2.125rem);
+  font-stretch: 122%;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.tile span {
+  font-size: 0.9375rem;
+}
+
+.tile:is([data-kind='surge'], [data-kind='cresce']) {
+  background: var(--field);
+}
+
+.tile:is([data-kind='sobe'], [data-kind='rola']) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tile[data-kind='rola'] {
+  transform-origin: 50% 100%;
+}
+
+@media (max-width: 30rem) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    translate: 0 2.25rem;
+  }
+}
+
+@keyframes abre {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes foca {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+
+  to {
+    filter: blur(0);
+  }
+}
+
+@keyframes cresce {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes rola {
+  from {
+    opacity: 0;
+    transform: perspective(40rem) rotateX(-82deg);
+  }
+
+  to {
+    transform: perspective(40rem) rotateX(0deg);
+  }
+}
+
+/* As entradas só ficam armadas (paradas no primeiro quadro, à espera do
+   gatilho) quando o movimento está ligado e o programa da tela já pôs a
+   marca data-armed. Sem isso, os cartões simplesmente estão lá. */
+[data-ar-motion='full'] .tiles[data-armed] .tile {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  /* Um depois do outro, com pouco intervalo: a fila inteira dura menos de
+     um segundo. */
+  animation-delay: calc(var(--i) * 70ms);
+  animation-play-state: paused;
+}
+
+[data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='surge'] {
+  animation-name: surge;
+}
+
+[data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='sobe'] {
+  animation-name: sobe;
+}
+
+[data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='abre'] {
+  animation-name: abre;
+}
+
+[data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='foca'] {
+  animation-name: foca;
+}
+
+[data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='cresce'] {
+  animation-name: cresce;
+}
+
+[data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='rola'] {
+  animation-name: rola;
+}
+
+[data-ar-motion='full'] .tiles[data-armed][data-seen] .tile {
+  animation-play-state: running;
+}
+
+/* ---------- Quanto já rolou: o parágrafo que acende ---------- */
+.lightBox {
+  view-timeline-name: --ar-light;
+  view-timeline-axis: block;
+  view-timeline-inset: 0px;
+}
+
+.light {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.05rem + 1.6vw, 2.375rem);
+  font-stretch: 108%;
+  font-weight: 720;
+  line-height: 1.16;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+
+/* O traço embaixo do parágrafo cresce junto: "desenhar" é a mesma peça. */
+.stroke {
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  margin-top: 1.25rem;
+}
+
+.stroke path {
+  fill: none;
+  stroke: var(--pop);
+  stroke-width: 8;
+  stroke-dasharray: 1;
+}
+
+/* Apagada, a palavra é meio tinta, meio papel, e continua legível (3,3:1; o
+   mínimo para letra deste tamanho e peso é 3:1). Acesa, fica na tinta cheia.
+   Cada palavra tem o seu trecho da travessia, um pouco depois do da anterior.
+   Muda a cor, e não a opacidade: assim o navegador não separa cada palavra
+   numa camada própria. */
+@keyframes light {
+  from {
+    color: color-mix(in srgb, var(--ink) 50%, var(--paper));
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .light span {
+    animation-name: light;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-light;
+    animation-range: cover calc(16% + var(--i) / var(--n) * 44%) cover calc(23% + var(--i) / var(--n) * 44%);
+  }
+
+  [data-ar-motion='full'] .stroke path {
+    animation-name: draw;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-light;
+    animation-range: cover 16% cover 67%;
+  }
+}
+
+/* ---------- Com que pressa: o título que inclina ---------- */
+/* Aqui o título é a peça do trecho, e por isso é maior que os outros. */
+.lean {
+  width: fit-content;
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  font-stretch: 122%;
+  transform: skewX(calc(var(--lean, 0) * -1deg));
+  transform-origin: 0 100%;
+}

@@ -1,0 +1,296 @@
+/*
+ * A cena presa.
+ *
+ * O bloco inverte as tintas da página: fundo de tinta, letra de papel. É o
+ * único trecho escuro da tela, e o único em que a página para.
+ *
+ * Sem a marca data-pinned (janela estreita, movimento reduzido, navegador que
+ * não anima pela rolagem), o palco é um bloco comum e os marcos, uma grade.
+ */
+
+.scene {
+  /* As medidas da faixa de marcos. Com elas se calcula quanto a faixa precisa
+     andar e, daí, quanta rolagem a cena prende: nem um pixel a mais. */
+  --card: clamp(17rem, 23vw, 21.5rem);
+  --gap: clamp(2rem, 3.5vw, 3.5rem);
+  --strip: calc(var(--n) * var(--card) + (var(--n) - 1) * var(--gap));
+  --view: min(100vw - var(--ar-menu) - 2 * var(--ar-gutter), var(--ar-col));
+  --travel: max(0px, var(--strip) - var(--view));
+  /* Um respiro de rolagem antes de a faixa começar a andar e depois de parar. */
+  --lead: 20vh;
+}
+
+.stage {
+  padding-block: clamp(4.5rem, 13vh, 8rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stage :focus-visible {
+  outline-color: var(--paper);
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+
+/* ---------- Os marcos ---------- */
+.belt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2.75rem var(--gap);
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+
+/* Cada marco é a medida do próprio ano: quatro algarismos largos ocupam
+   quase a largura toda do cartão, sem passar dela. */
+.belt > li {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.year {
+  display: block;
+  color: var(--field);
+  font-family: var(--font-display);
+  font-size: min(7.5rem, 28.5cqi);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+}
+
+.belt h3 {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid oklch(0.94 0.05 var(--h) / 0.35);
+}
+
+.belt p {
+  max-width: 34ch;
+  margin-top: 0.5rem;
+  color: oklch(0.88 0.06 var(--h));
+  text-wrap: pretty;
+}
+
+.note {
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  color: oklch(0.82 0.08 var(--h));
+  font-size: 0.9375rem;
+}
+
+/* ---------- Presa ---------- */
+
+/* O invólucro tem a altura de uma janela mais a rolagem que a cena prende.
+   É ele que a linha do tempo da cena acompanha. */
+.scene[data-pinned] {
+  height: calc(100svh + var(--travel) + 2 * var(--lead));
+  view-timeline-name: --ar-scene;
+  view-timeline-axis: block;
+  /* A faixa acompanhada é a janela inteira, sem descontos. */
+  view-timeline-inset: 0px;
+}
+
+.scene[data-pinned] .stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  /* A coluna tem a largura do palco, e não a da faixa de marcos, que é
+     muito mais larga e sai pela direita de propósito. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100svh;
+  padding-block: clamp(2rem, 6vh, 4.25rem) clamp(1.5rem, 4vh, 2.75rem);
+  /* Corta a faixa nas bordas do palco sem virar área de rolagem. */
+  overflow: clip;
+}
+
+.scene[data-pinned] .header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.meter {
+  max-width: 11rem;
+  color: oklch(0.88 0.06 var(--h));
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.meter b {
+  display: block;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.scene[data-pinned] .track {
+  align-self: center;
+}
+
+.scene[data-pinned] .belt {
+  display: flex;
+  width: max-content;
+  margin-top: 0;
+}
+
+.scene[data-pinned] .belt > li {
+  flex: none;
+  width: var(--card);
+}
+
+.scene[data-pinned] .note {
+  margin-top: 0;
+}
+
+/* A faixa anda de lado exatamente o que a página rola: um pixel para o lado
+   a cada pixel de rolagem, do fim do primeiro respiro ao começo do último. */
+@keyframes travel {
+  to {
+    translate: calc(-1 * var(--travel)) 0;
+  }
+}
+
+/* O marco que passa pelo meio do palco fica em destaque; os outros recuam
+   um pouco, sem perder a leitura (o texto recuado ainda tem 4,9:1). */
+@keyframes spotlight {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+
+  35%,
+  65% {
+    opacity: 1;
+  }
+}
+
+/* O palco abre como uma janela enquanto entra, e fecha enquanto sai. O
+   recorte dos lados é menor que a margem da coluna: nunca corta o texto. */
+@keyframes open {
+  from {
+    clip-path: inset(5% 3.5% 0 3.5%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes shut {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 3.5% 4% 3.5%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scene[data-pinned] .belt {
+    animation-name: travel;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-scene;
+    animation-range: contain var(--lead) contain calc(100% - var(--lead));
+  }
+
+  /* Cada marco tem o seu trecho da travessia: começa um cartão antes de
+     chegar ao meio do palco e termina um cartão depois. Como a faixa anda um
+     pixel por pixel de rolagem, a conta é feita com as mesmas medidas. */
+  .scene[data-pinned] .belt > li {
+    --middle: calc(var(--lead) + var(--i) * (var(--card) + var(--gap)) + var(--card) / 2 - var(--view) / 2);
+    --reach: calc(var(--card) + var(--gap));
+
+    animation-name: spotlight;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-scene;
+    animation-range: contain calc(var(--middle) - var(--reach)) contain calc(var(--middle) + var(--reach));
+  }
+
+  /* Duas animações no mesmo palco, uma para a entrada e outra para a saída.
+     A segunda só vale do começo dela em diante ("forwards"), para não
+     apagar a primeira enquanto o palco entra. */
+  .scene[data-pinned] .stage {
+    animation-name: open, shut;
+    animation-duration: 1ms, 1ms;
+    animation-timing-function: linear, linear;
+    animation-fill-mode: both, forwards;
+    animation-timeline: --ar-scene, --ar-scene;
+    animation-range:
+      entry 0% entry 100%,
+      exit 0% exit 100%;
+  }
+}
+
+/* ---------- O trilho da cena e os anos que levantam ---------- */
+.rail {
+  height: 0.1875rem;
+  margin-bottom: 1rem;
+  background: oklch(0.94 0.05 var(--h) / 0.22);
+}
+
+.railFill {
+  display: block;
+  height: 100%;
+  background: var(--field);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@keyframes fill-rail {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* O ano do marco em destaque fica de pé; antes e depois, deita. */
+@keyframes tumble {
+  0% {
+    transform: perspective(30rem) rotateX(62deg);
+  }
+
+  35%,
+  65% {
+    transform: perspective(30rem) rotateX(0deg);
+  }
+
+  100% {
+    transform: perspective(30rem) rotateX(-62deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scene[data-pinned] .railFill {
+    animation-name: fill-rail;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-scene;
+    animation-range: contain 0% contain 100%;
+  }
+
+  /* O mesmo trecho do destaque do marco (as medidas vêm do item da lista). */
+  .scene[data-pinned] .year {
+    transform-origin: 50% 62%;
+    animation-name: tumble;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-scene;
+    animation-range: contain calc(var(--middle) - var(--reach)) contain calc(var(--middle) + var(--reach));
+  }
+}

@@ -1,0 +1,42 @@
+/*
+ * O título que chega rolando.
+ *
+ * Cada palavra é uma plaquinha presa pela base: começa deitada para trás e
+ * levanta. O título inteiro é a referência (a linha do tempo é dele); cada
+ * palavra tem o seu trecho dessa travessia, um pouco depois do da anterior.
+ */
+
+.word {
+  display: inline-block;
+}
+
+@keyframes rise {
+  from {
+    transform: perspective(36rem) rotateX(76deg);
+  }
+
+  to {
+    transform: perspective(36rem) rotateX(0deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .roll {
+    view-timeline-name: --ar-title;
+    view-timeline-axis: block;
+    view-timeline-inset: 0px;
+  }
+
+  [data-ar-motion='full'] .roll .word {
+    transform-origin: 50% 100%;
+    animation-name: rise;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: --ar-title;
+    /* Começa quando o título aponta no pé da janela e termina uns 22rem de
+       rolagem depois, já perto do meio dela, onde os olhos estão; cada
+       palavra sai 1,6rem atrás da anterior. */
+    animation-range: cover calc(var(--i) * 1.6rem) cover calc(22rem + var(--i) * 1.6rem);
+  }
+}

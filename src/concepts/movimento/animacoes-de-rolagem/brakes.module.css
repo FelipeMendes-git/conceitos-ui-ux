@@ -1,0 +1,42 @@
+/*
+ * Cinco freios: de um lado o título e o interruptor, do outro as regras,
+ * separadas por fios. Nada aqui se mexe.
+ */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.control {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+
+.list > li {
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 1.15rem 1.3rem;
+  border-top: 2px solid var(--ink);
+}
+
+.list > li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A coluna do título e do interruptor não cresce além da sua parte da grade. */
+.intro {
+  min-width: 0;
+}

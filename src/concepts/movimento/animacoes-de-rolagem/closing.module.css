@@ -1,0 +1,139 @@
+/*
+ * A lista comum de telas vizinhas, vestida: fios de tinta, o nome à esquerda
+ * e o porquê à direita.
+ */
+
+.closing {
+  padding-block: clamp(4rem, 11.5vh, 7.5rem) clamp(3.5rem, 9vh, 6rem);
+}
+
+.related {
+  margin-top: clamp(2rem, 6vh, 3.25rem);
+}
+
+.related > li {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0.25rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: 1rem 1.1rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+}
+
+.related > li > :first-child {
+  font-family: var(--font-display);
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
+  font-stretch: 116%;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+/* O selo "em breve", pequeno e sem quebrar ao meio. */
+.related > li > :first-child > span {
+  margin-left: 0.35rem;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.related > li > :last-child {
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 46rem) {
+  .related > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Os fios que se desenham ----------
+   Como em "Quanto custa": o fio de cada linha cresce da esquerda para a
+   direita enquanto a linha entra na janela. */
+.related > li {
+  position: relative;
+  border-top: 0;
+}
+
+.related > li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+
+/* ---------- O mapa da jornada ----------
+   A cor que a página atravessou, de coral a verde, numa faixa só. É o mesmo
+   degradê da barra fina do alto (o programa da tela entrega os pontos
+   medidos em --ar-map). Ela cresce nos últimos passos da rolagem e fica
+   inteira exatamente no fim da página. */
+.map {
+  height: clamp(2.75rem, 7vh, 4rem);
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  background: oklch(0.21 0.07 var(--h) / 0.12);
+}
+
+.map > span {
+  display: block;
+  height: 100%;
+  background: var(
+    --ar-map,
+    linear-gradient(
+      90deg in oklch,
+      oklch(0.6 0.2 28) 0%,
+      oklch(0.6 0.2 5) 9.5%,
+      oklch(0.6 0.2 325) 22.5%,
+      oklch(0.6 0.2 290) 41.6%,
+      oklch(0.6 0.2 258) 56.7%,
+      oklch(0.6 0.2 240) 65%,
+      oklch(0.6 0.2 215) 75.8%,
+      oklch(0.6 0.2 195) 84.4%,
+      oklch(0.6 0.2 178) 91.6%,
+      oklch(0.6 0.2 155) 100%
+    )
+  );
+}
+
+@keyframes map {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-ar-motion='full'] .map > span {
+    animation-name: map;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: calc(100% - 70vh) 100%;
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .related > li::before {
+    animation-name: draw-rule;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: view(block 0px 0px);
+    animation-range: entry 0% cover 26%;
+  }
+}

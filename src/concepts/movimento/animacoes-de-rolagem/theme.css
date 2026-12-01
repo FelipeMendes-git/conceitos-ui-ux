@@ -1,0 +1,98 @@
+/*
+ * Pele da tela "Animações de rolagem": duas tintas, e o matiz é a posição.
+ *
+ * Em qualquer ponto da página há uma família de cor só: um papel claro, uma
+ * tinta quase preta do mesmo matiz e um campo vivo. O matiz anda com a
+ * rolagem, de coral (na abertura) a verde (no rodapé). Quem pinta o fundo é
+ * um elemento fixo da própria tela (ver styles.module.css); cada bloco guarda
+ * o seu matiz e tira as tintas dele (ver parts/shared.module.css).
+ *
+ * O menu fica transparente sobre esse fundo: é assim que ele troca de cor
+ * junto com a página, sem código próprio. No celular, a barra do topo passa
+ * por cima do conteúdo e por isso é opaca, na cor da tinta.
+ *
+ * Uma família de letra só, a Archivo: larga e pesada nos títulos, de largura
+ * normal no texto.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap');
+
+[data-concept='animacoes-de-rolagem'] {
+  /* A tinta fixa: a do menu, do foco e de tudo o que não pertence a um bloco. */
+  --ar-ink: oklch(0.22 0.06 330);
+  --ar-ink-soft: oklch(0.38 0.07 330);
+  --ar-light: oklch(0.95 0.03 330);
+  /* O papel da abertura. É também o que aparece antes de o fundo fixo
+     chegar e em navegador que não anima pela rolagem. */
+  --ar-first-paper: oklch(0.94 0.05 28);
+
+  /* A largura que o menu ocupa ao lado do conteúdo. Em janela estreita ele
+     vira gaveta e não ocupa nada. */
+  --ar-menu: calc(var(--menu-width) + var(--menu-inset) * 2);
+  /* A coluna comum: todo bloco começa na mesma linha vertical. */
+  --ar-col: 72rem;
+  --ar-gutter: clamp(1.25rem, 4.2vw, 3.5rem);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--ar-first-paper);
+  --page-fg: var(--ar-ink);
+  --page-muted: var(--ar-ink-soft);
+  --page-accent: oklch(0.45 0.19 5);
+  --page-rule: oklch(0.22 0.06 330 / 0.2);
+
+  --font-display: 'Archivo', 'Arial Black', 'Segoe UI', sans-serif;
+  --font-body: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  /* O guia usa letra monoespaçada em rótulos pequenos; aqui ela não entra. */
+  --font-mono: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Menu ---------- */
+  --menu-inset: 0px;
+  --menu-bg: transparent;
+  --menu-fg: var(--ar-ink);
+  /* A casca apaga os itens "em breve" com 75% de opacidade; com este tom por
+     baixo eles continuam legíveis sobre todos os papéis da jornada. */
+  --menu-muted: oklch(0.34 0.06 330);
+  --menu-accent: oklch(0.42 0.2 350);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid oklch(0.22 0.06 330 / 0.22);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  /* A barra de rolagem é assunto desta tela: veste a tinta. */
+  /* O trilho é quase branco, sem matiz: a página muda de cor por baixo, e um
+     trilho rosado ficaria estranho sobre os trechos azuis e verdes. */
+  scrollbar-color: var(--ar-ink) oklch(0.96 0.004 330);
+}
+
+@media (max-width: 900px) {
+  [data-concept='animacoes-de-rolagem'] {
+    --ar-menu: 0px;
+
+    --menu-bg: var(--ar-ink);
+    --menu-fg: var(--ar-light);
+    --menu-muted: oklch(0.82 0.05 330);
+    --menu-accent: oklch(0.82 0.13 350);
+    --menu-divider: 1px solid oklch(0.95 0.03 330 / 0.2);
+  }
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='animacoes-de-rolagem'] ::selection {
+  background: var(--ar-ink);
+  color: var(--ar-light);
+}
+
+[data-concept='animacoes-de-rolagem'] :focus-visible {
+  outline: 3px solid var(--ar-ink);
+  outline-offset: 3px;
+}
+
+/* Quem pede mais contraste no aparelho: os tons de apoio viram a tinta. */
+@media (prefers-contrast: more) {
+  [data-concept='animacoes-de-rolagem'] {
+    --ar-ink-soft: var(--ar-ink);
+    --menu-muted: var(--ar-ink);
+  }
+}

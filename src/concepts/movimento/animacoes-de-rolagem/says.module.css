@@ -1,0 +1,93 @@
+/*
+ * O que comunica: um título enorme que atravessa o bloco de lado, e o texto
+ * embaixo, na coluna de sempre.
+ */
+
+.says {
+  /* A largura da área de conteúdo, ao lado do menu. */
+  --area: calc(100vw - var(--ar-menu));
+  /* Quanto o título fica afastado da borda no começo e no fim da travessia. */
+  --shift: 9vw;
+}
+
+/* Parado (movimento reduzido, ou navegador que não anima pela rolagem), o
+   título é um título comum: do tamanho dos outros, na coluna, inteiro. */
+.giant {
+  width: min(100% - 2 * var(--ar-gutter), var(--ar-col));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.text {
+  margin-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+.grow {
+  max-width: 26ch;
+  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  transform-origin: 0 0;
+}
+
+.rest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+@media (max-width: 46rem) {
+  .rest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A travessia: do começo ao fim da passagem do título pela janela, ele vai
+   de "afastado da borda esquerda" a "afastado da borda direita". Como é mais
+   largo que a área, isso o leva para a esquerda. */
+@keyframes cross {
+  from {
+    translate: var(--shift) 0;
+  }
+
+  to {
+    translate: calc(var(--area) - 100% - var(--shift)) 0;
+  }
+}
+
+/* A frase cresce até o tamanho dela, a partir do canto de cima. */
+@keyframes swell {
+  from {
+    scale: 0.78;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  /* Em movimento, o título fica numa linha só, maior que a área, e sai pelas
+     bordas de propósito: quem o posiciona é a travessia. */
+  [data-ar-motion='full'] .giant {
+    width: max-content;
+    margin-inline: 0;
+    font-size: clamp(3.5rem, calc(var(--area) * 0.132), 10.5rem);
+    line-height: 0.92;
+    white-space: nowrap;
+    animation-name: cross;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view(block 0px 0px);
+    animation-range: cover 0% cover 100%;
+    will-change: translate;
+  }
+
+  [data-ar-motion='full'] .grow {
+    animation-name: swell;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: view(block 0px 0px);
+    animation-range: entry 0% cover 42%;
+  }
+}

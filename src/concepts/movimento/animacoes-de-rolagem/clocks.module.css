@@ -1,0 +1,522 @@
+/*
+ * Dois relógios: as placas, as linhas na janela e o seletor de distância.
+ */
+
+.clocks {
+  --slab-h: clamp(5.5rem, 12vw, 10.5rem);
+  /* As duas linhas, medidas do alto da janela. A partida é fixa; a chegada
+     muda com o seletor (data-distance). */
+  --start-line: 78%;
+  --end-line: 42%;
+
+  position: relative;
+  /* Deixa os nomes das duas linhas do tempo à vista do bloco inteiro: a do
+     fio que cruza as linhas e a da faixa das placas (.band). */
+  timeline-scope: --ar-clock, --ar-lanes;
+}
+
+.clocks[data-distance='curta'] {
+  --end-line: 62%;
+}
+
+.clocks[data-distance='longa'] {
+  --end-line: 14%;
+}
+
+.how {
+  margin-top: 0.9rem;
+}
+
+/* ---------- As duas pistas ----------
+   As placas ficam sempre lado a lado, para cruzarem as linhas juntas. Os
+   textos ficam embaixo de cada uma; em janela estreita, um depois do outro. */
+.lanes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'slab-a slab-b'
+    'text-a text-b';
+  gap: 0.75rem clamp(1.25rem, 4vw, 3.5rem);
+  margin-top: clamp(2.25rem, 6vh, 3.5rem);
+}
+
+/* A faixa das placas: da folga de cima à de baixo do giro, sem a legenda.
+   Ela faz dois serviços. É a referência de tempo das marcas (elas existem
+   enquanto as placas estão na janela) e é a máscara das linhas: o recorte
+   vale também para o que está preso à janela dentro dela. */
+.band {
+  position: absolute;
+  top: 1.5rem;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: calc(var(--slab-h) * 1.44);
+  pointer-events: none;
+  /* Recorta em cima e embaixo; para os lados, deixa passar. */
+  clip-path: inset(0 -100vmax);
+  view-timeline-name: --ar-lanes;
+  view-timeline-axis: block;
+  view-timeline-inset: 0px;
+}
+
+.slabA {
+  grid-area: slab-a;
+}
+
+.slabB {
+  grid-area: slab-b;
+}
+
+.textA {
+  grid-area: text-a;
+}
+
+.textB {
+  grid-area: text-b;
+}
+
+.textA,
+.textB {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  align-content: start;
+}
+
+@media (max-width: 40rem) {
+  .lanes {
+    grid-template-areas:
+      'slab-a slab-b'
+      'text-a text-a'
+      'text-b text-b';
+  }
+}
+
+/* O fio que cruza as linhas: passa pelo meio das duas placas. A faixa em que
+   ele é acompanhado vai da linha de partida à de chegada. */
+.probe {
+  position: absolute;
+  /* A altura da legenda, a folga do giro e meia placa. */
+  top: calc(1.5rem + var(--slab-h) * 0.72);
+  left: 0;
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+  view-timeline-name: --ar-clock;
+  view-timeline-axis: block;
+  view-timeline-inset: var(--end-line) calc(100% - var(--start-line));
+}
+
+/* ---------- A placa ----------
+   Uma caixa de verdade, em três dimensões: a face da frente diz "antes"; a de
+   cima, "depois". Virar é girar a caixa um quarto de volta. */
+/* Uma caixa de base quadrada, girando, fica mais alta no meio do giro (a
+   diagonal é maior que o lado). A folga em cima e embaixo é esse excesso:
+   sem ela, a placa cobriria a legenda e o título. */
+.slabBox {
+  height: var(--slab-h);
+  margin-block: calc(var(--slab-h) * 0.22);
+  perspective: 62rem;
+}
+
+.slab {
+  position: relative;
+  height: 100%;
+  transform: translateZ(calc(var(--slab-h) / -2)) rotateX(0deg);
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: calc(var(--slab-h) * 0.36);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  backface-visibility: hidden;
+}
+
+.front {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateZ(calc(var(--slab-h) / 2));
+}
+
+.next {
+  background: var(--field);
+  color: var(--ink);
+  transform: rotateX(90deg) translateZ(calc(var(--slab-h) / 2));
+}
+
+/* A luz: a face que sai escurece, a que chega clareia. É o que dá volume. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: oklch(0.12 0.04 var(--h));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.next::after {
+  opacity: 0.5;
+}
+
+/* Os mesmos quadros servem às duas placas. */
+@keyframes turn {
+  to {
+    transform: translateZ(calc(var(--slab-h) / -2)) rotateX(-90deg);
+  }
+}
+
+@keyframes shade-out {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes shade-in {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Relógio 1, o tempo: cruzou a partida, vira em meio segundo, sozinha. */
+[data-ar-motion='full'] .slab[data-clock='time'][data-turned='true'] {
+  animation-name: turn;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+[data-ar-motion='full'] .slab[data-clock='time'][data-turned='true'] .front::after {
+  animation-name: shade-out;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+[data-ar-motion='full'] .slab[data-clock='time'][data-turned='true'] .next::after {
+  animation-name: shade-in;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+/* Relógio 2, a rolagem: o avanço é a posição do fio entre as duas linhas. */
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .slab[data-clock='scroll'] {
+    will-change: transform;
+    animation-name: turn;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-clock;
+  }
+
+  [data-ar-motion='full'] .slab[data-clock='scroll'] .front::after {
+    animation-name: shade-out;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-clock;
+  }
+
+  [data-ar-motion='full'] .slab[data-clock='scroll'] .next::after {
+    animation-name: shade-in;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-clock;
+  }
+}
+
+/* ---------- O que cada placa está fazendo ---------- */
+/* Uma linha só, sempre: as duas placas precisam começar na mesma altura
+   para cruzarem as linhas juntas. */
+.readout {
+  height: 1.5rem;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+
+/* O avanço da placa amarrada, de 0 a 100. O número é um contador do próprio
+   navegador, movido pela mesma linha do tempo da placa: os dois nunca
+   desencontram. */
+@property --ar-pct {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes pct {
+  to {
+    --ar-pct: 100;
+  }
+}
+
+.pct {
+  counter-reset: ar-pct var(--ar-pct);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.pct::after {
+  content: counter(ar-pct) '%';
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .pct {
+    animation-name: pct;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-clock;
+  }
+}
+
+/* ---------- O seletor de distância ----------
+   Três retângulos encostados; o escolhido fica cheio de tinta. */
+.distance {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.distance legend {
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.options {
+  display: flex;
+  margin-top: 0.5rem;
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option + .option {
+  margin-left: -2px;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color 0.16s ease-out,
+    color 0.16s ease-out;
+}
+
+.option input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.option input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .option input:not(:checked):hover + span {
+    background: var(--paper-deep);
+  }
+}
+
+/* ---------- Avisos e o que não é ---------- */
+.notice {
+  margin-top: 1.5rem;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(1.25rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  position: relative;
+  padding-top: 1.35rem;
+}
+
+@media (max-width: 40rem) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- As linhas na janela ----------
+   Duas camadas presas à janela, as duas só com o movimento ligado e num
+   navegador que anima pela rolagem:
+   - as linhas tracejadas, de ponta a ponta, que a faixa das placas recorta:
+     só se veem onde cruzam as placas;
+   - as marcas curtas nas margens, à vista enquanto as placas estão na janela.
+     Ficam fora da coluna, então não passam por cima de texto nenhum. */
+.marks,
+.ticks {
+  display: none;
+}
+
+@keyframes marks {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  12%,
+  88% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] :is(.marks, .ticks) {
+    position: fixed;
+    inset: 0 0 0 var(--ar-menu);
+    display: block;
+    pointer-events: none;
+  }
+
+  [data-ar-motion='full'] .ticks {
+    z-index: 4;
+    animation-name: marks;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --ar-lanes;
+  }
+}
+
+.mark {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--ink);
+}
+
+/* O nome da linha fica no vão entre as duas placas, montado no tracejado. */
+.mark > span {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  padding: 0.15rem 0.5rem 0.2rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.2;
+  translate: -50% -50%;
+}
+
+/* As marcas das margens: um traço cheio de cada lado, da borda da área até
+   perto da coluna. */
+.tick {
+  --edge: calc((100% - min(100% - 2 * var(--ar-gutter), var(--ar-col))) / 2);
+
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 0;
+}
+
+.tick::before,
+.tick::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  width: min(4rem, var(--edge) - 0.5rem);
+  height: 4px;
+  background: var(--ink);
+}
+
+.tick::before {
+  left: 0;
+}
+
+.tick::after {
+  right: 0;
+}
+
+.start {
+  top: var(--start-line);
+}
+
+.end {
+  top: var(--end-line);
+  transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 40rem) {
+  .mark > span {
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  /* Empilhados, os dois textos precisam de ar entre o botão de um e o
+     título do outro. */
+  .textB {
+    margin-top: 1.25rem;
+  }
+}
+
+/* O fio acima das duas notas se desenha da esquerda para a direita enquanto
+   elas entram na janela. */
+.notes::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .notes::before {
+    animation-name: draw-rule;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: view(block 0px 0px);
+    animation-range: entry 0% cover 26%;
+  }
+}

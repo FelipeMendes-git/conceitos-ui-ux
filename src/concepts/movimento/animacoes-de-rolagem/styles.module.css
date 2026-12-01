@@ -1,0 +1,244 @@
+/*
+ * A moldura da tela de Animações de rolagem.
+ *
+ * Três peças valem para a página inteira:
+ *   .backdrop  o fundo, que troca de matiz conforme a rolagem
+ *   .progress  a barra fina do alto, que mostra o caminho de cor já percorrido
+ *   .page      a moldura comum, sem largura máxima: cada bloco centraliza o
+ *              seu conteúdo na mesma coluna (ver parts/shared.module.css)
+ *
+ * Nenhum ancestral daqui usa contenção de layout: ela mudaria o ponto de
+ * referência dos elementos fixos (o fundo e as linhas de partida e chegada).
+ */
+
+/* ---------- O fundo que troca de matiz ----------
+   Fixo, do tamanho da janela, atrás de tudo: por ficar atrás também do menu,
+   que é transparente nesta tela, o menu troca de cor junto. Só este elemento
+   é repintado a cada passo da rolagem; o resto da página não é tocado. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ar-first-paper);
+}
+
+/* Os papéis da jornada, um por bloco, na altura em que cada bloco passa
+   pelo meio da janela. A cor não tem duração: tem posição.
+
+   Estes pontos valem para uma janela de 1440 × 900. Onde o navegador deixa,
+   o programa da tela refaz a conta com a posição real de cada bloco (ver
+   useJourney, em motion.js), e esta versão fica de reserva. */
+@keyframes journey {
+  0% {
+    background-color: oklch(0.94 0.05 28);
+  }
+  9.5% {
+    background-color: oklch(0.94 0.05 5);
+  }
+  22.5% {
+    background-color: oklch(0.94 0.05 325);
+  }
+  41.6% {
+    background-color: oklch(0.94 0.05 290);
+  }
+  56.7% {
+    background-color: oklch(0.94 0.05 258);
+  }
+  65% {
+    background-color: oklch(0.94 0.05 240);
+  }
+  75.8% {
+    background-color: oklch(0.94 0.05 215);
+  }
+  84.4% {
+    background-color: oklch(0.94 0.05 195);
+  }
+  91.6% {
+    background-color: oklch(0.94 0.05 178);
+  }
+  100% {
+    background-color: oklch(0.94 0.05 155);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  /* Quando o programa da tela assume a conta, a versão de reserva sai. */
+  .backdrop:not([data-journey='measured']) {
+    animation-name: journey;
+    animation-duration: 1ms; /* quem manda é a rolagem; o valor só precisa existir */
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* ---------- A moldura ---------- */
+.page {
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--ar-ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 420;
+  line-height: 1.55;
+  /* Peças cortadas pela borda de propósito (a palavra da abertura, a
+     galeria) não criam rolagem lateral. "clip" corta sem virar área de
+     rolagem, e por isso não atrapalha o que gruda nem o que prende. */
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum (o título de verdade, para leitores de tela)
+   continua na página, mas não aparece: quem desenha o título é a abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- A barra de progresso ----------
+   A peça mais simples do repertório: uma linha que cresce com a leitura.
+   Ela é o mapa da jornada de cor; o trecho à mostra é o que já passou. */
+.progress {
+  position: sticky;
+  top: var(--ar-top, 0px);
+  z-index: 6;
+  display: none;
+  height: 0.3125rem;
+  margin-bottom: -0.3125rem;
+  background: oklch(0.22 0.06 330 / 0.12);
+  pointer-events: none;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  /* O mapa: os mesmos pontos da jornada, na tinta de destaque. O programa
+     da tela troca este degradê pelo dos pontos medidos (--ar-map). */
+  background: var(
+    --ar-map,
+    linear-gradient(
+      90deg in oklch,
+      oklch(0.6 0.2 28) 0%,
+      oklch(0.6 0.2 5) 9.5%,
+      oklch(0.6 0.2 325) 22.5%,
+      oklch(0.6 0.2 290) 41.6%,
+      oklch(0.6 0.2 258) 56.7%,
+      oklch(0.6 0.2 240) 65%,
+      oklch(0.6 0.2 215) 75.8%,
+      oklch(0.6 0.2 195) 84.4%,
+      oklch(0.6 0.2 178) 91.6%,
+      oklch(0.6 0.2 155) 100%
+    )
+  );
+  clip-path: inset(0 100% 0 0);
+}
+
+@keyframes fill {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+  }
+
+  .progressFill {
+    animation-name: fill;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* ---------- "Anterior" e "próxima" ---------- */
+.page > nav:last-child {
+  width: min(100% - 2 * var(--ar-gutter), var(--ar-col));
+  margin: 0 auto;
+  padding: 1.75rem 0 4.5rem;
+  border-top: 2px solid var(--ar-ink);
+}
+
+.page > nav:last-child a {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.page > nav:last-child a:hover {
+  color: var(--ar-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+
+/* O rótulo acima de cada link, na letra de texto e sem caixa alta. */
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--ar-ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .page > nav:last-child a {
+    text-align: left;
+  }
+}
+
+/* O cursor da barra: um quadradinho de tinta na ponta do trecho percorrido.
+   É a posição de quem lê, desenhada. A peça inteira desliza da esquerda para
+   a direita; o quadradinho fica na ponta direita dela. */
+.progressTip {
+  display: none;
+  position: absolute;
+  inset: 0;
+  /* No começo, o quadradinho inteiro já está dentro da barra. */
+  translate: calc(-100% + 0.625rem) 0;
+}
+
+/* A cabeça da barra: um traço de tinta, da altura dela. */
+.progressTip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.625rem;
+  height: 100%;
+  background: var(--ar-ink);
+}
+
+@keyframes tip {
+  to {
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .progressTip {
+    display: block;
+    animation-name: tip;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+}

@@ -1,0 +1,91 @@
+/*
+ * Quanto custa: uma linha por custo, com o número de um lado e o texto do
+ * outro, separadas por fios.
+ */
+
+.list {
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+
+.list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding-block: 1.2rem 1.4rem;
+  border-top: 2px solid var(--ink);
+}
+
+.list > li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.figure {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.figure b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 2rem + 2.6vw, 4.5rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  /* Algarismos da mesma largura: o número corre sem a linha balançar. */
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.text {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.self {
+  max-width: 64ch;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 46rem) {
+  .list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Os fios que se desenham ----------
+   O fio de cima de cada linha é um traço que cresce da esquerda para a
+   direita enquanto a linha entra na janela. */
+.list > li {
+  position: relative;
+  border-top: 0;
+}
+
+.list > li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ar-motion='full'] .list > li::before {
+    animation-name: draw-rule;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: view(block 0px 0px);
+    animation-range: entry 0% cover 26%;
+  }
+}

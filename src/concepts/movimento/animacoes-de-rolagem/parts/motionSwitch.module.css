@@ -1,0 +1,53 @@
+/*
+ * O interruptor: um trilho retangular e um cursor quadrado, na tinta de quem
+ * o contém (currentColor). Sem pílula e sem sombra.
+ */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.switch:disabled {
+  cursor: default;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 2.875rem;
+  height: 1.5rem;
+  border: 2px solid currentColor;
+  transition: background-color 0.18s ease-out;
+}
+
+.knob {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: currentColor;
+  transition: translate 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ligado: o cursor vai para a direita. A posição diz o estado, junto com a
+   palavra ao lado; a cor não é a única pista. */
+.switch[aria-checked='true'] .knob {
+  translate: 1.375rem 0;
+}
+
+.state {
+  font-weight: 420;
+}
+
+/* O nome do interruptor nunca quebra em duas linhas. */
+.label {
+  white-space: nowrap;
+}

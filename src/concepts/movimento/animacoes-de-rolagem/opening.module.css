@@ -1,0 +1,231 @@
+/*
+ * A abertura: o título em duas partes, a segunda cortada pela dobra.
+ *
+ * Ao chegar, nada se mexe. No primeiro gesto de rolagem, quatro coisas
+ * acontecem, todas amarradas a ele:
+ *   - um campo de cor sobe por trás da palavra gigante;
+ *   - as letras da palavra, que são rolos de quatro faces, giram uma depois
+ *     da outra;
+ *   - o convite "Role para começar" some, porque já cumpriu o papel;
+ *   - na saída, a primeira linha deita para trás e as letras deitam de novo.
+ */
+
+.opening {
+  /* O tamanho da palavra gigante: ela ocupa a coluna de ponta a ponta. O
+     divisor é a largura de "rolagem" medida em tamanhos de letra. */
+  --word: min(
+    calc((100vw - var(--ar-menu) - 2 * var(--ar-gutter)) / 5.07),
+    calc(var(--ar-col) / 5.07)
+  );
+
+  display: flex;
+  flex-direction: column;
+  /* Uma janela de altura, mais o pedaço da palavra que fica abaixo da dobra. */
+  min-height: calc(100svh - var(--ar-top, 0px) + var(--word) * 0.26);
+  padding-top: clamp(2.25rem, 8vh, 5.5rem);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.first {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1rem + 5vw, 6.5rem);
+  font-stretch: 125%;
+  font-weight: 850;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  margin-top: clamp(1.75rem, 6vh, 3.5rem);
+  /* A palavra nunca encosta no texto, mesmo em janela baixa. */
+  padding-bottom: 2.5rem;
+}
+
+/* A frase de abertura, maior que o texto de apoio das outras seções. */
+.lede {
+  max-width: 30ch;
+  font-size: clamp(1.3125rem, 1.05rem + 1.15vw, 2rem);
+  line-height: 1.28;
+}
+
+.wait {
+  margin-top: 1rem;
+}
+
+.cue {
+  margin-top: 1.75rem;
+  font-weight: 650;
+}
+
+/* ---------- A palavra gigante e o campo de cor ----------
+   A palavra fica no pé da abertura, com a metade de baixo depois da dobra.
+   O campo é uma faixa de ponta a ponta atrás dela. */
+.ground {
+  position: relative;
+  margin-top: auto;
+  padding-top: calc(var(--word) * 0.17);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  background: var(--field);
+  transform-origin: 50% 100%;
+}
+
+.word {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--word);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  view-timeline-name: --ar-word;
+  view-timeline-axis: block;
+  view-timeline-inset: 0px;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* O rolo. Parado (ou sem movimento), é só a primeira face: uma letra comum.
+   As outras três só existem quando ele pode girar. */
+.drum {
+  position: relative;
+  display: inline-block;
+}
+
+.drum > span {
+  display: inline-block;
+}
+
+.drum > span + span {
+  display: none;
+}
+
+/* ---------- O movimento ---------- */
+
+/* O campo de cor sobe do pé da abertura até cobrir o fundo da palavra. */
+@keyframes lift {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Cada rolo dá uma volta inteira: as quatro faces passam pela frente. O
+   recuo (--r) põe o eixo no meio do rolo, e não na face. */
+@keyframes roll {
+  from {
+    transform: translateZ(calc(var(--r) * -1)) rotateX(0deg);
+  }
+
+  to {
+    transform: translateZ(calc(var(--r) * -1)) rotateX(-360deg);
+  }
+}
+
+/* Na saída, o rolo volta um quarto de volta. */
+@keyframes roll-out {
+  from {
+    transform: translateZ(calc(var(--r) * -1)) rotateX(0deg);
+  }
+
+  to {
+    transform: translateZ(calc(var(--r) * -1)) rotateX(90deg);
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A primeira linha deita para trás enquanto sai pelo alto da janela. */
+@keyframes lie-back {
+  to {
+    transform: perspective(40rem) rotateX(72deg);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-ar-motion='full'] .field {
+    animation-name: lift;
+    animation-duration: 1ms;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 46vh;
+  }
+
+  /*
+   * Duas animações em cada rolo. A primeira conta a rolagem da página: cada
+   * letra tem o seu trecho, um pouco depois do da vizinha, e todas terminam
+   * antes de a palavra chegar ao meio da janela. A segunda só começa quando a
+   * palavra sai pelo alto ("forwards": antes disso, ela não manda em nada).
+   */
+  /* O rolo em três dimensões: a face tem a altura da linha (0,8 da letra),
+     e o raio é metade disso. Cada face é virada um quarto de volta a mais
+     que a anterior e empurrada para fora; a que está de costas não aparece. */
+  [data-ar-motion='full'] .letter {
+    --r: 0.4em;
+
+    perspective: 60rem;
+  }
+
+  [data-ar-motion='full'] .drum > span {
+    transform: rotateX(calc(var(--f) * 90deg)) translateZ(var(--r));
+    backface-visibility: hidden;
+  }
+
+  [data-ar-motion='full'] .drum > span + span {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  [data-ar-motion='full'] .drum {
+    transform: translateZ(calc(var(--r) * -1)) rotateX(0deg);
+    transform-style: preserve-3d;
+    animation-name: roll, roll-out;
+    animation-duration: 1ms, 1ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1), ease-in;
+    animation-fill-mode: both, forwards;
+    animation-timeline: scroll(root block), --ar-word;
+    animation-range:
+      calc(3vh + var(--i) * 5vh) calc(40vh + var(--i) * 5vh),
+      exit calc(var(--i) * 6%) exit calc(58% + var(--i) * 6%);
+    /* Avisa o navegador de que as letras vão se mover: ele as prepara ao
+       abrir a página, e o primeiro gesto de rolagem não engasga. */
+    will-change: transform;
+  }
+
+  [data-ar-motion='full'] .cue {
+    animation-name: vanish;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 4vh 22vh;
+  }
+
+  [data-ar-motion='full'] .first {
+    transform-origin: 0 100%;
+    animation-name: lie-back;
+    animation-duration: 1ms;
+    animation-timing-function: ease-in;
+    animation-fill-mode: both;
+    animation-timeline: view(block 0px 0px);
+    animation-range: exit 0% exit 100%;
+  }
+}

@@ -1,0 +1,226 @@
+/*
+ * A tabela comum de vereditos, vestida de faixas que empilham.
+ *
+ * A estrutura é a da peça comum: uma lista em que cada linha tem o tipo de
+ * site, o veredito (símbolo e palavra) e o porquê.
+ */
+
+.how {
+  margin-top: 0.9rem;
+}
+
+.stack {
+  /* A altura da tira que continua à mostra quando a faixa seguinte chega. */
+  --strip: 3.5rem;
+
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+
+.stack > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+  align-items: center;
+  min-height: 8.25rem;
+  padding: 0 1.35rem 1.2rem;
+  border: 0;
+  background: var(--paper-deep);
+}
+
+.stack > li:nth-child(even) {
+  background: var(--field);
+}
+
+/* A primeira linha de cada faixa: o tipo de site e o veredito, na altura da
+   tira. */
+.stack > li > h3,
+.stack > li > p[data-verdict] {
+  display: flex;
+  align-items: center;
+  min-height: var(--strip);
+}
+
+.stack > li > h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
+  font-stretch: 116%;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.stack > li > p[data-verdict] {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* O símbolo do veredito, quadrado: cheio, meio cheio ou vazio. */
+.stack > li > p[data-verdict] > span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-width: 2px;
+  border-radius: 0;
+}
+
+.stack > li > p:last-child {
+  align-self: start;
+  max-width: 58ch;
+  padding-top: 0.15rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---------- Empilhar ----------
+   Só com o movimento ligado e numa janela alta o bastante para as seis
+   tiras e ainda o texto da última. Cada faixa para um pouco abaixo da
+   anterior. */
+@media (min-height: 40rem) {
+  /* Um trecho vazio no fim da lista: enquanto ele passa, a pilha completa
+     fica parada, à mostra. Precisa ser conteúdo da lista (e não margem por
+     dentro dela), porque as faixas presas só andam até onde o conteúdo vai. */
+  [data-ar-motion='full'] .stack::after {
+    content: '';
+    display: block;
+    height: 18vh;
+  }
+
+  [data-ar-motion='full'] .stack > li {
+    position: sticky;
+    top: calc(var(--ar-top, 0px) + 1.25rem + var(--i) * var(--strip));
+    /* A folga que alinha o pé de todas as faixas: é ela que faz a pilha
+       sair inteira (o programa da tela mede; ver useStackRelease). */
+    margin-bottom: var(--hold, 0px);
+  }
+
+  [data-ar-motion='full'] .stack > li + li {
+    margin-top: calc(-1 * var(--pull, 0px));
+  }
+}
+
+.stack > li:nth-child(1) {
+  --i: 0;
+}
+
+.stack > li:nth-child(2) {
+  --i: 1;
+}
+
+.stack > li:nth-child(3) {
+  --i: 2;
+}
+
+.stack > li:nth-child(4) {
+  --i: 3;
+}
+
+.stack > li:nth-child(5) {
+  --i: 4;
+}
+
+.stack > li:nth-child(6) {
+  --i: 5;
+}
+
+/* Em tela estreita, o nome do tipo e o veredito precisam caber na mesma
+   linha: é essa linha que fica à mostra quando as faixas empilham. */
+@media (max-width: 30rem) {
+  .stack {
+    --strip: 3.25rem;
+  }
+
+  .stack > li {
+    gap: 0 0.75rem;
+    padding-inline: 1rem;
+  }
+
+  .stack > li > h3 {
+    font-size: 1.0625rem;
+    font-stretch: 106%;
+  }
+
+  .stack > li > p[data-verdict] {
+    gap: 0.4rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- As faixas recuam ----------
+   Quando a faixa seguinte chega e para por cima, a anterior encolhe um pouco
+   e escurece, como uma carta que vai para baixo do baralho. Quem conta o
+   tempo de cada faixa é a travessia da SEGUINTE: do momento em que ela entra
+   inteira na janela até parar no lugar. Por isso cada faixa dá nome à sua
+   linha do tempo, e a lista deixa esses nomes à vista de todas. */
+.stack {
+  timeline-scope: --ar-fit-2, --ar-fit-3, --ar-fit-4, --ar-fit-5, --ar-fit-6;
+}
+
+@keyframes recede {
+  to {
+    scale: 0.965;
+    filter: brightness(0.93);
+  }
+}
+
+@media (min-height: 40rem) {
+  @supports (animation-timeline: view()) {
+    [data-ar-motion='full'] .stack > li {
+      transform-origin: 50% 0;
+      view-timeline-axis: block;
+      /* A faixa da janela em que esta tira é acompanhada começa onde ela
+         para: quando encosta ali, a travessia terminou. */
+      view-timeline-inset: calc(var(--ar-top, 0px) + 1.25rem + var(--i) * var(--strip)) 0px;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(2) {
+      view-timeline-name: --ar-fit-2;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(3) {
+      view-timeline-name: --ar-fit-3;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(4) {
+      view-timeline-name: --ar-fit-4;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(5) {
+      view-timeline-name: --ar-fit-5;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(6) {
+      view-timeline-name: --ar-fit-6;
+    }
+
+    [data-ar-motion='full'] .stack > li:not(:last-child) {
+      animation-name: recede;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-range: contain 0% contain 100%;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(1) {
+      animation-timeline: --ar-fit-2;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(2) {
+      animation-timeline: --ar-fit-3;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(3) {
+      animation-timeline: --ar-fit-4;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(4) {
+      animation-timeline: --ar-fit-5;
+    }
+
+    [data-ar-motion='full'] .stack > li:nth-child(5) {
+      animation-timeline: --ar-fit-6;
+    }
+  }
+}
