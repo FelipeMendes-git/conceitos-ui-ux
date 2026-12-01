@@ -37,7 +37,7 @@ export function useButtonLab() {
     setForceState(id)
     setModeState('com')
     if (id === 'vivos') setAnnouncement('Botões vivos: cada um reage a você.')
-    else setAnnouncement(`Todos os botões da página em: ${STATES.find((s) => s.id === id).name}.`)
+    else setAnnouncement(`Botões da página em: ${STATES.find((s) => s.id === id).name}. Os exemplos mantêm os seus estados.`)
   }, [])
 
   const setMode = useCallback((m) => {

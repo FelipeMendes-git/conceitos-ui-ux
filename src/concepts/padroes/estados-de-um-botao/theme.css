@@ -12,7 +12,10 @@
  *   data-state      no próprio botão: loading, done, error, selected, ou um
  *                   estado fixo de amostra
  *   o laboratório   data-bt-force="<estado>" no elemento raiz põe todos os
- *                   botões nele; data-bt-mode="sem" desliga todos os estados
+ *                   botões nele, menos os das seções de exemplo (.bt-own e
+ *                   .bt-sample), que mantêm os próprios estados;
+ *                   data-bt-mode="sem" desliga os estados (as amostras dos
+ *                   nove estados continuam como são)
  *
  * Contraste (WCAG 2): a tinta passa de 16:1 sobre o creme; o texto de apoio,
  * de 7:1; o branco sobre o violeta, de 8:1; sobre o verde e o vermelho, de
@@ -227,7 +230,8 @@
 /* Passar o mouse */
 @media (hover: hover) {
   [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
-    .bt:not([data-state]):not(:disabled):not(.bt-sample):hover {
+    .bt:not([data-state]):not(:disabled):not(.bt-sample):hover,
+  [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own:not([data-state]):not(:disabled):hover {
     --b-bg: var(--v-bg-h);
     --b-y: -2px;
     --b-lip: 6px;
@@ -241,7 +245,9 @@
 
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='hover'],
-    [data-concept='estados-de-um-botao'][data-bt-force='hover'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='hover'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='hover'],
+    [data-concept='estados-de-um-botao'][data-bt-force='hover'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--v-bg-h);
   --b-y: -2px;
@@ -251,9 +257,12 @@
 /* Pressionado: o botão afunda e a beirada some. */
 [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
   .bt:not([data-state]):not(:disabled):not(.bt-sample):active,
+[data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own:not([data-state]):not(:disabled):active,
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='pressed'],
-    [data-concept='estados-de-um-botao'][data-bt-force='pressed'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='pressed'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='pressed'],
+    [data-concept='estados-de-um-botao'][data-bt-force='pressed'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--v-bg-p);
   --b-y: 4px;
@@ -262,15 +271,18 @@
 
 [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
   .bt[data-size='hero']:not([data-state]):active,
-[data-concept='estados-de-um-botao'][data-bt-force='pressed'] .bt[data-size='hero'] {
+[data-concept='estados-de-um-botao'][data-bt-force='pressed'] .bt:not(.bt-own, .bt-sample)[data-size='hero'] {
   --b-y: 7px;
 }
 
 /* Foco: um contorno grosso, afastado do botão. */
 [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt:focus-visible,
+[data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own:focus-visible,
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='focus'],
-    [data-concept='estados-de-um-botao'][data-bt-force='focus'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='focus'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='focus'],
+    [data-concept='estados-de-um-botao'][data-bt-force='focus'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-ring: var(--eb-ink);
 }
@@ -283,7 +295,9 @@
 /* Selecionado */
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='selected'],
-    [data-concept='estados-de-um-botao'][data-bt-force='selected'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='selected'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='selected'],
+    [data-concept='estados-de-um-botao'][data-bt-force='selected'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--eb-ink);
   --b-fg: #fff;
@@ -296,9 +310,12 @@
 
 /* Desabilitado: apagado, sem beirada, sem clique. */
 [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt:disabled,
+[data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own:disabled,
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='disabled'],
-    [data-concept='estados-de-um-botao'][data-bt-force='disabled'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='disabled'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='disabled'],
+    [data-concept='estados-de-um-botao'][data-bt-force='disabled'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--eb-off-bg);
   --b-fg: var(--eb-off-fg);
@@ -316,7 +333,9 @@
 /* Carregando: o texto some, o tamanho fica, o círculo gira. */
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='loading'],
-    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='loading'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='loading'],
+    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--v-bg-p);
   --b-lip: 2px;
@@ -326,7 +345,9 @@
 
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='loading'],
-    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='loading'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='loading'],
+    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt:not(.bt-own, .bt-sample)
   )
   .bt-label {
   visibility: hidden;
@@ -334,7 +355,9 @@
 
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='loading'],
-    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='loading'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='loading'],
+    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt:not(.bt-own, .bt-sample)
   )
   .bt-spin {
   display: block;
@@ -343,7 +366,9 @@
 /* Concluído */
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='done'],
-    [data-concept='estados-de-um-botao'][data-bt-force='done'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='done'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='done'],
+    [data-concept='estados-de-um-botao'][data-bt-force='done'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--eb-ok);
   --b-fg: #fff;
@@ -355,7 +380,9 @@
 /* Erro: vermelho, um sinal e um balanço curto. */
 :is(
     [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='error'],
-    [data-concept='estados-de-um-botao'][data-bt-force='error'] .bt
+    [data-concept='estados-de-um-botao']:not([data-bt-mode='sem']) .bt-own[data-state='error'],
+    [data-concept='estados-de-um-botao'] .bt-sample[data-state='error'],
+    [data-concept='estados-de-um-botao'][data-bt-force='error'] .bt:not(.bt-own, .bt-sample)
   ) {
   --b-bg: var(--eb-err);
   --b-fg: #fff;
