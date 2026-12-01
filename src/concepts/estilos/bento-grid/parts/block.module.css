@@ -1,0 +1,54 @@
+/*
+ * Um bloco: a mesma coluna para todos (--col, no meio da área ao lado do
+ * menu), com a mesma margem lateral (--gutter). O espaço entre um bloco e o
+ * próximo é maior que o vão entre as caixas: assim se vê onde termina um
+ * assunto.
+ */
+
+.block {
+  container-type: inline-size;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 7vh, 4rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+  transition: max-width 0.4s ease;
+}
+
+.head {
+  justify-content: flex-end;
+}
+
+.number {
+  margin-bottom: auto;
+  padding-bottom: 1rem;
+  font-family: var(--bt-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  color: var(--tile-muted);
+}
+
+.title {
+  font-size: clamp(1.9rem, 6.5cqi, 3.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 46ch;
+  color: var(--tile-muted);
+  font-size: clamp(1.05rem, 2.6cqi, 1.2rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+}

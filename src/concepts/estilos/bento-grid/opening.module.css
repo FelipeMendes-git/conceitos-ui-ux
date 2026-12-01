@@ -1,0 +1,196 @@
+/*
+ * A abertura: a mesma coluna dos blocos, já em caixas.
+ */
+
+.opening {
+  container-type: inline-size;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vh, 2.5rem) var(--gutter) 0;
+  transition: max-width 0.4s ease;
+}
+
+.hero {
+  min-height: clamp(20rem, 52vh, 30rem);
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-size: clamp(3rem, 17cqi, 8.5rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.lede {
+  max-width: 34ch;
+  color: var(--tile-muted);
+  font-size: clamp(1.1rem, 3.6cqi, 1.45rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* ---------- Sumário ---------- */
+
+.toc ol {
+  display: grid;
+}
+
+.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-top: 1px solid var(--tile-rule);
+}
+
+.toc li:first-child {
+  border-top: 0;
+}
+
+.tocNumber {
+  flex: none;
+  width: 1.5rem;
+  color: var(--tile-muted);
+  font-family: var(--bt-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.toc a {
+  display: block;
+  flex: 1;
+  padding: 0.45rem 0;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .toc a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ---------- Bento ou não ---------- */
+
+.views {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.views legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+.viewOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* Cada opção é um rádio de verdade, desenhado como uma caixinha. */
+.view {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  min-height: 4.5rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--bt-radius-in);
+  background: rgb(255 255 255 / 0.55);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+:global([data-bt-off~='superficie']) .view {
+  outline: 1px solid var(--bt-rule);
+  outline-offset: -1px;
+}
+
+.view:has(:checked) {
+  background: var(--bt-ink);
+  color: #f5f4f0;
+}
+
+.view:has(:focus-visible) {
+  outline: 3px solid var(--bt-ink);
+  outline-offset: 3px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewName {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.viewName::before {
+  content: '';
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.view:has(:checked) .viewName::before {
+  background: radial-gradient(currentColor 0 40%, transparent 46%);
+}
+
+.viewCaption {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.inline {
+  color: inherit;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Os números ---------- */
+
+.stat {
+  justify-content: space-between;
+}
+
+.figure {
+  font-size: clamp(2.5rem, 22cqi, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure small {
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@container (max-width: 26rem) {
+  .viewOptions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening,
+  .view {
+    transition: none;
+  }
+}

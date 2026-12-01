@@ -1,0 +1,58 @@
+/*
+ * O botão da página. Os cantos acompanham os das caixas, um pouco menores,
+ * para as curvas de dentro e de fora ficarem paralelas.
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: max(0.5rem, var(--bt-radius-in));
+  background: var(--bt-ink);
+  color: #f5f4f0;
+  font-family: var(--bt-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+:global([data-bt-off~='cantos']) .button {
+  border-radius: 0;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.quiet {
+  background: var(--bt-ground);
+  color: var(--bt-ink);
+  box-shadow: inset 0 0 0 1px var(--bt-rule);
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: #33322f;
+  }
+
+  .quiet:hover:not(:disabled) {
+    background: #dcd9d1;
+  }
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
