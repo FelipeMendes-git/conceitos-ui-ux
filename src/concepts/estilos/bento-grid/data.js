@@ -284,7 +284,6 @@ export const RELATED = [
   { to: 'composicao/grade-e-ritmo', why: 'A grade que fica por baixo de toda caixa.' },
   { to: 'estilos/estilo-suico', why: 'A grade à mostra, quarenta anos antes das caixas.' },
   { to: 'padroes/cartoes-e-listas', why: 'Quando usar cartões iguais e quando usar caixas diferentes.' },
-  { to: 'tipos-de-site/dashboard', why: 'O tipo de sistema onde o bento nasceu.' },
   { to: 'ux/design-responsivo', why: 'O que acontece com as caixas quando a tela estreita.' },
   { to: 'composicao/hierarquia-visual', why: 'Por que a caixa maior é lida primeiro.' },
 ]
