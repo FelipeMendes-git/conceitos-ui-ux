@@ -296,13 +296,22 @@
    gatilho) quando o movimento está ligado e o programa da tela já pôs a
    marca data-armed. Sem isso, os cartões simplesmente estão lá. */
 [data-ar-motion='full'] .tiles[data-armed] .tile {
+  /* A coluna do cartão no andar dele: na grade de três ou na de dois. */
+  --col: var(--col3);
+
   animation-duration: 0.42s;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   animation-fill-mode: both;
-  /* Um depois do outro, com pouco intervalo: a fila inteira dura menos de
-     um segundo. */
-  animation-delay: calc(var(--i) * 70ms);
+  /* Cada andar entra quando chega à linha; dentro do andar, um cartão depois
+     do outro, com pouco intervalo, e o andar inteiro dura menos de 0,7 s. */
+  animation-delay: calc(var(--col) * 90ms);
   animation-play-state: paused;
+}
+
+@media (max-width: 30rem) {
+  [data-ar-motion='full'] .tiles[data-armed] .tile {
+    --col: var(--col2);
+  }
 }
 
 [data-ar-motion='full'] .tiles[data-armed] .tile[data-kind='surge'] {
@@ -329,7 +338,9 @@
   animation-name: rola;
 }
 
-[data-ar-motion='full'] .tiles[data-armed][data-seen] .tile {
+/* O programa da tela marca cada cartão (o item da lista) quando ele cruza a
+   linha; só então a entrada dele toca. */
+[data-ar-motion='full'] .tiles[data-armed] > li[data-seen] > .tile {
   animation-play-state: running;
 }
 

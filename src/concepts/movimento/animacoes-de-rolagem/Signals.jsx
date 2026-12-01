@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ENTRANCES, LIGHT_TEXT } from './data.js'
-import { formatNumber, useCrossing, watchScroll } from './motion.js'
+import { formatNumber, watchScroll } from './motion.js'
 import shared from './parts/shared.module.css'
 import Title from './parts/Title.jsx'
 import styles from './signals.module.css'
@@ -21,6 +21,8 @@ import styles from './signals.module.css'
 // O nome curto de cada trecho, do tamanho de uma casa do painel.
 const PARTS = ['a entrada', 'a posição', 'o sentido', 'a pressa']
 const WORDS = LIGHT_TEXT.split(' ')
+// A linha que cada cartão de entrada cruza para tocar: 0 é o alto da janela, 1 o pé.
+const TILE_LINE = 0.8
 
 export default function Signals({ motion }) {
   const headingId = useId()
@@ -36,17 +38,47 @@ export default function Signals({ motion }) {
   const leanRef = useRef(null)
 
   const tilesRef = useRef(null)
-  const [tilesSeen, setTilesSeen] = useState(false)
   const [tilesRun, setTilesRun] = useState(0)
   const { motionOn } = motion
 
-  useCrossing(tilesRef, 0.84, () => setTilesSeen(true), motionOn)
+  /*
+   * Cada cartão dispara sozinho, quando ele mesmo cruza a linha (a 80% da
+   * altura da janela, de cima para baixo), e não a grade inteira de uma vez.
+   * No celular a grade tem três andares: disparados juntos, os de baixo
+   * terminavam fora da janela e quem chegava neles só via cartões parados.
+   * Cartão que já passou da linha quando a página abre também toca.
+   */
+  useEffect(() => {
+    const list = tilesRef.current
+    if (!list || !motionOn) return undefined
+    const items = [...list.children]
+    const play = (item) => {
+      item.dataset.seen = 'true'
+    }
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(play)
+      return undefined
+    }
 
-  // Para repetir, os cartões são trocados por novos, que entram de novo.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const above = entry.boundingClientRect.top < window.innerHeight * TILE_LINE
+          if (!entry.isIntersecting && !above) return
+          observer.unobserve(entry.target)
+          play(entry.target)
+        })
+      },
+      { rootMargin: `0px 0px -${Math.round((1 - TILE_LINE) * 100)}% 0px`, threshold: 0 },
+    )
+    items.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [tilesRun, motionOn])
+
+  // Para repetir, os cartões são trocados por novos, que entram de novo: os
+  // que estão na janela tocam na hora, os outros quando chegarem à linha.
   function replayTiles() {
-    setTilesSeen(false)
     setTilesRun((run) => run + 1)
-    window.setTimeout(() => setTilesSeen(true), 80)
   }
 
   // Os quatro sinais, escritos no painel a cada passo da rolagem.
@@ -174,11 +206,16 @@ export default function Signals({ motion }) {
           ref={tilesRef}
           className={styles.tiles}
           data-armed={motionOn || undefined}
-          data-seen={tilesSeen || undefined}
         >
           {ENTRANCES.map((entrance, index) => (
             <li key={entrance.kind}>
-              <div className={styles.tile} data-kind={entrance.kind} style={{ '--i': index }}>
+              {/* A coluna do cartão na grade de três (computador) e na de
+                  dois (celular): cartões do mesmo andar saem um atrás do outro. */}
+              <div
+                className={styles.tile}
+                data-kind={entrance.kind}
+                style={{ '--col3': index % 3, '--col2': index % 2 }}
+              >
                 <strong>{entrance.name}</strong>
                 <span>{entrance.note}</span>
               </div>
