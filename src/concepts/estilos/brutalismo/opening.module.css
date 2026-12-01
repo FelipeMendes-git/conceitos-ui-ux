@@ -1,0 +1,282 @@
+/*
+ * A abertura: o título, a chave de modo e o sumário.
+ */
+
+.opening {
+  container-type: inline-size;
+  position: relative;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) clamp(1rem, 4vh, 2.5rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-c3);
+  font-family: var(--br-mono);
+  font-size: 0.9rem;
+  font-weight: var(--br-label-weight);
+  box-shadow: var(--br-shadow-sm);
+}
+
+:global([data-br-modo='bruto']) .eyebrow {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* O título: no neo, "neobrutalismo" ganha a placa amarela com contorno e
+   sombra; no bruto, as três palavras são só Times, grande e preta. */
+.title {
+  margin-top: clamp(1.25rem, 4cqi, 2.5rem);
+  font-family: var(--br-display);
+  font-size: calc(clamp(2.2rem, 8.6cqi, 6.75rem) * (0.88 + 0.12 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  line-height: 1.08;
+  letter-spacing: var(--br-display-tracking);
+}
+
+.word,
+.joint {
+  display: inline;
+}
+
+.joint {
+  font-weight: 400;
+}
+
+.neo {
+  display: inline-block;
+  margin-top: 0.12em;
+  padding: 0.02em 0.22em 0.08em;
+  border: calc(var(--br-line) * 1.5) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-c1);
+  box-shadow: calc(var(--br-sx) * 1.5) calc(var(--br-sx) * 1.5) 0 0 var(--br-ink);
+}
+
+:global([data-br-off~='sombra']) .neo {
+  box-shadow: none;
+}
+
+:global([data-br-modo='bruto']) .neo {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.08em;
+}
+
+/* Com "acabamento" (peça "nenhum acabamento" desligada), o bruto ganha a
+   placa macia que ele recusa. */
+:global([data-br-modo='bruto'][data-br-off~='cru']) .neo {
+  text-decoration: none;
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2rem, 6cqi, 3.5rem);
+}
+
+@container (min-width: 52rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.lede {
+  max-width: 36ch;
+  font-size: clamp(1.25rem, 2.6cqi, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* ---------- A chave de modo ---------- */
+
+.modes {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+@container (min-width: 30rem) {
+  .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-family: var(--br-mono);
+  font-size: 0.95rem;
+  font-weight: var(--br-label-weight);
+}
+
+/* Cada opção é um rádio de verdade, vestido no seu próprio estilo. As cores
+   e letras daqui não leem as variáveis da página de propósito. */
+.mode {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-height: 7.5rem;
+  padding: 0.9rem 1rem 1rem;
+  cursor: pointer;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modeName {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+/* A bolinha que diz qual está escolhida, além do contorno. */
+.modeName::before {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.mode:has(:checked) .modeName::before {
+  background: radial-gradient(currentColor 0 45%, transparent 50%);
+}
+
+.modeCaption {
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.mode:has(:focus-visible) {
+  outline: 3px solid #111111;
+  outline-offset: 4px;
+}
+
+/* Neobrutalismo: sempre com contorno, sombra dura e cor. */
+.mode_neo {
+  border: 3px solid #111111;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 6px 6px 0 0 #111111;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.mode_neo .modeName {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mode_neo:has(:checked) {
+  background: #ffd84d;
+}
+
+.mode_neo:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 0 #111111;
+}
+
+/* Brutalismo: sempre cru. Times, link azul, linha fina, nada mais. */
+.mode_bruto {
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.mode_bruto .modeName {
+  color: #0000ee;
+  font-size: 1.3rem;
+  text-decoration: underline;
+}
+
+.mode_bruto:has(:checked) {
+  outline: 3px double #000000;
+  outline-offset: -5px;
+}
+
+.note {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  color: var(--br-muted);
+  font-size: 0.98rem;
+}
+
+.note a,
+.toc a {
+  color: var(--br-link);
+  font-weight: 500;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+:global([data-br-modo='bruto']) .note a,
+:global([data-br-modo='bruto']) .toc a {
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Sumário ---------- */
+
+.toc {
+  padding: 1.25rem 1.25rem 1.4rem;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-surface);
+  box-shadow: var(--br-shadow);
+}
+
+.tocTitle {
+  margin-bottom: 0.6rem;
+  font-family: var(--br-display);
+  font-size: calc(1.2rem * var(--br-scale));
+  font-weight: var(--br-display-weight);
+}
+
+.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.toc li + li {
+  border-top: calc(var(--br-rule) + 0px) solid var(--br-ink);
+}
+
+.tocNumber {
+  flex: none;
+  width: 1.6rem;
+  font-family: var(--br-mono);
+  font-size: 0.85rem;
+  font-weight: var(--br-label-weight);
+}
+
+.toc a {
+  display: block;
+  padding: 0.4rem 0;
+}

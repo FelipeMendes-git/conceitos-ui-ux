@@ -1,0 +1,118 @@
+/*
+ * "O que é": as duas definições lado a lado, cada uma no seu estilo. Os
+ * valores aqui são fixos de propósito: não mudam com o modo da página.
+ */
+
+.pair {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@container (min-width: 50rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.pair p {
+  max-width: 60ch;
+}
+
+.pair p + p {
+  margin-top: 0.9rem;
+}
+
+.name {
+  margin-bottom: 0.9rem;
+}
+
+.facts {
+  margin-top: 1.25rem;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+/* ---------- Brutalismo: o navegador cru ---------- */
+
+.bruto {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.bruto .name {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.bruto .facts > div {
+  border-top: 1px solid #000000;
+}
+
+.bruto .facts dt {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+}
+
+/* ---------- Neobrutalismo: o cru arrumado ---------- */
+
+.neo {
+  border: 3px solid #111111;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 8px 8px 0 0 #111111;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.neo .name {
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  border-bottom: 3px solid #111111;
+  background: #ff9bd2;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.neo > p {
+  padding: 0 1.2rem;
+}
+
+.neo > p:first-of-type {
+  margin-top: 1rem;
+}
+
+.neo .facts {
+  margin: 1.25rem 1.2rem 1.2rem;
+  border: 3px solid #111111;
+  border-radius: 0.5rem;
+  background: #ffd84d;
+}
+
+.neo .facts > div {
+  padding: 0.5rem 0.8rem;
+}
+
+.neo .facts > div + div {
+  border-top: 3px solid #111111;
+}
+
+.neo .facts dt {
+  font-weight: 700;
+}

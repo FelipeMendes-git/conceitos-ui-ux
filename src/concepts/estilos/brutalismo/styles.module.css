@@ -1,0 +1,90 @@
+/*
+ * A moldura da tela de Brutalismo e neobrutalismo.
+ *
+ * Os blocos ficam numa coluna só (--col), no meio da área ao lado do menu,
+ * com a mesma margem lateral (--gutter). O fundo da janela é o papel do modo.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1.25rem, 5cqi, 4rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  font-family: var(--br-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+.page a {
+  color: var(--br-link);
+}
+
+.page a:visited {
+  color: var(--br-link-visited);
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--br-paper);
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 5rem) auto 0;
+  padding: 2rem var(--gutter) 4.5rem;
+  border-top: 0;
+}
+
+.page > nav:last-child a {
+  padding: 1rem 1.1rem;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-surface);
+  box-shadow: var(--br-shadow);
+  font-family: var(--br-display);
+  font-size: calc(1.3rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  letter-spacing: var(--br-display-tracking);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--br-muted);
+  font-family: var(--br-mono);
+  font-size: 0.95rem;
+  font-weight: var(--br-label-weight);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}

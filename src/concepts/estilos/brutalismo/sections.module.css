@@ -1,0 +1,396 @@
+/*
+ * As seções do meio da página. Tudo lê as variáveis do modo: no neo, caixa
+ * com contorno, sombra e cor; no bruto, linha fina e papel.
+ */
+
+.label {
+  font-family: var(--br-mono);
+  font-size: 0.9rem;
+  font-weight: var(--br-label-weight);
+}
+
+/* ---------- Num site de verdade ---------- */
+
+.rows {
+  margin-top: 2rem;
+  border-top: max(var(--br-line), 1px) solid var(--br-ink);
+}
+
+.row {
+  display: grid;
+  gap: 0.9rem 2rem;
+  padding: 1.1rem 0 1.3rem;
+  border-bottom: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+}
+
+@container (min-width: 52rem) {
+  .row {
+    grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.rowName {
+  font-family: var(--br-display);
+  font-size: calc(1.15rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  line-height: 1.25;
+  letter-spacing: var(--br-display-tracking);
+}
+
+.rowCell {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rowStyle {
+  font-family: var(--br-mono);
+  font-size: 0.85rem;
+  font-weight: var(--br-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Na tela larga, as colunas já dizem o estilo no primeiro item. */
+@container (min-width: 52rem) {
+  .row + .row .rowStyle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.doseBoxes {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.doseBoxes span {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+  border-radius: calc(var(--br-radius) * 0.4);
+  background: var(--br-surface);
+}
+
+.doseBoxes span[data-filled='true'] {
+  background: var(--br-ink);
+}
+
+.rowText {
+  font-size: 1rem;
+}
+
+/* ---------- O que comunica ---------- */
+
+.tiles {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+@container (min-width: 40rem) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  overflow: hidden;
+}
+
+.tile dt {
+  padding: 0.55rem 1rem;
+  border-bottom: var(--br-line) solid var(--br-ink);
+  background: var(--tile);
+  font-family: var(--br-display);
+  font-size: calc(1.1rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  letter-spacing: var(--br-display-tracking);
+}
+
+.tile dd {
+  padding: 0.9rem 1rem 1rem;
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.verdicts {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+@container (min-width: 40rem) {
+  .verdicts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 62rem) {
+  .verdicts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.verdict {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.verdictType {
+  font-family: var(--br-display);
+  font-size: calc(1.15rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  letter-spacing: var(--br-display-tracking);
+}
+
+.verdictRow {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+}
+
+.verdictLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  font-weight: 600;
+}
+
+.verdictStyle {
+  flex-basis: 100%;
+  font-family: var(--br-mono);
+  font-size: 0.85rem;
+  font-weight: var(--br-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.verdictMark {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+  border-radius: calc(var(--br-radius) * 0.6);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.verdictLabel[data-verdict='ok'] .verdictMark {
+  background: var(--br-c3);
+}
+
+.verdictLabel[data-verdict='warn'] .verdictMark {
+  background: var(--br-c1);
+}
+
+.verdictLabel[data-verdict='avoid'] .verdictMark {
+  background: var(--br-c2);
+}
+
+.verdictWhy {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin-top: 2rem;
+}
+
+@container (min-width: 46rem) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cost dt {
+  font-family: var(--br-display);
+  font-size: calc(1.15rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  letter-spacing: var(--br-display-tracking);
+}
+
+.cost dd {
+  margin-top: 0.6rem;
+}
+
+/* O número: uma etiqueta com contorno e sombra (no bruto, só o número). */
+.figure {
+  display: inline-block;
+  margin-right: 0.15rem;
+  padding: 0.05em 0.4em;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--chip);
+  box-shadow: var(--br-shadow-sm);
+  font-family: var(--br-display);
+  font-size: calc(1.4rem * (0.8 + 0.2 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  letter-spacing: var(--br-display-tracking);
+}
+
+:global([data-br-modo='bruto']) .figure {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+/* ---------- No mundo real ---------- */
+
+.world {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+@container (min-width: 40rem) {
+  .world {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 62rem) {
+  .world {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.case[data-style='Neo'] {
+  background: var(--br-surface);
+}
+
+.caseTag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--br-mono);
+  font-size: 0.85rem;
+  font-weight: var(--br-label-weight);
+}
+
+.caseTag span:first-child {
+  padding: 0.05rem 0.5rem;
+  border: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+  border-radius: calc(var(--br-radius) * 0.6);
+}
+
+.case[data-style='Neo'] .caseTag span:first-child {
+  background: var(--br-c2);
+}
+
+.case[data-style='Bruto'] .caseTag span:first-child {
+  background: var(--br-surface);
+}
+
+.caseName {
+  margin-top: 0.7rem;
+  font-family: var(--br-display);
+  font-size: calc(1.15rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  line-height: 1.25;
+  letter-spacing: var(--br-display-tracking);
+}
+
+.case > p:last-child {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+}
+
+/* ---------- De onde vem ---------- */
+
+.timeline {
+  max-width: 50rem;
+  margin-top: 2rem;
+  border-top: max(var(--br-line), 1px) solid var(--br-ink);
+}
+
+.timeline > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+}
+
+.timeline dt {
+  font-family: var(--br-mono);
+  font-size: 1.05rem;
+  font-weight: var(--br-label-weight);
+}
+
+/* ---------- O que não é ---------- */
+
+.notList {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 50rem;
+  margin-top: 2rem;
+}
+
+.notList li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.notMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.05rem;
+  border: max(calc(var(--br-line) * 0.67), 1px) solid var(--br-ink);
+  border-radius: calc(var(--br-radius) * 0.6);
+  background: var(--br-c2);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* ---------- Para ir além ---------- */
+
+.related {
+  margin-top: 2rem;
+  padding: 0.5rem 1.25rem;
+}
+
+.related :global(a) {
+  color: var(--br-link);
+  font-family: var(--br-display);
+  font-weight: var(--br-display-weight);
+}
+
+.again {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+
+.again p {
+  max-width: 40ch;
+}

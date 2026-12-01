@@ -1,0 +1,94 @@
+/*
+ * Um bloco da página: a mesma coluna para todos (--col, no meio da área ao
+ * lado do menu), com a mesma margem lateral (--gutter).
+ */
+
+.block {
+  container-type: inline-size;
+  position: relative;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) clamp(1rem, 3vh, 2rem);
+  scroll-margin-top: 4.5rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* No bruto, uma linha fina em cima de cada título: a grade à mostra. */
+:global([data-br-modo='bruto']) .head {
+  padding-top: 1.25rem;
+  border-top: var(--br-rule) solid var(--br-ink);
+}
+
+/* O número: no neo, uma caixa com sombra; no bruto, "[01]" em letra de
+   máquina, sem caixa. */
+.number {
+  display: grid;
+  flex: none;
+  grid-auto-flow: column;
+  place-items: center;
+  min-width: 3rem;
+  height: 3rem;
+  padding: 0 0.4rem;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-surface);
+  box-shadow: var(--br-shadow-sm);
+  font-family: var(--br-mono);
+  font-size: 1rem;
+  font-weight: var(--br-label-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.bracket {
+  display: none;
+}
+
+:global([data-br-modo='bruto']) .number {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:global([data-br-modo='bruto']) .bracket {
+  display: inline;
+}
+
+/* O título: no neo, uma placa de cor com contorno e sombra dura. */
+.title {
+  min-width: 0;
+  padding: 0.3em 0.55em 0.35em;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--slab);
+  color: var(--br-ink);
+  box-shadow: var(--br-shadow);
+  font-family: var(--br-display);
+  font-size: calc(clamp(1.5rem, 4.6cqi, 2.5rem) * var(--br-scale));
+  font-weight: var(--br-display-weight);
+  line-height: 1.05;
+  letter-spacing: var(--br-display-tracking);
+  overflow-wrap: anywhere;
+}
+
+/* No bruto, o título é só texto: sem placa. */
+:global([data-br-modo='bruto']) .title {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lede {
+  max-width: 58ch;
+  margin-top: 1.6rem;
+  font-size: clamp(1.125rem, 2.4cqi, 1.3rem);
+  line-height: 1.5;
+}
