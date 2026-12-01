@@ -1,0 +1,80 @@
+/*
+ * A moldura da tela Câmera guiada pela rolagem.
+ *
+ * As seções ficam numa coluna só (--col), encostada à esquerda da área ao
+ * lado do menu, sobre a cena 3D que pinta a janela inteira. Em telas largas,
+ * a metade da direita fica livre: é onde a câmera enquadra o objeto de cada
+ * seção (stage.js mede essa sobra e centraliza o quadro nela).
+ */
+
+.page {
+  --col: 44rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--cr-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura, maior. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima", em dois painéis ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 5rem) 0 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--cr-line);
+  border-radius: var(--cr-radius);
+  background: var(--cr-panel);
+  color: var(--cr-ink);
+  font-family: var(--cr-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--cr-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    border-color: var(--cr-accent);
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
