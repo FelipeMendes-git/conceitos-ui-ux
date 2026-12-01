@@ -1,0 +1,245 @@
+/*
+ * Pele da tela "Claymorphism".
+ *
+ * A página inteira é de massinha: um fundo pastel e, em cima dele, peças
+ * opacas de cores doces, muito arredondadas, com três sombras cada uma:
+ *
+ *   --sh-out  a sombra no chão, fora da peça, grande e borrada
+ *   --sh-lo   o fundo por dentro, escuro, no canto de baixo e à direita
+ *   --sh-hi   o brilho por dentro, claro, no canto de cima e à esquerda
+ *
+ * O laboratório (clay.js) escreve no elemento raiz a paleta
+ * (data-cl-palette), o jeito de ver a página (data-cl-view), as peças
+ * desligadas (data-cl-off) e duas medidas: quanto as peças estufam
+ * (--cl-puff-n) e quanto flutuam (--cl-lift-n). Página e menu mudam juntos.
+ *
+ * Contraste (WCAG 2), conferido para as quatro paletas e para o cinza: a
+ * tinta passa de 9,9:1 sobre o fundo e sobre todas as peças (na Noite, a
+ * letra clara passa de 8:1); o texto de apoio, de 5,5:1; a letra dos botões
+ * cheios, de 5,2:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+[data-concept='claymorphism'] {
+  /* ---------- Algodão-doce, a paleta do começo ---------- */
+  --cl-ground: #ece5fb;
+  --cl-base: #faf7ff;
+  --cl-t1: #d4c6ff; /* lilás */
+  --cl-t2: #ffcfe3; /* rosa */
+  --cl-t3: #c4f0e2; /* menta */
+  --cl-t4: #ffe6b0; /* baunilha */
+  --cl-ink: #241b3b;
+  --cl-muted: #4d4366;
+  --cl-accent: #6a45f5;
+  --cl-accent-ink: #ffffff;
+  --cl-hi: rgb(255 255 255 / 0.8);
+  --cl-lo: rgb(70 40 140 / 0.2);
+  --cl-drop: rgb(90 60 170 / 0.28);
+  --cl-neu-hi: rgb(255 255 255 / 0.9);
+  --cl-neu-lo: rgb(90 60 170 / 0.22);
+
+  --cl-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --cl-body: 'Nunito', system-ui, sans-serif;
+
+  /* ---------- As medidas ---------- */
+  --cl-puff: var(--cl-puff-n, 1);
+  --cl-lift: var(--cl-lift-n, 1);
+  --cl-r: calc(14px + var(--cl-puff) * 18px);
+  --cl-in: calc(var(--cl-puff) * 9px);
+
+  --sh-out: calc(var(--cl-lift) * 10px) calc(var(--cl-lift) * 16px) calc(var(--cl-lift) * 30px) var(--cl-drop);
+  --sh-lo: inset calc(var(--cl-in) * -1) calc(var(--cl-in) * -1) calc(var(--cl-in) * 1.6) var(--cl-lo);
+  --sh-hi: inset var(--cl-in) var(--cl-in) calc(var(--cl-in) * 1.6) var(--cl-hi);
+
+  /* A peça apertada: a sombra de fora some e as de dentro trocam de lado. */
+  --sh-press-lo: inset calc(var(--cl-in) * 0.7) calc(var(--cl-in) * 0.7) calc(var(--cl-in) * 1.4) var(--cl-lo);
+  --sh-press-hi: inset calc(var(--cl-in) * -0.5) calc(var(--cl-in) * -0.5) calc(var(--cl-in) * 1.2) var(--cl-hi);
+
+  /* Um buraco na massa: trilhos e chaves desligadas. */
+  --cl-well: inset 3px 4px 7px var(--cl-lo), inset -3px -3px 6px var(--cl-hi);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cl-ground);
+  --page-fg: var(--cl-ink);
+  --page-muted: var(--cl-muted);
+  --page-accent: var(--cl-accent);
+  --page-rule: rgb(36 27 59 / 0.14);
+
+  --font-display: var(--cl-display);
+  --font-body: var(--cl-body);
+
+  /* ---------- Menu: mais uma peça de massinha, flutuando ---------- */
+  --menu-inset: 16px;
+  --menu-bg: var(--cl-base);
+  --menu-fg: var(--cl-ink);
+  --menu-muted: var(--cl-muted);
+  --menu-accent: var(--cl-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 0 solid transparent;
+  --menu-radius: var(--cl-r);
+  --menu-shadow: var(--sh-out), var(--sh-lo), var(--sh-hi);
+  --menu-blur: none;
+  --menu-font: var(--cl-body);
+
+  scrollbar-color: var(--cl-t1) var(--cl-ground);
+}
+
+/* ---------- As outras paletas ---------- */
+
+[data-concept='claymorphism'][data-cl-palette='menta'] {
+  --cl-ground: #dff3ea;
+  --cl-base: #f6fffb;
+  --cl-t1: #b2ead3;
+  --cl-t2: #c9e5ff;
+  --cl-t3: #fff1bd;
+  --cl-t4: #ffd6c9;
+  --cl-ink: #13332a;
+  --cl-muted: #35574c;
+  --cl-accent: #0f7a5c;
+  --cl-accent-ink: #ffffff;
+  --cl-lo: rgb(10 80 60 / 0.2);
+  --cl-drop: rgb(20 100 75 / 0.26);
+  --cl-neu-lo: rgb(20 100 75 / 0.2);
+  --page-rule: rgb(19 51 42 / 0.14);
+}
+
+[data-concept='claymorphism'][data-cl-palette='pessego'] {
+  --cl-ground: #fde8db;
+  --cl-base: #fffaf6;
+  --cl-t1: #ffc9ad;
+  --cl-t2: #ffe39a;
+  --cl-t3: #cfe9bf;
+  --cl-t4: #fbc3d1;
+  --cl-ink: #3a2016;
+  --cl-muted: #61433a;
+  --cl-accent: #c2410c;
+  --cl-accent-ink: #ffffff;
+  --cl-lo: rgb(140 60 20 / 0.2);
+  --cl-drop: rgb(170 80 30 / 0.26);
+  --cl-neu-lo: rgb(170 80 30 / 0.2);
+  --page-rule: rgb(58 32 22 / 0.14);
+}
+
+/* O modo escuro: funciona porque nada é preto puro. O brilho de dentro fica
+   bem mais fraco, e o fundo de dentro, mais forte. */
+[data-concept='claymorphism'][data-cl-palette='noite'] {
+  --cl-ground: #221f35;
+  --cl-base: #2f2b48;
+  --cl-t1: #463a78;
+  --cl-t2: #5a3355;
+  --cl-t3: #23504a;
+  --cl-t4: #564824;
+  --cl-ink: #f6f2ff;
+  --cl-muted: #d3cbea;
+  --cl-accent: #c9b8ff;
+  --cl-accent-ink: #1e1636;
+  --cl-hi: rgb(255 255 255 / 0.16);
+  --cl-lo: rgb(0 0 0 / 0.4);
+  --cl-drop: rgb(0 0 0 / 0.5);
+  --cl-neu-hi: rgb(255 255 255 / 0.08);
+  --cl-neu-lo: rgb(0 0 0 / 0.5);
+  --page-rule: rgb(246 242 255 / 0.16);
+  color-scheme: dark;
+}
+
+/* ---------- As peças, desligadas ---------- */
+
+[data-concept='claymorphism'][data-cl-off~='cantos'] {
+  --cl-r: 6px;
+}
+
+[data-concept='claymorphism'][data-cl-off~='brilho'] {
+  --sh-hi: inset 0 0 0 transparent;
+  --sh-press-hi: inset 0 0 0 transparent;
+}
+
+[data-concept='claymorphism'][data-cl-off~='volume'] {
+  --sh-lo: inset 0 0 0 transparent;
+  --sh-press-lo: inset 0 0 0 transparent;
+}
+
+[data-concept='claymorphism'][data-cl-off~='sombra'] {
+  --sh-out: 0 0 0 transparent;
+}
+
+[data-concept='claymorphism'][data-cl-off~='pastel'] {
+  --cl-ground: #e6e6e6;
+  --cl-base: #f6f6f6;
+  --cl-t1: #f0f0f0;
+  --cl-t2: #f0f0f0;
+  --cl-t3: #f0f0f0;
+  --cl-t4: #f0f0f0;
+  --cl-ink: #222222;
+  --cl-muted: #4d4d4d;
+  --cl-accent: #555555;
+  --cl-accent-ink: #ffffff;
+  --cl-lo: rgb(0 0 0 / 0.16);
+  --cl-drop: rgb(0 0 0 / 0.22);
+}
+
+[data-concept='claymorphism'][data-cl-palette='noite'][data-cl-off~='pastel'] {
+  --cl-ground: #222222;
+  --cl-base: #2e2e2e;
+  --cl-t1: #383838;
+  --cl-t2: #383838;
+  --cl-t3: #383838;
+  --cl-t4: #383838;
+  --cl-ink: #f2f2f2;
+  --cl-muted: #cccccc;
+  --cl-accent: #d6d6d6;
+  --cl-accent-ink: #1a1a1a;
+  --cl-lo: rgb(0 0 0 / 0.4);
+  --cl-drop: rgb(0 0 0 / 0.5);
+}
+
+[data-concept='claymorphism'][data-cl-off~='letra'] {
+  --cl-display: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --cl-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Os outros dois jeitos de ver a página ---------- */
+
+/* Relevo (neumorphism): toda peça tem a cor do fundo, e as duas sombras vão
+   para fora, uma clara em cima e uma escura embaixo. O texto fica, mas os
+   botões quase somem. */
+[data-concept='claymorphism'][data-cl-view='neu'] {
+  --cl-base: var(--cl-ground);
+  --cl-t1: var(--cl-ground);
+  --cl-t2: var(--cl-ground);
+  --cl-t3: var(--cl-ground);
+  --cl-t4: var(--cl-ground);
+  --cl-accent: var(--cl-ground);
+  --cl-accent-ink: var(--cl-ink);
+  --cl-r: 22px;
+  --sh-out: calc(var(--cl-lift) * 9px) calc(var(--cl-lift) * 9px) calc(var(--cl-lift) * 18px) var(--cl-neu-lo);
+  --sh-lo: calc(var(--cl-lift) * -9px) calc(var(--cl-lift) * -9px) calc(var(--cl-lift) * 18px) var(--cl-neu-hi);
+  --sh-hi: inset 0 0 0 transparent;
+  --sh-press-lo: inset 5px 5px 10px var(--cl-neu-lo);
+  --sh-press-hi: inset -5px -5px 10px var(--cl-neu-hi);
+}
+
+/* Plano (flat design): as mesmas cores, sem nenhuma sombra, cantos pequenos
+   e letra comum. */
+[data-concept='claymorphism'][data-cl-view='plano'] {
+  --cl-r: 8px;
+  --sh-out: 0 0 0 transparent;
+  --sh-lo: inset 0 0 0 transparent;
+  --sh-hi: inset 0 0 0 transparent;
+  --sh-press-lo: inset 0 0 0 transparent;
+  --sh-press-hi: inset 0 0 0 transparent;
+  --cl-well: inset 0 0 0 2px var(--page-rule);
+  --cl-display: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --cl-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='claymorphism'] ::selection {
+  background: var(--cl-t2);
+  color: var(--cl-ink);
+}
+
+[data-concept='claymorphism'] :focus-visible {
+  outline: 3px solid var(--cl-ink);
+  outline-offset: 4px;
+}

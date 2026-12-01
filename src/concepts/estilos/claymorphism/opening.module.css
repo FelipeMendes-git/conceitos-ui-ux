@@ -1,0 +1,258 @@
+/* A abertura: o nome e as peças à esquerda, o laboratório à direita. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3cqi, 2rem);
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+@container (max-width: 56rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  color: var(--cl-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4cqi, 2.75rem);
+  overflow: hidden;
+}
+
+.heroText {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.title {
+  font-family: var(--cl-display);
+  font-size: clamp(2.6rem, 8.2cqi, 5.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.titleClay {
+  display: inline-block;
+  margin-right: 0.08em;
+  padding: 0 0.28em 0.06em;
+  border-radius: calc(var(--cl-r) * 1.3);
+}
+
+.lede {
+  max-width: 34rem;
+  color: var(--cl-muted);
+  font-size: clamp(1.1rem, 2.2cqi, 1.3rem);
+  line-height: 1.5;
+}
+
+/* ---------- As peças de massinha, só com sombras ---------- */
+
+.blobs {
+  position: relative;
+  min-height: 12rem;
+}
+
+.blobs > span {
+  position: absolute;
+  animation: float 6s ease-in-out infinite;
+}
+
+.ball {
+  left: 4%;
+  top: 14%;
+  width: clamp(5.5rem, 13cqi, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: 50% !important;
+}
+
+.pill {
+  left: 30%;
+  top: 38%;
+  width: clamp(8rem, 20cqi, 13rem);
+  height: clamp(3.5rem, 8cqi, 5rem);
+  border-radius: 999px !important;
+  rotate: -12deg;
+  animation-delay: -2s !important;
+}
+
+.donut {
+  display: grid;
+  right: 8%;
+  top: 4%;
+  place-items: center;
+  width: clamp(6rem, 15cqi, 9.5rem);
+  aspect-ratio: 1;
+  border-radius: 50% !important;
+  animation-delay: -4s !important;
+}
+
+.hole {
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cl-base);
+  box-shadow: var(--cl-well);
+}
+
+.pebble {
+  right: 30%;
+  bottom: 2%;
+  width: clamp(3rem, 7cqi, 4.5rem);
+  aspect-ratio: 1.3;
+  border-radius: 48% 52% 45% 55% / 55% 50% 50% 45% !important;
+  animation-delay: -1s !important;
+}
+
+[data-cl-off~='cantos'] .blobs > span,
+[data-cl-view='plano'] .blobs > span {
+  border-radius: var(--cl-r) !important;
+}
+
+[data-cl-off~='cantos'] .hole,
+[data-cl-view='plano'] .hole {
+  border-radius: 4px;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobs > span {
+    animation: none;
+  }
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1.3rem;
+  align-content: start;
+  padding: clamp(1.4rem, 3.5cqi, 2.25rem);
+}
+
+.labTitle {
+  margin-top: -0.9rem;
+  font-family: var(--cl-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.group {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.legend strong {
+  font-weight: 800;
+}
+
+.views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.option {
+  display: grid;
+  cursor: pointer;
+}
+
+.optionFace {
+  flex-direction: column;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.65rem 0.4rem;
+  text-align: center;
+}
+
+.option input:checked + .optionFace {
+  --fill: var(--cl-accent);
+  color: var(--cl-accent-ink);
+  transform: translateY(2px) scale(0.98);
+  box-shadow: var(--sh-press-lo), var(--sh-press-hi);
+}
+
+.option input:focus-visible + .optionFace {
+  outline: 3px solid var(--cl-ink);
+  outline-offset: 3px;
+}
+
+.optionName {
+  font-size: 1rem;
+}
+
+.optionCaption {
+  font-family: var(--cl-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.palettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.swatch {
+  display: grid;
+  cursor: pointer;
+}
+
+.swatchFace {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+  box-shadow:
+    2px 5px 10px var(--cl-drop),
+    inset -4px -4px 7px rgb(0 0 0 / 0.15),
+    inset 4px 4px 7px rgb(255 255 255 / 0.55);
+  transition: transform 0.15s ease;
+}
+
+.swatch input:checked + .swatchFace {
+  outline: 3px solid var(--cl-ink);
+  outline-offset: 4px;
+  transform: scale(0.94);
+}
+
+.swatch input:focus-visible + .swatchFace {
+  outline: 3px dashed var(--cl-ink);
+  outline-offset: 4px;
+}
+
+.reset {
+  justify-self: start;
+}
