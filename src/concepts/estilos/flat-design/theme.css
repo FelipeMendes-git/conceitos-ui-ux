@@ -1,0 +1,256 @@
+/*
+ * Pele da tela "Flat design".
+ *
+ * A página inteira é plana: fundo liso, blocos de cor chapada, letra grossa
+ * e ícones de silhueta. Nenhuma sombra, brilho, degradê ou textura em lugar
+ * nenhum. O menu é uma faixa de cor colada na borda.
+ *
+ * Cada paleta tem:
+ *   --fl-ground / --fl-soft   o fundo e o fundo das faixas alternadas
+ *   --fl-t1..t4 (+ -ink)      as quatro cores dos blocos e a letra sobre elas
+ *   --fl-deep (+ -ink/-muted) a faixa escura e o menu
+ *   --fl-accent (+ -ink)      os botões, e só eles
+ *
+ * O laboratório (flat.js) escreve no elemento raiz a paleta
+ * (data-fl-palette), as peças desligadas (data-fl-off) e duas medidas: os
+ * cantos (--fl-corners-n) e o espaço (--fl-space-n). Página e menu mudam
+ * juntos.
+ *
+ * Contraste (WCAG 2), conferido para as quatro paletas e para o cinza: a
+ * tinta passa de 15:1 sobre o fundo; o texto de apoio, de 5,9:1; a letra
+ * sobre os blocos, de 4,9:1; a letra dos botões, de 5,4:1; o menu, de 5,2:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Open+Sans:wght@400;600;700&display=swap');
+
+[data-concept='flat-design'] {
+  /* ---------- Turquesa, a paleta do começo ---------- */
+  --fl-ground: #ffffff;
+  --fl-soft: #ecf0f1;
+  --fl-ink: #14262b;
+  --fl-muted: #4a5866;
+  --fl-rule: rgb(20 38 43 / 0.22);
+
+  --fl-c1: #1abc9c;
+  --fl-c2: #f1c40f;
+  --fl-c3: #3498db;
+  --fl-c4: #e67e22;
+  --fl-t1: var(--fl-c1);
+  --fl-t2: var(--fl-c2);
+  --fl-t3: var(--fl-c3);
+  --fl-t4: var(--fl-c4);
+  --fl-t1-ink: #14262b;
+  --fl-t2-ink: #14262b;
+  --fl-t3-ink: #14262b;
+  --fl-t4-ink: #14262b;
+
+  --fl-deep: #2c3e50;
+  --fl-deep-ink: #ffffff;
+  --fl-deep-muted: #bdc8d1;
+  --fl-deep-accent: #f1c40f;
+
+  --fl-accent: #c0392b;
+  --fl-accent-ink: #ffffff;
+  --fl-link: #c0392b;
+
+  --fl-display: 'Montserrat', 'Open Sans', system-ui, sans-serif;
+  --fl-body: 'Open Sans', system-ui, sans-serif;
+  --fl-title-weight: 800;
+  --fl-title-scale: 1;
+
+  /* ---------- As medidas ---------- */
+  --fl-r: calc(var(--fl-corners-n, 5) * 1.4px);
+  --fl-space: calc(0.45 + var(--fl-space-n, 10) * 0.055);
+  --fl-edge: 0 solid transparent;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--fl-ground);
+  --page-fg: var(--fl-ink);
+  --page-muted: var(--fl-muted);
+  --page-accent: var(--fl-accent);
+  --page-rule: var(--fl-rule);
+
+  --font-display: var(--fl-display);
+  --font-body: var(--fl-body);
+
+  /* ---------- Menu: uma faixa de cor colada na borda ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--fl-deep);
+  --menu-fg: var(--fl-deep-ink);
+  --menu-muted: var(--fl-deep-muted);
+  --menu-accent: var(--fl-deep-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 0 solid transparent;
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--fl-body);
+
+  scrollbar-color: var(--fl-deep) var(--fl-soft);
+}
+
+/* ---------- As outras paletas ---------- */
+
+/* Metrô: ladrilhos de cor forte sobre branco, letra quase preta. */
+[data-concept='flat-design'][data-fl-palette='metro'] {
+  --fl-ground: #ffffff;
+  --fl-soft: #f2f2f2;
+  --fl-ink: #1d1d1d;
+  --fl-muted: #5c5c5c;
+  --fl-rule: rgb(29 29 29 / 0.22);
+  --fl-c1: #00aba9;
+  --fl-c2: #a4c400;
+  --fl-c3: #fa6800;
+  --fl-c4: #d80073;
+  --fl-t1-ink: #1d1d1d;
+  --fl-t2-ink: #1d1d1d;
+  --fl-t3-ink: #1d1d1d;
+  --fl-t4-ink: #ffffff;
+  --fl-deep: #1d1d1d;
+  --fl-deep-ink: #ffffff;
+  --fl-deep-muted: #b8b8b8;
+  --fl-deep-accent: #a4c400;
+  --fl-accent: #0050ef;
+  --fl-accent-ink: #ffffff;
+  --fl-link: #0050ef;
+}
+
+/* Poente: coral, mostarda e verde-água sobre creme. */
+[data-concept='flat-design'][data-fl-palette='poente'] {
+  --fl-ground: #fff8ef;
+  --fl-soft: #fbe9d7;
+  --fl-ink: #2b1a2e;
+  --fl-muted: #5e4a5f;
+  --fl-rule: rgb(43 26 46 / 0.22);
+  --fl-c1: #ff7a59;
+  --fl-c2: #ffc145;
+  --fl-c3: #2a9d8f;
+  --fl-c4: #f4a6c0;
+  --fl-t1-ink: #2b1a2e;
+  --fl-t2-ink: #2b1a2e;
+  --fl-t3-ink: #2b1a2e;
+  --fl-t4-ink: #2b1a2e;
+  --fl-deep: #3d2352;
+  --fl-deep-ink: #ffffff;
+  --fl-deep-muted: #c9b8d6;
+  --fl-deep-accent: #ffc145;
+  --fl-accent: #6a3d9a;
+  --fl-accent-ink: #ffffff;
+  --fl-link: #6a3d9a;
+}
+
+/* Noite: o modo escuro. As cores dos blocos continuam vivas e a letra sobre
+   elas fica escura. */
+[data-concept='flat-design'][data-fl-palette='noite'] {
+  --fl-ground: #17202a;
+  --fl-soft: #1f2b38;
+  --fl-ink: #f4f6f7;
+  --fl-muted: #b8c4cc;
+  --fl-rule: rgb(244 246 247 / 0.24);
+  --fl-c1: #1abc9c;
+  --fl-c2: #5dade2;
+  --fl-c3: #ec7063;
+  --fl-c4: #af7ac5;
+  --fl-t1-ink: #17202a;
+  --fl-t2-ink: #17202a;
+  --fl-t3-ink: #17202a;
+  --fl-t4-ink: #17202a;
+  --fl-deep: #0f161d;
+  --fl-deep-ink: #f4f6f7;
+  --fl-deep-muted: #9aa7b0;
+  --fl-deep-accent: #f1c40f;
+  --fl-accent: #f1c40f;
+  --fl-accent-ink: #17202a;
+  --fl-link: #f1c40f;
+  color-scheme: dark;
+}
+
+/* ---------- As peças, desligadas ---------- */
+
+/* Sem cor: tudo cinza. A página continua plana, mas sem energia. */
+[data-concept='flat-design'][data-fl-off~='cor'] {
+  --fl-c1: #e6e6e6;
+  --fl-c2: #e6e6e6;
+  --fl-c3: #e6e6e6;
+  --fl-c4: #e6e6e6;
+  --fl-t1-ink: #222222;
+  --fl-t2-ink: #222222;
+  --fl-t3-ink: #222222;
+  --fl-t4-ink: #222222;
+  --fl-ground: #ffffff;
+  --fl-soft: #f2f2f2;
+  --fl-ink: #222222;
+  --fl-muted: #5c5c5c;
+  --fl-rule: rgb(0 0 0 / 0.2);
+  --fl-deep: #555555;
+  --fl-deep-ink: #ffffff;
+  --fl-deep-muted: #e6e6e6;
+  --fl-deep-accent: #ffffff;
+  --fl-accent: #555555;
+  --fl-accent-ink: #ffffff;
+  --fl-link: #222222;
+  color-scheme: light;
+}
+
+[data-concept='flat-design'][data-fl-palette='noite'][data-fl-off~='cor'] {
+  --fl-c1: #3a3a3a;
+  --fl-c2: #3a3a3a;
+  --fl-c3: #3a3a3a;
+  --fl-c4: #3a3a3a;
+  --fl-t1-ink: #f2f2f2;
+  --fl-t2-ink: #f2f2f2;
+  --fl-t3-ink: #f2f2f2;
+  --fl-t4-ink: #f2f2f2;
+  --fl-ground: #222222;
+  --fl-soft: #2b2b2b;
+  --fl-ink: #f2f2f2;
+  --fl-muted: #c4c4c4;
+  --fl-rule: rgb(255 255 255 / 0.22);
+  --fl-deep: #111111;
+  --fl-deep-ink: #f2f2f2;
+  --fl-deep-muted: #bdbdbd;
+  --fl-deep-accent: #ffffff;
+  --fl-accent: #d6d6d6;
+  --fl-accent-ink: #1a1a1a;
+  --fl-link: #f2f2f2;
+  color-scheme: dark;
+}
+
+/* Sem blocos: nenhum fundo de cor. As caixas precisam de contorno. */
+[data-concept='flat-design'][data-fl-off~='blocos'] {
+  --fl-t1: var(--fl-ground);
+  --fl-t2: var(--fl-ground);
+  --fl-t3: var(--fl-ground);
+  --fl-t4: var(--fl-ground);
+  --fl-t1-ink: var(--fl-ink);
+  --fl-t2-ink: var(--fl-ink);
+  --fl-t3-ink: var(--fl-ink);
+  --fl-t4-ink: var(--fl-ink);
+  --fl-soft: var(--fl-ground);
+  --fl-deep: var(--fl-ground);
+  --fl-deep-ink: var(--fl-ink);
+  --fl-deep-muted: var(--fl-muted);
+  --fl-deep-accent: var(--fl-link);
+  --fl-edge: 1px solid var(--fl-rule);
+  --menu-divider: 1px solid var(--fl-rule);
+}
+
+/* Sem letra forte: miúda, fina e com serifa. A hierarquia some. */
+[data-concept='flat-design'][data-fl-off~='letra'] {
+  --fl-display: Georgia, 'Times New Roman', serif;
+  --fl-title-weight: 400;
+  --fl-title-scale: 0.62;
+}
+
+/* Os ícones e os botões desligados estão em parts/flat.module.css. */
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='flat-design'] ::selection {
+  background: var(--fl-t2);
+  color: var(--fl-t2-ink);
+}
+
+[data-concept='flat-design'] :focus-visible {
+  outline: 3px solid var(--fl-ink);
+  outline-offset: 3px;
+}

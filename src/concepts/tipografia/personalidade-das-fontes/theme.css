@@ -1,0 +1,154 @@
+/*
+ * Pele da tela "Personalidade das fontes".
+ *
+ * Uma folha de amostras de tipos: papel claro, tinta preta, um azul de
+ * revisão. A cor fica parada de propósito. O laboratório só troca a letra,
+ * e a página inteira, menu incluído, passa a falar com outra voz.
+ *
+ * O laboratório (voice.js) escreve no elemento raiz:
+ *   data-pf-voice   classica | elegante | moderna | amigavel | tecnica |
+ *                   impacto | padrao
+ * e daqui saem as letras e os ajustes de cada voz:
+ *   --pf-display        letra dos títulos
+ *   --pf-body           letra do texto
+ *   --pf-title-*        peso, caixa, espaço entre letras e entrelinha dos títulos
+ *   --pf-fit            tamanho do nome na abertura (em % da largura)
+ *   --pf-size           tamanho do texto (cada letra tem um tamanho aparente)
+ *
+ * Contraste: a tinta (#17150f) dá 16:1 sobre o papel (#f3efe6); o cinza de
+ * apoio (#575247), 6,9:1; o azul (#2a3ad6), 6,6:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400&family=Bodoni+Moda:opsz,wght@6..96,400..800&family=Jost:wght@300..600&family=Inter:wght@300..800&family=Nunito:wght@400..900&family=JetBrains+Mono:wght@400..800&family=Anton&family=Archivo:wdth,wght@62..125,400..800&display=swap');
+
+[data-concept='personalidade-das-fontes'] {
+  --pf-paper: #f3efe6;
+  --pf-card: #ebe6da;
+  --pf-ink: #17150f;
+  --pf-muted: #575247;
+  --pf-accent: #2a3ad6;
+  --pf-rule: rgb(23 21 15 / 0.18);
+
+  /* A voz do começo: clássica. */
+  --pf-display: 'EB Garamond', Garamond, Georgia, serif;
+  --pf-body: 'EB Garamond', Garamond, Georgia, serif;
+  --pf-title-weight: 500;
+  --pf-title-case: none;
+  --pf-title-track: -0.02em;
+  --pf-title-lh: 0.95;
+  --pf-head-weight: 500;
+  --pf-fit: 15;
+  --pf-size: 1.22rem;
+  --pf-body-weight: 400;
+  --pf-strong: 600;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--pf-paper);
+  --page-fg: var(--pf-ink);
+  --page-muted: var(--pf-muted);
+  --page-accent: var(--pf-accent);
+  --page-rule: var(--pf-rule);
+
+  --font-display: var(--pf-display);
+  --font-body: var(--pf-body);
+  --font-mono: var(--pf-body);
+
+  /* ---------- Menu: o mesmo papel, a mesma voz da página ---------- */
+  --menu-bg: var(--pf-card);
+  --menu-fg: var(--pf-ink);
+  --menu-muted: var(--pf-muted);
+  --menu-accent: var(--pf-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--pf-rule);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--pf-body);
+
+  scrollbar-color: #b5ae9e var(--pf-paper);
+}
+
+[data-concept='personalidade-das-fontes'][data-pf-voice='elegante'] {
+  --pf-display: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
+  --pf-body: 'Jost', Futura, 'Century Gothic', sans-serif;
+  --pf-title-weight: 500;
+  --pf-title-track: -0.03em;
+  --pf-title-lh: 0.98;
+  --pf-head-weight: 500;
+  --pf-fit: 13.4;
+  --pf-size: 1.1rem;
+  --pf-body-weight: 400;
+  --pf-strong: 500;
+}
+
+[data-concept='personalidade-das-fontes'][data-pf-voice='moderna'] {
+  --pf-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --pf-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --pf-title-weight: 700;
+  --pf-title-track: -0.045em;
+  --pf-title-lh: 0.98;
+  --pf-head-weight: 700;
+  --pf-fit: 13.6;
+  --pf-size: 1.04rem;
+  --pf-strong: 600;
+}
+
+[data-concept='personalidade-das-fontes'][data-pf-voice='amigavel'] {
+  --pf-display: 'Nunito', 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+  --pf-body: 'Nunito', 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+  --pf-title-weight: 900;
+  --pf-title-track: -0.02em;
+  --pf-title-lh: 1;
+  --pf-head-weight: 800;
+  --pf-fit: 12.6;
+  --pf-size: 1.1rem;
+  --pf-strong: 800;
+}
+
+[data-concept='personalidade-das-fontes'][data-pf-voice='tecnica'] {
+  --pf-display: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --pf-body: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --pf-title-weight: 800;
+  --pf-title-track: -0.04em;
+  --pf-title-lh: 1;
+  --pf-head-weight: 700;
+  --pf-fit: 12.4;
+  --pf-size: 0.98rem;
+  --pf-strong: 700;
+}
+
+[data-concept='personalidade-das-fontes'][data-pf-voice='impacto'] {
+  --pf-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --pf-body: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --pf-title-weight: 400;
+  --pf-title-case: uppercase;
+  --pf-title-track: 0;
+  --pf-title-lh: 0.92;
+  --pf-head-weight: 400;
+  --pf-fit: 15.8;
+  --pf-size: 1.06rem;
+  --pf-strong: 700;
+}
+
+[data-concept='personalidade-das-fontes'][data-pf-voice='padrao'] {
+  --pf-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pf-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pf-title-weight: 400;
+  --pf-title-track: 0;
+  --pf-title-lh: 1.05;
+  --pf-head-weight: 400;
+  --pf-fit: 12.6;
+  --pf-size: 1.06rem;
+  --pf-strong: 600;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='personalidade-das-fontes'] ::selection {
+  background: var(--pf-accent);
+  color: var(--pf-paper);
+}
+
+[data-concept='personalidade-das-fontes'] :focus-visible {
+  outline: 3px solid var(--pf-accent);
+  outline-offset: 3px;
+}
