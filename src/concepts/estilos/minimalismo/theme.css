@@ -1,0 +1,182 @@
+/*
+ * Pele da tela "Minimalismo".
+ *
+ * Papel quase branco, tinta quase preta, uma família de letra em dois pesos e
+ * uma cor de destaque só (o verde), usada apenas no que se pode mexer. Nada de
+ * sombra, caixa, ícone ou linha decorativa: o que separa os blocos é o espaço.
+ *
+ * O mostrador da abertura (minimal.js) escreve no elemento raiz o ponto em
+ * que a página está (data-mn-level, de 1 a 5). O ponto 3 é o desta pele;
+ * os outros, logo abaixo, devolvem o que foi tirado (1 e 2) ou tiram demais
+ * (4 e 5). Página e menu mudam juntos.
+ *
+ * Variáveis:
+ *   --mn-paper / --mn-ink / --mn-muted   fundo, letra e letra de apoio
+ *   --mn-faint                           as poucas linhas (tabela, menu)
+ *   --mn-accent (+ -ink)                 o que se pode mexer, e só isso
+ *   --mn-text / --mn-support             a letra do conteúdo; nos pontos 4 e 5
+ *                                        ela clareia de propósito
+ *   --mn-space                           quanto espaço entre as coisas
+ *   --mn-band-1..3                       o fundo das seções (só no ponto 1 e 2)
+ *   --mn-card-*                          a caixa em volta de cada item
+ *   --mn-head-*                          a letra dos títulos de seção
+ *
+ * Contraste (WCAG 2), no ponto 3: a tinta dá 16,6:1 sobre o papel; o apoio,
+ * 6,9:1; o verde, 7,2:1, e o branco sobre ele, 7,8:1. Nos pontos 1 e 2, todo
+ * texto passa de 4,8:1. No ponto 4 o texto cai para 4:1 (o de apoio, 3,1:1) e
+ * no 5 para 2,3:1: é a lição desses pontos, e a tela diz isso.
+ * O mostrador fica sempre com a tinta cheia, para a volta ser fácil.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap');
+
+[data-concept='minimalismo'] {
+  --mn-paper: #f7f6f3;
+  --mn-ink: #171716;
+  --mn-muted: #57554f;
+  --mn-faint: #dfddd6;
+  --mn-accent: #3a5a31;
+  --mn-accent-ink: #ffffff;
+
+  --mn-text: var(--mn-ink);
+  --mn-support: var(--mn-muted);
+  --mn-mark: var(--mn-ink);
+  --mn-link: var(--mn-ink);
+  --mn-space: 1;
+
+  --mn-band-1: transparent;
+  --mn-band-2: transparent;
+  --mn-band-3: transparent;
+
+  --mn-card-bg: transparent;
+  --mn-card-border: 0 solid transparent;
+  --mn-card-shadow: none;
+  --mn-card-radius: 0px;
+  --mn-card-pad: 0rem;
+
+  --mn-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mn-head-font: var(--mn-sans);
+  --mn-head-style: normal;
+  --mn-head-weight: 500;
+  --mn-head-scale: 1;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--mn-paper);
+  --page-fg: var(--mn-ink);
+  --page-muted: var(--mn-muted);
+  --page-accent: var(--mn-accent);
+  --page-rule: var(--mn-faint);
+
+  --font-display: var(--mn-sans);
+  --font-body: var(--mn-sans);
+  --font-mono: var(--mn-sans);
+
+  /* ---------- Menu: o mesmo papel, separado por uma linha fina ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--mn-paper);
+  --menu-fg: var(--mn-ink);
+  --menu-muted: var(--mn-muted);
+  --menu-accent: var(--mn-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--mn-faint);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--mn-sans);
+
+  scrollbar-color: #b9b6ae var(--mn-paper);
+}
+
+/* ---------- 1 · Tudo: o que o minimalismo tirou, de volta ---------- */
+
+[data-concept='minimalismo'][data-mn-level='1'] {
+  --mn-mark: #d0263f;
+  --mn-link: #1d4ed8;
+  --mn-space: 0.55;
+
+  --mn-band-1: #fff1b8;
+  --mn-band-2: #dcebff;
+  --mn-band-3: #fde0ea;
+
+  --mn-card-bg: #ffffff;
+  --mn-card-border: 1px solid #c9c4b8;
+  --mn-card-shadow: 0 6px 18px rgb(29 78 216 / 0.16);
+  --mn-card-radius: 14px;
+  --mn-card-pad: 1.25rem;
+
+  --mn-head-font: Georgia, 'Times New Roman', serif;
+  --mn-head-style: italic;
+  --mn-head-weight: 700;
+
+  --menu-inset: 12px;
+  --menu-bg: #1e3a8a;
+  --menu-fg: #ffffff;
+  --menu-muted: #c7d2fe;
+  --menu-accent: #fde047;
+  --menu-divider: 0 solid transparent;
+  --menu-radius: 18px;
+  --menu-shadow: 0 12px 32px rgb(30 58 138 / 0.35);
+}
+
+/* ---------- 2 · Arrumado: menos cor, mas tudo ainda em caixas ---------- */
+
+[data-concept='minimalismo'][data-mn-level='2'] {
+  --mn-mark: var(--mn-accent);
+  --mn-space: 0.75;
+
+  --mn-band-2: #ecebe5;
+
+  --mn-card-bg: #ffffff;
+  --mn-card-border: 1px solid #d6d3cb;
+  --mn-card-radius: 6px;
+  --mn-card-pad: 1rem;
+
+  --mn-head-weight: 700;
+
+  --menu-bg: #ecebe5;
+  --menu-divider: 1px solid #d6d3cb;
+}
+
+/* ---------- 4 · Rarefeito: bonito, e já difícil ---------- */
+
+[data-concept='minimalismo'][data-mn-level='4'] {
+  --mn-text: #7d7a73;
+  --mn-support: #8f8c85;
+  --mn-mark: #7d7a73;
+  --mn-link: #7d7a73;
+  --mn-space: 1.3;
+  --mn-head-weight: 400;
+  --mn-head-scale: 0.5;
+
+  --menu-fg: #8f8c85;
+  --menu-muted: #a3a099;
+  --menu-divider: 0 solid transparent;
+}
+
+/* ---------- 5 · Vazio demais: o menu quase some e a letra também ---------- */
+
+[data-concept='minimalismo'][data-mn-level='5'] {
+  --mn-text: #a9a69f;
+  --mn-support: #a9a69f;
+  --mn-mark: #a9a69f;
+  --mn-link: #a9a69f;
+  --mn-space: 1.55;
+  --mn-head-weight: 400;
+  --mn-head-scale: 0.5;
+
+  --menu-fg: #d9d6cf;
+  --menu-muted: #e2dfd8;
+  --menu-accent: #d9d6cf;
+  --menu-divider: 0 solid transparent;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='minimalismo'] ::selection {
+  background: var(--mn-ink);
+  color: var(--mn-paper);
+}
+
+[data-concept='minimalismo'] :focus-visible {
+  outline: 2px solid var(--mn-accent);
+  outline-offset: 4px;
+}

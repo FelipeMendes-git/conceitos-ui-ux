@@ -1,0 +1,275 @@
+/*
+ * O conteúdo das seções. Cada item é um "cartão" que, no minimalismo, não
+ * tem fundo, contorno, sombra nem respiro interno: só espaço em volta. As
+ * variáveis --mn-card-* devolvem a caixa nos pontos 1 e 2 do mostrador.
+ */
+
+.item {
+  min-width: 0;
+  padding: var(--mn-card-pad);
+  border: var(--mn-card-border);
+  border-radius: var(--mn-card-radius);
+  background: var(--mn-card-bg);
+  box-shadow: var(--mn-card-shadow);
+  transition:
+    padding 0.35s ease,
+    background-color 0.35s ease,
+    border-radius 0.35s ease;
+}
+
+.list {
+  display: grid;
+  gap: calc(2.75rem * var(--mn-space));
+  transition: gap 0.35s ease;
+}
+
+.after {
+  margin-top: calc(3.5rem * var(--mn-space));
+}
+
+.name {
+  color: var(--mn-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.text {
+  max-width: 38rem;
+  margin-top: 0.35rem;
+  color: var(--mn-text);
+}
+
+/* ---------- O que fica ---------- */
+
+.trait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+@container (min-width: 36rem) {
+  .trait {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.big {
+  color: var(--mn-mark);
+  font-size: clamp(2.4rem, 4.6cqi, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.here {
+  max-width: 38rem;
+  margin-top: 0.7rem;
+  color: var(--mn-support);
+  font-size: 0.95rem;
+}
+
+.here span {
+  margin-right: 0.3rem;
+  color: var(--mn-text);
+  font-weight: 600;
+}
+
+/* ---------- Linhas de três colunas: peça, veredito, porquê ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+
+@container (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: baseline;
+  }
+
+  .row .text {
+    margin-top: 0;
+  }
+}
+
+.tag {
+  margin-top: 0.2rem;
+  color: var(--mn-support);
+  font-size: 0.95rem;
+}
+
+:global([data-mn-level='1']) .tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #fde047;
+  color: #1b1600;
+  font-weight: 700;
+}
+
+:global([data-mn-level='1']) .tag[data-verdict='warn'] {
+  background: #ffd0dc;
+}
+
+/* ---------- A tabela ---------- */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  color: var(--mn-text);
+}
+
+.table th,
+.table td {
+  padding: 0.95rem 1.25rem 0.95rem 0;
+  border-bottom: 1px solid var(--mn-faint);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.table thead th {
+  padding-top: 0;
+  color: var(--mn-support);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+:global([data-mn-level='1']) .table thead th {
+  padding: 0.75rem;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+:global([data-mn-level='1']) .table tbody tr:nth-child(even) {
+  background: #eef4ff;
+}
+
+:global([data-mn-level='1']) .table tbody th,
+:global([data-mn-level='1']) .table td {
+  padding-left: 0.75rem;
+}
+
+/* ---------- O que comunica ---------- */
+
+.statement {
+  max-width: 30ch;
+  color: var(--mn-text);
+  font-size: clamp(1.6rem, 3.2cqi, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  margin-top: calc(2.5rem * var(--mn-space));
+}
+
+@container (min-width: 48rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pair dt,
+.label {
+  color: var(--mn-support);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.pair dd {
+  margin-top: 0.3rem;
+  color: var(--mn-text);
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(3rem * var(--mn-space)) 3rem;
+}
+
+@container (min-width: 48rem) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.figure {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--mn-mark);
+  font-size: clamp(1.8rem, 3.4cqi, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* ---------- De onde veio e o que não é ---------- */
+
+.milestones {
+  display: grid;
+  gap: calc(1.25rem * var(--mn-space));
+}
+
+.milestones > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.year {
+  color: var(--mn-mark);
+  font-weight: 600;
+}
+
+.milestones .text {
+  margin-top: 0;
+}
+
+.nots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(2.25rem * var(--mn-space)) 3rem;
+}
+
+@container (min-width: 48rem) {
+  .nots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.subhead {
+  color: var(--mn-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.related {
+  margin-top: 0.75rem;
+  color: var(--mn-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .list {
+    transition: none;
+  }
+}

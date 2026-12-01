@@ -1,0 +1,126 @@
+/*
+ * Uma seção: faixa de ponta a ponta (sem cor no minimalismo), conteúdo numa
+ * coluna centralizada, título à esquerda e texto à direita.
+ */
+
+.band {
+  background: var(--band-bg, transparent);
+  transition: background-color 0.35s ease;
+}
+
+.band[data-band='1'] {
+  --band-bg: var(--mn-band-1);
+}
+
+.band[data-band='2'] {
+  --band-bg: var(--mn-band-2);
+}
+
+.band[data-band='3'] {
+  --band-bg: var(--mn-band-3);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(2rem * var(--mn-space));
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: calc(6.5rem * var(--mn-space)) var(--gutter);
+  transition: padding 0.35s ease;
+}
+
+@container (min-width: 60rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 4rem;
+  }
+
+  .head {
+    align-self: start;
+  }
+}
+
+.head {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.title {
+  color: var(--mn-text);
+  font-family: var(--mn-head-font);
+  font-size: calc(clamp(1.75rem, 3.4cqi, 2.4rem) * var(--mn-head-scale));
+  font-style: var(--mn-head-style);
+  font-weight: var(--mn-head-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+  transition:
+    color 0.35s ease,
+    font-size 0.35s ease;
+}
+
+/* No ponto 4 e 5 o título cai para o tamanho do texto: a hierarquia some. */
+:global([data-mn-level='4']) .title,
+:global([data-mn-level='5']) .title {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.lede {
+  max-width: 24rem;
+  color: var(--mn-support);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: color 0.35s ease;
+}
+
+.body {
+  min-width: 0;
+}
+
+/* ---------- O que o minimalismo tirou: número e selo ---------- */
+
+.number,
+.badge {
+  display: none;
+}
+
+:global([data-mn-level='1']) .number,
+:global([data-mn-level='2']) .number {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--mn-mark);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+:global([data-mn-level='1']) .badge {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #ff7a00;
+  color: #1b1200;
+  font-family: var(--mn-sans);
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .inner,
+  .title,
+  .lede {
+    transition: none;
+  }
+}
