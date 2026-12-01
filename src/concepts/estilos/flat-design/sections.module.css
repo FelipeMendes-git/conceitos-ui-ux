@@ -1,0 +1,283 @@
+/* As seções: grades de blocos de cor chapada. */
+
+.grid2,
+.grid3,
+.grid4,
+.grid5 {
+  display: grid;
+  gap: calc(1rem * var(--fl-space));
+}
+
+.grid2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.grid5 {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* As cinco peças numa linha só quando cabem; senão, a última linha estica. */
+.grid5 > * {
+  flex: 1 1 12rem;
+}
+
+.after {
+  margin-top: calc(1rem * var(--fl-space));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.7rem * var(--fl-space));
+  padding: calc(1.6rem * var(--fl-space));
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+}
+
+.push {
+  margin-top: auto;
+}
+
+.name {
+  font-family: var(--fl-display);
+  font-size: calc(1.35rem * max(var(--fl-title-scale), 0.85));
+  font-weight: var(--fl-title-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.label {
+  font-family: var(--fl-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.figure {
+  font-family: var(--fl-display);
+  font-size: calc(clamp(2.2rem, 4.5cqi, 3rem) * var(--fl-title-scale));
+  font-weight: var(--fl-title-weight);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---------- Dose: três barrinhas de cor ---------- */
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.doseBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.doseBars > span {
+  width: 0.55rem;
+  border: 2px solid var(--fl-ink);
+  border-radius: calc(var(--fl-r) * 0.3);
+}
+
+.doseBars > span:nth-child(1) {
+  height: 0.7rem;
+}
+.doseBars > span:nth-child(2) {
+  height: 1rem;
+}
+.doseBars > span:nth-child(3) {
+  height: 1.3rem;
+}
+
+.doseBars > span[data-filled='true'] {
+  border-color: var(--fl-t3);
+  background: var(--fl-t3);
+}
+
+[data-fl-off~='blocos'] .doseBars > span[data-filled='true'] {
+  border-color: var(--fl-ink);
+  background: var(--fl-ink);
+}
+
+.here {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--fl-rule);
+  color: var(--fl-muted);
+  font-size: 0.92rem;
+}
+
+.here > span {
+  display: block;
+  color: var(--fl-ink);
+  font-weight: 700;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: calc(1.5rem * var(--fl-space));
+  padding: calc(2rem * var(--fl-space));
+}
+
+@container (max-width: 48rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--fl-display);
+  font-size: calc(clamp(1.6rem, 3.4cqi, 2.2rem) * max(var(--fl-title-scale), 0.8));
+  font-weight: var(--fl-title-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.saysList dt {
+  font-weight: 800;
+}
+
+.saysList dd {
+  margin: 0.15rem 0 0;
+}
+
+/* ---------- Veredito: símbolo e palavra ---------- */
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--fl-r);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.verdict[data-verdict='ok'] {
+  background: var(--fl-t1);
+  color: var(--fl-t1-ink);
+}
+
+.verdict[data-verdict='warn'] {
+  background: var(--fl-t2);
+  color: var(--fl-t2-ink);
+}
+
+.verdict[data-verdict='avoid'] {
+  background: var(--fl-t4);
+  color: var(--fl-t4-ink);
+}
+
+[data-fl-off~='blocos'] .verdict {
+  border: 1px solid var(--fl-rule);
+}
+
+.mark {
+  font-size: 0.8em;
+}
+
+/* ---------- No mundo real: uma barra de cor em cima de cada bloco ---------- */
+
+.world {
+  border-top: calc(0.6rem * var(--fl-space)) solid var(--bar);
+}
+
+.world[data-tone='0'] {
+  --bar: var(--fl-t1);
+}
+.world[data-tone='1'] {
+  --bar: var(--fl-t2);
+}
+.world[data-tone='2'] {
+  --bar: var(--fl-t3);
+}
+.world[data-tone='3'] {
+  --bar: var(--fl-t4);
+}
+
+[data-fl-off~='blocos'] .world {
+  --bar: var(--fl-ink);
+}
+
+/* ---------- O que não é ---------- */
+
+.not {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.notMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.notMark svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+[data-fl-off~='icones'] .notMark {
+  display: none;
+}
+
+.subhead {
+  margin: calc(3rem * var(--fl-space)) 0 calc(1.2rem * var(--fl-space));
+  font-family: var(--fl-display);
+  font-size: calc(clamp(1.6rem, 3.6cqi, 2.2rem) * var(--fl-title-scale));
+  font-weight: var(--fl-title-weight);
+  letter-spacing: -0.02em;
+}
+
+.related :global(a) {
+  color: var(--fl-link);
+}
+
+.related ul {
+  margin: 0;
+}
+
+.again {
+  justify-content: center;
+}
+
+.again .button,
+.again button {
+  align-self: flex-start;
+}
