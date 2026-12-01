@@ -1,0 +1,236 @@
+/*
+ * Pele da tela "Skeleton".
+ *
+ * A página tem cara de produto digital: fundo cinza bem claro, cartões
+ * brancos com borda fina, letra sem serifa. Por cima disso, o esqueleto.
+ *
+ * Cada parte da página diz se já chegou (data-sk="wait" ou "ok"). Enquanto
+ * espera, as classes abaixo viram osso, isto é, blocos cinza no lugar do
+ * conteúdo:
+ *
+ *   .sk-t    texto: uma barra por linha, do comprimento exato da linha
+ *   .sk-f    moldura (menu, títulos): só vira osso sem "Moldura pronta"
+ *   .sk-dot  forma cheia: avatar, número, marca
+ *   .sk-box  caixa: sem "Forma fiel", vira um bloco cinza só
+ *
+ * O laboratório (skeleton.js) escreve no elemento raiz:
+ *   data-sk-mode    com | sem       (sem = a página fica em branco)
+ *   data-sk-motion  brilho | pulso | parado
+ *   data-sk-off     as peças desligadas
+ *   data-sk-busy    presente enquanto alguma parte ainda espera
+ *
+ * Contraste (WCAG 2): a tinta passa de 15:1 sobre o branco e sobre o fundo;
+ * o texto de apoio, de 6,9:1; o azul dos botões com letra branca, de 5,6:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+[data-concept='skeleton'] {
+  --sk-ground: #f2f3f6;
+  --sk-card: #ffffff;
+  --sk-line: #e1e4ea;
+  --sk-ink: #14171f;
+  --sk-muted: #4e5565;
+  --sk-accent: #2f55d4;
+  --sk-accent-ink: #ffffff;
+
+  /* O osso e o brilho que passa por ele. */
+  --sk-bone: #e3e6ec;
+  --sk-shine: #f7f8fa;
+  --sk-r: 0.35em;
+  --sk-fade: 0.45s;
+
+  --sk-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --sk-body: 'Inter', system-ui, sans-serif;
+  --sk-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--sk-ground);
+  --page-fg: var(--sk-ink);
+  --page-muted: var(--sk-muted);
+  --page-accent: var(--sk-accent);
+  --page-rule: var(--sk-line);
+
+  --font-display: var(--sk-display);
+  --font-body: var(--sk-body);
+
+  /* ---------- Menu: um painel branco de produto ---------- */
+  --menu-inset: 12px;
+  --menu-bg: var(--sk-card);
+  --menu-fg: var(--sk-ink);
+  --menu-muted: var(--sk-muted);
+  --menu-accent: var(--sk-accent);
+  --menu-border: 1px solid var(--sk-line);
+  --menu-divider: 1px solid var(--sk-line);
+  --menu-radius: 14px;
+  --menu-shadow: 0 1px 2px rgb(20 23 31 / 0.05), 0 8px 24px rgb(20 23 31 / 0.05);
+  --menu-blur: none;
+  --menu-font: var(--sk-body);
+
+  scrollbar-color: #c9ced8 var(--sk-ground);
+}
+
+/* ---------- Peças desligadas que mudam só uma medida ---------- */
+
+[data-concept='skeleton'][data-sk-off~='discreto'] {
+  --sk-bone: #4a5160;
+  --sk-shine: #6f7789;
+}
+
+[data-concept='skeleton'][data-sk-off~='suave'] {
+  --sk-fade: 0s;
+}
+
+/* ---------- O osso ---------- */
+
+[data-concept='skeleton'] :is(.sk-t, .sk-f, .sk-dot) {
+  transition:
+    color var(--sk-fade) ease,
+    background-color var(--sk-fade) ease;
+}
+
+[data-concept='skeleton'] [data-sk='wait'] :is(.sk-t, .sk-dot, .sk-list li > *),
+[data-concept='skeleton'][data-sk-off~='moldura'] [data-sk='wait'] .sk-f,
+[data-concept='skeleton'][data-sk-off~='moldura'][data-sk-busy] #menu :is(a > span, li li > a, li li > span, button > span, p) {
+  border-radius: var(--sk-r);
+  background-color: var(--sk-bone);
+  color: transparent !important;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: var(--sk-anim, none);
+}
+
+/* No menu, cada item vira uma barra curta, com respiro entre uma e outra. */
+[data-concept='skeleton'][data-sk-off~='moldura'][data-sk-busy] #menu li li > * {
+  width: fit-content;
+  background-clip: content-box;
+}
+
+[data-concept='skeleton'][data-sk-off~='moldura'][data-sk-busy] #menu button > span * {
+  color: transparent !important;
+}
+
+[data-concept='skeleton'] [data-sk='wait'] .sk-dot {
+  border-color: transparent !important;
+  background-image: none;
+}
+
+/* Na lista de links, o que está dentro de cada osso some junto. */
+[data-concept='skeleton'] [data-sk='wait'] .sk-list li > * * {
+  background: none;
+  color: transparent !important;
+}
+
+/* A marca de "dose": as bolinhas somem dentro do osso. */
+[data-concept='skeleton'] [data-sk='wait'] .sk-dot > * {
+  visibility: hidden;
+}
+
+/* O brilho que corre: uma faixa clara presa à janela, que passa por todos os
+   ossos ao mesmo tempo, da esquerda para a direita. */
+[data-concept='skeleton'][data-sk-motion='brilho'] {
+  --sk-anim: sk-brilho 1.6s linear infinite;
+}
+
+[data-concept='skeleton'][data-sk-motion='pulso'] {
+  --sk-anim: sk-pulso 1.1s ease-in-out infinite alternate;
+}
+
+[data-concept='skeleton'][data-sk-motion='brilho'] [data-sk='wait'] :is(.sk-t, .sk-dot, .sk-list li > *),
+[data-concept='skeleton'][data-sk-motion='brilho'][data-sk-off~='moldura'] [data-sk='wait'] .sk-f,
+[data-concept='skeleton'][data-sk-motion='brilho'][data-sk-off~='moldura'][data-sk-busy]
+  #menu
+  :is(a > span, li li > a, li li > span, button > span, p) {
+  background-image: linear-gradient(100deg, transparent 0%, var(--sk-shine) 50%, transparent 100%);
+  background-size: 45vw 100%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@keyframes sk-brilho {
+  from {
+    background-position: -45vw 0;
+  }
+  to {
+    background-position: 110vw 0;
+  }
+}
+
+@keyframes sk-pulso {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- Forma fiel, desligada: cada caixa vira um bloco só ---------- */
+
+[data-concept='skeleton'] .sk-box {
+  position: relative;
+}
+
+[data-concept='skeleton'][data-sk-off~='fiel'] [data-sk='wait'] .sk-box > :not(.sk-keep) {
+  visibility: hidden;
+}
+
+/* As chaves das peças nunca carregam: são o laboratório. */
+[data-concept='skeleton'] .sk-keep {
+  position: relative;
+  z-index: 1;
+  visibility: visible !important;
+}
+
+[data-concept='skeleton'][data-sk-off~='fiel'] [data-sk='wait'] .sk-box::after {
+  content: '';
+  position: absolute;
+  inset: var(--sk-box-inset, 0);
+  border-radius: 10px;
+  background-color: var(--sk-bone);
+  animation: var(--sk-anim, none);
+}
+
+[data-concept='skeleton'][data-sk-motion='brilho'][data-sk-off~='fiel'] [data-sk='wait'] .sk-box::after {
+  background-image: linear-gradient(100deg, transparent 0%, var(--sk-shine) 50%, transparent 100%);
+  background-size: 45vw 100%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ---------- Tamanho certo, desligado: o esqueleto é menor que o conteúdo ---------- */
+
+[data-concept='skeleton'][data-sk-off~='tamanho'] [data-sk='wait'] .sk-box {
+  max-height: var(--sk-short, 5.5rem);
+  overflow: hidden;
+}
+
+/* ---------- Sem esqueleto: a página fica em branco até chegar ---------- */
+
+[data-concept='skeleton'][data-sk-mode='sem'] [data-sk='wait'] {
+  visibility: hidden;
+}
+
+[data-concept='skeleton'][data-sk-mode='sem'] :is(.sk-t, .sk-f, .sk-dot) {
+  transition: none;
+}
+
+/* Quem pede menos movimento vê o osso parado. */
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='skeleton'] {
+    --sk-anim: none !important;
+    --sk-fade: 0s;
+  }
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='skeleton'] ::selection {
+  background: #d6def8;
+  color: var(--sk-ink);
+}
+
+[data-concept='skeleton'] :focus-visible {
+  outline: 2px solid var(--sk-accent);
+  outline-offset: 3px;
+}

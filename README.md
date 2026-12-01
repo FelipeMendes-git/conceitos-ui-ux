@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-14_de_82-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-15_de_82-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -57,11 +57,11 @@ O guia está em construção. São 82 telas planejadas em 9 temas, e eu escolho 
 | Composição | 8 | 0 |
 | 3D e efeitos | 7 | 2 |
 | Marketing e conversão | 9 | 0 |
-| Padrões de interface | 10 | 0 |
+| Padrões de interface | 10 | 1 |
 | Movimento | 7 | 2 |
 | Experiência do usuário | 8 | 0 |
 
-**Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Claymorphism; Bento grid; Círculo cromático; Regra 60-30-10; 3D na web; Partículas; Animações de rolagem; GSAP e sites premiados.
+**Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Claymorphism; Bento grid; Círculo cromático; Regra 60-30-10; 3D na web; Partículas; Animações de rolagem; GSAP e sites premiados; Skeleton.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
