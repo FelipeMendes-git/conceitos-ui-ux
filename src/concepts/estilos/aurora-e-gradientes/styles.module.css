@@ -1,0 +1,102 @@
+/*
+ * A moldura da tela de Aurora e gradientes.
+ *
+ * Uma coluna só (--col), no meio da área ao lado do menu, com a mesma margem
+ * lateral (--gutter). O céu (Sky.jsx) pinta a janela inteira por trás.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1.25rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--au-ink);
+  font-family: var(--au-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+  transition: color 0.6s ease;
+}
+
+/* O cabeçalho da moldura comum fica só para leitores de tela: o título
+   desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- "Anterior" e "próxima": dois fios de luz ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(4rem, 11vh, 7rem) auto 0;
+  padding: 0 var(--gutter) 3.5rem;
+  border-top: 0;
+  gap: 1.5rem;
+}
+
+.page > nav:last-child a {
+  position: relative;
+  padding: 1.4rem 0 0;
+  border-top: 1px solid var(--au-line);
+  color: var(--au-ink);
+  font-family: var(--au-display);
+  font-size: clamp(1.6rem, 3cqi, 2.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* O fio acende ao passar o ponteiro. */
+.page > nav:last-child a::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--au-c1), var(--au-c2), var(--au-c3));
+  box-shadow: 0 0 14px var(--au-c2);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page > nav:last-child a:last-child:not(:first-child)::before {
+  transform-origin: right;
+}
+
+.page > nav:last-child a:hover::before,
+.page > nav:last-child a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.4rem;
+  color: var(--au-muted);
+  font-family: var(--au-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page > nav:last-child a::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,320 @@
+/*
+ * O céu: a aurora que pinta a janela inteira.
+ *
+ * As manchas são elipses compridas, nunca círculos, inclinadas como faixas de
+ * luz no céu. Cada uma é pintada já esfumada (a cor no meio, sumindo para a
+ * borda) e ainda borrada por cima, para nenhuma borda aparecer. Com o
+ * desfoque desligado, viram elipses duras: o esqueleto da aurora.
+ *
+ * Contas que contrast.js repete: a opacidade máxima de uma mancha é 0,9 vezes
+ * a intensidade (--au-amount), e o véu tem 0,72 no meio da coluna.
+ */
+
+.sky {
+  --speed: 1;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--au-ground);
+  transition: background-color 0.6s ease;
+}
+
+/* A luz inteira se desloca um pouco na direção do ponteiro. */
+.lights {
+  position: absolute;
+  inset: -8%;
+  translate: calc(var(--au-px, 0) * 4vw) calc(var(--au-py, 0) * 3vh);
+  transition: translate 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- As manchas ---------- */
+
+.curtain {
+  --tone: var(--au-c1);
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--tone) 30%,
+    color-mix(in srgb, var(--tone) 60%, transparent) 62%,
+    transparent
+  );
+  opacity: calc(var(--au-amount, 0.66) * 0.9);
+  filter: blur(var(--au-blur, 48px));
+  scale: calc(0.55 + var(--au-amount, 0.66) * 0.45);
+  mix-blend-mode: var(--au-blend, screen);
+  will-change: transform;
+  transition:
+    opacity 0.8s ease,
+    scale 0.8s ease,
+    filter 0.5s ease;
+  animation: var(--drift) calc(var(--dur) * var(--speed)) ease-in-out infinite alternate;
+}
+
+.c1 {
+  --drift: drift-a;
+  --dur: 34s;
+  top: 6%;
+  left: 14%;
+  width: 62vmax;
+  height: 19vmax;
+  rotate: -16deg;
+}
+
+.c2 {
+  --tone: var(--au-c2);
+  --drift: drift-b;
+  --dur: 41s;
+  top: 24%;
+  right: -4%;
+  width: 52vmax;
+  height: 17vmax;
+  rotate: 24deg;
+}
+
+.c3 {
+  --tone: var(--au-c3);
+  --drift: drift-c;
+  --dur: 47s;
+  bottom: 4%;
+  left: 26%;
+  width: 56vmax;
+  height: 16vmax;
+  rotate: -7deg;
+}
+
+.c4 {
+  --drift: drift-b;
+  --dur: 29s;
+  top: 58%;
+  right: 8%;
+  width: 32vmax;
+  height: 10vmax;
+  rotate: 38deg;
+}
+
+.c5 {
+  --tone: var(--au-c2);
+  --drift: drift-a;
+  --dur: 38s;
+  top: 44%;
+  left: 4%;
+  width: 38vmax;
+  height: 12vmax;
+  rotate: 62deg;
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate(0, 0) skewX(0deg);
+  }
+  to {
+    transform: translate(9vw, 6vh) skewX(-14deg);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate(0, 0) scaleX(1);
+  }
+  to {
+    transform: translate(-10vw, 8vh) scaleX(1.25);
+  }
+}
+
+@keyframes drift-c {
+  from {
+    transform: translate(0, 0) scaleY(1);
+  }
+  to {
+    transform: translate(6vw, -10vh) scaleY(1.5);
+  }
+}
+
+/* ---------- A faixa de raios ----------
+   Riscos verticais finos, nas cores da aurora, que somem para cima e para
+   baixo. A faixa balança devagar, como a cortina de uma aurora boreal. */
+
+.rays {
+  position: absolute;
+  top: 4%;
+  left: 30%;
+  width: 64%;
+  height: 56%;
+  opacity: calc(var(--au-amount, 0.66) * 0.75);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 55%, transparent);
+  transform: skewX(-14deg) rotate(-6deg);
+  transform-origin: 50% 0;
+  mix-blend-mode: var(--au-blend, screen);
+  transition: opacity 0.8s ease;
+  animation: sway calc(23s * var(--speed)) ease-in-out infinite alternate;
+}
+
+.rays span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--au-c1) 18%, var(--au-c2) 52%, var(--au-c3) 82%, transparent);
+  mask-image:
+    repeating-linear-gradient(90deg, transparent 0 5px, #000 9px, transparent 15px),
+    repeating-linear-gradient(90deg, transparent 0 21px, #000 26px, transparent 38px);
+  mask-composite: add;
+  filter: blur(calc(var(--au-blur, 48px) / 10));
+  transition: filter 0.5s ease;
+}
+
+@keyframes sway {
+  from {
+    translate: -3vw 0;
+    scale: 1 1;
+  }
+  to {
+    translate: 4vw 1vh;
+    scale: 1.08 1.15;
+  }
+}
+
+/* ---------- O grão ----------
+   Ruído desenhado pelo navegador, quase invisível. Ele quebra os degraus
+   que aparecem quando uma cor se espalha devagar por uma área grande. */
+
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--au-grain, 0.32);
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s ease;
+}
+
+/* ---------- O véu ----------
+   Uma sombra larga, da cor da base, atrás da coluna de leitura (ao lado do
+   menu). As margens ficam com a luz. */
+
+.veil {
+  position: absolute;
+  inset: 0 0 0 var(--au-menu-offset, 0px);
+  background: radial-gradient(
+    ellipse var(--au-veil-w, 40%) 115% at 50% 50%,
+    color-mix(in srgb, var(--au-ground) 72%, transparent) 0 36%,
+    color-mix(in srgb, var(--au-ground) 40%, transparent) 62%,
+    transparent 100%
+  );
+  transition: opacity 0.5s ease;
+}
+
+/* ---------- As camadas desligadas (seção 1) ---------- */
+
+:global([data-au-manchas='off']) .curtain,
+:global([data-au-manchas='off']) .rays {
+  opacity: 0;
+}
+
+:global([data-au-desfoque='off']) .curtain {
+  --au-blur: 0px;
+  background: var(--tone);
+}
+
+:global([data-au-desfoque='off']) .rays span {
+  --au-blur: 0px;
+}
+
+:global([data-au-grao='off']) .grain {
+  opacity: 0;
+}
+
+:global([data-au-veu='off']) .veil {
+  opacity: 0;
+}
+
+/* ---------- O movimento ---------- */
+
+:global([data-au-motion='vivo']) .sky {
+  --speed: 0.22;
+}
+
+:global([data-au-motion='parado']) .curtain,
+:global([data-au-motion='parado']) .rays {
+  animation-play-state: paused;
+}
+
+/* ---------- O brilho das bordas ---------- */
+
+@property --edge-turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.edge {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  animation: edge-flash 1.7s ease-out forwards;
+}
+
+.edgeSoft,
+.edgeLine {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from var(--edge-turn),
+    var(--au-c1),
+    var(--au-c2),
+    var(--au-c3),
+    var(--au-c2),
+    var(--au-c1)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: edge-turn 1.7s linear forwards;
+}
+
+.edgeLine {
+  padding: 3px;
+}
+
+/* A faixa larga é borrada por fora: o filtro fica no elemento de fora e a
+   máscara no de dentro, para o borrão não ser cortado. */
+.edgeBlur {
+  position: absolute;
+  inset: 0;
+  filter: blur(14px);
+}
+
+.edgeSoft {
+  padding: 16px;
+}
+
+@keyframes edge-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes edge-turn {
+  to {
+    --edge-turn: 200deg;
+  }
+}
+
+/* Quem pede menos movimento começa com a aurora parada (aurora.js); se
+   escolher movimento, ele vem, mas sem seguir o ponteiro e sem o brilho. */
+@media (prefers-reduced-motion: reduce) {
+  .lights {
+    translate: none;
+  }
+
+  .edge {
+    display: none;
+  }
+}

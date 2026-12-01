@@ -1,0 +1,141 @@
+/*
+ * Pele da tela "Aurora e gradientes".
+ *
+ * A página é uma noite azul-tinta com uma aurora atrás de tudo (Sky.jsx). O
+ * texto é liso, claro, e fica sobre o escuro. A luz mora nas margens, no
+ * título e nos fios que separam as seções; nunca atrás de um parágrafo.
+ *
+ * O laboratório (aurora.js) escreve no elemento raiz:
+ *   --au-c1, --au-c2, --au-c3   as três cores da aurora
+ *   --au-amount                 a intensidade, de 0,34 a 1
+ *   data-au-motion              parado | lento | vivo
+ *   data-au-base, -manchas, -desfoque, -grao, -veu   on | off
+ *
+ * Contraste (WCAG 2), medido com as cores abaixo:
+ *   noite   texto 18,4:1 · apoio 10,1:1 sobre a base
+ *   dia     texto 16,6:1 · apoio 7,7:1 sobre a base
+ * O texto direto sobre o ponto mais claro da luz é medido ao vivo na seção 2.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&display=swap');
+
+/* Registrar as cores deixa a aurora passar de uma combinação para outra
+   devagar, em vez de trocar de uma vez. */
+@property --au-c1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2cf0a0;
+}
+
+@property --au-c2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1fb8d8;
+}
+
+@property --au-c3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8f6bff;
+}
+
+[data-concept='aurora-e-gradientes'] {
+  /* ---------- Noite, a base do começo ---------- */
+  --au-ground: #070a1c;
+  --au-ink: #f3f1fb;
+  --au-muted: #b3b6cf;
+  --au-line: rgb(243 241 251 / 0.14);
+  --au-blend: screen;
+  --au-grain: 0.32;
+
+  --au-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --au-body: 'Onest', 'Segoe UI', system-ui, sans-serif;
+
+  /* O véu fica no meio da área ao lado do menu. */
+  --au-menu-offset: calc(var(--menu-width) + var(--menu-inset) * 2);
+
+  transition:
+    --au-c1 0.9s ease,
+    --au-c2 0.9s ease,
+    --au-c3 0.9s ease;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--au-ground);
+  --page-fg: var(--au-ink);
+  --page-muted: var(--au-muted);
+  --page-accent: var(--au-c1);
+  --page-rule: var(--au-line);
+
+  --font-display: var(--au-display);
+  --font-body: var(--au-body);
+
+  /* ---------- Menu: um painel da noite, com a luz passando por trás ---------- */
+  --menu-inset: 14px;
+  --menu-bg: color-mix(in srgb, var(--au-ground) 78%, transparent);
+  --menu-fg: var(--au-ink);
+  --menu-muted: var(--au-muted);
+  --menu-accent: var(--au-ink);
+  --menu-border: 1px solid color-mix(in srgb, var(--au-c1) 30%, transparent);
+  --menu-divider: 1px solid var(--au-line);
+  --menu-radius: 22px;
+  --menu-shadow: 0 0 60px -20px color-mix(in srgb, var(--au-c2) 60%, transparent);
+  --menu-blur: none;
+  --menu-font: var(--au-body);
+
+  background: var(--au-ground);
+  color-scheme: dark;
+  scrollbar-color: color-mix(in srgb, var(--au-c1) 45%, var(--au-ground)) var(--au-ground);
+}
+
+/* Na tela estreita, o menu vira uma barra no topo, por cima do texto que
+   rola: ali ela precisa ser quase opaca, senão as letras passam por trás. */
+@media (max-width: 900px) {
+  [data-concept='aurora-e-gradientes'] {
+    --menu-bg: color-mix(in srgb, var(--au-ground) 94%, transparent);
+    /* Sem menu ao lado, o véu fica no meio da janela e mais largo. */
+    --au-menu-offset: 0px;
+    --au-veil-w: 78%;
+  }
+}
+
+/* ---------- Dia: a base escura desligada na seção 1 ---------- */
+
+[data-concept='aurora-e-gradientes'][data-au-base='off'] {
+  --au-ground: #f4f3f9;
+  --au-ink: #191730;
+  --au-muted: #4b4964;
+  --au-line: rgb(25 23 48 / 0.14);
+  --au-blend: normal;
+  --au-grain: 0.18;
+  color-scheme: light;
+}
+
+/* A troca de base é suave, como a luz do dia chegando. */
+[data-concept='aurora-e-gradientes'] body {
+  transition: background-color 0.6s ease;
+}
+
+/* ---------- O item atual do menu: aceso ---------- */
+
+[data-concept='aurora-e-gradientes'] #menu li li > a[aria-current='page'] {
+  color: var(--au-ink);
+  text-shadow:
+    0 0 14px var(--au-c1),
+    0 0 28px color-mix(in srgb, var(--au-c2) 70%, transparent);
+}
+
+[data-concept='aurora-e-gradientes'] #menu li li > a[aria-current='page']::before {
+  background: linear-gradient(var(--au-c1), var(--au-c3));
+  box-shadow: 0 0 10px var(--au-c1);
+}
+
+[data-concept='aurora-e-gradientes'] ::selection {
+  background: color-mix(in srgb, var(--au-c2) 55%, var(--au-ground));
+  color: var(--au-ink);
+}
+
+/* O foco do teclado: um anel claro e firme, que não depende da luz. */
+[data-concept='aurora-e-gradientes'] :focus-visible {
+  outline: 2px solid var(--au-ink);
+  outline-offset: 4px;
+}

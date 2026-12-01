@@ -1,0 +1,163 @@
+/*
+ * Os controles da página: opções e o controle deslizante.
+ *
+ * Nenhum cartão nem sombra: cada opção é um fio fino que acende quando
+ * escolhida, com a luz da aurora passando por baixo.
+ */
+
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  display: block;
+  margin-bottom: 0.7rem;
+  padding: 0;
+  color: var(--au-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.legend strong {
+  color: var(--au-ink);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.6rem;
+}
+
+.choice {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.face {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.7rem 0.9rem 0.75rem;
+  border: 1px solid var(--au-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--au-ground) 55%, transparent);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+.choice:hover .face {
+  border-color: color-mix(in srgb, var(--au-ink) 35%, transparent);
+}
+
+/* A escolhida acende: contorno claro e um halo da cor da aurora. */
+.choice input:checked + .face {
+  border-color: var(--au-ink);
+  background: color-mix(in srgb, var(--au-ground) 30%, transparent);
+  box-shadow:
+    0 0 0 1px var(--au-ink) inset,
+    0 0 28px -6px var(--au-c2);
+}
+
+.choice input:focus-visible + .face {
+  outline: 2px solid var(--au-ink);
+  outline-offset: 3px;
+}
+
+.name {
+  color: var(--au-ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.caption {
+  color: var(--au-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+/* Opções de uma palavra: baixas e centradas. */
+.compact .face {
+  padding-block: 0.6rem;
+  text-align: center;
+}
+
+/* A amostra da aurora de cada opção: um risco comprido e borrado com as três
+   cores, nunca uma bolinha. */
+.swatch {
+  display: block;
+  height: 0.9rem;
+  margin: 0.1rem 0 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--s1), var(--s2) 50%, var(--s3));
+  filter: blur(3px);
+  opacity: 0.95;
+}
+
+/* ---------- O controle deslizante ---------- */
+
+.range {
+  display: block;
+  min-width: 0;
+}
+
+.range input {
+  width: 100%;
+  height: 2.5rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.range input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--au-c1) 25%, transparent), var(--au-c1), var(--au-c2), var(--au-c3));
+  box-shadow: 0 0 16px -2px var(--au-c2);
+}
+
+.range input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--au-c1) 25%, transparent), var(--au-c1), var(--au-c2), var(--au-c3));
+  box-shadow: 0 0 16px -2px var(--au-c2);
+}
+
+.range input::-webkit-slider-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: calc(-0.75rem + 2px);
+  border: 2px solid var(--au-ground);
+  border-radius: 50%;
+  background: var(--au-ink);
+  box-shadow: 0 0 0 1px var(--au-ink), 0 0 20px var(--au-c1);
+  appearance: none;
+}
+
+.range input::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--au-ground);
+  border-radius: 50%;
+  background: var(--au-ink);
+  box-shadow: 0 0 0 1px var(--au-ink), 0 0 20px var(--au-c1);
+}
+
+.range input:focus-visible {
+  outline: 2px solid var(--au-ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}

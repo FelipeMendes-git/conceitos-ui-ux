@@ -1,0 +1,575 @@
+/*
+ * As seis seções. Nada de cartões com sombra: o conteúdo fica direto sobre a
+ * noite, separado por fios finos. A luz aparece em halos atrás dos números e
+ * nos fios, nunca atrás de um parágrafo.
+ */
+
+/* ---------- Comuns ---------- */
+
+.name {
+  color: var(--au-ink);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.text {
+  color: var(--au-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.subhead {
+  margin-bottom: 1.1rem;
+  color: var(--au-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- 1. Cinco camadas ---------- */
+
+.layers {
+  display: grid;
+  list-style: none;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3cqi, 2rem);
+  align-items: center;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--au-line);
+}
+
+.layer:last-child {
+  border-bottom: 1px solid var(--au-line);
+}
+
+@container (max-width: 34rem) {
+  .layer {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .switch {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+.layerText {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.step {
+  margin-right: 0.6rem;
+  color: var(--au-c1);
+  font-family: var(--au-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+/* A amostra: a camada sozinha, num retângulo pequeno. Sempre na noite, para
+   ser vista igual nas duas bases. */
+.sample {
+  position: relative;
+  height: 4rem;
+  border: 1px solid var(--au-line);
+  border-radius: 12px;
+  background: #070a1c;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.layer[data-on='false'] .sample {
+  opacity: 0.3;
+}
+
+.sample span,
+.sample::after {
+  position: absolute;
+  content: '';
+}
+
+/* Base: só a noite, com um fio de horizonte. */
+.sample[data-layer='base'] span {
+  inset: auto 0 30% 0;
+  height: 1px;
+  background: rgb(243 241 251 / 0.18);
+}
+
+/* Manchas: duas elipses inclinadas, borradas. */
+.sample[data-layer='manchas'] span {
+  top: 10%;
+  left: -10%;
+  width: 80%;
+  height: 45%;
+  border-radius: 50%;
+  background: var(--au-c1);
+  filter: blur(8px);
+  rotate: -14deg;
+}
+
+.sample[data-layer='manchas']::after {
+  right: -12%;
+  bottom: 0;
+  width: 70%;
+  height: 40%;
+  border-radius: 50%;
+  background: var(--au-c3);
+  filter: blur(9px);
+  rotate: 18deg;
+}
+
+/* Desfoque: a mesma elipse dura à esquerda e borrada à direita. */
+.sample[data-layer='desfoque'] span {
+  top: 28%;
+  left: 8%;
+  width: 36%;
+  height: 44%;
+  border-radius: 50%;
+  background: var(--au-c2);
+}
+
+.sample[data-layer='desfoque']::after {
+  top: 28%;
+  right: 8%;
+  width: 36%;
+  height: 44%;
+  border-radius: 50%;
+  background: var(--au-c2);
+  filter: blur(7px);
+}
+
+/* Grão: o chuvisco sobre um degradê escuro, ampliado para ser visto. */
+.sample[data-layer='grao'] span {
+  inset: 0;
+  background: linear-gradient(90deg, #070a1c, color-mix(in srgb, var(--au-c2) 45%, #070a1c));
+}
+
+.sample[data-layer='grao']::after {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+
+/* Véu: luz nas margens, sombra no meio. */
+.sample[data-layer='veu'] span {
+  inset: 0;
+  background: linear-gradient(90deg, var(--au-c1), var(--au-c2) 50%, var(--au-c3));
+  filter: blur(4px);
+}
+
+.sample[data-layer='veu']::after {
+  inset: 0;
+  background: radial-gradient(ellipse 34% 120% at 50% 50%, rgb(7 10 28 / 0.85) 50%, transparent);
+}
+
+/* O interruptor: um trilho com a palavra ao lado. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--au-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch::before {
+  content: '';
+  flex: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--au-ink);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 1.75rem 50%, var(--au-ink) 0 0.45rem, transparent 0.5rem),
+    linear-gradient(90deg, var(--au-c1), var(--au-c2));
+  box-shadow: 0 0 18px -3px var(--au-c2);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.switch[aria-checked='false'] {
+  color: var(--au-muted);
+}
+
+.switch[aria-checked='false']::before {
+  border-color: var(--au-muted);
+  background: radial-gradient(circle at 0.75rem 50%, var(--au-muted) 0 0.45rem, transparent 0.5rem);
+  box-shadow: none;
+}
+
+.switchWord {
+  min-width: 5.5rem;
+  text-align: left;
+}
+
+/* ---------- 2. O texto fica fora da luz ---------- */
+
+.now {
+  margin-bottom: 1.25rem;
+  color: var(--au-muted);
+  font-size: 0.95rem;
+}
+
+.strips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5cqi, 1.75rem);
+}
+
+@container (max-width: 40rem) {
+  .strips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.sampleItem {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+/* A cor medida, com o texto da página por cima. As bordas esfumadas lembram
+   que é um pedaço da luz, não um botão. */
+.sampleBox {
+  display: grid;
+  place-items: center;
+  height: clamp(6rem, 13vh, 8.5rem);
+  border-radius: 18px;
+  background: var(--tone);
+  box-shadow: 0 0 34px -8px var(--tone);
+  transition: background-color 0.6s ease;
+}
+
+.aa {
+  color: var(--au-ink);
+  font-family: var(--au-display);
+  font-size: clamp(2.4rem, 5cqi, 3.4rem);
+  line-height: 1;
+}
+
+.where {
+  margin-top: 0.3rem;
+  color: var(--au-muted);
+  font-size: 0.85rem;
+}
+
+.verdictLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  align-items: baseline;
+}
+
+.ratio {
+  color: var(--au-ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pass {
+  color: var(--au-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pass[data-pass='true'] {
+  color: var(--au-ink);
+}
+
+.footnote {
+  max-width: 46rem;
+  margin-top: 1.75rem;
+  color: var(--au-muted);
+}
+
+/* ---------- 3. Num site de verdade ---------- */
+
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0 clamp(1.5rem, 4cqi, 3rem);
+  list-style: none;
+}
+
+.piece {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 1.4rem 0 1.6rem;
+  border-top: 1px solid var(--au-line);
+}
+
+/* O grau de "entra": um risco de luz que encurta e apaga. */
+.fit {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--au-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fit::before {
+  content: '';
+  width: 2.6rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--au-c1), var(--au-c2));
+  box-shadow: 0 0 12px var(--au-c1);
+}
+
+.piece[data-fit='cuidado'] .fit::before {
+  width: 1.3rem;
+  opacity: 0.75;
+}
+
+.piece[data-fit='fora'] .fit {
+  color: var(--au-muted);
+}
+
+.piece[data-fit='fora'] .fit::before {
+  width: 0.9rem;
+  background: var(--au-muted);
+  box-shadow: none;
+}
+
+.here {
+  color: var(--au-ink);
+  font-size: 0.92rem;
+}
+
+.here span {
+  margin-right: 0.35rem;
+  color: var(--au-c1);
+  font-family: var(--au-display);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+/* ---------- 4. O que comunica e onde aplicar ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+}
+
+@container (max-width: 48rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--au-display);
+  font-size: clamp(1.9rem, 3.8cqi, 2.7rem);
+  line-height: 1.12;
+  text-shadow: 0 0 40px color-mix(in srgb, var(--au-c2) 45%, transparent);
+}
+
+.saysList {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.saysList dt {
+  margin-bottom: 0.2rem;
+  color: var(--au-ink);
+  font-weight: 600;
+}
+
+.saysList dd {
+  margin: 0;
+  color: var(--au-muted);
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 0 clamp(1.25rem, 3cqi, 2.25rem);
+  list-style: none;
+}
+
+.verdict {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 1.25rem 0 1.4rem;
+  border-top: 1px solid var(--au-line);
+}
+
+.mark {
+  color: var(--au-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.verdict[data-verdict='ok'] .mark span {
+  color: var(--au-c1);
+  text-shadow: 0 0 10px var(--au-c1);
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  color: var(--au-muted);
+}
+
+/* ---------- 5. Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: clamp(1.5rem, 3.5cqi, 2.5rem);
+}
+
+.cost {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.label {
+  color: var(--au-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* O número, com um halo da aurora atrás. */
+.figure {
+  position: relative;
+  margin: 0.2rem 0 0.3rem;
+  color: var(--au-ink);
+  font-family: var(--au-display);
+  font-size: clamp(2.3rem, 4.6cqi, 3.2rem);
+  line-height: 1;
+  isolation: isolate;
+}
+
+.figure::before {
+  content: '';
+  position: absolute;
+  inset: -40% -10% -40% -15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--au-c2) 45%, transparent), transparent);
+  filter: blur(10px);
+  rotate: -8deg;
+}
+
+/* ---------- 6. Quem usa e de onde veio ---------- */
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 clamp(1.5rem, 4cqi, 3rem);
+  margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+  list-style: none;
+}
+
+.case {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--au-line);
+}
+
+.caseFigure {
+  color: var(--au-c1);
+  font-family: var(--au-display);
+  font-size: clamp(1.7rem, 3cqi, 2.1rem);
+  font-style: italic;
+  line-height: 1.1;
+  transition: color 0.9s ease;
+}
+
+/* A linha do tempo: um fio que vai acendendo da esquerda para a direita. */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 3cqi, 2rem);
+  margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+  padding-top: 1.6rem;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--au-c1) 20%, transparent), var(--au-c1), var(--au-c2), var(--au-c3));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--au-c2) 70%, transparent);
+}
+
+@container (max-width: 44rem) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+}
+
+.milestone {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.year {
+  font-family: var(--au-display);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5cqi, 4rem);
+}
+
+@container (max-width: 48rem) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nots {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.related a {
+  color: var(--au-ink);
+}

@@ -1,0 +1,138 @@
+/* A abertura: o nome enorme na luz, a frase e os controles da aurora. */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 6rem) var(--gutter) 0;
+}
+
+.eyebrow {
+  color: var(--au-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* O nome em serifa fina e enorme: a letra é lisa e clara (lê-se em qualquer
+   aurora), com um halo da cor da luz atrás. */
+.title {
+  display: grid;
+  margin: 0.15em 0 0.45em -0.05em;
+  color: var(--au-ink);
+  font-family: var(--au-display);
+  font-weight: 400;
+  line-height: 0.82;
+  text-shadow: 0 0 60px color-mix(in srgb, var(--au-c2) 55%, transparent);
+}
+
+.titleMain {
+  font-size: clamp(5rem, 24cqi, 16.5rem);
+  letter-spacing: -0.03em;
+}
+
+.titleSub {
+  margin-top: 0.12em;
+  padding-left: 0.35em;
+  font-size: clamp(2.2rem, 8.5cqi, 5.8rem);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(1.75rem, 4.5cqi, 4rem);
+  align-items: start;
+}
+
+@container (max-width: 60rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.lede {
+  font-size: clamp(1.2rem, 2.1cqi, 1.4rem);
+  line-height: 1.45;
+}
+
+/* O que a página está dizendo agora: muda com o laboratório. */
+.state {
+  padding-left: 1rem;
+  border-left: 1px solid var(--au-c1);
+  color: var(--au-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 0.9s ease;
+}
+
+/* Os controles ficam sobre o escuro, com fios finos: nada de painel. */
+.console {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--au-line);
+}
+
+.palettes > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 40rem) {
+  .palettes > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.5rem;
+  align-items: end;
+}
+
+@container (max-width: 40rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.motions > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Voltar ao começo: com o que desfazer, ganha um halo (o "plano em
+   destaque" da seção 3). Sem nada a desfazer, apaga. */
+.reset {
+  justify-self: start;
+  padding: 0.75rem 1.3rem;
+  border: 1px solid var(--au-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--au-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 34px -4px var(--au-c2);
+  transition:
+    box-shadow 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.reset:hover:not(:disabled) {
+  box-shadow: 0 0 44px 0 var(--au-c2);
+}
+
+.reset:disabled {
+  border-color: var(--au-line);
+  color: var(--au-muted);
+  box-shadow: none;
+  cursor: default;
+}

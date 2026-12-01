@@ -1,0 +1,65 @@
+/* Uma seção da página. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(4.5rem, 12vh, 7.5rem) var(--gutter) 0;
+}
+
+.head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(0.9rem, 2.4cqi, 1.6rem);
+  align-items: baseline;
+  margin-bottom: clamp(1.75rem, 4.5vh, 2.75rem);
+  padding-top: 1.6rem;
+}
+
+/* O fio de luz no alto de cada seção: aceso à esquerda, apagando para a
+   direita. */
+.head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(100%, 34rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--au-c1), var(--au-c2) 35%, transparent);
+  box-shadow: 0 0 18px 1px color-mix(in srgb, var(--au-c2) 55%, transparent);
+}
+
+.number {
+  color: var(--au-c1);
+  font-family: var(--au-display);
+  font-size: clamp(1.6rem, 3.4cqi, 2.4rem);
+  font-style: italic;
+  line-height: 1;
+  text-shadow: 0 0 22px var(--au-c1);
+  transition: color 0.9s ease;
+}
+
+.title {
+  color: var(--au-ink);
+  font-family: var(--au-display);
+  font-size: clamp(2.4rem, 6cqi, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.lede {
+  grid-column: 2;
+  max-width: 44rem;
+  margin-top: 0.9rem;
+  color: var(--au-muted);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 34rem) {
+  .lede {
+    grid-column: 1 / -1;
+  }
+}
