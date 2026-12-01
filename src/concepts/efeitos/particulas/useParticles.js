@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { AMOUNT, MODES, PALETTES, PIECES, SPEED } from './data.js'
+import { AMOUNT, MODES, OFF_AT_START, PALETTES, PIECES, SPEED } from './data.js'
 
 /*
  * O estado do laboratório: o movimento, a paleta, a quantidade, a
@@ -42,7 +42,7 @@ export function useParticles() {
   const [palette, setPaletteState] = useState(PALETTES[0].id)
   const [amount, setAmountState] = useState(AMOUNT.start)
   const [speed, setSpeedState] = useState(SPEED.start)
-  const [off, setOff] = useState([])
+  const [off, setOff] = useState(OFF_AT_START)
   const [stillByDevice] = useState(prefersStill)
   const [paused, setPaused] = useState(stillByDevice)
   const [announcement, setAnnouncement] = useState('')
@@ -114,7 +114,7 @@ export function useParticles() {
     setPaletteState(PALETTES[0].id)
     setAmountState(AMOUNT.start)
     setSpeedState(SPEED.start)
-    setOff([])
+    setOff(OFF_AT_START)
     setPaused(stillByDevice)
     setAnnouncement('A página voltou à cena do começo.')
   }, [stillByDevice])
@@ -124,7 +124,7 @@ export function useParticles() {
     palette === PALETTES[0].id &&
     amount === AMOUNT.start &&
     speed === SPEED.start &&
-    !off.length &&
+    off.join() === OFF_AT_START.join() &&
     paused === stillByDevice
 
   return {

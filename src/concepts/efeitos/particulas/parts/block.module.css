@@ -28,8 +28,10 @@
 .title,
 .lede {
   width: fit-content;
-  background: var(--pt-ground);
-  box-shadow: 0 0 0 0.35rem var(--pt-ground);
+  text-shadow:
+    0 0 6px var(--pt-ground),
+    0 0 14px var(--pt-ground),
+    0 0 28px var(--pt-ground);
 }
 
 .title {

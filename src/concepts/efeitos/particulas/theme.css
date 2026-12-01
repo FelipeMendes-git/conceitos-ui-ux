@@ -1,32 +1,37 @@
 /*
- * Pele da tela "Partículas".
+ * Pele da tela "Partículas": uma galáxia.
  *
- * Um céu escuro cobre a janela inteira, com as partículas por cima (Sky.jsx).
- * Texto e controles ficam em painéis quase opacos, de cantos discretos e
- * borda fina, sem desfoque: o painel separa a leitura do movimento. O menu é
- * mais um painel, descolado da borda, com o céu passando em volta.
+ * O fundo mistura escuro e claro: um céu quase preto com duas nebulosas,
+ * nuvens grandes de luz azul e violeta (parts/sky.module.css). Por cima, as
+ * estrelas (Sky.jsx). Texto e controles ficam em painéis índigo quase
+ * opacos, de borda fina e sem desfoque. O menu é mais um painel, descolado
+ * da borda, com o céu passando em volta. Nenhuma cor é amarela: o destaque é
+ * lavanda, rosa ou azul-gelo, conforme a paleta.
  *
  * O laboratório escreve a paleta no elemento raiz (data-pt-palette). Página,
- * menu e partículas mudam juntos.
+ * menu, nebulosas e estrelas mudam juntos.
  *
  * Contraste (WCAG 2), conferido nas quatro paletas sobre o painel: a tinta
- * passa de 13:1; o texto de apoio, de 7:1; a letra dos botões cheios, de 7:1.
+ * passa de 12:1; o texto de apoio, de 7:1; a letra dos botões cheios, de 8:1.
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap');
 
 [data-concept='particulas'] {
-  /* ---------- Noite, a paleta do começo ---------- */
-  --pt-ground: #090d20;
-  --pt-panel: rgb(15 21 48 / 0.88);
-  --pt-line: rgb(184 204 255 / 0.2);
-  --pt-ink: #eef2ff;
-  --pt-muted: #b7c1df;
-  --pt-accent: #ffd27a;
-  --pt-accent-ink: #1a1406;
+  /* ---------- Via Láctea, a paleta do começo ---------- */
+  --pt-ground: #070a1c;
+  --pt-neb1: #4a3a9e;
+  --pt-neb2: #1f4f9a;
+  --pt-panel: rgb(20 22 58 / 0.86);
+  --pt-line: rgb(199 182 255 / 0.24);
+  --pt-ink: #f3f1ff;
+  --pt-muted: #c3c3e6;
+  --pt-accent: #c7b6ff;
+  --pt-accent-ink: #160f3a;
+  --pt-halo: rgb(199 182 255 / 0.55);
 
   --pt-display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
-  --pt-radius: 10px;
+  --pt-radius: 12px;
 
   /* ---------- Página ---------- */
   --page-bg: var(--pt-ground);
@@ -46,43 +51,52 @@
   --menu-border: 1px solid var(--pt-line);
   --menu-divider: 1px solid var(--pt-line);
   --menu-radius: var(--pt-radius);
-  --menu-shadow: none;
+  --menu-shadow: 0 0 40px rgb(120 100 255 / 0.12);
   --menu-blur: none;
 
   color-scheme: dark;
   scrollbar-color: var(--pt-line) var(--pt-ground);
 }
 
-[data-concept='particulas'][data-pt-palette='brasa'] {
-  --pt-ground: #160b07;
-  --pt-panel: rgb(33 17 10 / 0.88);
-  --pt-line: rgb(255 179 138 / 0.22);
-  --pt-ink: #fff3ea;
-  --pt-muted: #e6c6b5;
-  --pt-accent: #ffb347;
-  --pt-accent-ink: #2a1200;
+[data-concept='particulas'][data-pt-palette='nebulosa'] {
+  --pt-ground: #10061c;
+  --pt-neb1: #7a2a8c;
+  --pt-neb2: #2a3f9a;
+  --pt-panel: rgb(36 14 54 / 0.86);
+  --pt-line: rgb(255 159 216 / 0.24);
+  --pt-ink: #fff2fb;
+  --pt-muted: #e2c4dc;
+  --pt-accent: #ff9fd8;
+  --pt-accent-ink: #3a0a2c;
+  --pt-halo: rgb(255 159 216 / 0.5);
 }
 
-[data-concept='particulas'][data-pt-palette='lagoa'] {
-  --pt-ground: #031b1e;
-  --pt-panel: rgb(6 37 41 / 0.88);
-  --pt-line: rgb(143 233 218 / 0.22);
-  --pt-ink: #ecfffb;
-  --pt-muted: #ade0d7;
-  --pt-accent: #7cf5d0;
-  --pt-accent-ink: #04221d;
+[data-concept='particulas'][data-pt-palette='orion'] {
+  --pt-ground: #020d1a;
+  --pt-neb1: #0e5a86;
+  --pt-neb2: #2b2f86;
+  --pt-panel: rgb(8 30 52 / 0.86);
+  --pt-line: rgb(143 220 255 / 0.24);
+  --pt-ink: #eef9ff;
+  --pt-muted: #b5d5e6;
+  --pt-accent: #8fdcff;
+  --pt-accent-ink: #04233a;
+  --pt-halo: rgb(143 220 255 / 0.5);
 }
 
-/* Partículas também funcionam no claro: pontos de tinta, sem halo somando
-   luz. */
-[data-concept='particulas'][data-pt-palette='papel'] {
-  --pt-ground: #f3efe6;
-  --pt-panel: rgb(251 249 244 / 0.92);
-  --pt-line: rgb(29 42 92 / 0.2);
-  --pt-ink: #161a2b;
-  --pt-muted: #474d63;
-  --pt-accent: #b8321a;
+/* Luar: o mesmo céu ao contrário, claro com estrelas escuras. Partículas
+   também funcionam no claro, sem halo somando luz. */
+[data-concept='particulas'][data-pt-palette='lua'] {
+  --pt-ground: #e6e5f4;
+  --pt-neb1: #c9bff2;
+  --pt-neb2: #b9d6f4;
+  --pt-panel: rgb(248 247 255 / 0.9);
+  --pt-line: rgb(20 24 61 / 0.2);
+  --pt-ink: #14183d;
+  --pt-muted: #474b6e;
+  --pt-accent: #4b3fb8;
   --pt-accent-ink: #ffffff;
+  --pt-halo: rgb(75 63 184 / 0.35);
 
   color-scheme: light;
 }

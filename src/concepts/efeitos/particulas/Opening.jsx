@@ -34,7 +34,7 @@ export default function Opening({ lab }) {
         <Name lab={lab} />
         <p className={styles.lede}>
           Centenas de pontos pequenos, cada um com posição, rumo e idade, redesenhados muitas vezes por segundo.
-          Juntos viram poeira, neve, fogo ou um nome. Passe o mouse ou o dedo sobre ele.
+          Juntos viram um céu inteiro, uma galáxia ou um nome. Passe o mouse ou o dedo sobre ele.
         </p>
       </div>
 
@@ -87,7 +87,7 @@ export default function Opening({ lab }) {
                 />
                 <span
                   className={styles.swatchFace}
-                  style={{ '--g': p.ground, '--a': p.colors[0], '--b': p.colors[1], '--c': p.colors[2] }}
+                  style={{ '--g': p.ground, '--n': p.neb[0], '--a': p.colors[0], '--b': p.colors[1], '--c': p.colors[2] }}
                   aria-hidden="true"
                 />
                 <span className="sr-only">{p.name}</span>

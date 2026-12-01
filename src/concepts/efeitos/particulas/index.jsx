@@ -31,7 +31,7 @@ import styles from './styles.module.css'
 /* O peso desta página, medido em 2026-12-01 na versão de produção servida
    localmente (janela de 1440 × 900 px, sem rolar), com a compressão gzip que
    a Vercel aplica ao código e aos estilos, letras incluídas: cerca de 335 kB,
-   dos quais 12 kB são o código desta tela (motor incluído) e o resto, as
+   dos quais 13 kB são o código desta tela (motor incluído) e o resto, as
    letras e a casca. Se a tela mudar, medir de novo. */
 const PAGE_WEIGHT = '0,3 MB'
 
