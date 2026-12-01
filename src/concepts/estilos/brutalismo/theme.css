@@ -1,0 +1,241 @@
+/*
+ * Pele da tela "Brutalismo e neobrutalismo".
+ *
+ * A página tem dois modos, escritos no elemento raiz (data-br-modo):
+ *
+ *   neo    neobrutalismo: papel creme, contorno preto grosso, sombra preta
+ *          dura, cores chapadas e Space Grotesk. É o modo de chegada.
+ *   bruto  brutalismo: o navegador sem enfeite. Branco, preto, link azul
+ *          sublinhado, Times e Courier, linhas finas de grade. Nenhuma letra
+ *          baixada: são as do próprio computador.
+ *
+ * As seis peças de cada modo são variáveis daqui. O laboratório desliga cada
+ * uma escrevendo o nome dela no elemento raiz (data-br-off="sombra cor"), e a
+ * página e o menu mudam juntos. No modo neo, a espessura do contorno e a
+ * distância da sombra também vêm do laboratório (--br-line-n e --br-sx-n,
+ * escritas no elemento raiz).
+ *
+ * Contraste: a tinta (#111) passa de 9,7:1 sobre todas as cores do modo neo.
+ * No modo bruto, o azul dos links (#0000ee) dá 9,4:1 sobre o branco.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+[data-concept='brutalismo'] {
+  /* ---------- Modo neo (o de chegada) ---------- */
+  --br-ink: #111111;
+  --br-paper: #fff4dc;
+  --br-surface: #ffffff;
+  /* Texto de apoio: 10,7:1 sobre o papel. */
+  --br-muted: #3b382f;
+
+  --br-c1: #ffd84d; /* amarelo */
+  --br-c2: #ff9bd2; /* rosa */
+  --br-c3: #8eeaa8; /* verde */
+  --br-c4: #a9b8ff; /* lilás */
+
+  --br-line-n: 3;
+  --br-line: calc(var(--br-line-n) * 1px);
+  --br-sx-n: 6;
+  --br-sx: calc(var(--br-sx-n) * 1px);
+  --br-shadow: var(--br-sx) var(--br-sx) 0 0 var(--br-ink);
+  --br-shadow-sm: calc(var(--br-sx) * 0.6) calc(var(--br-sx) * 0.6) 0 0 var(--br-ink);
+  --br-radius: 0.5rem;
+  /* Quanto um botão afunda ao ser apertado (entra na própria sombra). */
+  --br-press: 1;
+
+  /* A linha entre um bloco e outro: no neo não há, no bruto é a grade. */
+  --br-rule: 0px;
+
+  --br-display: 'Space Grotesk', 'Arial Black', system-ui, sans-serif;
+  --br-display-weight: 700;
+  --br-display-tracking: -0.03em;
+  --br-body: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --br-mono: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --br-label-weight: 700;
+  --br-scale: 1;
+
+  --br-link: var(--br-ink);
+  --br-link-visited: var(--br-ink);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--br-paper);
+  --page-fg: var(--br-ink);
+  --page-muted: var(--br-muted);
+  --page-accent: var(--br-ink);
+  --page-rule: var(--br-ink);
+
+  --font-display: var(--br-display);
+  --font-body: var(--br-body);
+  --font-mono: var(--br-mono);
+
+  /* ---------- Menu: uma placa branca com contorno e sombra dura ---------- */
+  --menu-inset: 14px;
+  --menu-bg: var(--br-surface);
+  --menu-fg: var(--br-ink);
+  /* Os itens "em breve" aparecem com 75% de opacidade: com este cinza, ainda
+     passam de 4,5:1 sobre o branco. */
+  --menu-muted: #3a3734;
+  --menu-accent: var(--br-ink);
+  --menu-border: var(--br-line) solid var(--br-ink);
+  --menu-divider: var(--br-line) solid var(--br-ink);
+  --menu-radius: var(--br-radius);
+  --menu-shadow: var(--br-shadow);
+  --menu-blur: none;
+  --menu-font: var(--br-body);
+
+  scrollbar-color: var(--br-ink) var(--br-paper);
+}
+
+/* ---------- Modo bruto ---------- */
+[data-concept='brutalismo'][data-br-modo='bruto'] {
+  --br-ink: #000000;
+  --br-paper: #ffffff;
+  --br-surface: #ffffff;
+  --br-muted: #000000;
+
+  /* Nenhuma cor de enfeite: tudo é papel. */
+  --br-c1: #ffffff;
+  --br-c2: #ffffff;
+  --br-c3: #ffffff;
+  --br-c4: #ffffff;
+
+  --br-line: 1px;
+  --br-shadow: none;
+  --br-shadow-sm: none;
+  --br-radius: 0px;
+  --br-press: 0;
+  --br-rule: 1px;
+
+  --br-display: 'Times New Roman', Times, serif;
+  --br-display-weight: 400;
+  --br-display-tracking: -0.01em;
+  --br-body: 'Times New Roman', Times, serif;
+  --br-mono: 'Courier New', Courier, monospace;
+  --br-label-weight: 400;
+  --br-scale: 1.45;
+
+  --br-link: #0000ee;
+  --br-link-visited: #551a8b;
+
+  --page-accent: #0000ee;
+
+  --menu-inset: 0px;
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid #000000;
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-accent: #0000ee;
+  --menu-muted: #333333;
+
+  scrollbar-color: auto;
+}
+
+/* ---------- As peças do neobrutalismo, desligadas ---------- */
+
+[data-concept='brutalismo'][data-br-modo='neo'][data-br-off~='contorno'] {
+  --br-line: 0px;
+}
+
+[data-concept='brutalismo'][data-br-modo='neo'][data-br-off~='sombra'] {
+  --br-shadow: none;
+  --br-shadow-sm: none;
+}
+
+[data-concept='brutalismo'][data-br-modo='neo'][data-br-off~='cor'] {
+  --br-c1: #ffffff;
+  --br-c2: #ffffff;
+  --br-c3: #ffffff;
+  --br-c4: #ffffff;
+  --br-paper: #f4f4f2;
+}
+
+[data-concept='brutalismo'][data-br-modo='neo'][data-br-off~='letra'] {
+  --br-display: system-ui, 'Segoe UI', sans-serif;
+  --br-display-weight: 500;
+  --br-display-tracking: 0;
+  --br-body: system-ui, 'Segoe UI', sans-serif;
+  --br-mono: system-ui, 'Segoe UI', sans-serif;
+  --br-label-weight: 500;
+}
+
+/* Sem os cantos firmes: tudo arredonda e a página amolece. */
+[data-concept='brutalismo'][data-br-modo='neo'][data-br-off~='cantos'] {
+  --br-radius: 1.6rem;
+}
+
+[data-concept='brutalismo'][data-br-modo='neo'][data-br-off~='afunda'] {
+  --br-press: 0;
+}
+
+/* ---------- As peças do brutalismo, desligadas ---------- */
+
+/* Sem o padrão do navegador: o link perde o azul e o sublinhado, e o texto
+   troca a Times por uma letra comum de sistema. */
+[data-concept='brutalismo'][data-br-modo='bruto'][data-br-off~='navegador'] {
+  --br-link: var(--br-ink);
+  --br-link-visited: var(--br-ink);
+  --br-body: system-ui, 'Segoe UI', sans-serif;
+  --br-display: system-ui, 'Segoe UI', sans-serif;
+  --br-display-weight: 600;
+  --page-accent: var(--br-ink);
+  --menu-accent: var(--br-ink);
+}
+
+[data-concept='brutalismo'][data-br-modo='bruto'][data-br-off~='maquina'] {
+  --br-mono: var(--br-body);
+}
+
+[data-concept='brutalismo'][data-br-modo='bruto'][data-br-off~='grade'] {
+  --br-line: 0px;
+  --br-rule: 0px;
+  --menu-divider: 0 solid transparent;
+}
+
+/* Com acabamento: cantos redondos, sombra macia e um papel menos branco. */
+[data-concept='brutalismo'][data-br-modo='bruto'][data-br-off~='cru'] {
+  --br-radius: 0.75rem;
+  --br-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+  --br-shadow-sm: 0 0.25rem 0.75rem rgb(0 0 0 / 0.1);
+  --br-paper: #f6f4ef;
+  --menu-radius: 0.75rem;
+  --menu-inset: 14px;
+  --menu-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+}
+
+[data-concept='brutalismo'][data-br-modo='bruto'][data-br-off~='escala'] {
+  --br-scale: 1;
+}
+
+/* Sem o preto no branco: cinza sobre bege, mais suave e menos firme. */
+[data-concept='brutalismo'][data-br-modo='bruto'][data-br-off~='contraste'] {
+  --br-ink: #4a4740;
+  --br-muted: #4a4740;
+  --br-paper: #efebe2;
+  --br-surface: #efebe2;
+  --br-c1: #efebe2;
+  --br-c2: #efebe2;
+  --br-c3: #efebe2;
+  --br-c4: #efebe2;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='brutalismo'] ::selection {
+  background: var(--br-c1);
+  color: var(--br-ink);
+}
+
+[data-concept='brutalismo'][data-br-modo='bruto'] ::selection {
+  background: #0000ee;
+  color: #ffffff;
+}
+
+[data-concept='brutalismo'] :focus-visible {
+  outline: 3px solid var(--br-ink);
+  outline-offset: 3px;
+}
+
+[data-concept='brutalismo'][data-br-modo='bruto'] :focus-visible {
+  outline: 2px dotted #000000;
+  outline-offset: 2px;
+}

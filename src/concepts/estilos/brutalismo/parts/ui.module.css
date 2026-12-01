@@ -1,0 +1,66 @@
+/*
+ * As duas peças que se repetem pela página: o botão e a caixa.
+ *
+ * Neo: contorno grosso, sombra dura e, no botão, o clique que afunda (ele
+ * anda até onde estava a sombra, e a sombra some). Bruto: as mesmas regras
+ * leem as variáveis do modo e viram linha fina, sem sombra, sem cor.
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.2rem;
+  border: max(var(--br-line), 1px) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--fill, var(--br-c1));
+  color: var(--br-ink);
+  box-shadow: var(--br-shadow-sm);
+  font-family: var(--br-body);
+  font-size: 1rem;
+  font-weight: var(--br-label-weight);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.button:active:not(:disabled) {
+  transform: translate(
+    calc(var(--br-sx) * 0.6 * var(--br-press)),
+    calc(var(--br-sx) * 0.6 * var(--br-press))
+  );
+  box-shadow: none;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* No bruto, o botão é o do navegador: cinza claro, linha fina, letra de
+   sistema. */
+:global([data-br-modo='bruto']) .button {
+  min-height: 2.75rem;
+  background: #efefef;
+  font-family: var(--br-mono);
+  box-shadow: var(--br-shadow-sm);
+}
+
+@media (hover: hover) {
+  :global([data-br-modo='bruto']) .button:hover:not(:disabled) {
+    background: #e2e2e2;
+  }
+}
+
+:global([data-br-modo='bruto'][data-br-off~='contraste']) .button {
+  background: #e3ded3;
+}
+
+.box {
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-surface);
+  box-shadow: var(--br-shadow);
+}

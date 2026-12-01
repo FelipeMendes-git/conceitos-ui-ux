@@ -1,0 +1,298 @@
+/*
+ * "As seis peças": a barra de controle, os seis cartões e, no neo, os dois
+ * controles de medida.
+ */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.count {
+  font-family: var(--br-mono);
+  font-weight: var(--br-label-weight);
+}
+
+.barButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+@container (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 62rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* A faixa da amostra: cor da peça no neo, papel no bruto. */
+.sampleWrap {
+  display: grid;
+  place-items: center;
+  min-height: 7.5rem;
+  padding: 1rem;
+  border-bottom: var(--br-line) solid var(--br-ink);
+  background: var(--fill);
+}
+
+.card[data-on='false'] .sampleWrap {
+  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(0 0 0 / 0.06) 8px 10px), var(--br-surface);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.name {
+  font-family: var(--br-display);
+  font-size: calc(1.15rem * (0.85 + 0.15 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  line-height: 1.2;
+  letter-spacing: var(--br-display-tracking);
+}
+
+.does {
+  flex: 1;
+  font-size: 1rem;
+}
+
+/* ---------- O interruptor ---------- */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  margin-top: 0.3rem;
+  padding: 0;
+  background: none;
+  font-family: var(--br-mono);
+  font-size: 0.95rem;
+  font-weight: var(--br-label-weight);
+  text-align: left;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 3.2rem;
+  height: 1.75rem;
+  border: max(var(--br-line), 1px) solid var(--br-ink);
+  border-radius: calc(var(--br-radius) * 2);
+  background: var(--br-surface);
+  transition: background 0.15s;
+}
+
+.switch[aria-checked='true'] .track {
+  background: var(--br-c3);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: var(--br-radius);
+  background: var(--br-ink);
+  transform: translateY(-50%);
+  transition: left 0.15s;
+}
+
+.switch[aria-checked='true'] .knob {
+  left: calc(100% - 1.35rem);
+}
+
+/* No bruto, sem cor: o ligado se lê pela posição e pelo texto. */
+:global([data-br-modo='bruto']) .switch[aria-checked='true'] .track {
+  background: #ffffff;
+}
+
+/* ---------- As amostras ---------- */
+
+.sample {
+  display: block;
+}
+
+.outline,
+.shadow {
+  width: 4.5rem;
+  height: 3.5rem;
+  border: var(--br-line) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-surface);
+}
+
+.shadow {
+  box-shadow: var(--br-shadow);
+}
+
+.colors {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.colors span {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: max(var(--br-line), 2px) solid var(--br-ink);
+  border-radius: var(--br-radius);
+}
+
+.letter {
+  font-family: var(--br-display);
+  font-size: calc(3.2rem * (0.7 + 0.3 * var(--br-scale)));
+  font-weight: var(--br-display-weight);
+  line-height: 1;
+  letter-spacing: var(--br-display-tracking);
+}
+
+.letter small {
+  margin-left: 0.3rem;
+  font-family: var(--br-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.corners {
+  display: flex;
+  gap: 1rem;
+}
+
+.corners span {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: max(var(--br-line), 1px) solid var(--br-ink);
+  border-radius: var(--br-radius);
+  background: var(--br-surface);
+  box-shadow: var(--br-shadow-sm);
+}
+
+.press :global(button) {
+  pointer-events: auto;
+}
+
+.link {
+  font-family: var(--br-body);
+  font-size: 1.6rem;
+  color: var(--br-link);
+}
+
+:global([data-br-off~='navegador']) .link u {
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--br-mono);
+  font-size: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 3rem);
+  border-top: var(--br-line) solid var(--br-ink);
+  border-left: var(--br-line) solid var(--br-ink);
+}
+
+.grid span {
+  height: 1.6rem;
+  border-right: var(--br-line) solid var(--br-ink);
+  border-bottom: var(--br-line) solid var(--br-ink);
+}
+
+/* Sem linhas, a grade some: mostra o espaço vazio que sobra. */
+:global([data-br-off~='grade']) .grid {
+  outline: 1px dashed rgb(0 0 0 / 0.25);
+}
+
+.contrast {
+  padding: 0.2rem 0.8rem;
+  background: var(--br-ink);
+  color: var(--br-paper);
+  font-family: var(--br-display);
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+/* ---------- A dose do neo ---------- */
+
+.measures {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: 2.25rem;
+  padding: 1.25rem;
+}
+
+.measuresTitle {
+  font-family: var(--br-display);
+  font-size: 1.3rem;
+  font-weight: var(--br-display-weight);
+  letter-spacing: var(--br-display-tracking);
+}
+
+.measuresNote {
+  max-width: 56ch;
+}
+
+.sliders {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  width: 100%;
+}
+
+@container (min-width: 40rem) {
+  .sliders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.slider {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 500;
+}
+
+.sliderLabel output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.slider input {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--br-ink);
+}
