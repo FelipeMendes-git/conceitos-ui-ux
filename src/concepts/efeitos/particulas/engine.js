@@ -70,9 +70,9 @@ const on = (s, piece) => !s.off.includes(piece)
 function look(s, p, vidaAlpha) {
   const depth = on(s, 'profundidade')
   const z = depth ? p.r : 0.7
-  const base = depth ? 1 + z * 2.6 : 2.4
-  const size = on(s, 'brilho') ? base * 4.2 : base
-  let alpha = depth ? 0.3 + z * 0.7 : 0.9
+  const base = depth ? 1 + z * z * 2.8 : 2
+  const size = on(s, 'brilho') ? base * 3.6 : base
+  let alpha = depth ? 0.5 + z * 0.5 : 0.95
   if (on(s, 'vida')) alpha *= vidaAlpha
   return { size, alpha }
 }
@@ -188,13 +188,19 @@ export class Field {
     p.seed = p.seed ?? Math.random() * 1000
     p.vx = p.vx ?? 0
     p.vy = p.vy ?? 0
-    p.life = mode === 'fagulhas' ? 2 + Math.random() * 3 : 5 + Math.random() * 6
+    // Uma em cada oito é um meteoro, na chuva de meteoros.
+    p.meteor = p.seed % 8 < 1
+    p.life = 5 + Math.random() * 6
     p.age = anywhere ? Math.random() * p.life : 0
     p.x = Math.random() * this.w
     p.y = Math.random() * this.h
-    if (!anywhere) {
-      if (mode === 'neve') p.y = -10
-      if (mode === 'fagulhas') p.y = this.h + 10 - Math.random() * this.h * 0.15
+    if (!anywhere && mode === 'hiperespaco') {
+      // Na dobra, tudo nasce perto do centro e corre para fora.
+      const a = Math.random() * TAU
+      const d = 10 + Math.random() * Math.min(this.w, this.h) * 0.25
+      p.x = this.w / 2 + Math.cos(a) * d
+      p.y = this.h / 2 + Math.sin(a) * d
+      p.vx = p.vy = 0
     }
     return p
   }
@@ -238,27 +244,37 @@ export class Field {
       let dvx = 0
       let dvy = 0
       switch (s.mode) {
-        case 'neve':
-          dvx = Math.sin(t * 0.7 + p.seed) * 18 * z
-          dvy = 46 * z
+        case 'meteoros':
+          if (p.meteor) {
+            dvx = -380 * z
+            dvy = 230 * z
+          } else {
+            dvx = Math.cos(p.seed + t * 0.2) * 4 * z
+            dvy = Math.sin(p.seed * 1.7 + t * 0.17) * 4 * z
+          }
           break
-        case 'fagulhas':
-          dvx = Math.sin(t * 2.3 + p.seed) * 22 * z
-          dvy = -80 * z
-          break
-        case 'redemoinho': {
+        case 'hiperespaco': {
           const dx = p.x - cx
           const dy = p.y - cy
           const d = Math.hypot(dx, dy) || 1
-          const spin = 70 * z * (0.4 + Math.min(1, 260 / d))
-          dvx = (-dy / d) * spin - (dx / d) * 10
-          dvy = (dx / d) * spin - (dy / d) * 10
+          const v = (40 + d * 1.4) * z
+          dvx = (dx / d) * v
+          dvy = (dy / d) * v
+          break
+        }
+        case 'galaxia': {
+          const dx = p.x - cx
+          const dy = p.y - cy
+          const d = Math.hypot(dx, dy) || 1
+          const spin = 60 * z * (0.35 + Math.min(1, 240 / d))
+          dvx = (-dy / d) * spin - (dx / d) * 7
+          dvy = (dx / d) * spin - (dy / d) * 7
           if (d < 24) this.spawn(p, true)
           break
         }
-        default: // poeira
-          dvx = Math.cos(p.seed + t * 0.25) * 16 * z
-          dvy = Math.sin(p.seed * 1.7 + t * 0.21) * 16 * z
+        default: // estrelas: quase paradas, só cintilam
+          dvx = Math.cos(p.seed + t * 0.2) * 6 * z
+          dvy = Math.sin(p.seed * 1.7 + t * 0.17) * 6 * z
       }
       p.vx += (dvx * sp - p.vx) * steer
       p.vy += (dvy * sp - p.vy) * steer
@@ -279,13 +295,17 @@ export class Field {
       p.y += p.vy * dt
       p.age += dt * Math.max(sp, 0.15)
 
-      if (vida && p.age > p.life) this.spawn(p, s.mode === 'poeira' || s.mode === 'redemoinho')
+      if (vida && p.age > p.life) this.spawn(p, s.mode !== 'hiperespaco')
       else if (!vida && p.age > p.life) p.age = p.life * 0.5
 
-      if (p.x < -20) p.x = w + 20
-      else if (p.x > w + 20) p.x = -20
-      if (p.y < -20) p.y = s.mode === 'fagulhas' ? h + 10 : h + 20
-      else if (p.y > h + 20) p.y = s.mode === 'neve' ? -10 : -20
+      const out = p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20
+      if (out && s.mode === 'hiperespaco') this.spawn(p, false)
+      else {
+        if (p.x < -20) p.x = w + 20
+        else if (p.x > w + 20) p.x = -20
+        if (p.y < -20) p.y = h + 20
+        else if (p.y > h + 20) p.y = -20
+      }
     }
 
     for (const c of this.confetti) {
@@ -305,8 +325,12 @@ export class Field {
     ctx.globalCompositeOperation = 'source-over'
     ctx.globalAlpha = 1
     if (on(s, 'rastro') && this.running) {
-      ctx.fillStyle = s.palette.trail
+      // Apaga só um pouco do quadro anterior: o resto vira a cauda. O canvas
+      // continua transparente, e as nebulosas do fundo seguem à vista.
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)'
       ctx.fillRect(0, 0, w, h)
+      ctx.globalCompositeOperation = 'source-over'
     } else {
       ctx.clearRect(0, 0, w, h)
     }
@@ -316,12 +340,27 @@ export class Field {
     const glow = on(s, 'brilho')
     ctx.globalCompositeOperation = glow && s.palette.dark ? 'lighter' : 'source-over'
     const sprites = glow ? this.sprites.glow : this.sprites.flat
+    const vida = on(s, 'vida')
+    const t = this.time
+    const streaks = new Path2D()
     for (const p of this.ps) {
-      const { size, alpha } = look(s, p, fade(p.age / p.life))
+      // A cintilação: cada estrela pulsa no seu próprio ritmo.
+      const twinkle = vida ? fade(p.age / p.life) * (0.6 + 0.4 * Math.sin(t * (1.2 + p.r * 2.5) + p.seed)) : 1
+      const { size, alpha } = look(s, p, twinkle)
       if (alpha <= 0.01) continue
       ctx.globalAlpha = alpha
       ctx.drawImage(sprites[p.c], p.x - size / 2, p.y - size / 2, size, size)
+      // Quem corre deixa um risco: meteoros e a dobra espacial.
+      const speed2 = p.vx * p.vx + p.vy * p.vy
+      if (this.running && speed2 > 140 * 140) {
+        streaks.moveTo(p.x, p.y)
+        streaks.lineTo(p.x - p.vx * 0.07, p.y - p.vy * 0.07)
+      }
     }
+    ctx.globalAlpha = 0.55
+    ctx.strokeStyle = s.palette.colors[0]
+    ctx.lineWidth = 1.2
+    ctx.stroke(streaks)
 
     ctx.globalCompositeOperation = 'source-over'
     ctx.globalAlpha = 1
@@ -498,7 +537,7 @@ export class Word {
     const prev = this.s
     this.s = s
     if (!prev || prev.palette.id !== s.palette.id) this.sprites = makeSprites(s.palette.colors)
-    if (!prev || prev.amount !== s.amount) this.layout()
+    if (!prev) this.layout()
     else if (!this.running) this.draw()
   }
 
@@ -531,9 +570,8 @@ export class Word {
     g.fillText(this.text, (w - g.measureText(this.text).width) / 2, h / 2)
     const data = g.getImageData(0, 0, off.width, off.height).data
 
-    const a = this.s.amount
-    let step = clamp(8 - a * 0.3, 2, 8) * clamp(size / 140, 0.6, 1.3)
-    step = Math.max(2, Math.round(step))
+    // Pontos bem juntos: o nome tem de ser lido de primeira.
+    const step = Math.max(2, Math.round(size / 42))
     const targets = []
     for (let y = 0; y < off.height; y += step) {
       for (let x = 0; x < off.width; x += step) {
@@ -544,12 +582,14 @@ export class Word {
       const j = Math.floor(Math.random() * (i + 1))
       ;[targets[i], targets[j]] = [targets[j], targets[i]]
     }
-    if (targets.length > 4500) targets.length = 4500
+    if (targets.length > 6000) targets.length = 6000
     this.step = step
 
     const fresh = this.ps.length === 0
     targets.forEach(([tx, ty], i) => {
-      const p = this.ps[i] ?? { r: Math.random(), c: Math.floor(Math.random() * 3), seed: Math.random() * 1000, vx: 0, vy: 0 }
+      // Quase todas brancas; algumas com a cor da paleta.
+      const c = Math.random() < 0.72 ? 0 : 1 + Math.floor(Math.random() * 2)
+      const p = this.ps[i] ?? { r: Math.random(), c, seed: Math.random() * 1000, vx: 0, vy: 0 }
       if (!this.ps[i]) {
         p.x = Math.random() * w
         p.y = fresh ? h + Math.random() * h : Math.random() * h
@@ -591,9 +631,9 @@ export class Word {
         const dx = p.x - pointer.x
         const dy = p.y - pointer.y
         const d2 = dx * dx + dy * dy
-        if (d2 < 70 * 70) {
+        if (d2 < 80 * 80) {
           const d = Math.sqrt(d2) || 1
-          const f = (1 - d / 70) * 2600 * dt
+          const f = (1 - d / 80) * 2600 * dt
           p.vx += (dx / d) * f
           p.vy += (dy / d) * f
         }
@@ -611,18 +651,16 @@ export class Word {
     ctx.globalCompositeOperation = 'source-over'
     ctx.globalAlpha = 1
     ctx.clearRect(0, 0, this.w, this.h)
-    const glow = on(s, 'brilho')
-    ctx.globalCompositeOperation = glow && s.palette.dark ? 'lighter' : 'source-over'
-    const sprites = glow ? this.sprites.glow : this.sprites.flat
-    const scale = clamp(this.step / 4, 0.7, 1.5)
+    const sprites = this.sprites.flat
     const t = this.time
     const vida = on(s, 'vida')
     const depth = on(s, 'profundidade')
     for (const p of this.ps) {
-      // O nome precisa ser lido: pontos firmes, e o halo bem menor que no céu.
-      const z = depth ? 0.55 + p.r * 0.45 : 0.8
-      const size = (glow ? 9 : 4.4) * z * scale
-      ctx.globalAlpha = vida ? 0.8 + 0.2 * Math.sin(t * 2 + p.seed) : 1
+      // Pontos firmes, do tamanho do espaço entre eles: as letras ficam
+      // cheias. O halo, quando ligado, vem do canvas inteiro (name.module.css).
+      const z = depth ? 0.8 + p.r * 0.35 : 1
+      const size = this.step * 1.3 * z
+      ctx.globalAlpha = vida ? 0.82 + 0.18 * Math.sin(t * 2.2 + p.seed) : 1
       ctx.drawImage(sprites[p.c], p.x - size / 2, p.y - size / 2, size, size)
     }
     ctx.globalCompositeOperation = 'source-over'

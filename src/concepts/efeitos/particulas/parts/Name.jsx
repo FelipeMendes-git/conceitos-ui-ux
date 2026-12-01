@@ -34,5 +34,6 @@ export default function Name({ lab }) {
     else wordRef.current.start()
   }, [paused])
 
-  return <canvas ref={ref} className={styles.name} aria-hidden="true" />
+  const glow = !settings.off.includes('brilho')
+  return <canvas ref={ref} className={`${styles.name} ${glow ? styles.glow : ''}`} aria-hidden="true" />
 }

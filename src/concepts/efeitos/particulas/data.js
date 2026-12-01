@@ -28,101 +28,111 @@ export const SECTIONS = [
 
 /* Os movimentos do céu da página. */
 export const MODES = [
-  { id: 'poeira', name: 'Poeira', caption: 'flutua sem rumo' },
-  { id: 'neve', name: 'Neve', caption: 'cai devagar' },
-  { id: 'fagulhas', name: 'Fagulhas', caption: 'sobem e se apagam' },
-  { id: 'redemoinho', name: 'Redemoinho', caption: 'gira em volta do centro' },
+  { id: 'estrelas', name: 'Céu estrelado', caption: 'quase parado, cintilando' },
+  { id: 'galaxia', name: 'Galáxia', caption: 'gira em volta do centro' },
+  { id: 'meteoros', name: 'Meteoros', caption: 'riscos cruzando o céu' },
+  { id: 'hiperespaco', name: 'Dobra espacial', caption: 'estrelas correndo para você' },
 ]
 
-/* As paletas. "colors" são as partículas; "trail" é o fundo meio
-   transparente que cria o rastro; "confetti", a comemoração. */
+/* As paletas: um céu escuro com nuvens de luz (as nebulosas) e estrelas
+   claras. Nenhuma usa amarelo. "neb" são as duas nuvens do fundo; "colors",
+   as estrelas (a primeira é a do nome); "trail" é o fundo meio transparente
+   que cria o rastro; "confetti", a comemoração. */
 export const PALETTES = [
   {
-    id: 'noite',
-    ground: '#090d20',
-    name: 'Noite',
+    id: 'via-lactea',
+    name: 'Via Láctea',
+    ground: '#070a1c',
+    neb: ['#4a3a9e', '#1f4f9a'],
     dark: true,
-    colors: ['#ffffff', '#9ad7ff', '#ffd27a'],
-    line: '#b8ccff',
-    trail: 'rgba(9, 13, 32, 0.22)',
-    confetti: ['#ffd27a', '#9ad7ff', '#ff8fb1', '#ffffff', '#8ef0c4'],
+    colors: ['#ffffff', '#c9d6ff', '#c7b6ff'],
+    line: '#b9c4ff',
+    trail: 'rgba(7, 10, 28, 0.22)',
+    confetti: ['#ffffff', '#c7b6ff', '#8fdcff', '#ff9fd8', '#9ff5d8'],
   },
   {
-    id: 'brasa',
-    ground: '#160b07',
-    name: 'Brasa',
+    id: 'nebulosa',
+    name: 'Nebulosa',
+    ground: '#10061c',
+    neb: ['#7a2a8c', '#2a3f9a'],
     dark: true,
-    colors: ['#ffb347', '#ff6a3d', '#ffe29a'],
-    line: '#ffb38a',
-    trail: 'rgba(22, 11, 7, 0.22)',
-    confetti: ['#ffb347', '#ff6a3d', '#ffe29a', '#ffffff', '#ff9bd2'],
+    colors: ['#ffffff', '#ffc6f0', '#b9e6ff'],
+    line: '#f0b8ff',
+    trail: 'rgba(16, 6, 28, 0.22)',
+    confetti: ['#ffffff', '#ff9fd8', '#c7b6ff', '#8fdcff', '#ff8fa3'],
   },
   {
-    id: 'lagoa',
-    ground: '#031b1e',
-    name: 'Lagoa',
+    id: 'orion',
+    name: 'Órion',
+    ground: '#020d1a',
+    neb: ['#0e5a86', '#2b2f86'],
     dark: true,
-    colors: ['#7cf5d0', '#4fd1ff', '#e6fff7'],
-    line: '#8fe9da',
-    trail: 'rgba(3, 27, 30, 0.22)',
-    confetti: ['#7cf5d0', '#4fd1ff', '#ffe27a', '#ffffff', '#ff9e9e'],
+    colors: ['#ffffff', '#9fe3ff', '#c4ccff'],
+    line: '#9fdcff',
+    trail: 'rgba(2, 13, 26, 0.22)',
+    confetti: ['#ffffff', '#8fdcff', '#9ff5d8', '#c7b6ff', '#5aa9ff'],
   },
   {
-    id: 'papel',
-    ground: '#f3efe6',
-    name: 'Papel',
+    id: 'lua',
+    name: 'Luar',
+    ground: '#e6e5f4',
+    neb: ['#c9bff2', '#b9d6f4'],
     dark: false,
-    colors: ['#1d2a5c', '#c2361a', '#5b6170'],
-    line: '#1d2a5c',
+    colors: ['#14183d', '#4b3fb8', '#245a9e'],
+    line: '#14183d',
     linkAlpha: 0.55,
-    trail: 'rgba(243, 239, 230, 0.25)',
-    confetti: ['#c2361a', '#1d2a5c', '#e3a31b', '#2f8f6a', '#7a3fb8'],
+    trail: 'rgba(230, 229, 244, 0.25)',
+    confetti: ['#4b3fb8', '#14183d', '#c2367a', '#245a9e', '#2f8f7a'],
   },
 ]
 
 /* As medidas do laboratório. */
-export const AMOUNT = { min: 1, max: 20, start: 6 }
+export const AMOUNT = { min: 1, max: 20, start: 13 }
 export const SPEED = { min: 0, max: 20, start: 8 }
 
-export const AMOUNT_WORDS = ['poucas', 'algumas', 'muitas', 'um enxame', 'uma tempestade']
-export const SPEED_WORDS = ['parada', 'lenta', 'calma', 'agitada', 'frenética']
+export const AMOUNT_WORDS = ['poucas estrelas', 'algumas', 'um céu cheio', 'uma galáxia', 'um aglomerado']
+export const SPEED_WORDS = ['parado', 'lento', 'calmo', 'rápido', 'velocidade da luz']
+
+/* As peças que começam desligadas: com um céu denso, linhas e caudas
+   embaralham. O leitor liga para ver. */
+export const OFF_AT_START = ['ligacoes', 'rastro']
 
 /* As seis peças. Cada uma liga e desliga no céu da página e no nome. */
 export const PIECES = [
   {
     id: 'vida',
-    name: 'Vida',
-    does: 'Cada partícula nasce, acende, apaga e renasce em outro lugar. A cena se renova sem ninguém perceber.',
-    off: 'Sem vida, as mesmas partículas ficam acesas para sempre. A cena fica parada mesmo em movimento.',
+    name: 'Cintilação',
+    does: 'Cada estrela pulsa no seu ritmo, apaga e renasce em outro lugar. O céu se renova sem ninguém perceber.',
+    off: 'Sem cintilar, as mesmas estrelas ficam acesas iguais para sempre. O céu vira um papel pintado.',
   },
   {
     id: 'profundidade',
     name: 'Profundidade',
-    does: 'Umas pequenas, lentas e fracas; outras grandes, rápidas e fortes. O olho lê umas perto e outras longe.',
+    does: 'Muitas estrelas miúdas e fracas, poucas grandes e fortes. O olho lê umas perto e outras a anos-luz.',
     off: 'Todas do mesmo tamanho e no mesmo ritmo: a cena vira um papel de parede chapado.',
   },
   {
     id: 'brilho',
     name: 'Brilho',
-    does: 'Um halo em volta de cada ponto, e os halos somam luz onde se cruzam. É o que faz parecer estrela ou brasa.',
+    does: 'Um halo em volta de cada ponto, e os halos somam luz onde se cruzam. É o que faz um ponto virar estrela.',
     off: 'Sem halo, cada partícula é só um ponto. Fica mais limpo e mais leve de desenhar.',
   },
   {
     id: 'ligacoes',
     name: 'Ligações',
-    does: 'Linhas finas entre as vizinhas, mais fortes quanto mais perto. É o famoso fundo de constelação.',
-    off: 'Sem linhas, cada partícula vive sozinha. Lê-se poeira, não rede.',
+    does: 'Linhas finas entre as vizinhas, mais fortes quanto mais perto. Viram constelações, o fundo mais copiado da web.',
+    off: 'Sem linhas, cada estrela vive sozinha. Lê-se céu, não rede. Começa desligada porque, com tantas estrelas, a rede embaralha.',
   },
   {
     id: 'rastro',
     name: 'Rastro',
-    does: 'Cada quadro apaga só um pouco do anterior, e o movimento deixa uma cauda curta.',
-    off: 'Sem rastro, os pontos andam secos, sem cauda. Fica mais nítido e menos sonhador.',
+    does: 'Cada quadro apaga só um pouco do anterior, e o movimento deixa uma cauda. Ligue com a Dobra espacial.',
+    off: 'Sem rastro, os pontos andam secos, sem cauda. Fica mais nítido. Começa desligado para o céu parecer limpo.',
   },
   {
     id: 'reacao',
     name: 'Reação ao toque',
-    does: 'Passe o mouse ou o dedo: as partículas fogem e depois voltam. Inclusive as do nome lá no alto.',
+    does: 'Passe o mouse ou o dedo: as estrelas fogem e depois voltam. Inclusive as do nome lá no alto.',
     off: 'Sem reação, a cena é só para olhar. Ninguém sente que ela está viva.',
   },
 ]
@@ -134,7 +144,7 @@ export const SITE_PIECES = [
     id: 'primeira',
     name: 'Fundo da primeira tela',
     dose: 'meia',
-    how: 'O lugar clássico: um céu de pontos atrás do título. Funciona se ficar discreto e parar quando a pessoa rola.',
+    how: 'O lugar clássico: um céu de estrelas atrás do título. Funciona se ficar discreto e parar quando a pessoa rola.',
     here: 'O céu atrás de toda esta página. Aqui ele não para porque é o assunto.',
   },
   {
@@ -157,7 +167,7 @@ export const SITE_PIECES = [
     name: 'Espera e carregamento',
     dose: 'meia',
     how: 'Pontos girando enquanto algo carrega distraem da espera. Se a espera é longa, não substituem uma barra.',
-    here: 'Escolha o Redemoinho no laboratório para ver.',
+    here: 'Escolha a Galáxia no laboratório para ver.',
   },
   {
     id: 'texto',
@@ -232,7 +242,7 @@ export const COSTS = [
     id: 'peso',
     term: 'Peso',
     figureKey: 'weight',
-    text: 'é o que esta página baixa, a maior parte em letras. O motor de partículas, feito à mão, é só 12 kB disso. Bibliotecas prontas somam de dezenas a centenas de kB.',
+    text: 'é o que esta página baixa, a maior parte em letras. O motor de partículas, feito à mão, é só 13 kB disso. Bibliotecas prontas somam de dezenas a centenas de kB.',
   },
   {
     id: 'processador',

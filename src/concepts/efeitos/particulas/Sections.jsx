@@ -19,7 +19,7 @@ export function Pieces({ index, lab }) {
       id="as-pecas"
       index={index}
       title="As seis peças"
-      lede="Um ponto que anda não é efeito ainda. Estas seis peças é que fazem o céu. Desligue uma de cada vez."
+      lede="Um ponto que anda não é efeito ainda. Estas seis peças é que fazem o céu. Ligue e desligue uma de cada vez."
     >
       <div className={styles.grid3}>
         {PIECES.map((piece) => {

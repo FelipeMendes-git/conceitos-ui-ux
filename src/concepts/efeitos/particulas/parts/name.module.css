@@ -1,6 +1,12 @@
+/* O nome feito de partículas. Com o brilho ligado, um halo suave em volta
+   das letras ajuda o nome a saltar do céu. */
 .name {
   display: block;
   width: 100%;
-  height: clamp(7rem, 23cqi, 15rem);
+  height: clamp(7.5rem, 25cqi, 16rem);
   touch-action: pan-y;
+}
+
+.glow {
+  filter: drop-shadow(0 0 1px var(--pt-halo)) drop-shadow(0 0 18px var(--pt-halo));
 }
