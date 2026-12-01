@@ -1,0 +1,173 @@
+/*
+ * Pele da tela "Memphis".
+ *
+ * Papel claro, tinta preta e cinco cores que brigam. As seis peças do estilo
+ * (formas, padrão, cor, contorno, fora do prumo e letra) são variáveis daqui:
+ * o laboratório desliga cada uma escrevendo o nome dela no elemento raiz
+ * (data-mp-off="cor contorno"), e a página e o menu mudam juntos.
+ *
+ * A paleta em vista também fica no elemento raiz (data-mp-paleta).
+ *
+ * Duas letras: Unbounded, larga e geométrica, nos títulos; Lexend, feita para
+ * leitura, no texto. O texto corrido fica sempre sobre o papel liso.
+ *
+ * Contraste das cores com a tinta (#111): todas passam de 4,5:1, menos o azul
+ * (2,9:1). Por isso cada cor tem a sua cor de letra (--mp-on-c1 a c5): sobre
+ * o azul, a letra é branca (6,5:1).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Unbounded:wght@600;800;900&display=swap');
+
+[data-concept='memphis'] {
+  --mp-ink: #111111;
+  --mp-paper: #fffaf2;
+  --mp-white: #ffffff;
+  /* Texto de apoio: 7,9:1 sobre o papel. */
+  --mp-muted: #474440;
+
+  /* ---------- Paleta "Milão, 1981" (a de chegada) ---------- */
+  --mp-c1: #e8402c; /* vermelho */
+  --mp-c2: #ffd23f; /* amarelo */
+  --mp-c3: #2b50d6; /* azul */
+  --mp-c4: #ff9ec4; /* rosa */
+  --mp-c5: #2ec4a6; /* verde-água */
+  --mp-on-c1: var(--mp-ink);
+  --mp-on-c2: var(--mp-ink);
+  --mp-on-c3: var(--mp-white);
+  --mp-on-c4: var(--mp-ink);
+  --mp-on-c5: var(--mp-ink);
+
+  /* ---------- As peças ----------
+     Contorno: a espessura da linha preta. Prumo: quanto os blocos giram (1 é
+     o giro de cada peça; 0, no prumo). Letra: a dos títulos. */
+  --mp-line-n: 3;
+  --mp-line: calc(var(--mp-line-n) * 1px);
+  --mp-tilt: 1;
+  --mp-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --mp-display-weight: 800;
+  --mp-display-tracking: -0.02em;
+
+  /* Os padrões, desenhados pelo navegador. Nenhum é imagem baixada: os de
+     rabisco e bactéria são desenhos vetoriais escritos aqui mesmo. */
+  --mp-rabisco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 7 Q7 0 14 7 T28 7' fill='none' stroke='%23111' stroke-width='2.2'/%3E%3C/svg%3E");
+  --mp-pat-rabisco: var(--mp-rabisco) 0 0 / 22px 11px;
+  --mp-pat-bacteria: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9 q4 -5 8 0'/%3E%3Cpath d='M30 6 q2 5 7 4'/%3E%3Cpath d='M48 14 q-4 3 -1 8'/%3E%3Cpath d='M12 30 q5 2 7 -3'/%3E%3Cpath d='M36 32 q3 -4 8 -2'/%3E%3Cpath d='M52 40 q-2 5 2 8'/%3E%3Cpath d='M8 50 q4 4 9 1'/%3E%3Cpath d='M28 48 q-3 -4 -8 -3'/%3E%3Cpath d='M40 55 q4 -2 6 2'/%3E%3C/svg%3E")
+    0 0 / 44px 44px;
+  --mp-pat-pontos: radial-gradient(var(--mp-ink) 24%, transparent 26%) 0 0 / 11px 11px;
+  --mp-pat-grade:
+    linear-gradient(var(--mp-ink) 0 2px, transparent 2px) 0 0 / 13px 13px,
+    linear-gradient(90deg, var(--mp-ink) 0 2px, transparent 2px) 0 0 / 13px 13px;
+  --mp-pat-listras: repeating-linear-gradient(-45deg, var(--mp-ink) 0 3px, transparent 3px 10px);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--mp-paper);
+  --page-fg: var(--mp-ink);
+  --page-muted: var(--mp-muted);
+  --page-accent: var(--mp-c3);
+  --page-rule: var(--mp-ink);
+
+  --font-display: var(--mp-display);
+  --font-body: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  /* ---------- Menu ----------
+     Uma placa branca com contorno preto, descolada da borda, com uma faixa de
+     rabisco no alto e um bloco de cor deslocado por trás. */
+  --menu-inset: 14px;
+  --menu-bg:
+    linear-gradient(var(--mp-ink) 0 0) 0 0.9rem / 100% var(--mp-line) no-repeat,
+    var(--mp-rabisco) 0 0.1rem / 22px 11px repeat-x, var(--mp-white);
+  --menu-fg: var(--mp-ink);
+  /* Os itens "em breve" aparecem com 75% de opacidade: com este cinza, ainda
+     passam de 4,5:1 sobre o branco. */
+  --menu-muted: #3a3734;
+  --menu-accent: var(--mp-c3);
+  --menu-border: var(--mp-line) solid var(--mp-ink);
+  --menu-divider: var(--mp-line) solid var(--mp-ink);
+  --menu-radius: 0px;
+  --menu-shadow: 8px 8px 0 0 var(--mp-c4), 8px 8px 0 var(--mp-line) var(--mp-ink);
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  caret-color: var(--mp-c1);
+  scrollbar-color: var(--mp-ink) var(--mp-paper);
+}
+
+/* ---------- Pastel dos anos 2010 ---------- */
+[data-concept='memphis'][data-mp-paleta='pastel'] {
+  --mp-c1: #ff8f7a;
+  --mp-c2: #ffe58a;
+  --mp-c3: #9ab8ff;
+  --mp-c4: #ffb6d5;
+  --mp-c5: #8fe3cf;
+  /* Todos os pastéis pedem letra escura (de 8,5:1 a 15:1). */
+  --mp-on-c3: var(--mp-ink);
+  --page-accent: #1d3fb8;
+  --menu-accent: #1d3fb8;
+}
+
+/* ---------- Contida: duas cores e o preto ---------- */
+[data-concept='memphis'][data-mp-paleta='contida'] {
+  --mp-c1: #2b50d6;
+  --mp-c2: #ffd23f;
+  --mp-c3: #2b50d6;
+  --mp-c4: #ffd23f;
+  --mp-c5: #2b50d6;
+  --mp-on-c1: var(--mp-white);
+  --mp-on-c5: var(--mp-white);
+}
+
+/* ---------- As peças desligadas ---------- */
+
+/* Sem as cores que brigam: um cinza só, para todas. */
+[data-concept='memphis'][data-mp-off~='cor'] {
+  --mp-c1: #d6d3cc;
+  --mp-c2: #d6d3cc;
+  --mp-c3: #d6d3cc;
+  --mp-c4: #d6d3cc;
+  --mp-c5: #d6d3cc;
+  --mp-on-c1: var(--mp-ink);
+  --mp-on-c2: var(--mp-ink);
+  --mp-on-c3: var(--mp-ink);
+  --mp-on-c4: var(--mp-ink);
+  --mp-on-c5: var(--mp-ink);
+  --page-accent: var(--mp-ink);
+  --menu-accent: var(--mp-ink);
+}
+
+/* Sem padrão: cada padrão vira uma camada vazia, e a cor por baixo aparece
+   lisa. */
+[data-concept='memphis'][data-mp-off~='padrao'] {
+  --mp-rabisco: linear-gradient(transparent 0 0);
+  --mp-pat-rabisco: linear-gradient(transparent 0 0);
+  --mp-pat-bacteria: linear-gradient(transparent 0 0);
+  --mp-pat-pontos: linear-gradient(transparent 0 0);
+  --mp-pat-grade: linear-gradient(transparent 0 0);
+  --mp-pat-listras: linear-gradient(transparent 0 0);
+}
+
+[data-concept='memphis'][data-mp-off~='contorno'] {
+  --mp-line-n: 0;
+}
+
+[data-concept='memphis'][data-mp-off~='prumo'] {
+  --mp-tilt: 0;
+}
+
+[data-concept='memphis'][data-mp-off~='letra'] {
+  --mp-display: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  --mp-display-weight: 600;
+  --mp-display-tracking: 0;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='memphis'] ::selection {
+  background: var(--mp-c2);
+  color: var(--mp-ink);
+}
+
+[data-concept='memphis'] :focus-visible {
+  outline: 3px solid var(--mp-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--mp-c2);
+}

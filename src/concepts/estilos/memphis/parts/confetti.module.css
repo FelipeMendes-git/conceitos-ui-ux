@@ -1,0 +1,41 @@
+/*
+ * A camada de formas soltas, atrás do conteúdo do bloco.
+ */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:global([data-mp-off~='formas']) .layer {
+  display: none;
+}
+
+/* Cada forma desliza de um lugar para o outro ao embaralhar, com um pequeno
+   passo além do ponto e a volta: o movimento brincalhão do estilo. */
+.slot {
+  --k: 1rem;
+
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--size) * var(--k));
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  transition:
+    top 0.7s cubic-bezier(0.34, 1.4, 0.5, 1),
+    left 0.7s cubic-bezier(0.34, 1.4, 0.5, 1),
+    transform 0.7s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+/* Em tela estreita as formas encolhem: as margens também são menores. */
+@container (max-width: 40rem) {
+  .slot {
+    --k: 0.62rem;
+  }
+}
+
+.shape {
+  width: 100%;
+}

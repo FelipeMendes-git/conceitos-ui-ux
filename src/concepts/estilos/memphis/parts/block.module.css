@@ -1,0 +1,74 @@
+/*
+ * Um bloco da página: a mesma coluna para todos (--col, no meio da área ao
+ * lado do menu), com a mesma margem lateral (--gutter).
+ */
+
+.block {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) clamp(1rem, 3vh, 2rem);
+  scroll-margin-top: 4.5rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* O número da seção num círculo preto. */
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mp-ink);
+  color: var(--mp-paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  position: relative;
+  min-width: 0;
+  margin-right: 0.6rem;
+  font-family: var(--mp-display);
+  font-size: clamp(1.5rem, 4.6cqi, 2.5rem);
+  font-weight: var(--mp-display-weight);
+  line-height: 1.1;
+  letter-spacing: var(--mp-display-tracking);
+  transform: rotate(calc(var(--slab-turn) * var(--mp-tilt)));
+}
+
+/* A placa: cor cheia, contorno preto e um giro leve. Por trás, a mesma placa
+   em padrão, deslocada para baixo e para a direita. */
+.slab {
+  position: relative;
+  display: block;
+  padding: 0.35em 0.6em 0.4em;
+  border: var(--mp-line) solid var(--mp-ink);
+  background: var(--slab);
+  color: var(--on-slab);
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  border: var(--mp-line) solid var(--mp-ink);
+  background: var(--slab-pattern), var(--mp-white);
+  transform: translate(0.7rem, 0.7rem);
+}
+
+.lede {
+  max-width: 58ch;
+  margin-top: 1.6rem;
+  font-size: clamp(1.125rem, 2.4cqi, 1.3rem);
+  line-height: 1.5;
+}
