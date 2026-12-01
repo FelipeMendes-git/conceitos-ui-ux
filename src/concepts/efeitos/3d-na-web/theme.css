@@ -1,0 +1,104 @@
+/*
+ * Pele da tela "3D na web": um palco com luz.
+ *
+ * A página é o fundo de uma cena 3D (parts/Scene.jsx). A luz escolhida no
+ * laboratório veste a cena e a página inteira, menu incluído: o elemento
+ * raiz recebe data-td-light e as variáveis abaixo trocam juntas.
+ *
+ *   Estúdio     parede clara, luz branca de cima (a do começo)
+ *   Pôr do sol  luz baixa e quente, do laranja ao vinho
+ *   Noite       azul-escuro com neon azul e rosa
+ *
+ * Texto e controles ficam em painéis quase opacos, sem desfoque, para a
+ * leitura não disputar com a cena. A letra dos títulos é a Unbounded, a
+ * mesma das letras em 3D lá no alto.
+ *
+ * Contraste (WCAG 2), conferido nas três luzes sobre o painel: a tinta passa
+ * de 12:1; o texto de apoio, de 6:1; o destaque usado em texto, de 4,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&display=swap');
+
+[data-concept='3d-na-web'] {
+  /* ---------- Estúdio, a luz do começo ---------- */
+  --td-ground: #e4ddd2;
+  --td-ground-top: #f6f2ec;
+  --td-glow1: rgb(255 255 255 / 0.9);
+  --td-glow2: rgb(255 91 53 / 0.16);
+  --td-panel: rgb(255 253 250 / 0.9);
+  --td-line: rgb(23 19 15 / 0.16);
+  --td-ink: #17130f;
+  --td-muted: #574e45;
+  --td-accent: #c2340f;
+  --td-accent-ink: #ffffff;
+  --td-shadow: 0 18px 40px -24px rgb(60 40 20 / 0.45);
+
+  --td-display: 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
+  --td-radius: 14px;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--td-ground);
+  --page-fg: var(--td-ink);
+  --page-muted: var(--td-muted);
+  --page-accent: var(--td-accent);
+  --page-rule: var(--td-line);
+
+  --font-display: var(--td-display);
+
+  /* ---------- Menu: um painel flutuando na frente da cena ---------- */
+  --menu-inset: 16px;
+  --menu-bg: var(--td-panel);
+  --menu-fg: var(--td-ink);
+  --menu-muted: var(--td-muted);
+  --menu-accent: var(--td-accent);
+  --menu-border: 1px solid var(--td-line);
+  --menu-divider: 1px solid var(--td-line);
+  --menu-radius: var(--td-radius);
+  --menu-shadow: var(--td-shadow);
+  --menu-blur: none;
+
+  color-scheme: light;
+  scrollbar-color: var(--td-line) var(--td-ground);
+}
+
+[data-concept='3d-na-web'][data-td-light='por-do-sol'] {
+  --td-ground: #4a1640;
+  --td-ground-top: #e0703e;
+  --td-glow1: rgb(255 196 120 / 0.75);
+  --td-glow2: rgb(255 79 139 / 0.45);
+  --td-panel: rgb(52 16 44 / 0.9);
+  --td-line: rgb(255 214 170 / 0.26);
+  --td-ink: #fff3e6;
+  --td-muted: #f1cdb6;
+  --td-accent: #ffb36b;
+  --td-accent-ink: #3a0f2c;
+  --td-shadow: 0 18px 40px -20px rgb(40 0 30 / 0.6);
+
+  color-scheme: dark;
+}
+
+[data-concept='3d-na-web'][data-td-light='noite'] {
+  --td-ground: #05071c;
+  --td-ground-top: #0b1036;
+  --td-glow1: rgb(58 76 255 / 0.45);
+  --td-glow2: rgb(255 63 180 / 0.32);
+  --td-panel: rgb(12 16 44 / 0.9);
+  --td-line: rgb(127 216 255 / 0.24);
+  --td-ink: #eef4ff;
+  --td-muted: #b9c4e8;
+  --td-accent: #7fd8ff;
+  --td-accent-ink: #04203a;
+  --td-shadow: 0 0 40px rgb(127 216 255 / 0.12);
+
+  color-scheme: dark;
+}
+
+[data-concept='3d-na-web'] ::selection {
+  background: var(--td-accent);
+  color: var(--td-accent-ink);
+}
+
+[data-concept='3d-na-web'] :focus-visible {
+  outline: 2px solid var(--td-accent);
+  outline-offset: 3px;
+}

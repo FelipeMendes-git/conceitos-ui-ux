@@ -1,0 +1,207 @@
+/* A abertura: o título em 3D à esquerda, o laboratório à direita. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5cqi, 1.75rem);
+  align-items: start;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+@container (max-width: 56rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  width: fit-content;
+  color: var(--td-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 6px var(--td-ground),
+    0 0 14px var(--td-ground);
+}
+
+/* ---------- O título ---------- */
+
+.hero {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(0.5rem, 2cqi, 1.25rem) 0;
+}
+
+/* A âncora: um espaço vazio do tamanho do título. As letras em 3D são
+   desenhadas exatamente aqui, pelo canvas que fica atrás da página. */
+.anchor {
+  width: 100%;
+  aspect-ratio: 2 / 1.3;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.anchor[data-touch='true'] {
+  cursor: grab;
+}
+
+.anchor[data-touch='true']:active {
+  cursor: grabbing;
+}
+
+/* Sem placa de vídeo: o título em texto, com uma sombra dura que lembra o volume. */
+.anchor[data-fallback='true'] {
+  display: flex;
+  align-items: center;
+  aspect-ratio: auto;
+}
+
+.fallback {
+  color: var(--td-accent);
+  font-family: var(--td-display);
+  font-size: clamp(3rem, 11cqi, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow:
+    2px 2px 0 var(--td-ink),
+    4px 4px 0 var(--td-ink),
+    6px 6px 0 var(--td-ink);
+}
+
+.lede {
+  width: fit-content;
+  max-width: 36rem;
+  color: var(--td-ink);
+  text-shadow:
+    0 0 6px var(--td-ground),
+    0 0 14px var(--td-ground),
+    0 0 28px var(--td-ground);
+  font-size: clamp(1.05rem, 2cqi, 1.25rem);
+  line-height: 1.55;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3cqi, 1.75rem);
+}
+
+.labTitle {
+  margin-top: -0.6rem;
+  font-family: var(--td-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.note {
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--td-accent);
+  background: var(--td-panel);
+  color: var(--td-ink);
+  font-size: 0.95rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  color: var(--td-muted);
+  font-size: 0.95rem;
+}
+
+.legend strong {
+  color: var(--td-ink);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.lights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+@container (max-width: 24rem) {
+  .lights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Uma bolinha com o material, desenhada só com gradientes. */
+.ball {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--td-accent) 45%, color-mix(in srgb, var(--td-accent) 45%, #000) 100%);
+}
+
+.ball[data-material='fosco'] {
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--td-accent) 70%, #fff), var(--td-accent) 55%, color-mix(in srgb, var(--td-accent) 60%, #000));
+}
+
+.ball[data-material='metal'] {
+  background:
+    linear-gradient(180deg, transparent 48%, rgb(0 0 0 / 0.35) 52%, transparent 75%),
+    radial-gradient(circle at 35% 25%, #fff 0 10%, #c9c9c9 30%, #6d6d6d 60%, #e6e6e6 100%);
+}
+
+.ball[data-material='vidro'] {
+  border: 1px solid var(--td-line);
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.95) 0 9%, color-mix(in srgb, var(--td-accent) 25%, transparent) 40%, color-mix(in srgb, var(--td-accent) 45%, transparent) 100%);
+}
+
+/* Uma lâmpada com as duas luzes da cena. */
+.lamp {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--k) 0 35%, var(--t) 60%, var(--r) 100%);
+  box-shadow: 0 0 10px var(--r);
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--td-line);
+  border-radius: calc(var(--td-radius) - 4px);
+  color: var(--td-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout strong {
+  color: var(--td-accent);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}

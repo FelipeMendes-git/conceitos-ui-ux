@@ -18,7 +18,7 @@ Este documento é para quem clonou o repositório e quer entender como o código
 
 Deliberadamente **sem** Tailwind e **sem** biblioteca de componentes: um framework visual imporia um estilo único, e o projeto existe para mostrar estilos diferentes lado a lado.
 
-As dependências instaladas são `react`, `react-dom`, `vite`, `@vitejs/plugin-react` e `gsap`. Nenhuma outra entra sem um bom motivo. O GSAP entrou com a tela que o explica; como cada tela é carregada à parte, só quem abre essa tela baixa a biblioteca (cerca de 80 kB comprimidos, junto com o código da própria tela), e a página inicial continua sem ela.
+As dependências instaladas são `react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `gsap` e `three`. Nenhuma outra entra sem um bom motivo. O GSAP entrou com a tela que o explica; como cada tela é carregada à parte, só quem abre essa tela baixa a biblioteca (cerca de 80 kB comprimidos, junto com o código da própria tela), e a página inicial continua sem ela. O Three.js entrou do mesmo jeito, com a tela 3D na web (`concepts/efeitos/3d-na-web/`): cerca de 140 kB comprimidos, baixados só por ela.
 
 A mesma regra vale para 3D, partículas e física: a biblioteca é importada só dentro da pasta da tela que a usa, modelos e texturas vão comprimidos (glTF com Draco, imagens em WebP ou KTX2), e toda cena tem uma versão parada para quem pede menos movimento ou usa um aparelho fraco. Nada de vídeo pesado como enfeite.
 

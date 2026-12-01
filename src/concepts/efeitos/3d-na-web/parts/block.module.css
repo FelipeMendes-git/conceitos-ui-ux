@@ -1,0 +1,50 @@
+/* Uma seção da página. O título fica direto sobre a cena, com um fundo liso
+   só atrás das letras; o conteúdo vem em painéis. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 6rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: clamp(1.2rem, 3.5vh, 2rem);
+}
+
+.number {
+  flex: none;
+  padding-top: 0.55rem;
+  color: var(--td-accent);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.title,
+.lede {
+  width: fit-content;
+  text-shadow:
+    0 0 6px var(--td-ground),
+    0 0 14px var(--td-ground),
+    0 0 28px var(--td-ground);
+}
+
+.title {
+  font-family: var(--td-display);
+  font-size: clamp(1.7rem, 4.2cqi, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+  color: var(--td-muted);
+  font-size: 1.1rem;
+}
