@@ -60,13 +60,8 @@
     border-radius 0.35s ease;
 }
 
-[data-cl-off~='sombra'] .button,
-[data-cl-view='plano'] .button {
+[data-cl-off~='sombra'] .button {
   box-shadow: var(--sh-lo), var(--sh-hi);
-}
-
-[data-cl-view='neu'] .button {
-  box-shadow: var(--sh-out), var(--sh-lo);
 }
 
 .button:active,

@@ -25,7 +25,7 @@ export function Pieces({ index, lab }) {
     >
       <div className={styles.grid3}>
         {PIECES.map((piece, i) => {
-          const isOn = !lab.off.includes(piece.id) && lab.view === 'massinha'
+          const isOn = !lab.off.includes(piece.id)
           return (
             <article key={piece.id} className={`${clay.clay} ${tone(i)} ${styles.card}`}>
               <h3 className={styles.name}>{piece.name}</h3>
@@ -176,8 +176,7 @@ export function World({ index }) {
 
 /* O fim: "O que não é" e "Para ir além". */
 export function Closing({ index, lab }) {
-  const neu = lab.view === 'neu'
-  const clayOn = lab.view === 'massinha' && lab.off.length === 0
+  const clayOn = lab.off.length === 0
   return (
     <Block id="o-que-nao-e" index={index} title="O que não é">
       <div className={styles.grid2}>
@@ -189,16 +188,6 @@ export function Closing({ index, lab }) {
             <div>
               <h3 className={styles.name}>{n.term}</h3>
               <p className={styles.text}>{n.text}</p>
-              {n.view && (
-                <button
-                  type="button"
-                  className={`${clay.button} ${clay.soft} ${styles.inlineButton}`}
-                  aria-pressed={neu}
-                  onClick={() => lab.setView(neu ? 'massinha' : 'neu')}
-                >
-                  {neu ? 'Voltar à massinha' : 'Ver esta página em relevo'}
-                </button>
-              )}
             </div>
           </article>
         ))}
@@ -213,15 +202,15 @@ export function Closing({ index, lab }) {
           <p className={styles.name}>Uma última vez</p>
           <p className={styles.text}>
             {clayOn
-              ? 'Achate a página e repare: o texto é o mesmo, só a massinha some.'
-              : 'A página não está em massinha agora. Volte para ver o estilo inteiro de novo.'}
+              ? 'Desligue as seis peças e repare: o texto é o mesmo, só a massinha some.'
+              : `${PIECES.length - lab.off.length} de ${PIECES.length} peças ligadas. Ligue todas para ver o estilo inteiro de novo.`}
           </p>
           <button
             type="button"
             className={`${clay.button} ${styles.push}`}
-            onClick={() => (clayOn ? lab.setView('plano') : lab.setView('massinha'))}
+            onClick={() => lab.setAll(!clayOn)}
           >
-            {clayOn ? 'Achatar a página' : 'Voltar à massinha'}
+            {clayOn ? 'Desligar a massinha' : 'Ligar a massinha'}
           </button>
         </div>
       </div>

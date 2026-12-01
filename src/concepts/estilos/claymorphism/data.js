@@ -83,12 +83,6 @@ export const PALETTES = [
   { id: 'noite', name: 'Noite', swatch: ['#4b3f7a', '#2d2942'] },
 ]
 
-/* Os três jeitos de ver a página. */
-export const VIEWS = [
-  { id: 'massinha', name: 'Massinha', caption: 'Claymorphism' },
-  { id: 'neu', name: 'Relevo', caption: 'Neumorphism' },
-  { id: 'plano', name: 'Plano', caption: 'Flat design' },
-]
 
 /* ---------- Num site de verdade ----------
    Dose: 'cheia', 'meia' ou 'sem'. "here" diz onde a parte está nesta página. */
@@ -239,8 +233,7 @@ export const ORIGIN =
 export const NOT_THIS = [
   {
     term: 'Não é neumorphism.',
-    text: 'No relevo, a peça tem a cor do fundo e duas sombras de fora. O botão quase some. Na massinha, cada peça tem cor própria e flutua.',
-    view: 'neu',
+    text: 'No neumorphism, a peça tem a cor do fundo e as duas sombras ficam do lado de fora. Na massinha, cada peça tem cor própria e flutua.',
   },
   {
     term: 'Não é glassmorphism.',

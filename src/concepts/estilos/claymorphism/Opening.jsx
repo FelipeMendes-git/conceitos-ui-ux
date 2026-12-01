@@ -1,4 +1,4 @@
-import { LIFT, PALETTES, PUFF, VIEWS } from './data.js'
+import { LIFT, PALETTES, PIECES, PUFF } from './data.js'
 import clay from './parts/clay.module.css'
 import styles from './opening.module.css'
 
@@ -8,9 +8,9 @@ const word = (list, v, max) => list[Math.min(list.length - 1, Math.floor((v / ma
 
 /*
  * A abertura é o laboratório. À esquerda, o nome e as peças de massinha; à
- * direita, os controles que amassam a página inteira, menu incluído: o
- * jeito de ver (massinha, relevo ou plano), a paleta, quanto as peças
- * estufam e quanto flutuam.
+ * direita, os controles que amassam a página inteira, menu incluído: a
+ * massinha ligada ou desligada, a paleta, quanto as peças estufam e quanto
+ * flutuam.
  */
 export default function Opening({ lab }) {
   return (
@@ -44,15 +44,18 @@ export default function Opening({ lab }) {
         </h2>
 
         <fieldset className={styles.group}>
-          <legend className={styles.legend}>Veja a página como</legend>
+          <legend className={styles.legend}>A massinha</legend>
           <div className={styles.views}>
-            {VIEWS.map((v) => (
+            {[
+              { id: 'on', name: 'Ligada', caption: 'As seis peças', checked: lab.off.length === 0 },
+              { id: 'off', name: 'Desligada', caption: 'Nenhuma peça', checked: lab.off.length === PIECES.length },
+            ].map((v) => (
               <label key={v.id} className={styles.option}>
                 <input
                   type="radio"
-                  name="cl-view"
-                  checked={lab.view === v.id}
-                  onChange={() => lab.setView(v.id)}
+                  name="cl-massinha"
+                  checked={v.checked}
+                  onChange={() => lab.setAll(v.id === 'on')}
                   className="sr-only"
                 />
                 <span className={`${clay.button} ${clay.soft} ${styles.optionFace}`}>

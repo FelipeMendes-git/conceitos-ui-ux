@@ -9,8 +9,7 @@
  *   --sh-hi   o brilho por dentro, claro, no canto de cima e à esquerda
  *
  * O laboratório (clay.js) escreve no elemento raiz a paleta
- * (data-cl-palette), o jeito de ver a página (data-cl-view), as peças
- * desligadas (data-cl-off) e duas medidas: quanto as peças estufam
+ * (data-cl-palette), as peças desligadas (data-cl-off) e duas medidas: quanto as peças estufam
  * (--cl-puff-n) e quanto flutuam (--cl-lift-n). Página e menu mudam juntos.
  *
  * Contraste (WCAG 2), conferido para as quatro paletas e para o cinza: a
@@ -36,8 +35,6 @@
   --cl-hi: rgb(255 255 255 / 0.8);
   --cl-lo: rgb(70 40 140 / 0.2);
   --cl-drop: rgb(90 60 170 / 0.28);
-  --cl-neu-hi: rgb(255 255 255 / 0.9);
-  --cl-neu-lo: rgb(90 60 170 / 0.22);
 
   --cl-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
   --cl-body: 'Nunito', system-ui, sans-serif;
@@ -100,7 +97,6 @@
   --cl-accent-ink: #ffffff;
   --cl-lo: rgb(10 80 60 / 0.2);
   --cl-drop: rgb(20 100 75 / 0.26);
-  --cl-neu-lo: rgb(20 100 75 / 0.2);
   --page-rule: rgb(19 51 42 / 0.14);
 }
 
@@ -117,7 +113,6 @@
   --cl-accent-ink: #ffffff;
   --cl-lo: rgb(140 60 20 / 0.2);
   --cl-drop: rgb(170 80 30 / 0.26);
-  --cl-neu-lo: rgb(170 80 30 / 0.2);
   --page-rule: rgb(58 32 22 / 0.14);
 }
 
@@ -137,8 +132,6 @@
   --cl-hi: rgb(255 255 255 / 0.16);
   --cl-lo: rgb(0 0 0 / 0.4);
   --cl-drop: rgb(0 0 0 / 0.5);
-  --cl-neu-hi: rgb(255 255 255 / 0.08);
-  --cl-neu-lo: rgb(0 0 0 / 0.5);
   --page-rule: rgb(246 242 255 / 0.16);
   color-scheme: dark;
 }
@@ -194,41 +187,6 @@
 }
 
 [data-concept='claymorphism'][data-cl-off~='letra'] {
-  --cl-display: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
-  --cl-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
-}
-
-/* ---------- Os outros dois jeitos de ver a página ---------- */
-
-/* Relevo (neumorphism): toda peça tem a cor do fundo, e as duas sombras vão
-   para fora, uma clara em cima e uma escura embaixo. O texto fica, mas os
-   botões quase somem. */
-[data-concept='claymorphism'][data-cl-view='neu'] {
-  --cl-base: var(--cl-ground);
-  --cl-t1: var(--cl-ground);
-  --cl-t2: var(--cl-ground);
-  --cl-t3: var(--cl-ground);
-  --cl-t4: var(--cl-ground);
-  --cl-accent: var(--cl-ground);
-  --cl-accent-ink: var(--cl-ink);
-  --cl-r: 22px;
-  --sh-out: calc(var(--cl-lift) * 9px) calc(var(--cl-lift) * 9px) calc(var(--cl-lift) * 18px) var(--cl-neu-lo);
-  --sh-lo: calc(var(--cl-lift) * -9px) calc(var(--cl-lift) * -9px) calc(var(--cl-lift) * 18px) var(--cl-neu-hi);
-  --sh-hi: inset 0 0 0 transparent;
-  --sh-press-lo: inset 5px 5px 10px var(--cl-neu-lo);
-  --sh-press-hi: inset -5px -5px 10px var(--cl-neu-hi);
-}
-
-/* Plano (flat design): as mesmas cores, sem nenhuma sombra, cantos pequenos
-   e letra comum. */
-[data-concept='claymorphism'][data-cl-view='plano'] {
-  --cl-r: 8px;
-  --sh-out: 0 0 0 transparent;
-  --sh-lo: inset 0 0 0 transparent;
-  --sh-hi: inset 0 0 0 transparent;
-  --sh-press-lo: inset 0 0 0 transparent;
-  --sh-press-hi: inset 0 0 0 transparent;
-  --cl-well: inset 0 0 0 2px var(--page-rule);
   --cl-display: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --cl-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
 }
