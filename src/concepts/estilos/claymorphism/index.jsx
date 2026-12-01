@@ -12,8 +12,8 @@ import styles from './styles.module.css'
  * com brilho e fundo por dentro e uma sombra no chão. O menu é mais uma
  * peça, flutuando.
  *
- *   Opening   abertura e laboratório: massinha, relevo ou plano, a paleta,
- *             quanto as peças estufam e quanto flutuam
+ *   Opening   abertura e laboratório: a massinha ligada ou desligada, a
+ *             paleta, quanto as peças estufam e quanto flutuam
  *   Pieces    as seis peças: a anatomia, cada uma liga e desliga na página
  *   Site      num site de verdade: onde entra e em que dose
  *   Fit       onde aplicar, com o que comunica

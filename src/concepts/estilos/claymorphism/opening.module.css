@@ -120,13 +120,11 @@
   animation-delay: -1s !important;
 }
 
-[data-cl-off~='cantos'] .blobs > span,
-[data-cl-view='plano'] .blobs > span {
+[data-cl-off~='cantos'] .blobs > span {
   border-radius: var(--cl-r) !important;
 }
 
-[data-cl-off~='cantos'] .hole,
-[data-cl-view='plano'] .hole {
+[data-cl-off~='cantos'] .hole {
   border-radius: 4px;
 }
 
@@ -179,7 +177,7 @@
 
 .views {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
