@@ -1,0 +1,441 @@
+/*
+ * A abertura: página de rosto de revista e laboratório.
+ *
+ * Cabeçalho com fio duplo, o título de capa (o tamanho vem da escala da mesa),
+ * a linha fina, o boxe da mesa de diagramação e o começo da matéria com
+ * capitular. Tudo na mesma coluna das seções (--col), centralizada.
+ */
+
+.opening {
+  padding-top: clamp(1.25rem, 3cqi, 2.25rem);
+}
+
+.wrap {
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Cabeçalho de jornal: fio duplo embaixo ---------- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+}
+
+/* O fio duplo fica no conteúdo da coluna, de ponta a ponta. */
+.masthead::after {
+  content: '';
+  flex: 1 0 100%;
+  margin-top: 0.35rem;
+  border-bottom: 4px double var(--ed-rule);
+}
+
+.section,
+.time {
+  font-family: var(--ed-label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section {
+  color: var(--ed-spot);
+  font-weight: 600;
+}
+
+.time {
+  color: var(--ed-muted);
+}
+
+/* ---------- Título de capa e linha fina ---------- */
+
+.cover {
+  margin-top: clamp(1.5rem, 4cqi, 3rem);
+  font-family: var(--ed-head);
+  /* O salto vem da mesa; o limite pela largura impede que vaze no celular. */
+  font-size: min(calc(var(--ed-body) * var(--ed-r-cover)), var(--ed-cover-cap));
+  font-weight: var(--ed-head-weight);
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  transition: font-size 0.35s ease;
+}
+
+.standfirst {
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 3cqi, 2.25rem);
+  font-family: var(--ed-text);
+  font-size: clamp(1.3rem, 2.6cqi, 1.65rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+:global([data-ed-pieces='off']) .standfirst {
+  font-style: normal;
+}
+
+/* ---------- O boxe da mesa de diagramação ---------- */
+
+.desk {
+  margin-top: clamp(2.5rem, 6cqi, 4.5rem);
+}
+
+/* O boxe é a única área tingida da página: fio grosso na cor especial em
+   cima, fundo com um pouco dessa cor. */
+.deskHead,
+.controls,
+.readout {
+  padding-inline: clamp(1rem, 3cqi, 2rem);
+  background: color-mix(in srgb, var(--ed-spot) 6%, var(--ed-paper));
+}
+
+.deskHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 5px solid var(--ed-spot);
+}
+
+.deskTitle {
+  font-family: var(--ed-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.deskHint {
+  color: var(--ed-muted);
+  font-family: var(--ed-text);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  padding-block: 1.5rem;
+}
+
+@container (min-width: 52rem) {
+  .controls {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .control + .control {
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--ed-hair);
+  }
+}
+
+.control {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-family: var(--ed-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.say {
+  margin-top: 0.8rem;
+  color: var(--ed-muted);
+  font-family: var(--ed-text);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Escala: quatro nomes em fila; o escolhido ganha um fio grosso embaixo. */
+.scales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
+.scale {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scaleName {
+  padding-bottom: 0.15rem;
+  border-bottom: 3px solid transparent;
+  font-family: var(--ed-head);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.radio:checked + .scaleName {
+  border-bottom-color: var(--ed-spot);
+  color: var(--ed-spot);
+}
+
+.radio:focus-visible + .scaleName {
+  outline: 2px solid var(--ed-spot);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .scale:hover .scaleName {
+    border-bottom-color: var(--ed-hair);
+  }
+
+  .scale:hover .radio:checked + .scaleName {
+    border-bottom-color: var(--ed-spot);
+  }
+}
+
+/* Largura da coluna: uma régua de diagramador, com marcas a cada 10. */
+.ruler {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ruler::-webkit-slider-runnable-track {
+  height: 14px;
+  border-bottom: 2px solid var(--ed-ink);
+  background: repeating-linear-gradient(
+      to right,
+      var(--ed-ink) 0 1px,
+      transparent 1px calc(100% / 8)
+    )
+    bottom / 100% 10px no-repeat;
+}
+
+.ruler::-moz-range-track {
+  height: 14px;
+  border-bottom: 2px solid var(--ed-ink);
+  background: repeating-linear-gradient(
+      to right,
+      var(--ed-ink) 0 1px,
+      transparent 1px calc(100% / 8)
+    )
+    bottom / 100% 10px no-repeat;
+}
+
+.ruler::-webkit-slider-thumb {
+  width: 14px;
+  height: 30px;
+  margin-top: -6px;
+  border: 0;
+  background: var(--ed-spot);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ruler::-moz-range-thumb {
+  width: 14px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ed-spot);
+}
+
+.rulerEnds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ed-muted);
+  font-family: var(--ed-label);
+  font-size: 0.75rem;
+}
+
+/* Peças de revista: uma caixa de marcar quadrada, como num formulário de
+   prova de impressão. */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-family: var(--ed-head);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.check {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--ed-ink);
+}
+
+.check:checked + .box {
+  border-color: var(--ed-spot);
+  background: var(--ed-spot);
+}
+
+.check:checked + .box::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.8rem;
+  margin-top: -0.15rem;
+  border: solid var(--ed-spot-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.check:focus-visible + .box {
+  outline: 2px solid var(--ed-spot);
+  outline-offset: 3px;
+}
+
+/* Os três números, grandes, na letra de título: a medição ao vivo. */
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid var(--ed-hair);
+}
+
+.readout dt {
+  color: var(--ed-muted);
+  font-family: var(--ed-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.readout dd {
+  margin-top: 0.15rem;
+  font-family: var(--ed-head);
+  font-size: clamp(2.2rem, 6cqi, 3.5rem);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.reset {
+  min-height: 44px;
+  padding: 0 1rem;
+  background: var(--ed-spot);
+  color: var(--ed-spot-ink);
+  font-family: var(--ed-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.deskHint {
+  margin-right: auto;
+}
+
+/* ---------- O começo da matéria: foto com legenda e o texto ---------- */
+
+.photo {
+  min-width: 0;
+  margin: 0 0 1.5rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #2a2723;
+}
+
+.caption {
+  max-width: 40rem;
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ed-hair);
+  color: var(--ed-muted);
+  font-family: var(--ed-label);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 6cqi, 4rem);
+}
+
+@container (min-width: 60rem) {
+  .story {
+    grid-template-columns: var(--ed-margin) minmax(0, 1fr);
+    column-gap: 3.5rem;
+  }
+}
+
+.photo,
+.storyText {
+  grid-column: -2 / -1;
+  min-width: 0;
+}
+
+.storyText p {
+  max-width: var(--ed-measure);
+  transition: max-width 0.35s ease;
+}
+
+.storyText p + p {
+  margin-top: 1em;
+}
+
+/* A capitular: a primeira letra desce por três linhas, na letra de título e
+   na cor especial. */
+.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--ed-spot);
+  font-family: var(--ed-display);
+  font-size: 4.6em;
+  line-height: 0.78;
+}
+
+:global([data-ed-pieces='off']) .dropcap::first-letter {
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}

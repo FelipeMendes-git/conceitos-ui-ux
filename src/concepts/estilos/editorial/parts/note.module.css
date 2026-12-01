@@ -1,0 +1,34 @@
+/*
+ * A nota de margem: um traço curto na cor especial, o nome da peça em letra
+ * sem serifa pequena e uma frase em itálico.
+ */
+
+.note {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--ed-spot);
+  max-width: 22rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.label {
+  color: var(--ed-spot);
+  font-family: var(--ed-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.text {
+  color: var(--ed-muted);
+  font-family: var(--ed-text);
+  font-style: italic;
+}
+
+:global([data-ed-pieces='off']) .note {
+  display: none;
+}

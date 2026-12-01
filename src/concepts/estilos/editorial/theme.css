@@ -1,0 +1,122 @@
+/*
+ * Pele da tela "Editorial".
+ *
+ * Uma revista impressa trazida para a tela: papel creme, tinta quase preta e
+ * uma cor especial só (vinho), como a segunda tinta de uma gráfica. Três
+ * famílias de letra, como os veículos que medimos:
+ *   Instrument Serif  títulos: serifa alta e estreita, de capa
+ *   Newsreader        texto: serifada desenhada para ler na tela
+ *   Libre Franklin    rótulos pequenos: chapéus, notas de margem, fólios
+ *
+ * A mesa de diagramação (edition.js) escreve no elemento raiz:
+ *   data-ed-scale   1 a 4: quantas vezes os títulos são maiores que o texto
+ *   data-ed-pieces  on/off: com as peças de revista ou como blog de modelo
+ *   --ed-measure    a largura da coluna de leitura, em pixels
+ * Página e menu mudam juntos.
+ *
+ * Contraste (WCAG 2): tinta sobre papel 16,1:1; apoio 7,0:1; vinho sobre
+ * papel 8,5:1; papel sobre vinho 8,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap');
+
+[data-concept='editorial'] {
+  --ed-paper: #f4efe5;
+  --ed-ink: #1b1814;
+  --ed-muted: #554d42;
+  --ed-hair: rgb(27 24 20 / 0.28);
+  --ed-rule: var(--ed-ink); /* fios fortes: o duplo do cabeçalho e o do alto de cada seção */
+  --ed-spot: #8c1d2c;
+  --ed-spot-ink: #f4efe5;
+
+  --ed-display: 'Instrument Serif', 'Times New Roman', serif;
+  --ed-serif: 'Newsreader', Georgia, serif;
+  --ed-sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+
+  /* O que as peças trocam: a letra dos títulos, a do texto e a dos rótulos. */
+  --ed-head: var(--ed-display);
+  --ed-text: var(--ed-serif);
+  --ed-label: var(--ed-sans);
+  --ed-head-weight: 400;
+
+  /* Tamanho do texto corrido e os saltos de cada nível de título. */
+  --ed-body: 1.1875rem;
+  --ed-r-cover: 8.5; /* título da abertura */
+  --ed-cover-cap: 21cqi; /* limite pela largura, para não vazar */
+  --ed-r-head: 3; /* título de seção */
+  --ed-r-sub: 1.6; /* intertítulo, nomes nas listas */
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--ed-paper);
+  --page-fg: var(--ed-ink);
+  --page-muted: var(--ed-muted);
+  --page-accent: var(--ed-spot);
+  --page-rule: var(--ed-hair);
+
+  --font-display: var(--ed-head);
+  --font-body: var(--ed-text);
+  --font-mono: var(--ed-label);
+
+  /* ---------- Menu: a mesma folha, com fios entre os itens ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--ed-paper);
+  --menu-fg: var(--ed-ink);
+  --menu-muted: var(--ed-muted);
+  --menu-accent: var(--ed-spot);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--ed-ink);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--ed-serif);
+
+  scrollbar-color: #a89f90 var(--ed-paper);
+}
+
+/* ---------- Escala do título ---------- */
+
+[data-concept='editorial'][data-ed-scale='1'] {
+  --ed-r-cover: 1.35;
+  --ed-r-head: 1.15;
+  --ed-r-sub: 1;
+}
+
+[data-concept='editorial'][data-ed-scale='2'] {
+  --ed-r-cover: 2.4;
+  --ed-r-head: 1.7;
+  --ed-r-sub: 1.2;
+}
+
+[data-concept='editorial'][data-ed-scale='4'] {
+  --ed-r-cover: 15;
+  --ed-cover-cap: 24cqi;
+  --ed-r-head: 4.6;
+  --ed-r-sub: 2;
+}
+
+/* ---------- Sem as peças de revista: um blog de modelo pronto ---------- */
+
+[data-concept='editorial'][data-ed-pieces='off'] {
+  --ed-head: var(--ed-sans);
+  --ed-text: var(--ed-sans);
+  --ed-label: var(--ed-sans);
+  --ed-head-weight: 600;
+  --ed-spot: #3d4a5c;
+  --ed-hair: transparent;
+  --ed-rule: transparent;
+  --ed-paper: #f7f7f6;
+
+  --menu-font: var(--ed-sans);
+  --menu-divider: 1px solid #e3e3e0;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='editorial'] ::selection {
+  background: var(--ed-spot);
+  color: var(--ed-spot-ink);
+}
+
+[data-concept='editorial'] :focus-visible {
+  outline: 2px solid var(--ed-spot);
+  outline-offset: 3px;
+}

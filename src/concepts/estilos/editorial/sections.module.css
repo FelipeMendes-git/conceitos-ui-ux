@@ -1,0 +1,447 @@
+/*
+ * O conteúdo das seções. Todo texto corrido respeita a largura da coluna que
+ * a mesa de diagramação escolhe (--ed-measure); títulos e tabelas podem ser
+ * mais largos, como numa revista.
+ */
+
+.prose p,
+.statement,
+.costText,
+.milestoneText,
+.notText,
+.tocText {
+  max-width: var(--ed-measure);
+  transition: max-width 0.35s ease;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+/* ---------- As peças ---------- */
+
+.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--ed-spot);
+  font-family: var(--ed-display);
+  font-size: 4.6em;
+  line-height: 0.78;
+}
+
+.subhead {
+  margin-bottom: 0.6rem;
+  font-family: var(--ed-head);
+  font-size: calc(var(--ed-body) * var(--ed-r-sub));
+  font-style: italic;
+  font-weight: var(--ed-head-weight);
+  line-height: 1.1;
+  transition: font-size 0.35s ease;
+}
+
+/* A citação em destaque: entre dois fios, maior, na letra de título. */
+.pull {
+  max-width: min(var(--ed-measure), 40rem);
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--ed-rule);
+}
+
+.prose .pull p {
+  max-width: none;
+  color: var(--ed-spot);
+  font-family: var(--ed-head);
+  font-size: clamp(1.9rem, 4.2cqi, 2.6rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.pull p::before {
+  content: '“';
+}
+
+.pull p::after {
+  content: '”';
+}
+
+:global([data-ed-pieces='off']) .dropcap::first-letter {
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:global([data-ed-pieces='off']) .subhead {
+  font-style: normal;
+}
+
+/* Sem as peças, a citação vira um parágrafo comum. */
+:global([data-ed-pieces='off']) .pull {
+  margin-bottom: 1em;
+  padding: 0;
+  border: 0;
+}
+
+:global([data-ed-pieces='off']) .prose .pull p {
+  max-width: var(--ed-measure);
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:global([data-ed-pieces='off']) .pull p::before,
+:global([data-ed-pieces='off']) .pull p::after {
+  content: none;
+}
+
+/* ---------- Sumário ---------- */
+
+.toc {
+  display: grid;
+  border-top: 1px solid var(--ed-hair);
+}
+
+.tocItem {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--ed-hair);
+}
+
+.tocNumber {
+  color: var(--ed-spot);
+  font-family: var(--ed-head);
+  font-size: 1.75rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.tocBody {
+  min-width: 0;
+}
+
+.tocLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.tocName {
+  font-family: var(--ed-head);
+  font-size: calc(var(--ed-body) * var(--ed-r-sub));
+  font-weight: var(--ed-head-weight);
+  line-height: 1.1;
+  transition: font-size 0.35s ease;
+}
+
+/* O pontilhado que leva o olho do nome até o "número da página". */
+.leader {
+  flex: 1 1 3rem;
+  min-width: 2rem;
+  border-bottom: 2px dotted var(--ed-muted);
+  transform: translateY(-0.3em);
+}
+
+.tocVerdict {
+  color: var(--ed-spot);
+  font-family: var(--ed-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tocText {
+  margin-top: 0.35rem;
+  color: var(--ed-muted);
+}
+
+:global([data-ed-pieces='off']) .leader {
+  border-color: transparent;
+}
+
+/* ---------- Tabela com legenda ---------- */
+
+.figure {
+  margin: 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  border-top: 3px solid var(--ed-rule);
+  border-bottom: 1px solid var(--ed-rule);
+  font-size: 1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--ed-hair);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  font-family: var(--ed-label);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  font-family: var(--ed-head);
+  font-size: 1.3rem;
+  font-weight: var(--ed-head-weight);
+  line-height: 1.1;
+}
+
+.piece {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ed-muted);
+  font-family: var(--ed-text);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.num {
+  white-space: nowrap;
+}
+
+.caption {
+  max-width: var(--ed-measure);
+  margin-top: 0.9rem;
+  color: var(--ed-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.caption strong {
+  color: var(--ed-ink);
+  font-family: var(--ed-label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- O que comunica ---------- */
+
+.statement {
+  font-family: var(--ed-head);
+  font-size: clamp(1.9rem, 4.6cqi, 3rem);
+  font-style: italic;
+  font-weight: var(--ed-head-weight);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+@container (min-width: 46rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+.pair dt,
+.costTerm,
+.subheadSmall {
+  font-family: var(--ed-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pair dd {
+  margin-top: 0.4rem;
+}
+
+.fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--ed-hair);
+}
+
+@container (min-width: 46rem) {
+  .fit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+}
+
+.fitItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--ed-hair);
+}
+
+.fitName {
+  font-family: var(--ed-head);
+  font-size: calc(var(--ed-body) * var(--ed-r-sub));
+  font-weight: var(--ed-head-weight);
+  line-height: 1.1;
+  transition: font-size 0.35s ease;
+}
+
+.verdict {
+  align-self: center;
+  font-family: var(--ed-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.verdict[data-verdict='ok'] {
+  color: var(--ed-spot);
+}
+
+.verdict[data-verdict='avoid'] {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.fitWhy {
+  grid-column: 1 / -1;
+  color: var(--ed-muted);
+  font-size: 1rem;
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem 3rem;
+}
+
+@container (min-width: 46rem) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cost {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.figureBig {
+  margin-top: 0.4rem;
+  color: var(--ed-spot);
+  font-family: var(--ed-head);
+  font-size: clamp(2.6rem, 6cqi, 3.75rem);
+  font-weight: var(--ed-head-weight);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.costText {
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+}
+
+/* ---------- De onde veio ---------- */
+
+.milestones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+}
+
+@container (min-width: 46rem) {
+  .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.milestone {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.year {
+  color: var(--ed-spot);
+  font-family: var(--ed-head);
+  font-size: 2rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.milestoneText {
+  font-size: 1.0625rem;
+}
+
+.nots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ed-hair);
+}
+
+@container (min-width: 46rem) {
+  .nots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.notTerm {
+  font-family: var(--ed-head);
+  font-size: calc(var(--ed-body) * var(--ed-r-sub));
+  font-style: italic;
+  font-weight: var(--ed-head-weight);
+  line-height: 1.1;
+  transition: font-size 0.35s ease;
+}
+
+.notText {
+  margin-top: 0.3rem;
+  font-size: 1.0625rem;
+}
+
+.subheadSmall {
+  margin-bottom: 0.75rem;
+}
+
+.related {
+  --page-muted: var(--ed-muted);
+}
+
+.related a {
+  font-family: var(--ed-head);
+  text-decoration-color: var(--ed-spot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subhead,
+  .tocName,
+  .fitName,
+  .notTerm {
+    transition: none;
+  }
+}

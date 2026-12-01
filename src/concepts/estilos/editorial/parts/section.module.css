@@ -1,0 +1,115 @@
+/*
+ * A seção como página de revista. Duas colunas no computador: a de margem
+ * (--ed-margin), para chapéu e notas, e a larga, para título e texto. No
+ * celular, uma coluna só.
+ */
+
+.section {
+  padding-block: clamp(3.5rem, 8cqi, 6.5rem) 0;
+}
+
+.wrap {
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.head,
+.row,
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.head {
+  padding-top: 0.9rem;
+  border-top: 3px solid var(--ed-rule);
+}
+
+.row {
+  margin-top: 2.5rem;
+}
+
+.foot {
+  margin-top: 3.5rem;
+}
+
+@container (min-width: 60rem) {
+  .head,
+  .row,
+  .foot {
+    grid-template-columns: var(--ed-margin) minmax(0, 1fr);
+    column-gap: 3.5rem;
+  }
+}
+
+.margin {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.main,
+.headMain {
+  min-width: 0;
+}
+
+/* O chapéu: a palavra pequena que diz de que trata a página. */
+.kicker {
+  color: var(--ed-spot);
+  font-family: var(--ed-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--ed-head);
+  font-size: min(calc(var(--ed-body) * var(--ed-r-head)), 13cqi);
+  font-weight: var(--ed-head-weight);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  transition: font-size 0.35s ease;
+}
+
+/* A linha fina: a frase que explica o título, em itálico. */
+.lede {
+  max-width: var(--ed-measure);
+  margin-top: 1rem;
+  color: var(--ed-muted);
+  font-size: 1.3125rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* O fólio: fio fino e uma linha de rodapé, como no pé da página impressa. */
+.folio {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ed-hair);
+  color: var(--ed-muted);
+  font-family: var(--ed-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pageNumber {
+  margin-left: auto;
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+
+:global([data-ed-pieces='off']) .kicker,
+:global([data-ed-pieces='off']) .folio {
+  display: none;
+}
+
+:global([data-ed-pieces='off']) .lede {
+  font-style: normal;
+}
