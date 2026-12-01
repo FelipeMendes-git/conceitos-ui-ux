@@ -1,0 +1,98 @@
+/*
+ * A moldura da tela de Neumorphism.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter), sobre uma superfície que pinta a
+ * janela inteira, atrás do menu também.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1.25rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--nm-ink);
+  font-family: var(--nm-font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--nm-ground);
+  transition: background-color 0.35s ease;
+}
+
+/* ---------- Os links "anterior" e "próxima", em duas teclas saltadas ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(4rem, 11vh, 7rem) auto 0;
+  padding: 0 var(--gutter) 3.5rem;
+  border-top: 0;
+  gap: 1.75rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.3rem 1.6rem;
+  border: 1px solid var(--nm-edge);
+  border-radius: 26px;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-raised-s);
+  color: var(--nm-ink);
+  font-family: var(--nm-font);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: box-shadow 0.2s ease;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--nm-muted);
+  font-family: var(--nm-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page > nav:last-child a:hover {
+  box-shadow: var(--nm-raised);
+}
+
+.page > nav:last-child a:active {
+  box-shadow: var(--nm-sunk-s);
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ground,
+  .page > nav:last-child a {
+    transition: none;
+  }
+}

@@ -1,0 +1,52 @@
+/* Uma seção da página. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(4rem, 11vh, 7rem) var(--gutter) 0;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.5cqi, 1.6rem);
+  margin-bottom: clamp(1.75rem, 4.5vh, 2.75rem);
+}
+
+/* O número, gravado num poço: a primeira peça afundada de cada seção. */
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-sunk-s);
+  color: var(--nm-muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: box-shadow 0.2s ease;
+}
+
+.headText {
+  min-width: 0;
+}
+
+.title {
+  color: var(--nm-ink);
+  font-size: clamp(2rem, 5.2cqi, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-shadow: var(--nm-emboss);
+}
+
+.lede {
+  max-width: 42rem;
+  margin-top: 0.7rem;
+  color: var(--nm-muted);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}

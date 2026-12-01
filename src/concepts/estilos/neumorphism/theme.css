@@ -1,0 +1,167 @@
+/*
+ * Pele da tela "Neumorphism".
+ *
+ * A página inteira é uma superfície de uma cor só. Toda peça (bloco, botão,
+ * menu) tem a cor do fundo e se destaca por duas sombras: uma clara, do lado
+ * de onde vem a luz, e uma escura, do lado oposto. Para fora, a peça salta;
+ * com as sombras por dentro, ela afunda.
+ *
+ *   --nm-raised    peça saltada
+ *   --nm-sunk      peça afundada (campos, trilhos, opção escolhida)
+ *   --nm-raised-s  e --nm-sunk-s: o mesmo, menor, para peças pequenas
+ *
+ * O laboratório (neu.js) escreve no elemento raiz a direção da luz (--nm-lx e
+ * --nm-ly, um vetor que aponta para a luz), a altura do relevo (--nm-depth-n),
+ * o contraste (data-nm-contrast) e a superfície (data-nm-surface). Uma luz só
+ * vale para a página inteira e para o menu.
+ *
+ * Contraste (WCAG 2), medido com as cores abaixo:
+ *   clara    tinta 10,3:1 · apoio 5,9:1 · contorno acessível 3,3:1 ·
+ *            letra branca no botão de cor 5,9:1
+ *   escura   tinta 11,9:1 · apoio 7,3:1 · contorno acessível 4,4:1 ·
+ *            letra escura no botão de cor 6,8:1
+ *   "Como nos conceitos" reprova de propósito: tinta de 2,3:1 e 2,4:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+[data-concept='neumorphism'] {
+  /* ---------- Superfície clara, a do começo ---------- */
+  --nm-ground: #dde3ea;
+  --nm-hi: #ffffff;
+  --nm-lo: #a7b3c4;
+  --nm-ink: #26303d;
+  --nm-muted: #4a5565;
+  --nm-accent: #b8351a;
+  --nm-accent-ink: #ffffff;
+  --nm-edge-color: #6f7b8c;
+
+  /* O que só aparece no modo Acessível: contorno e cor. */
+  --nm-edge: transparent;
+  --nm-cta-bg: var(--nm-ground);
+  --nm-cta-ink: var(--nm-ink);
+  --nm-on: var(--nm-ink);
+
+  --nm-font: 'Outfit', system-ui, sans-serif;
+
+  /* ---------- A luz e o relevo ---------- */
+  --nm-d: calc(var(--nm-depth-n, 1) * 9px);
+  --nm-x: calc(var(--nm-lx, -0.707) * var(--nm-d));
+  --nm-y: calc(var(--nm-ly, -0.707) * var(--nm-d));
+  --nm-blur: calc(var(--nm-d) * 2);
+
+  --nm-raised:
+    calc(var(--nm-x) * -1) calc(var(--nm-y) * -1) var(--nm-blur) var(--nm-lo),
+    var(--nm-x) var(--nm-y) var(--nm-blur) var(--nm-hi);
+  --nm-raised-s:
+    calc(var(--nm-x) * -0.5) calc(var(--nm-y) * -0.5) var(--nm-d) var(--nm-lo),
+    calc(var(--nm-x) * 0.5) calc(var(--nm-y) * 0.5) var(--nm-d) var(--nm-hi);
+  --nm-sunk:
+    inset calc(var(--nm-x) * -0.6) calc(var(--nm-y) * -0.6) calc(var(--nm-blur) * 0.6) var(--nm-lo),
+    inset calc(var(--nm-x) * 0.6) calc(var(--nm-y) * 0.6) calc(var(--nm-blur) * 0.6) var(--nm-hi);
+  --nm-sunk-s:
+    inset calc(var(--nm-x) * -0.35) calc(var(--nm-y) * -0.35) calc(var(--nm-d) * 0.7) var(--nm-lo),
+    inset calc(var(--nm-x) * 0.35) calc(var(--nm-y) * 0.35) calc(var(--nm-d) * 0.7) var(--nm-hi);
+
+  /* O título em relevo: a mesma luz, em escala de letra. */
+  --nm-emboss:
+    calc(var(--nm-lx, -0.707) * var(--nm-depth-n, 1) * 3px) calc(var(--nm-ly, -0.707) * var(--nm-depth-n, 1) * 3px)
+      calc(var(--nm-depth-n, 1) * 4px) var(--nm-hi),
+    calc(var(--nm-lx, -0.707) * var(--nm-depth-n, 1) * -3px) calc(var(--nm-ly, -0.707) * var(--nm-depth-n, 1) * -3px)
+      calc(var(--nm-depth-n, 1) * 5px) var(--nm-lo);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--nm-ground);
+  --page-fg: var(--nm-ink);
+  --page-muted: var(--nm-muted);
+  --page-accent: var(--nm-ink);
+  --page-rule: transparent;
+
+  --font-display: var(--nm-font);
+  --font-body: var(--nm-font);
+
+  /* ---------- Menu: mais uma peça saltada da mesma superfície ---------- */
+  --menu-inset: 18px;
+  --menu-bg: var(--nm-ground);
+  --menu-fg: var(--nm-ink);
+  --menu-muted: var(--nm-muted);
+  --menu-accent: var(--nm-on);
+  --menu-border: 1px solid var(--nm-edge);
+  --menu-divider: 0 solid transparent;
+  --menu-radius: 26px;
+  --menu-shadow: var(--nm-raised);
+  --menu-blur: none;
+  --menu-font: var(--nm-font);
+
+  background: var(--nm-ground);
+  scrollbar-color: var(--nm-lo) var(--nm-ground);
+}
+
+/* ---------- Superfície escura ---------- */
+
+[data-concept='neumorphism'][data-nm-surface='escura'] {
+  --nm-ground: #2b2f36;
+  --nm-hi: #3f454f;
+  --nm-lo: #1a1d22;
+  --nm-ink: #eef1f5;
+  --nm-muted: #b7bfcb;
+  --nm-accent: #ff7a52;
+  --nm-accent-ink: #1a1a1a;
+  --nm-edge-color: #8b95a3;
+  color-scheme: dark;
+}
+
+/* ---------- Os três contrastes ---------- */
+
+/* Como nos conceitos do Dribbble: tinta cinza-clara, quase da cor do fundo. */
+[data-concept='neumorphism'][data-nm-contrast='puro'] {
+  --nm-ink: #8d97a6;
+  --nm-muted: #8d97a6;
+}
+
+[data-concept='neumorphism'][data-nm-contrast='puro'][data-nm-surface='escura'] {
+  --nm-ink: #5f6773;
+  --nm-muted: #5f6773;
+}
+
+/* Acessível: contorno de pelo menos 3:1 em tudo o que se clica, cor no botão
+   principal e no que está escolhido. A sombra continua, mas não trabalha
+   sozinha. */
+[data-concept='neumorphism'][data-nm-contrast='acessivel'] {
+  --nm-edge: var(--nm-edge-color);
+  --nm-cta-bg: var(--nm-accent);
+  --nm-cta-ink: var(--nm-accent-ink);
+  --nm-on: var(--nm-accent);
+}
+
+/* ---------- O item atual do menu: afundado ---------- */
+
+[data-concept='neumorphism'] #menu li li > a[aria-current='page'] {
+  margin-left: -0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: var(--nm-sunk-s);
+  outline: 1px solid var(--nm-edge);
+  color: var(--nm-on);
+}
+
+[data-concept='neumorphism'] #menu li li > a[aria-current='page']::before {
+  display: none;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='neumorphism'] ::selection {
+  background: var(--nm-lo);
+  color: var(--nm-ink);
+}
+
+/* O foco do teclado fica visível em todos os modos, inclusive no que reprova
+   de propósito: quem navega pelo teclado não pode se perder aqui. */
+[data-concept='neumorphism'] :focus-visible {
+  outline: 3px solid var(--nm-surface-focus, #1f6feb);
+  outline-offset: 4px;
+}
+
+[data-concept='neumorphism'][data-nm-surface='escura'] {
+  --nm-surface-focus: #7cb2ff;
+}

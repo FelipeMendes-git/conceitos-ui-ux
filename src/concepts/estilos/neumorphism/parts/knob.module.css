@@ -1,0 +1,93 @@
+/*
+ * O botão giratório: um poço afundado com marcas em volta e, dentro dele, um
+ * disco saltado. Todas as sombras seguem a luz que o próprio botão escolhe.
+ */
+
+.well {
+  --size: clamp(11rem, 26cqi, 14.5rem);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-sunk);
+  outline: 1px solid var(--nm-edge);
+  transition: box-shadow 0.2s ease;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 0.45rem;
+  margin: -0.225rem 0 0 -1px;
+  border-radius: 1px;
+  background: var(--nm-muted);
+  opacity: 0.45;
+  transform: rotate(var(--t)) translateY(calc(var(--size) * -0.43));
+}
+
+.tick[data-major='true'] {
+  height: 0.8rem;
+  margin-top: -0.4rem;
+  opacity: 0.9;
+}
+
+.knob {
+  position: relative;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-raised);
+  outline: 1px solid var(--nm-edge);
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.knob:active {
+  cursor: grabbing;
+}
+
+.knob:focus-visible {
+  outline: 3px solid var(--nm-surface-focus, #1f6feb);
+  outline-offset: 6px;
+}
+
+/* O centro, levemente côncavo, como o topo de um botão de aparelho. */
+.cap {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  box-shadow: var(--nm-sunk-s);
+}
+
+/* A marca acesa: aponta de onde vem a luz. */
+.pointer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.35rem 0 0 -0.35rem;
+  border-radius: 50%;
+  background: var(--nm-on);
+  box-shadow: 0 0 0.6rem color-mix(in srgb, var(--nm-on) 55%, transparent);
+  transform: rotate(var(--a)) translateY(calc(var(--size) * -0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .well,
+  .knob {
+    transition: none;
+  }
+}

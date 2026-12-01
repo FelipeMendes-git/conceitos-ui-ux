@@ -1,0 +1,530 @@
+/* As seções da página. Peças saltadas, peças afundadas e texto direto na
+   superfície; nenhuma cor além da tinta, salvo no modo Acessível. */
+
+.name {
+  color: var(--nm-ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.text {
+  color: var(--nm-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.label {
+  color: var(--nm-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.subhead {
+  margin-bottom: 1rem;
+  color: var(--nm-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 1. Uma superfície, duas sombras ---------- */
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5cqi, 2rem);
+}
+
+@container (max-width: 64rem) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.part {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.6rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: 1px solid var(--nm-edge);
+}
+
+/* A peça de cada parte: um disco desenhado só com aquela parte. */
+.specimen {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  height: 6.5rem;
+  margin-bottom: 0.4rem;
+  padding-left: 0.5rem;
+}
+
+.specimen > span {
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: var(--nm-ground);
+  transition: box-shadow 0.2s ease;
+}
+
+.specimen[data-part='cor'] > span,
+.specimen[data-part='lados'] > span {
+  box-shadow: var(--nm-raised);
+}
+
+.specimen[data-part='luz'] > span {
+  box-shadow: var(--nm-x) var(--nm-y) var(--nm-blur) var(--nm-hi);
+}
+
+.specimen[data-part='sombra'] > span {
+  box-shadow: calc(var(--nm-x) * -1) calc(var(--nm-y) * -1) var(--nm-blur) var(--nm-lo);
+}
+
+.specimen[data-part='lados'] > span[data-sunk] {
+  box-shadow: var(--nm-sunk);
+}
+
+/* ---------- 2. O preço é o contraste ---------- */
+
+.contrast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4cqi, 3.5rem);
+  align-items: start;
+}
+
+@container (max-width: 56rem) {
+  .contrast {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.meters {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.meterHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+}
+
+.meterName {
+  color: var(--nm-ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.meterValue {
+  color: var(--nm-ink);
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.meterVerdict {
+  margin-left: auto;
+  color: var(--nm-muted);
+  font-weight: 600;
+}
+
+.meterVerdict[data-pass='false'] {
+  color: var(--nm-ink);
+}
+
+[data-nm-contrast='acessivel'] .meterVerdict[data-pass='false'] {
+  color: var(--nm-accent);
+}
+
+/* O trilho é afundado; o valor é uma peça saltada dentro dele; o mínimo é um
+   risco com o nome em cima. */
+.track {
+  position: relative;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-sunk-s);
+  outline: 1px solid var(--nm-edge);
+}
+
+.fill {
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0.2rem;
+  width: calc((100% - 0.4rem) * var(--v));
+  min-width: 1rem;
+  border-radius: 999px;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-raised-s);
+  outline: 1px solid var(--nm-edge);
+  transition:
+    width 0.4s ease,
+    box-shadow 0.2s ease;
+}
+
+.min {
+  position: absolute;
+  top: -0.3rem;
+  bottom: -0.3rem;
+  left: calc(100% * var(--v));
+  width: 2px;
+  background: var(--nm-ink);
+}
+
+.min > span {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  color: var(--nm-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.meter {
+  padding-bottom: 1.1rem;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+@container (max-width: 30rem) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.choicesLegend {
+  margin-bottom: 0.7rem;
+  padding: 0;
+  color: var(--nm-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.measured {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3cqi, 2.25rem);
+  border-radius: 30px;
+}
+
+.ratios {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ratios > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.6rem;
+  box-shadow: 0 1px 0 var(--nm-hi), 0 -1px 0 var(--nm-lo) inset;
+}
+
+.ratios dt {
+  color: var(--nm-muted);
+}
+
+.ratios dd {
+  color: var(--nm-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3. Num site de verdade ---------- */
+
+.rows {
+  display: grid;
+  padding: clamp(0.5rem, 1.5cqi, 1rem) clamp(1.25rem, 3cqi, 2.5rem);
+  border: 1px solid var(--nm-edge);
+  border-radius: 34px;
+}
+
+.siteRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.5rem clamp(1.25rem, 3cqi, 2.5rem);
+  align-items: start;
+  padding: 1.4rem 0;
+}
+
+/* O sulco entre as linhas: uma linha escura e uma clara, colada nela. */
+.siteRow + .siteRow {
+  box-shadow:
+    inset 0 1px 0 var(--nm-lo),
+    inset 0 2px 0 var(--nm-hi);
+}
+
+@container (max-width: 52rem) {
+  .siteRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fit {
+  margin-bottom: 0.3rem;
+  color: var(--nm-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-nm-contrast='acessivel'] .fit:is([data-fit='entra'], [data-verdict='ok']) {
+  color: var(--nm-ink);
+}
+
+[data-nm-contrast='acessivel'] .fit:is([data-fit='fora'], [data-verdict='avoid']) {
+  color: var(--nm-accent);
+}
+
+.here {
+  color: var(--nm-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.here span {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--nm-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- 4. O que comunica e onde aplicar ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+
+@container (max-width: 52rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  color: var(--nm-ink);
+  font-size: clamp(1.6rem, 3.4cqi, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  color: var(--nm-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.saysList dd {
+  color: var(--nm-ink);
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5cqi, 1.75rem);
+}
+
+@container (max-width: 60rem) {
+  .verdicts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .verdicts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.verdict {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+/* ---------- 5. Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: clamp(1rem, 2cqi, 1.5rem) 0;
+  border: 1px solid var(--nm-edge);
+  border-radius: 34px;
+}
+
+.cost {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1rem clamp(1.1rem, 2.5cqi, 2rem);
+}
+
+.cost + .cost {
+  box-shadow:
+    inset 1px 0 0 var(--nm-lo),
+    inset 2px 0 0 var(--nm-hi);
+}
+
+@container (max-width: 60rem) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cost:nth-child(3) {
+    box-shadow: none;
+  }
+}
+
+@container (max-width: 34rem) {
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cost + .cost,
+  .cost:nth-child(3) {
+    box-shadow:
+      inset 0 1px 0 var(--nm-lo),
+      inset 0 2px 0 var(--nm-hi);
+  }
+}
+
+.figure {
+  color: var(--nm-ink);
+  font-size: clamp(2rem, 4cqi, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-shadow: var(--nm-emboss);
+}
+
+/* ---------- 6. De onde veio ---------- */
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1rem, 2cqi, 1.5rem);
+  margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+}
+
+@container (max-width: 64rem) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.milestone {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+}
+
+/* O ano numa peça saltada pequena, como uma tecla. */
+.year {
+  justify-self: start;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--nm-edge);
+  border-radius: 999px;
+  background: var(--nm-ground);
+  box-shadow: var(--nm-raised-s);
+  color: var(--nm-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4cqi, 3.5rem);
+  align-items: start;
+}
+
+@container (max-width: 52rem) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nots {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.related {
+  padding: clamp(1.4rem, 3cqi, 2rem);
+  border-radius: 30px;
+}
+
+.related ul li {
+  border-bottom: 0;
+  box-shadow:
+    inset 0 -1px 0 var(--nm-hi),
+    inset 0 -2px 0 var(--nm-lo);
+}
+
+.related ul li:last-child {
+  box-shadow: none;
+}
+
+.related a {
+  color: var(--nm-ink);
+}
+
+.related ul li > span:last-child {
+  color: var(--nm-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen > span,
+  .fill {
+    transition: none;
+  }
+}

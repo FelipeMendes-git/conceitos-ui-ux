@@ -1,0 +1,174 @@
+/* A abertura: o nome em relevo por cima, a frase e o painel de controles
+   embaixo. */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--gutter) 0;
+}
+
+.eyebrow {
+  color: var(--nm-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* O nome, em relevo na própria superfície. A tinta escura garante a leitura;
+   a sombra dupla, desenhada pela mesma luz da página, dá o relevo. */
+.title {
+  margin: 0.2em 0 0.35em -0.04em;
+  color: var(--nm-ink);
+  font-size: clamp(3rem, 12.4cqi, 9.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-shadow: var(--nm-emboss);
+  overflow-wrap: anywhere;
+  transition:
+    color 0.35s ease,
+    text-shadow 0.2s ease;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: start;
+}
+
+@container (max-width: 60rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.lede {
+  color: var(--nm-ink);
+  font-size: clamp(1.2rem, 2.2cqi, 1.45rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.state {
+  min-height: 4.5em;
+  padding-left: 1rem;
+  border-left: 3px solid var(--nm-lo);
+  color: var(--nm-muted);
+  font-size: 1rem;
+}
+
+/* ---------- O painel de controles ---------- */
+
+.console {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5cqi, 2.75rem);
+  align-items: center;
+  padding: clamp(1.25rem, 3.5cqi, 2.5rem);
+  border: 1px solid var(--nm-edge);
+  border-radius: 36px;
+}
+
+@container (max-width: 40rem) {
+  .console {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .controls {
+    width: 100%;
+  }
+}
+
+.light {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+}
+
+.readout {
+  min-height: 1.5em;
+  color: var(--nm-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.controls {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  color: var(--nm-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.legend strong {
+  color: var(--nm-ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 1rem;
+}
+
+/* As opções, lado a lado, com a legenda ocupando a linha toda. */
+.three,
+.two {
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.three {
+  --n: 1;
+  gap: 0.6rem;
+}
+
+/* O contraste em lista: nome e legenda na mesma linha, alinhados à esquerda. */
+.three label > span {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 1rem;
+  text-align: left;
+}
+
+.two {
+  --n: 2;
+}
+
+.three > legend,
+.two > legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0.55rem;
+}
+
+.bottom {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.reset {
+  justify-self: start;
+  min-height: 3rem;
+}
