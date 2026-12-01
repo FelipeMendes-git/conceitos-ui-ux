@@ -1,0 +1,116 @@
+/*
+ * As peças da página, desenhadas só com as variáveis da época (theme.css).
+ * Não há nenhuma cor nem sombra fixa aqui: quem decide é a época que estiver
+ * no elemento raiz, ou no próprio elemento, nas amostras.
+ */
+
+.card {
+  border: var(--lt-card-border);
+  border-radius: var(--lt-card-radius);
+  background: var(--lt-card-bg);
+  box-shadow: var(--lt-card-shadow);
+  -webkit-backdrop-filter: var(--lt-card-blur);
+  backdrop-filter: var(--lt-card-blur);
+}
+
+.head {
+  font-family: var(--lt-head-font);
+  font-weight: var(--lt-head-weight);
+  letter-spacing: var(--lt-head-track);
+  text-transform: var(--lt-head-case);
+  text-shadow: var(--lt-head-shadow);
+}
+
+.button,
+.button2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.2rem;
+  border: var(--lt-btn-border);
+  border-radius: var(--lt-btn-radius);
+  background: var(--lt-btn-bg);
+  box-shadow: var(--lt-btn-shadow);
+  color: var(--lt-btn-ink);
+  font: inherit;
+  font-weight: var(--lt-btn-weight);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: var(--lt-btn-text-shadow);
+  text-transform: var(--lt-btn-case);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.button2 {
+  border: var(--lt-btn2-border);
+  background: var(--lt-btn2-bg);
+  color: var(--lt-btn2-ink);
+  text-shadow: none;
+}
+
+.button:hover,
+.button2:hover {
+  filter: brightness(1.06);
+}
+
+.button:active,
+.button2:active {
+  transform: translateY(1px);
+}
+
+.button:disabled,
+.button2:disabled {
+  cursor: default;
+  opacity: 0.45;
+  filter: none;
+  transform: none;
+}
+
+/* A caixa de busca e o interruptor das amostras. */
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+  border: var(--lt-field-border);
+  border-radius: var(--lt-field-radius);
+  background: var(--lt-field-bg);
+  box-shadow: var(--lt-field-shadow);
+  color: var(--lt-muted);
+}
+
+.toggle {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 3.1rem;
+  height: 1.8rem;
+  border: var(--lt-field-border);
+  border-radius: var(--lt-toggle-radius, 999px);
+  background: var(--lt-track-on);
+  box-shadow: var(--lt-field-shadow);
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: var(--lt-toggle-radius, 50%);
+  background: var(--lt-knob);
+  box-shadow: var(--lt-knob-shadow);
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button2 {
+    transition: none;
+  }
+}

@@ -1,0 +1,240 @@
+/*
+ * A abertura: a faixa do título (no Material, ela ganha a cor da barra do
+ * app), a régua das épocas e o cartão da época atual.
+ */
+
+.opening {
+  padding-bottom: clamp(2rem, 6vh, 3.5rem);
+}
+
+.inner {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero {
+  padding: clamp(2.5rem, 9vh, 5.5rem) 0 clamp(2rem, 5vh, 3rem);
+  background: var(--lt-hero-bg);
+  color: var(--lt-hero-ink);
+}
+
+.eyebrow {
+  margin-bottom: 0.9rem;
+  color: var(--lt-hero-muted);
+  font-size: 0.95rem;
+}
+
+.title {
+  max-width: 14ch;
+  color: var(--lt-hero-ink);
+  font-size: clamp(2.6rem, 7.4cqi, 5.75rem);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 1.4rem;
+  color: var(--lt-hero-ink);
+  font-size: clamp(1.08rem, 1.8cqi, 1.3rem);
+  line-height: 1.5;
+}
+
+/* ---------- A régua: a única peça que não muda de época ---------- */
+
+.ruler {
+  display: grid;
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 clamp(1.5rem, 4vh, 2.25rem);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* O fio que liga as paradas, na altura dos pontos. */
+.stops::before {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  right: calc(100% / 14);
+  left: calc(100% / 14);
+  height: 2px;
+  background: var(--lt-ink);
+  opacity: 0.55;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding-bottom: 0.3rem;
+  color: var(--lt-ink);
+  text-align: center;
+  cursor: pointer;
+}
+
+.dot {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--lt-ink);
+  border-radius: 50%;
+  background: var(--lt-flat-ground);
+  transform: scale(0.6);
+  transition: transform 0.2s ease;
+}
+
+.stop:hover .dot {
+  transform: scale(0.8);
+}
+
+.stop[data-current='true'] .dot {
+  border-color: var(--lt-ink);
+  background: var(--lt-ink);
+  box-shadow: 0 0 0 4px var(--lt-flat-ground), 0 0 0 6px var(--lt-ink);
+  transform: scale(1);
+}
+
+.stop:has(:focus-visible) .dot {
+  outline: 3px solid var(--lt-focus);
+  outline-offset: 6px;
+}
+
+.year {
+  font-family: var(--lt-mono);
+  font-size: clamp(0.68rem, 1.3cqi, 0.85rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.stop[data-current='true'] .year {
+  font-weight: 600;
+}
+
+.stopName {
+  color: var(--lt-muted);
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+/* Os intervalos ficam acima do fio, entre um ponto e o seguinte. */
+.gaps {
+  display: grid;
+  grid-template-columns: 0.5fr repeat(6, minmax(0, 1fr)) 0.5fr;
+  order: -1;
+  margin-bottom: 0.4rem;
+  color: var(--lt-muted);
+  font-family: var(--lt-mono);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.gaps li:first-child {
+  grid-column: 2;
+}
+
+@container (max-width: 46rem) {
+  .stopName,
+  .gapWord {
+    display: none;
+  }
+}
+
+/* ---------- O cartão da época ---------- */
+
+.now {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem clamp(1.5rem, 4cqi, 3.5rem);
+  padding: clamp(1.4rem, 3.5cqi, 2.6rem);
+  color: var(--lt-ink);
+}
+
+.bigYear {
+  font-family: var(--lt-mono);
+  font-size: clamp(3.4rem, 10cqi, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  color: var(--lt-accent-text);
+}
+
+.nowText {
+  min-width: 0;
+}
+
+.nowName {
+  font-size: clamp(1.7rem, 3.4cqi, 2.5rem);
+  line-height: 1.1;
+}
+
+.who {
+  margin-top: 0.4rem;
+  color: var(--lt-muted);
+}
+
+.facts {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.3rem;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--lt-rule);
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  grid-column: 1 / -1;
+  margin-top: 1.4rem;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.open {
+  color: var(--lt-accent-text);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+@container (max-width: 44rem) {
+  .now {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}

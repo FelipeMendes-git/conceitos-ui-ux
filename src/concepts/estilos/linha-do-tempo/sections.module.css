@@ -1,0 +1,428 @@
+/*
+ * As seções depois da abertura. Tudo veste a época atual pelas variáveis do
+ * theme.css; só os números das seções e os anos usam a letra da régua.
+ */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) 0;
+}
+
+.blockHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.3rem 1.2rem;
+  margin-bottom: clamp(1.5rem, 4vh, 2.4rem);
+}
+
+.number {
+  padding-top: 0.55rem;
+  color: var(--lt-muted);
+  font-family: var(--lt-mono);
+  font-size: 0.85rem;
+}
+
+.title {
+  font-size: clamp(1.9rem, 4.4cqi, 3.2rem);
+  line-height: 1.05;
+}
+
+.lede {
+  grid-column: 2;
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  color: var(--lt-muted);
+  font-size: 1.1rem;
+}
+
+.name {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.text {
+  color: var(--lt-muted);
+}
+
+/* ---------- O pêndulo ---------- */
+
+.chart {
+  margin: 0;
+  padding: clamp(1rem, 2.5cqi, 1.8rem);
+}
+
+.axisTop,
+.axisBottom {
+  color: var(--lt-muted);
+  font-size: 0.9rem;
+}
+
+.plot {
+  position: relative;
+  height: clamp(13rem, 32cqi, 19rem);
+  margin: 0.6rem 0 2.2rem;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--lt-ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.35;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--lt-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.point {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2.5px solid var(--lt-ink);
+  border-radius: 50%;
+  background: var(--lt-flat-ground);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.point[data-current='true'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 4px solid var(--lt-flat-ground);
+  background: var(--lt-ink);
+  box-shadow: 0 0 0 2px var(--lt-ink);
+}
+
+.label {
+  position: absolute;
+  padding-bottom: 1.4rem;
+  color: var(--lt-ink);
+  font-family: var(--lt-head-font);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  transition: left 0.5s ease, top 0.5s ease;
+}
+
+.label[data-side='start'] {
+  transform: translate(-0.6rem, -100%);
+}
+
+.label[data-side='end'] {
+  transform: translate(calc(-100% + 0.6rem), -100%);
+}
+
+.tick {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  color: var(--lt-muted);
+  font-family: var(--lt-mono);
+  font-size: 0.75rem;
+  transform: translateX(-50%);
+}
+
+.swing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3cqi, 2.5rem);
+  margin-top: clamp(1.5rem, 4vh, 2.2rem);
+}
+
+.swing li {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--lt-ink);
+}
+
+.swing .name {
+  margin-bottom: 0.4rem;
+}
+
+@container (max-width: 44rem) {
+  .swing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lede {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- O mesmo botão ---------- */
+
+.samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+/* Cada amostra é um pedaço da sua época: o próprio fundo e as próprias
+   peças, mesmo quando a página veste outra. */
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: var(--lt-ground);
+  color: var(--lt-ink);
+  font-family: var(--lt-font);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  /* O contorno da amostra é desenhado na letra da página, não da amostra. */
+  outline-offset: 3px;
+}
+
+.sample[aria-pressed='true'] {
+  border-color: var(--lt-ink);
+  box-shadow: 0 0 0 3px var(--lt-flat-ground), 0 0 0 5px var(--lt-ink);
+}
+
+.sampleYear {
+  font-family: var(--lt-mono);
+  font-size: 0.78rem;
+}
+
+.sampleName {
+  font-size: 1.15rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.sampleParts {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+}
+
+.sampleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sampleField {
+  flex: 1 1 5.5rem;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.changes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.changes > div {
+  padding: 1.2rem 1.4rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--lt-rule);
+  border-radius: var(--lt-btn-radius);
+  font-size: 0.95rem;
+}
+
+.moral {
+  grid-column: 1 / -1;
+  max-width: 44rem;
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
+}
+
+@container (min-width: 40rem) {
+  .samples {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Em coluna larga, as sete épocas lado a lado, na ordem da régua. */
+@container (min-width: 62rem) {
+  .samples {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .sample {
+    padding: 1rem 0.75rem 1.1rem;
+  }
+
+  /* Os nomes mais longos (Esqueumorfismo, Neobrutalismo) cabem inteiros. */
+  .sampleName {
+    font-size: 0.8rem;
+    overflow-wrap: normal;
+  }
+}
+
+@container (max-width: 40rem) {
+  .sample {
+    padding: 0.9rem 0.8rem 1rem;
+  }
+
+  .sampleName {
+    font-size: 0.95rem;
+    overflow-wrap: normal;
+  }
+
+  .changes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Galhos e raízes ---------- */
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.branch {
+  padding: 1.3rem 1.4rem 1.4rem;
+}
+
+.branchItem {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--lt-rule);
+}
+
+.branchItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.branchYear {
+  color: var(--lt-muted);
+  font-family: var(--lt-mono);
+  font-size: 0.75rem;
+}
+
+.link {
+  color: var(--lt-accent-text);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+span.link {
+  color: var(--lt-ink);
+}
+
+.soon {
+  color: var(--lt-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+@container (max-width: 56rem) {
+  .branches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Seguir a onda ou ficar na base ---------- */
+
+.says {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.8rem;
+  font-size: clamp(1.15rem, 2.2cqi, 1.45rem);
+  line-height: 1.35;
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.verdict {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.1rem 1.3rem 1.25rem;
+}
+
+.fit {
+  font-weight: 700;
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3cqi, 2.5rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+
+.costsTitle {
+  grid-column: 1 / -1;
+  font-size: 1.5rem;
+}
+
+.cost {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--lt-ink);
+}
+
+.costTerm {
+  color: var(--lt-muted);
+  font-size: 0.95rem;
+}
+
+.figure {
+  margin: 0.2rem 0 0.4rem;
+  font-size: clamp(1.8rem, 3.6cqi, 2.6rem);
+  line-height: 1.05;
+}
+
+@container (max-width: 52rem) {
+  .verdicts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .verdicts,
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point,
+  .label {
+    transition: none;
+  }
+}

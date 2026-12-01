@@ -1,0 +1,79 @@
+/*
+ * A moldura da tela: uma coluna no meio da área ao lado do menu (--col), com
+ * a mesma margem lateral (--gutter), sobre o fundo da época, que pinta a
+ * janela inteira, atrás do menu também.
+ */
+
+.page {
+  --col: 70rem;
+  --gutter: clamp(1.25rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--lt-ink);
+  font-family: var(--lt-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum fica para leitores de tela; o título desenhado
+   é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--lt-ground);
+}
+
+/* ---------- "Anterior" e "próxima", vestidos de botão da época ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(4rem, 10vh, 6rem) auto 0;
+  padding: 0 var(--gutter) 3.5rem;
+  border-top: 0;
+  gap: 1.5rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.4rem;
+  border: var(--lt-card-border);
+  border-radius: var(--lt-card-radius);
+  background: var(--lt-card-bg);
+  box-shadow: var(--lt-card-shadow);
+  -webkit-backdrop-filter: var(--lt-card-blur);
+  backdrop-filter: var(--lt-card-blur);
+  color: var(--lt-ink);
+  font-family: var(--lt-head-font);
+  font-size: 1.3rem;
+  font-weight: var(--lt-head-weight);
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--lt-muted);
+  font-family: var(--lt-font);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

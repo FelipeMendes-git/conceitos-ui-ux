@@ -1,0 +1,502 @@
+/*
+ * Pele da tela "Linha do tempo dos estilos".
+ *
+ * A página não tem uma pele só: veste sete, uma por parada da linha. Cada
+ * época é um conjunto de variáveis sob [data-lt-era='<época>']. A abertura
+ * escreve a época atual no elemento raiz, e a página e o menu mudam juntos.
+ *
+ * O mesmo seletor vale em qualquer elemento: as amostras do bloco "O mesmo
+ * botão" levam o atributo e vestem só a sua época, com as mesmas regras.
+ *
+ * Só a régua da linha (os anos, em Martian Mono) atravessa todas as épocas
+ * sem mudar: é o fio que costura a página.
+ *
+ * Contraste (WCAG 2), medido em 2026-12-01 com as cores abaixo: tinta e
+ * texto de apoio sobre o fundo (no fundo em degradê, sobre a cor mais
+ * desfavorável) e a letra do botão principal sobre o botão:
+ *   esqueumorfismo  tinta 8,3:1 · apoio 5,2:1 · botão 4,8:1 (metade de cima)
+ *   flat            tinta 16,9:1 · apoio 7,2:1 · botão 5,0:1
+ *   material        tinta 13,9:1 · apoio 5,5:1 · faixa índigo 6,9:1 · botão 5,8:1
+ *   neumorphism     tinta 9,7:1 · apoio 5,5:1 · botão 6,1:1
+ *   glass           tinta branca 8,6:1 · apoio 6,7:1 · botão 14,8:1
+ *   neobrutal       tinta 14,9:1 · botão 14,5:1
+ *   liquid          tinta 12,4:1 · apoio 7,5:1 · botão 4,8:1 (parte de cima)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Titillium+Web:wght@300;400;600&family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Rubik:wght@400;500;800&display=swap');
+
+[data-concept='linha-do-tempo'] {
+  --lt-mono: 'Martian Mono', Consolas, monospace;
+  --lt-focus: #1a5fd0;
+
+  /* Página e menu leem as variáveis da época. */
+  --page-bg: var(--lt-flat-ground);
+  --page-fg: var(--lt-ink);
+  --page-muted: var(--lt-muted);
+  --page-accent: var(--lt-accent);
+  --page-rule: var(--lt-rule);
+  --font-display: var(--lt-head-font);
+  --font-body: var(--lt-font);
+
+  --menu-inset: var(--lt-menu-inset);
+  --menu-bg: var(--lt-menu-bg);
+  --menu-fg: var(--lt-ink);
+  --menu-muted: var(--lt-muted);
+  --menu-accent: var(--lt-accent-text);
+  --menu-border: var(--lt-menu-border);
+  --menu-divider: 0 solid transparent;
+  --menu-radius: var(--lt-menu-radius);
+  --menu-shadow: var(--lt-menu-shadow);
+  --menu-blur: var(--lt-menu-blur);
+  --menu-font: var(--lt-font);
+
+  background: var(--lt-flat-ground);
+}
+
+/* ---------- 2007 · Esqueumorfismo: linho, vidro brilhante, letra com relevo ---------- */
+
+[data-lt-era='esqueumorfismo'] {
+  --lt-flat-ground: #c5cbd3;
+  /* O linho cinza dos primeiros iPhones: dois fios cruzados e um brilho. */
+  --lt-ground:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #d3d8df, #b9c0c9);
+  --lt-ink: #20262e;
+  --lt-muted: #3d4651;
+  --lt-accent: #2a64c4;
+  --lt-accent-text: #1d4f9f;
+  --lt-on-accent: #ffffff;
+  --lt-rule: rgb(32 38 46 / 0.25);
+
+  --lt-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --lt-head-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --lt-head-weight: 700;
+  --lt-head-track: -0.01em;
+  --lt-head-case: none;
+  --lt-head-shadow: 0 1px 0 rgb(255 255 255 / 0.75);
+
+  --lt-card-bg: linear-gradient(180deg, #ffffff, #eef0f3);
+  --lt-card-border: 1px solid #9aa3af;
+  --lt-card-radius: 10px;
+  --lt-card-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 2px 4px rgb(0 0 0 / 0.18);
+  --lt-card-blur: none;
+
+  --lt-btn-bg: linear-gradient(180deg, #7aaaf0 0%, #3270d0 49%, #2a64c4 50%, #3370d0 100%);
+  --lt-btn-ink: #ffffff;
+  --lt-btn-border: 1px solid #1c4a96;
+  --lt-btn-radius: 12px;
+  --lt-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 2px rgb(0 0 0 / 0.35);
+  --lt-btn-text-shadow: 0 -1px 0 rgb(0 0 0 / 0.4);
+  --lt-btn-case: none;
+  --lt-btn-weight: 700;
+  --lt-btn2-bg: linear-gradient(180deg, #fdfdfd, #d9dde3);
+  --lt-btn2-ink: #20262e;
+  --lt-btn2-border: 1px solid #8e97a3;
+
+  --lt-field-bg: #ffffff;
+  --lt-field-border: 1px solid #8e97a3;
+  --lt-field-radius: 999px;
+  --lt-field-shadow: inset 0 2px 3px rgb(0 0 0 / 0.2);
+  --lt-track-on: linear-gradient(180deg, #2a64c4, #5b95ea);
+  --lt-knob: linear-gradient(180deg, #ffffff, #d6dae0);
+  --lt-knob-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+
+  --lt-hero-bg: transparent;
+  --lt-hero-ink: var(--lt-ink);
+  --lt-hero-muted: var(--lt-muted);
+
+  --lt-menu-inset: 0px;
+  --lt-menu-bg: linear-gradient(90deg, #3b3f46, #2c2f35);
+  --lt-menu-border: 0 solid transparent;
+  --lt-menu-radius: 0px;
+  --lt-menu-shadow: inset -1px 0 0 #15171a;
+  --lt-menu-blur: none;
+}
+
+/* O menu de couro escuro precisa de letra clara. */
+[data-concept='linha-do-tempo'][data-lt-era='esqueumorfismo'] {
+  --menu-fg: #eef1f5;
+  --menu-muted: #c4cad3;
+  --menu-accent: #8ec0ff;
+}
+
+/* ---------- 2013 · Flat: branco, cor chapada, letra fina e em caixa baixa ---------- */
+
+[data-lt-era='flat'] {
+  --lt-flat-ground: #ffffff;
+  --lt-ground: #ffffff;
+  --lt-ink: #1d1d1d;
+  --lt-muted: #4f4f4f;
+  --lt-accent: #00813a;
+  --lt-accent-text: #00813a;
+  --lt-on-accent: #ffffff;
+  --lt-rule: #d6d6d6;
+
+  --lt-font: 'Titillium Web', 'Segoe UI', sans-serif;
+  --lt-head-font: 'Titillium Web', 'Segoe UI', sans-serif;
+  --lt-head-weight: 300;
+  --lt-head-track: -0.01em;
+  --lt-head-case: lowercase;
+  --lt-head-shadow: none;
+
+  --lt-card-bg: #f0f0f0;
+  --lt-card-border: 0 solid transparent;
+  --lt-card-radius: 0px;
+  --lt-card-shadow: none;
+  --lt-card-blur: none;
+
+  --lt-btn-bg: #00813a;
+  --lt-btn-ink: #ffffff;
+  --lt-btn-border: 0 solid transparent;
+  --lt-btn-radius: 0px;
+  --lt-btn-shadow: none;
+  --lt-btn-text-shadow: none;
+  --lt-btn-case: lowercase;
+  --lt-btn-weight: 600;
+  --lt-btn2-bg: transparent;
+  --lt-btn2-ink: #1d1d1d;
+  --lt-btn2-border: 2px solid #1d1d1d;
+
+  --lt-field-bg: #ffffff;
+  --lt-field-border: 2px solid #8a8a8a;
+  --lt-field-radius: 0px;
+  --lt-field-shadow: none;
+  --lt-track-on: #00813a;
+  --lt-toggle-radius: 0px;
+  --lt-knob: #ffffff;
+  --lt-knob-shadow: none;
+
+  --lt-hero-bg: transparent;
+  --lt-hero-ink: var(--lt-ink);
+  --lt-hero-muted: var(--lt-muted);
+
+  --lt-menu-inset: 0px;
+  --lt-menu-bg: #ffffff;
+  --lt-menu-border: 0 solid transparent;
+  --lt-menu-radius: 0px;
+  --lt-menu-shadow: inset -2px 0 0 #1d1d1d;
+  --lt-menu-blur: none;
+}
+
+/* ---------- 2014 · Material: papel branco, sombra pela altura, faixa de cor ---------- */
+
+[data-lt-era='material'] {
+  --lt-flat-ground: #eeeeee;
+  --lt-ground: #eeeeee;
+  --lt-ink: #212121;
+  --lt-muted: #5f5f5f;
+  --lt-accent: #3f51b5;
+  --lt-accent-text: #3f51b5;
+  --lt-on-accent: #ffffff;
+  --lt-rule: rgb(0 0 0 / 0.12);
+
+  --lt-font: 'Roboto', Arial, sans-serif;
+  --lt-head-font: 'Roboto', Arial, sans-serif;
+  --lt-head-weight: 400;
+  --lt-head-track: 0;
+  --lt-head-case: none;
+  --lt-head-shadow: none;
+
+  --lt-card-bg: #ffffff;
+  --lt-card-border: 0 solid transparent;
+  --lt-card-radius: 2px;
+  --lt-card-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.24);
+  --lt-card-blur: none;
+
+  /* O rosa do botão flutuante; o índigo fica na faixa de cima. */
+  --lt-btn-bg: #c51162;
+  --lt-btn-ink: #ffffff;
+  --lt-btn-border: 0 solid transparent;
+  --lt-btn-radius: 2px;
+  --lt-btn-shadow: 0 2px 5px rgb(0 0 0 / 0.26);
+  --lt-btn-text-shadow: none;
+  --lt-btn-case: uppercase;
+  --lt-btn-weight: 500;
+  --lt-btn2-bg: #ffffff;
+  --lt-btn2-ink: #3f51b5;
+  --lt-btn2-border: 0 solid transparent;
+
+  --lt-field-bg: transparent;
+  --lt-field-border: 0 solid transparent;
+  --lt-field-radius: 0px;
+  --lt-field-shadow: inset 0 -2px 0 #3f51b5;
+  --lt-track-on: #9fa8da;
+  --lt-knob: #3f51b5;
+  --lt-knob-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+
+  --lt-hero-bg: #3f51b5;
+  --lt-hero-ink: #ffffff;
+  --lt-hero-muted: #e3e6f6;
+
+  --lt-menu-inset: 0px;
+  --lt-menu-bg: #ffffff;
+  --lt-menu-border: 0 solid transparent;
+  --lt-menu-radius: 0px;
+  --lt-menu-shadow: 0 0 16px rgb(0 0 0 / 0.18), 0 0 4px rgb(0 0 0 / 0.1);
+  --lt-menu-blur: none;
+}
+
+/* ---------- 2019 · Neumorphism: uma superfície, duas sombras ---------- */
+
+[data-lt-era='neumorphism'] {
+  --lt-flat-ground: #e0e5ec;
+  --lt-ground: #e0e5ec;
+  --lt-ink: #2c3644;
+  --lt-muted: #4e5a6b;
+  --lt-accent: #3a55c9;
+  --lt-accent-text: #3049b4;
+  --lt-on-accent: #ffffff;
+  --lt-rule: transparent;
+
+  --lt-font: 'Poppins', system-ui, sans-serif;
+  --lt-head-font: 'Poppins', system-ui, sans-serif;
+  --lt-head-weight: 600;
+  --lt-head-track: -0.02em;
+  --lt-head-case: none;
+  --lt-head-shadow: -2px -2px 4px #ffffff, 2px 2px 5px #a3b1c6;
+
+  --lt-card-bg: #e0e5ec;
+  --lt-card-border: 0 solid transparent;
+  --lt-card-radius: 22px;
+  --lt-card-shadow: 9px 9px 18px #a3b1c6, -9px -9px 18px #ffffff;
+  --lt-card-blur: none;
+
+  --lt-btn-bg: #e0e5ec;
+  --lt-btn-ink: #3049b4;
+  --lt-btn-border: 0 solid transparent;
+  --lt-btn-radius: 14px;
+  --lt-btn-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+  --lt-btn-text-shadow: none;
+  --lt-btn-case: none;
+  --lt-btn-weight: 600;
+  --lt-btn2-bg: #e0e5ec;
+  --lt-btn2-ink: #2c3644;
+  --lt-btn2-border: 0 solid transparent;
+
+  --lt-field-bg: #e0e5ec;
+  --lt-field-border: 0 solid transparent;
+  --lt-field-radius: 999px;
+  --lt-field-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  --lt-track-on: #e0e5ec;
+  --lt-knob: #3a55c9;
+  --lt-knob-shadow: 2px 2px 4px #a3b1c6, -2px -2px 4px #ffffff;
+
+  --lt-hero-bg: transparent;
+  --lt-hero-ink: var(--lt-ink);
+  --lt-hero-muted: var(--lt-muted);
+
+  --lt-menu-inset: 16px;
+  --lt-menu-bg: #e0e5ec;
+  --lt-menu-border: 0 solid transparent;
+  --lt-menu-radius: 24px;
+  --lt-menu-shadow: 9px 9px 18px #a3b1c6, -9px -9px 18px #ffffff;
+  --lt-menu-blur: none;
+}
+
+/* ---------- 2020 · Glassmorphism: painéis foscos sobre faixas de cor ---------- */
+
+[data-lt-era='glass'] {
+  --lt-flat-ground: #23194f;
+  /* Faixas diagonais de cor forte: o vidro só aparece se algo passa atrás. */
+  --lt-ground: linear-gradient(118deg, #1b1650 0%, #3b1a6e 26%, #8a1f5f 48%, #1f4f74 72%, #0f3346 100%);
+  --lt-ink: #ffffff;
+  --lt-muted: #e4e2f3;
+  --lt-accent: #ffffff;
+  --lt-accent-text: #ffd7ef;
+  --lt-on-accent: #2a1c5c;
+  --lt-rule: rgb(255 255 255 / 0.28);
+
+  --lt-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --lt-head-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --lt-head-weight: 700;
+  --lt-head-track: -0.03em;
+  --lt-head-case: none;
+  --lt-head-shadow: none;
+
+  --lt-card-bg: rgb(255 255 255 / 0.12);
+  --lt-card-border: 1px solid rgb(255 255 255 / 0.38);
+  --lt-card-radius: 18px;
+  --lt-card-shadow: 0 10px 30px rgb(8 4 30 / 0.3);
+  --lt-card-blur: blur(18px) saturate(1.4);
+
+  --lt-btn-bg: rgb(255 255 255 / 0.92);
+  --lt-btn-ink: #2a1c5c;
+  --lt-btn-border: 1px solid rgb(255 255 255 / 0.9);
+  --lt-btn-radius: 12px;
+  --lt-btn-shadow: 0 6px 18px rgb(8 4 30 / 0.3);
+  --lt-btn-text-shadow: none;
+  --lt-btn-case: none;
+  --lt-btn-weight: 700;
+  --lt-btn2-bg: rgb(255 255 255 / 0.16);
+  --lt-btn2-ink: #ffffff;
+  --lt-btn2-border: 1px solid rgb(255 255 255 / 0.45);
+
+  --lt-field-bg: rgb(255 255 255 / 0.14);
+  --lt-field-border: 1px solid rgb(255 255 255 / 0.45);
+  --lt-field-radius: 12px;
+  --lt-field-shadow: none;
+  --lt-track-on: rgb(255 255 255 / 0.5);
+  --lt-knob: #ffffff;
+  --lt-knob-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+
+  --lt-hero-bg: transparent;
+  --lt-hero-ink: var(--lt-ink);
+  --lt-hero-muted: var(--lt-muted);
+
+  --lt-menu-inset: 14px;
+  --lt-menu-bg: rgb(255 255 255 / 0.1);
+  --lt-menu-border: 1px solid rgb(255 255 255 / 0.32);
+  --lt-menu-radius: 20px;
+  --lt-menu-shadow: 0 10px 30px rgb(8 4 30 / 0.3);
+  --lt-menu-blur: blur(18px) saturate(1.4);
+
+  color-scheme: dark;
+}
+
+[data-concept='linha-do-tempo'][data-lt-era='glass'] {
+  --lt-focus: #ffd7ef;
+}
+
+/* ---------- 2021 · Neobrutalismo: contorno preto, sombra dura, cor crua ---------- */
+
+[data-lt-era='neobrutal'] {
+  --lt-flat-ground: #9be8d6;
+  --lt-ground: #9be8d6;
+  --lt-ink: #000000;
+  --lt-muted: #1c1c1c;
+  --lt-accent: #ff6b3d;
+  --lt-accent-text: #000000;
+  --lt-on-accent: #000000;
+  --lt-rule: #000000;
+
+  --lt-font: 'Rubik', system-ui, sans-serif;
+  --lt-head-font: 'Rubik', system-ui, sans-serif;
+  --lt-head-weight: 800;
+  --lt-head-track: -0.03em;
+  --lt-head-case: none;
+  --lt-head-shadow: none;
+
+  --lt-card-bg: #ffffff;
+  --lt-card-border: 3px solid #000000;
+  --lt-card-radius: 6px;
+  --lt-card-shadow: 6px 6px 0 #000000;
+  --lt-card-blur: none;
+
+  --lt-btn-bg: #ffd23f;
+  --lt-btn-ink: #000000;
+  --lt-btn-border: 3px solid #000000;
+  --lt-btn-radius: 6px;
+  --lt-btn-shadow: 4px 4px 0 #000000;
+  --lt-btn-text-shadow: none;
+  --lt-btn-case: none;
+  --lt-btn-weight: 800;
+  --lt-btn2-bg: #ffffff;
+  --lt-btn2-ink: #000000;
+  --lt-btn2-border: 3px solid #000000;
+
+  --lt-field-bg: #ffffff;
+  --lt-field-border: 3px solid #000000;
+  --lt-field-radius: 6px;
+  --lt-field-shadow: 3px 3px 0 #000000;
+  --lt-track-on: #ff6b3d;
+  --lt-knob: #ffffff;
+  --lt-knob-shadow: 0 0 0 3px #000000;
+
+  --lt-hero-bg: transparent;
+  --lt-hero-ink: var(--lt-ink);
+  --lt-hero-muted: var(--lt-muted);
+
+  --lt-menu-inset: 14px;
+  --lt-menu-bg: #ffffff;
+  --lt-menu-border: 3px solid #000000;
+  --lt-menu-radius: 6px;
+  --lt-menu-shadow: 6px 6px 0 #000000;
+  --lt-menu-blur: none;
+}
+
+[data-concept='linha-do-tempo'][data-lt-era='neobrutal'] {
+  --lt-focus: #000000;
+}
+
+/* ---------- 2025 · Liquid Glass: vidro claro, borda que reflete, cápsulas ---------- */
+
+[data-lt-era='liquid'] {
+  --lt-flat-ground: #e9edf5;
+  /* Um fundo claro com cor de verdade: o vidro transparente refrata o que
+     está atrás, e sobre um cinza liso ele sumiria. */
+  --lt-ground:
+    radial-gradient(120% 70% at 12% 0%, #c9dcf7 0%, transparent 60%),
+    radial-gradient(90% 80% at 100% 35%, #f6d3df 0%, transparent 58%),
+    radial-gradient(110% 70% at 30% 100%, #d6efdc 0%, transparent 60%),
+    #eef0f6;
+  --lt-ink: #1c1c1e;
+  --lt-muted: #3f4048;
+  --lt-accent: #0a64d8;
+  --lt-accent-text: #0a58c0;
+  --lt-on-accent: #ffffff;
+  --lt-rule: rgb(28 28 30 / 0.14);
+
+  --lt-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --lt-head-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --lt-head-weight: 700;
+  --lt-head-track: -0.035em;
+  --lt-head-case: none;
+  --lt-head-shadow: none;
+
+  --lt-card-bg: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.25));
+  --lt-card-border: 1px solid rgb(255 255 255 / 0.85);
+  --lt-card-radius: 28px;
+  --lt-card-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.95), inset 0 -1px 2px rgb(30 40 80 / 0.08), 0 12px 32px rgb(40 50 90 / 0.14);
+  --lt-card-blur: blur(6px) saturate(1.8);
+
+  --lt-btn-bg: linear-gradient(180deg, #1a6fe0, #0a5cc8);
+  --lt-btn-ink: #ffffff;
+  --lt-btn-border: 1px solid rgb(255 255 255 / 0.6);
+  --lt-btn-radius: 999px;
+  --lt-btn-shadow: inset 0 1px 1px rgb(255 255 255 / 0.6), 0 6px 16px rgb(10 100 216 / 0.3);
+  --lt-btn-text-shadow: none;
+  --lt-btn-case: none;
+  --lt-btn-weight: 600;
+  --lt-btn2-bg: rgb(255 255 255 / 0.5);
+  --lt-btn2-ink: #1c1c1e;
+  --lt-btn2-border: 1px solid rgb(255 255 255 / 0.9);
+
+  --lt-field-bg: rgb(255 255 255 / 0.45);
+  --lt-field-border: 1px solid rgb(255 255 255 / 0.9);
+  --lt-field-radius: 999px;
+  --lt-field-shadow: inset 0 1px 2px rgb(30 40 80 / 0.12);
+  --lt-track-on: #34c759;
+  --lt-knob: linear-gradient(180deg, #ffffff, #f2f3f7);
+  --lt-knob-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+
+  --lt-hero-bg: transparent;
+  --lt-hero-ink: var(--lt-ink);
+  --lt-hero-muted: var(--lt-muted);
+
+  --lt-menu-inset: 14px;
+  --lt-menu-bg: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.25));
+  --lt-menu-border: 1px solid rgb(255 255 255 / 0.85);
+  --lt-menu-radius: 28px;
+  --lt-menu-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95), 0 12px 32px rgb(40 50 90 / 0.14);
+  --lt-menu-blur: blur(6px) saturate(1.8);
+}
+
+/* ---------- Partes que o navegador desenha ---------- */
+
+[data-concept='linha-do-tempo'] :focus-visible {
+  outline: 3px solid var(--lt-focus);
+  outline-offset: 3px;
+}
+
+[data-concept='linha-do-tempo'] ::selection {
+  background: var(--lt-accent);
+  color: var(--lt-on-accent);
+}
+
+/* A troca de época: a página antiga se dissolve na nova. */
+[data-concept='linha-do-tempo']::view-transition-old(root),
+[data-concept='linha-do-tempo']::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
