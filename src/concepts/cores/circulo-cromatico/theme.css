@@ -1,0 +1,89 @@
+/*
+ * Pele da tela "Círculo cromático".
+ *
+ * Papel quase branco, tinta quase preta e uma volta no círculo: cada seção
+ * tem a cor da fatia seguinte. As cores da página não estão escritas aqui,
+ * são calculadas pelo laboratório (color.js) e chegam como variáveis:
+ *
+ *   --cc-h0        o matiz da abertura e do menu (ângulo OKLCH)
+ *   --cc-o0        o matiz oposto a ele
+ *   --cc-sat       a saturação da página (0 = cinza, 1 = de saída)
+ *   --cc-plate-l   a luminosidade das placas coloridas
+ *   --cc-on-plate  a letra sobre as placas: escura ou branca
+ *
+ * Os valores abaixo são os de saída, para a página nunca aparecer sem cor.
+ *
+ * Por que OKLCH: no HSL, "luminosidade 50%" é amarelo-limão e é azul-escuro.
+ * No OKLCH, a mesma luminosidade é o mesmo claro aos olhos. Com isso, o
+ * texto escuro passa de 7:1 sobre o fundo de todas as seções, e a letra
+ * branca passa de 6:1 sobre os discos escuros, em qualquer fatia. Nas placas
+ * dos títulos, a letra troca de escura para branca quando a placa escurece.
+ *
+ * Letra: Jost, geométrica, herdeira das letras da Bauhaus, a escola em que o
+ * círculo de doze cores virou matéria de aula.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+
+[data-concept='circulo-cromatico'] {
+  --cc-ink: #1c1a1f;
+  /* Texto de apoio: acima de 7:1 sobre o papel e os fundos das seções. */
+  --cc-muted: #46424c;
+  --cc-paper: #fbfaf7;
+  --cc-white: #ffffff;
+
+  --cc-h0: 29;
+  --cc-o0: 195;
+  --cc-sat: 1;
+  --cc-plate-l: 0.768;
+  --cc-on-plate: var(--cc-ink);
+
+  /* A letra da tela. */
+  --cc-font: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cc-paper);
+  --page-fg: var(--cc-ink);
+  --page-muted: var(--cc-muted);
+  --page-accent: oklch(0.46 calc(0.15 * var(--cc-sat)) var(--cc-o0));
+  --page-rule: rgb(28 26 31 / 0.2);
+
+  --font-display: var(--cc-font);
+  --font-body: var(--cc-font);
+  --font-mono: var(--cc-font);
+
+  /* ---------- Menu ----------
+     Uma placa de cantos redondos, no tom mais claro da cor da abertura, com
+     o destaque na cor oposta. Gira junto com a página. */
+  --menu-inset: 14px;
+  --menu-bg: oklch(0.955 calc(0.035 * var(--cc-sat)) var(--cc-h0));
+  --menu-fg: var(--cc-ink);
+  --menu-muted: #3e3a44;
+  --menu-accent: oklch(0.46 calc(0.15 * var(--cc-sat)) var(--cc-o0));
+  --menu-border: 1.5px solid var(--cc-ink);
+  --menu-divider: 1.5px solid var(--cc-ink);
+  --menu-radius: 1.5rem;
+  --menu-shadow: 0 0.6rem 1.6rem -0.8rem rgb(28 26 31 / 0.35);
+  --menu-blur: none;
+  --menu-font: var(--cc-font);
+
+  caret-color: oklch(0.46 calc(0.15 * var(--cc-sat)) var(--cc-o0));
+  scrollbar-color: var(--cc-ink) var(--cc-paper);
+}
+
+[data-concept='circulo-cromatico'] ::selection {
+  background: oklch(0.86 calc(0.12 * var(--cc-sat)) var(--cc-h0));
+  color: var(--cc-ink);
+}
+
+[data-concept='circulo-cromatico'] :focus-visible {
+  outline: 3px solid var(--cc-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--cc-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='circulo-cromatico'] {
+    scroll-behavior: auto;
+  }
+}

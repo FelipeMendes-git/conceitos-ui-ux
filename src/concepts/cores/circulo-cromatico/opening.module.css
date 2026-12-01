@@ -1,0 +1,285 @@
+/*
+ * A abertura: título e laboratório rápido de um lado, o círculo do outro;
+ * o sumário embaixo. No celular, tudo numa coluna, com o círculo logo depois
+ * do título.
+ */
+
+.band {
+  --tint: oklch(0.965 calc(0.022 * var(--cc-sat)) var(--h));
+  --deep: oklch(0.45 calc(0.14 * var(--cc-sat)) var(--h));
+  --opp: oklch(0.45 calc(0.15 * var(--cc-sat)) var(--o));
+
+  background: var(--tint);
+  transition: background-color 0.4s ease;
+}
+
+.band a {
+  color: var(--opp);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+.opening {
+  container-type: inline-size;
+  display: grid;
+  gap: 2rem 3rem;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+  grid-template-areas:
+    'text'
+    'figure'
+    'toc';
+}
+
+.text {
+  grid-area: text;
+  min-width: 0;
+}
+
+.figure {
+  grid-area: figure;
+  width: min(100%, 30rem);
+  justify-self: center;
+}
+
+.toc {
+  grid-area: toc;
+}
+
+@media (min-width: 1100px) {
+  .opening {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas:
+      'text figure'
+      'toc toc';
+    align-items: start;
+  }
+
+  .figure {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 999px;
+  background: var(--cc-paper);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* O título: "Círculo" em tinta; em "cromático", cada letra é uma fatia, na
+   sombra da sua cor (contraste acima de 4,5:1 sobre o fundo). */
+.title {
+  margin-top: 1.25rem;
+  font-size: clamp(3.2rem, 12cqi, 6.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.first {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+}
+
+.word > span {
+  color: oklch(0.5 calc(0.17 * var(--cc-sat)) var(--lh));
+  transition: color 0.5s ease;
+}
+
+.lede {
+  max-width: 34ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* ---------- O laboratório rápido ---------- */
+
+.lab {
+  max-width: 30rem;
+  margin-top: 2rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 1.4rem;
+  background: var(--cc-paper);
+}
+
+.labTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.turnRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+}
+
+.turnButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.9rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--opp);
+  color: var(--cc-white);
+  font-size: 1.35rem;
+  line-height: 1;
+  transition:
+    background-color 0.4s ease,
+    transform 0.15s ease;
+}
+
+.turnButton:active {
+  transform: scale(0.94);
+}
+
+.current {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.currentDot {
+  flex: none;
+  width: 1rem;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 50%;
+  background: oklch(0.7 calc(0.17 * var(--cc-sat)) var(--h));
+}
+
+.models {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  float: left;
+  margin-right: 0.4rem;
+  padding: 0;
+  color: var(--cc-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.model {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.model:has(:checked) {
+  background: var(--cc-ink);
+  color: var(--cc-paper);
+}
+
+.model:has(:focus-visible) {
+  outline: 3px solid var(--cc-ink);
+  outline-offset: 3px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.labNote {
+  margin-top: 0.7rem;
+  color: var(--cc-muted);
+  font-size: 0.95rem;
+}
+
+.caption {
+  margin-top: 0.8rem;
+  color: var(--cc-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ---------- Sumário ---------- */
+
+.tocTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.toc ol {
+  display: grid;
+  gap: 0 2rem;
+  margin-top: 0.6rem;
+  border-top: 1.5px solid var(--cc-ink);
+}
+
+@container (min-width: 36rem) {
+  .toc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, auto);
+  }
+}
+
+@container (min-width: 60rem) {
+  .toc ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+  }
+}
+
+.toc li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--page-rule);
+}
+
+.tocDot {
+  flex: none;
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 50%;
+  background: oklch(0.7 calc(0.17 * var(--cc-sat)) var(--lh));
+  transition: background-color 0.4s ease;
+}
+
+.tocNumber {
+  color: var(--cc-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.toc a {
+  font-weight: 500;
+}
