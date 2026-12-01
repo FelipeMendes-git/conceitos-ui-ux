@@ -1,0 +1,74 @@
+/* Os grupos de opções do laboratório. */
+
+.group {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  color: var(--dk-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.option {
+  display: grid;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* A opção é uma peça do degrau 2; a escolhida sobe para o degrau 3 e ganha um
+   fio na cor de destaque. No modo "por sombra", os degraus são todos da cor do
+   fundo, e a opção escolhida fica só com o fio: a lição aparece aqui também. */
+.face {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-height: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--dk-line);
+  border-radius: 10px;
+  background: var(--dk-s2);
+  box-shadow: var(--dk-lift);
+  color: var(--dk-ink);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.option:hover .face {
+  background: var(--dk-s3);
+}
+
+input:checked + .face {
+  border-color: var(--dk-accent);
+  background: var(--dk-s3);
+  box-shadow:
+    inset 0 0 0 1px var(--dk-accent),
+    var(--dk-lift);
+}
+
+input:focus-visible + .face {
+  outline: 2px solid var(--dk-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+}

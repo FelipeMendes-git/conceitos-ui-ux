@@ -1,0 +1,91 @@
+/*
+ * Pele da tela "Modo escuro e estética dark".
+ *
+ * A página inteira é escura, e o laboratório (dark.js) troca as cores dela
+ * escrevendo variáveis no elemento raiz:
+ *
+ *   --dk-ground    o fundo da página
+ *   --dk-s1..s3    os três degraus de superfície (blocos, peças, menu). Por
+ *                  claridade, cada degrau tem um pouco mais de branco; por
+ *                  sombra, todos têm a cor do fundo.
+ *   --dk-line      o fio claro que contorna cada degrau
+ *   --dk-ink       o texto; --dk-muted, o texto de apoio
+ *   --dk-accent    a cor de destaque; --dk-accent-ink, a letra sobre ela
+ *
+ * Os valores abaixo são os do começo (Quase preto, Gelo, Ajustada, Por
+ * claridade), para a página não piscar antes do laboratório escrever os seus.
+ *
+ * Contraste do começo (WCAG 2, sobre o degrau dos blocos): texto 13,9:1,
+ * apoio 7,1:1, destaque 9,0:1. "Cinza da moda" e "Cor crua" reprovam de
+ * propósito; a página diz isso.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap');
+
+[data-concept='estetica-dark'] {
+  --dk-ground: #0a0b0d;
+  --dk-s1: #141517;
+  --dk-s2: #1c1d1f;
+  --dk-s3: #272829;
+  --dk-line: #2b2c2e;
+  --dk-ink: #dde2ea;
+  --dk-muted: #9fa3aa;
+  --dk-accent: #9cb4ff;
+  --dk-accent-ink: #0a0f1f;
+
+  /* Por claridade, a altura vem do tom; a sombra não trabalha. */
+  --dk-lift: none;
+  /* O foco do teclado: âmbar, visível com qualquer fundo e qualquer destaque. */
+  --dk-focus: #ffc65c;
+
+  --dk-display: 'Newsreader', Georgia, serif;
+  --dk-font: 'Hanken Grotesk', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--dk-ground);
+  --page-fg: var(--dk-ink);
+  --page-muted: var(--dk-muted);
+  --page-accent: var(--dk-accent);
+  --page-rule: var(--dk-line);
+
+  --font-display: var(--dk-display);
+  --font-body: var(--dk-font);
+
+  /* ---------- Menu: o degrau mais alto, com o fio claro ---------- */
+  --menu-inset: 14px;
+  --menu-bg: var(--dk-s3);
+  --menu-fg: var(--dk-ink);
+  --menu-muted: var(--dk-muted);
+  --menu-accent: var(--dk-accent);
+  --menu-border: 1px solid var(--dk-line);
+  --menu-divider: 1px solid var(--dk-line);
+  --menu-radius: 14px;
+  --menu-shadow: var(--dk-lift);
+  --menu-blur: none;
+  --menu-font: var(--dk-font);
+
+  background: var(--dk-ground);
+  color-scheme: dark;
+  scrollbar-color: var(--dk-s3) var(--dk-ground);
+}
+
+/* Por sombra: todos os degraus têm a cor do fundo e a altura fica a cargo de
+   uma sombra preta, que no escuro quase não se vê. É a lição. */
+[data-concept='estetica-dark'][data-dk-layers='sombra'] {
+  --dk-lift: 0 14px 34px rgb(0 0 0 / 0.6);
+}
+
+/* O item atual do menu: a cor de destaque, com um fio dela ao lado. */
+[data-concept='estetica-dark'] #menu li li > a[aria-current='page'] {
+  color: var(--dk-accent);
+}
+
+[data-concept='estetica-dark'] ::selection {
+  background: var(--dk-accent);
+  color: var(--dk-accent-ink);
+}
+
+[data-concept='estetica-dark'] :focus-visible {
+  outline: 2px solid var(--dk-focus);
+  outline-offset: 3px;
+}

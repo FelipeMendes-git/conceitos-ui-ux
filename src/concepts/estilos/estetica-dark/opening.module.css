@@ -1,0 +1,269 @@
+/* A abertura: a luz de palco sobre o nome e, embaixo, a mesa com os quatro
+   ajustes. */
+
+.opening {
+  position: relative;
+  padding-bottom: clamp(1rem, 4vh, 2.5rem);
+}
+
+/* A luz de palco: um cone de luz branca, muito fraca, que cai do alto da
+   janela sobre o título. No escuro, uma luz pequena basta para dar volume. */
+.opening::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(46rem, 110vh);
+  background:
+    radial-gradient(ellipse 34% 62% at 28% -8%, rgb(255 255 255 / 0.11), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 30% -10%, color-mix(in srgb, var(--dk-accent) 9%, transparent), transparent 75%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.stage {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 12vh, 7.5rem) var(--gutter) clamp(2rem, 6vh, 3.5rem);
+}
+
+.eyebrow {
+  color: var(--dk-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* O nome em serifada fina e grande: a letra de vitrine do escuro de luxo.
+   Fina só no tamanho grande; no texto corrido, traço fino some no escuro. */
+.title {
+  display: grid;
+  margin: 0.25em 0 0.45em -0.05em;
+  color: var(--dk-ink);
+  font-family: var(--dk-display);
+  font-size: clamp(3.4rem, 11.5cqi, 9.75rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+}
+
+.titleSub {
+  margin-top: 0.12em;
+  color: var(--dk-muted);
+  font-size: 0.42em;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  max-width: 40rem;
+  color: var(--dk-ink);
+  font-size: clamp(1.1rem, 1.9cqi, 1.3rem);
+  line-height: 1.55;
+}
+
+/* ---------- A mesa de ajustes ---------- */
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'grounds grounds grounds'
+    'inks accent layers'
+    'readout readout readout';
+  gap: clamp(1.25rem, 2.5cqi, 2rem) clamp(1.25rem, 3cqi, 2.5rem);
+  max-width: calc(var(--col) - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3cqi, 2.25rem);
+  border: 1px solid var(--dk-line);
+  border-radius: 18px;
+  background: var(--dk-s1);
+  box-shadow: var(--dk-lift);
+}
+
+@container (max-width: 74rem) {
+  .desk {
+    margin-inline: var(--gutter);
+  }
+}
+
+@container (max-width: 60rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'grounds grounds'
+      'inks inks'
+      'accent layers'
+      'readout readout';
+  }
+}
+
+@container (max-width: 30rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'grounds'
+      'inks'
+      'accent'
+      'layers'
+      'readout';
+  }
+}
+
+.grounds {
+  grid-area: grounds;
+  --n: 4;
+}
+
+@container (max-width: 44rem) {
+  .grounds {
+    --n: 2;
+  }
+}
+
+.inks {
+  grid-area: inks;
+  --n: 3;
+}
+
+.pair {
+  --n: 2;
+}
+
+.accent {
+  grid-area: accent;
+}
+
+.layers {
+  grid-area: layers;
+}
+
+/* O rosto de cada opção. */
+
+.swatch {
+  display: block;
+  height: 3.25rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 6px;
+}
+
+.optName {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.optCaption {
+  color: var(--dk-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.letters {
+  font-family: var(--dk-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.dot {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.25rem;
+  border-radius: 50%;
+}
+
+/* As três placas empilhadas: por claridade, cada uma um tom mais clara; por
+   sombra, todas da cor do fundo da mesa, separadas por uma sombra preta. */
+.stack {
+  position: relative;
+  display: block;
+  height: 2.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.stack span {
+  position: absolute;
+  width: 62%;
+  height: 1.25rem;
+  border-radius: 4px;
+}
+
+.stack span:nth-child(1) {
+  left: 0;
+  top: 0;
+}
+
+.stack span:nth-child(2) {
+  left: 12%;
+  top: 0.45rem;
+}
+
+.stack span:nth-child(3) {
+  left: 24%;
+  top: 0.9rem;
+}
+
+.stack[data-layers='claridade'] span {
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.stack[data-layers='claridade'] span:nth-child(1) {
+  background: #1d1e21;
+}
+
+.stack[data-layers='claridade'] span:nth-child(2) {
+  background: #2a2b2e;
+}
+
+.stack[data-layers='claridade'] span:nth-child(3) {
+  background: #3a3b3f;
+}
+
+.stack[data-layers='sombra'] span {
+  background: var(--dk-s2);
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.65);
+}
+
+/* ---------- O estado e o botão de recomeçar ---------- */
+
+.readout {
+  grid-area: readout;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: clamp(1rem, 2.5cqi, 1.5rem);
+  border-top: 1px solid var(--dk-line);
+}
+
+.state {
+  flex: 1 1 24rem;
+  max-width: 46rem;
+  min-height: 3em;
+  color: var(--dk-ink);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.reset {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--dk-accent);
+  border-radius: 999px;
+  background: var(--dk-accent);
+  color: var(--dk-accent-ink);
+  font: 600 0.92rem/1 var(--dk-font);
+  cursor: pointer;
+}
+
+.reset:disabled {
+  border-color: var(--dk-line);
+  background: transparent;
+  color: var(--dk-muted);
+  cursor: default;
+}
