@@ -1,0 +1,128 @@
+/*
+ * As seções do meio da página: o que vai dentro das caixas de cada uma.
+ */
+
+/* ---------- Dose ---------- */
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--bt-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Três compartimentos de marmita: cheios ou vazios. */
+.doseBoxes {
+  display: inline-grid;
+  grid-template-columns: 1.1rem 0.7rem;
+  grid-template-rows: 0.55rem 0.55rem;
+  gap: 2px;
+}
+
+.doseBoxes > span {
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.doseBoxes > span:first-child {
+  grid-row: span 2;
+}
+
+.doseBoxes > span[data-filled='true'] {
+  background: currentColor;
+}
+
+.here {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--tile-rule);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* ---------- Vereditos ---------- */
+
+.legend ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.legend li,
+.verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.mark {
+  display: inline-block;
+  width: 1.1em;
+  text-align: center;
+}
+
+/* ---------- Números ---------- */
+
+.figure {
+  font-size: clamp(1.9rem, 13cqi, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.caseBig {
+  font-size: clamp(2rem, 11cqi, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.year {
+  font-size: clamp(1.75rem, 14cqi, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- O que não é ---------- */
+
+.notMark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bt-ink);
+  color: #f5f4f0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Para ir além ---------- */
+
+.related ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+@container (min-width: 46rem) {
+  .related ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+
+.related a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}

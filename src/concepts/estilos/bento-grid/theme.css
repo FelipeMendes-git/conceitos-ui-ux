@@ -1,0 +1,114 @@
+/*
+ * Pele da tela "Bento grid".
+ *
+ * A página inteira é uma marmita: um fundo cinza-claro e, em cima dele,
+ * caixas brancas de tamanhos diferentes, com o mesmo vão e os mesmos cantos.
+ * Em cada bloco, uma caixa-âncora escura. O menu é mais uma caixa: descola
+ * da borda da janela pelo mesmo vão e arredonda os cantos pela mesma medida.
+ *
+ * O laboratório escreve no elemento raiz o vão (--bt-gap-n), os cantos
+ * (--bt-radius-n), a largura da página (--bt-col) e as peças desligadas
+ * (data-bt-off="vao cantos"). Página e menu mudam juntos.
+ *
+ * Contraste: a tinta (#151515) dá 18,3:1 sobre o branco e 14,6:1 sobre o
+ * fundo; o texto de apoio (#55524b), 7,8:1 sobre o branco e 6,2:1 sobre o
+ * fundo. Na âncora, o texto claro dá 16,6:1 e o de apoio (#b5b2aa), 8,6:1.
+ * Sobre o laranja e o lilás, a letra é sempre a tinta: 6,4:1 e 13:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+[data-concept='bento-grid'] {
+  --bt-ground: #e8e6e0;
+  --bt-surface: #ffffff;
+  --bt-ink: #151515;
+  --bt-muted: #55524b;
+  --bt-rule: rgb(21 21 21 / 0.14);
+
+  --bt-anchor-bg: #151515;
+  --bt-anchor-fg: #f5f4f0;
+  --bt-anchor-muted: #b5b2aa;
+  --bt-anchor-rule: rgb(245 244 240 / 0.2);
+
+  --bt-accent: #ff6a3d; /* laranja */
+  --bt-soft: #d9d5ff; /* lilás */
+
+  --bt-gap: calc(var(--bt-gap-n, 12) * 1px);
+  --bt-radius: calc(var(--bt-radius-n, 24) * 1px);
+  /* Os cantos de dentro: um controle dentro de uma caixa arredonda menos,
+     para as curvas ficarem paralelas. */
+  --bt-radius-in: max(0px, calc(var(--bt-radius) - 0.75rem));
+
+  --bt-sans: 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --bt-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--bt-ground);
+  --page-fg: var(--bt-ink);
+  --page-muted: var(--bt-muted);
+  --page-accent: var(--bt-ink);
+  --page-rule: var(--bt-rule);
+
+  --font-display: var(--bt-sans);
+  --font-body: var(--bt-sans);
+  --font-mono: var(--bt-mono);
+
+  /* ---------- Menu: mais uma caixa da marmita ---------- */
+  --menu-inset: var(--bt-gap);
+  --menu-bg: var(--bt-surface);
+  --menu-fg: var(--bt-ink);
+  /* Os itens "em breve" aparecem com 75% de opacidade: com este cinza, ainda
+     passam de 4,5:1 sobre o branco. */
+  --menu-muted: #4a4741;
+  --menu-accent: var(--bt-ink);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--bt-rule);
+  --menu-radius: var(--bt-radius);
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--bt-sans);
+
+  scrollbar-color: #b9b6ae var(--bt-ground);
+}
+
+/* ---------- As peças, desligadas ---------- */
+
+[data-concept='bento-grid'][data-bt-off~='vao'] {
+  --bt-gap: 0px;
+}
+
+[data-concept='bento-grid'][data-bt-off~='cantos'] {
+  --bt-radius: 0px;
+}
+
+/* Sem âncora, a caixa escura vira uma caixa como as outras. O tamanho muda
+   nas regras da própria caixa (parts/tile.module.css). */
+[data-concept='bento-grid'][data-bt-off~='ancora'] {
+  --bt-anchor-bg: var(--bt-surface);
+  --bt-anchor-fg: var(--bt-ink);
+  --bt-anchor-muted: var(--bt-muted);
+  --bt-anchor-rule: var(--bt-rule);
+}
+
+/* Sem superfície, toda caixa tem a cor do fundo: o compartimento some. */
+[data-concept='bento-grid'][data-bt-off~='superficie'] {
+  --bt-surface: var(--bt-ground);
+  --bt-accent: var(--bt-ground);
+  --bt-soft: var(--bt-ground);
+  --bt-anchor-bg: var(--bt-ground);
+  --bt-anchor-fg: var(--bt-ink);
+  --bt-anchor-muted: var(--bt-muted);
+  --bt-anchor-rule: var(--bt-rule);
+  --menu-muted: #4a4741;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='bento-grid'] ::selection {
+  background: var(--bt-soft);
+  color: var(--bt-ink);
+}
+
+[data-concept='bento-grid'] :focus-visible {
+  outline: 3px solid var(--bt-ink);
+  outline-offset: 3px;
+}
