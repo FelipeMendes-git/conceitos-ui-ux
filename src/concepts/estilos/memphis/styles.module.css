@@ -1,0 +1,80 @@
+/*
+ * A moldura da tela de Memphis.
+ *
+ * Os blocos ficam numa coluna só (--col), no meio da área ao lado do menu,
+ * com a mesma margem lateral (--gutter). O fundo da janela é o papel liso:
+ * o texto corrido nunca fica sobre padrão.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1.25rem, 5cqi, 4rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* O fundo da janela inteira: papel, com uma faixa de padrão só no pé. */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--mp-paper);
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 5rem) auto 0;
+  padding: 2rem var(--gutter) 4.5rem;
+  border-top: 0;
+  background: var(--mp-rabisco) 0 0 / 22px 11px repeat-x;
+}
+
+.page > nav:last-child a {
+  font-family: var(--mp-display);
+  font-size: 1.4rem;
+  font-weight: var(--mp-display-weight);
+  letter-spacing: var(--mp-display-tracking);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--mp-muted);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}

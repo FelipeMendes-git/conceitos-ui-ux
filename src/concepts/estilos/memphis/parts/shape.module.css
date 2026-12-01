@@ -1,0 +1,60 @@
+/*
+ * As formas soltas. O tamanho vem de fora (largura); a altura acompanha.
+ */
+
+.shape {
+  display: block;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+/* Forma cheia: a cor da paleta e o contorno da página. No desenho de 100
+   unidades, o contorno tem 3 px de verdade numa forma de cerca de 60 px. */
+.solid {
+  fill: var(--fill);
+  stroke: var(--mp-ink);
+  stroke-width: calc(var(--mp-line-n) * 1.6);
+}
+
+/* Anel: um traço largo na cor, com o contorno por fora e por dentro. */
+.ring {
+  fill: none;
+  stroke: var(--fill);
+  stroke-width: 18;
+}
+
+.ringEdge {
+  fill: none;
+  stroke: var(--mp-ink);
+  stroke-width: calc(var(--mp-line-n) * 1.6);
+}
+
+.line {
+  fill: none;
+  stroke: var(--fill);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* As de padrão: recortes de estampa, sobre a cor, com contorno. */
+.shape[data-forma='pontos'],
+.shape[data-forma='grade'],
+.shape[data-forma='listras'] {
+  border: var(--mp-line) solid var(--mp-ink);
+}
+
+.shape[data-forma='pontos'] {
+  border-radius: 50%;
+  background: var(--mp-pat-pontos), var(--fill);
+}
+
+.shape[data-forma='grade'] {
+  background: var(--mp-pat-grade), var(--fill);
+}
+
+.shape[data-forma='listras'] {
+  aspect-ratio: 2.4;
+  border-radius: 999px;
+  background: var(--mp-pat-listras), var(--fill);
+}
