@@ -47,7 +47,7 @@ Nenhuma página mostra código. Tudo é explicado pelo que se vê.
 
 ## Andamento
 
-O guia está em construção. São 76 telas planejadas em 8 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
+O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
@@ -58,7 +58,7 @@ O guia está em construção. São 76 telas planejadas em 8 temas, e eu escolho 
 | Padrões de interface | 11 | 2 |
 | Tipografia | 6 | 1 |
 | Experiência do usuário | 10 | 0 |
-| Composição | 9 | 0 |
+| Composição | 5 | 0 |
 
 **Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Claymorphism; Bento grid; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
 

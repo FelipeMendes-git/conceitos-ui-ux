@@ -80,7 +80,7 @@ const RELATED = [
   { to: 'estilos/neumorphism', why: 'O estilo com que o vidro mais é confundido: opaco e em relevo.' },
   { to: 'estilos/aurora-e-gradientes', why: 'Os fundos de cor que costumam acompanhar o vidro.' },
   { to: 'cores/contraste-e-leitura', why: 'Como saber se um texto dá para ler, o maior risco do vidro.' },
-  { to: 'composicao/profundidade', why: 'Outras formas de mostrar que algo está acima.' },
+  { to: 'estilos/claymorphism', why: 'Outra forma de mostrar que algo está acima: volume macio em vez de vidro.' },
 ]
 
 export default function Glassmorphism() {

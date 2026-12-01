@@ -147,12 +147,8 @@ const allCategories = [
     items: [
       { spec: '401', slug: 'hierarquia-visual', title: 'Hierarquia visual' },
       { spec: '402', slug: 'espaco-em-branco', title: 'Espaço em branco' },
-      { spec: '403', slug: 'quatro-principios', title: 'Contraste, repetição, alinhamento, proximidade' },
       { spec: '404', slug: 'gestalt', title: 'Princípios da Gestalt' },
-      { spec: '405', slug: 'grade-e-ritmo', title: 'Grade e ritmo' },
       { spec: '406', slug: 'padroes-de-leitura', title: 'Padrões de leitura' },
-      { spec: '407', slug: 'profundidade', title: 'Profundidade' },
-      { spec: '408', slug: 'imagens-e-icones', title: 'Fotografia, ilustração e ícones' },
       { spec: '409', slug: 'primeira-dobra', title: 'Primeira dobra' },
     ],
   },
