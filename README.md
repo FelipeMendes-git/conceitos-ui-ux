@@ -24,7 +24,7 @@ e é desenhada com ele.
 
 ## Sobre o projeto
 
-Estou desenvolvendo este projeto para estudar web design: estilos visuais, tipografia, cores, composição, 3D e efeitos interativos, e experiência do usuário. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
+Estou desenvolvendo este projeto para estudar web design: estilos visuais, cores, 3D e efeitos interativos, movimento, padrões de interface, tipografia, experiência do usuário e composição. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
 
 A página sobre vidro fosco é feita de vidro fosco. A do minimalismo quase não vai ter nada. A de tipografia vai explicar cada fonte escrita nela mesma.
 
@@ -52,15 +52,15 @@ O guia está em construção. São 76 telas planejadas em 8 temas, e eu escolho 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
 | Estilos visuais | 17 | 9 |
-| Tipografia | 6 | 1 |
 | Cores | 9 | 3 |
-| Composição | 9 | 0 |
 | 3D e efeitos | 7 | 3 |
-| Padrões de interface | 11 | 2 |
 | Movimento | 7 | 2 |
+| Padrões de interface | 11 | 2 |
+| Tipografia | 6 | 1 |
 | Experiência do usuário | 10 | 0 |
+| Composição | 9 | 0 |
 
-**Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Claymorphism; Bento grid; Personalidade das fontes; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão.
+**Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Claymorphism; Bento grid; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
