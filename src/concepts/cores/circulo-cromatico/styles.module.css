@@ -34,11 +34,14 @@
   text-wrap: pretty;
 }
 
+/* O fundo da janela (atrás do menu e dos links do pé) tem a cor da
+   abertura: clareia e escurece com a página. */
 .ground {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--cc-paper);
+  background: oklch(var(--cc-bg-l) calc(var(--cc-bg-c) * var(--cc-sat)) var(--cc-h0));
+  transition: background-color 0.45s ease;
 }
 
 /* ---------- Os links "anterior" e "próxima" ---------- */
@@ -48,6 +51,10 @@
   margin: 0 auto;
   padding: 2.5rem var(--gutter) 6rem;
   border-top: 0;
+  background: oklch(var(--cc-bg-l) calc(var(--cc-bg-c) * var(--cc-sat)) var(--cc-h0));
+  box-shadow: 0 0 0 100vmax oklch(var(--cc-bg-l) calc(var(--cc-bg-c) * var(--cc-sat)) var(--cc-h0));
+  clip-path: inset(0 -100vmax);
+  color: var(--cc-fg);
 }
 
 .page > nav:last-child a {
@@ -59,7 +66,7 @@
 
 .page > nav:last-child a > span:first-child {
   margin-bottom: 0.3rem;
-  color: var(--cc-muted);
+  color: var(--cc-fg-muted);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0;

@@ -1,23 +1,25 @@
 /*
  * Pele da tela "Círculo cromático".
  *
- * Papel quase branco, tinta quase preta e uma volta no círculo: cada seção
- * tem a cor da fatia seguinte. As cores da página não estão escritas aqui,
- * são calculadas pelo laboratório (color.js) e chegam como variáveis:
+ * As cores da página não estão escritas aqui: o laboratório da abertura
+ * (color.js) as calcula e as escreve no elemento raiz:
  *
- *   --cc-h0        o matiz da abertura e do menu (ângulo OKLCH)
- *   --cc-o0        o matiz oposto a ele
- *   --cc-sat       a saturação da página (0 = cinza, 1 = de saída)
- *   --cc-plate-l   a luminosidade das placas coloridas
- *   --cc-on-plate  a letra sobre as placas: escura ou branca
+ *   --cc-h0, --cc-o0   o matiz da abertura e o oposto (ângulos OKLCH)
+ *   --cc-sat           a saturação da página (0 = cinza, 1 = de saída)
+ *   --cc-bg-l/-c       claro e força do fundo das faixas
+ *   --cc-plate-l       claro das placas dos títulos
+ *   --cc-strong-l      claro de números, links e botões
+ *   --cc-fg, -muted    o texto: quase preto na página clara, branco na escura
+ *   --cc-on-strong     a letra sobre números e botões
  *
  * Os valores abaixo são os de saída, para a página nunca aparecer sem cor.
  *
  * Por que OKLCH: no HSL, "luminosidade 50%" é amarelo-limão e é azul-escuro.
- * No OKLCH, a mesma luminosidade é o mesmo claro aos olhos. Com isso, o
- * texto escuro passa de 7:1 sobre o fundo de todas as seções, e a letra
- * branca passa de 6:1 sobre os discos escuros, em qualquer fatia. Nas placas
- * dos títulos, a letra troca de escura para branca quando a placa escurece.
+ * No OKLCH, a mesma luminosidade é o mesmo claro aos olhos, em qualquer
+ * fatia. Com isso, o texto passa no contraste em todas as cores: o fundo
+ * claro fica entre 0,8 e 0,97 (texto quase preto, acima de 8:1) e o escuro
+ * entre 0,16 e 0,36 (texto branco, acima de 8:1). O meio do caminho, onde
+ * nenhum dos dois passa, o controle de luminosidade pula.
  *
  * Letra: Jost, geométrica, herdeira das letras da Bauhaus, a escola em que o
  * círculo de doze cores virou matéria de aula.
@@ -27,7 +29,7 @@
 
 [data-concept='circulo-cromatico'] {
   --cc-ink: #1c1a1f;
-  /* Texto de apoio: acima de 7:1 sobre o papel e os fundos das seções. */
+  /* Texto de apoio nos cartões de papel: acima de 7:1. */
   --cc-muted: #46424c;
   --cc-paper: #fbfaf7;
   --cc-white: #ffffff;
@@ -35,40 +37,45 @@
   --cc-h0: 29;
   --cc-o0: 195;
   --cc-sat: 1;
-  --cc-plate-l: 0.768;
-  --cc-on-plate: var(--cc-ink);
+  --cc-bg-l: 0.895;
+  --cc-bg-c: 0.054;
+  --cc-plate-l: 0.745;
+  --cc-strong-l: 0.42;
+  --cc-fg: #1c1a1f;
+  --cc-fg-muted: #3f3b45;
+  --cc-on-strong: #ffffff;
+  --cc-line: rgb(28 26 31 / 0.22);
 
-  /* A letra da tela. */
   --cc-font: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
 
   /* ---------- Página ---------- */
   --page-bg: var(--cc-paper);
-  --page-fg: var(--cc-ink);
-  --page-muted: var(--cc-muted);
-  --page-accent: oklch(0.46 calc(0.15 * var(--cc-sat)) var(--cc-o0));
-  --page-rule: rgb(28 26 31 / 0.2);
+  --page-fg: var(--cc-fg);
+  --page-muted: var(--cc-fg-muted);
+  --page-accent: oklch(var(--cc-strong-l) calc(0.15 * var(--cc-sat)) var(--cc-o0));
+  --page-rule: var(--cc-line);
 
   --font-display: var(--cc-font);
   --font-body: var(--cc-font);
   --font-mono: var(--cc-font);
 
   /* ---------- Menu ----------
-     Uma placa de cantos redondos, no tom mais claro da cor da abertura, com
-     o destaque na cor oposta. Gira junto com a página. */
+     Uma placa de cantos redondos com o mesmo fundo da abertura: escurece
+     junto com a página, e o destaque vem da cor oposta. */
   --menu-inset: 14px;
-  --menu-bg: oklch(0.955 calc(0.035 * var(--cc-sat)) var(--cc-h0));
-  --menu-fg: var(--cc-ink);
-  --menu-muted: #3e3a44;
-  --menu-accent: oklch(0.46 calc(0.15 * var(--cc-sat)) var(--cc-o0));
-  --menu-border: 1.5px solid var(--cc-ink);
-  --menu-divider: 1.5px solid var(--cc-ink);
+  --menu-bg: oklch(var(--cc-bg-l) calc(var(--cc-bg-c) * var(--cc-sat)) var(--cc-h0));
+  --menu-fg: var(--cc-fg);
+  --menu-muted: var(--cc-fg-muted);
+  --menu-accent: oklch(var(--cc-strong-l) calc(0.15 * var(--cc-sat)) var(--cc-o0));
+  --menu-border: 1.5px solid var(--cc-fg);
+  --menu-divider: 1.5px solid var(--cc-fg);
   --menu-radius: 1.5rem;
   --menu-shadow: 0 0.6rem 1.6rem -0.8rem rgb(28 26 31 / 0.35);
   --menu-blur: none;
   --menu-font: var(--cc-font);
 
-  caret-color: oklch(0.46 calc(0.15 * var(--cc-sat)) var(--cc-o0));
-  scrollbar-color: var(--cc-ink) var(--cc-paper);
+  caret-color: var(--cc-fg);
+  scrollbar-color: var(--cc-fg) oklch(var(--cc-bg-l) 0.02 var(--cc-h0));
 }
 
 [data-concept='circulo-cromatico'] ::selection {
@@ -77,13 +84,6 @@
 }
 
 [data-concept='circulo-cromatico'] :focus-visible {
-  outline: 3px solid var(--cc-ink);
+  outline: 3px solid var(--cc-fg);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--cc-paper);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-concept='circulo-cromatico'] {
-    scroll-behavior: auto;
-  }
 }

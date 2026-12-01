@@ -13,10 +13,10 @@ import styles from './wheel.module.css'
  *   temperatura  o arco das quentes e o das frias
  *   saturacao    só a fatia escolhida, da borda ao centro
  *   opostas      a escolhida, a oposta e as duas vizinhas
+ *   uso          as fatias de "used" (as que a página está usando), com um
+ *                ponto em cada uma
  *
- * "spin" gira o círculo para a fatia escolhida ficar no alto (a abertura usa
- * isso: a seção 01 está sempre em cima). "labels" escreve um rótulo em cada
- * fatia, contado a partir da escolhida; "links" faz de cada fatia um link.
+ * "onPick" faz de cada fatia um alvo: clicar escolhe a cor.
  */
 
 // Raios dos anéis, de dentro para fora, e a saturação de cada um.
@@ -50,8 +50,10 @@ function arc(r, a0, a1) {
 }
 
 /** Quanto cada fatia aparece (1 = inteira, perto de 0 = apagada). */
-function strength(highlight, step, base) {
+function strength(highlight, step, base, used) {
   switch (highlight) {
+    case 'uso':
+      return used.includes(step) ? 1 : 0.22
     case 'ordens':
       return [1, 0.5, 0.16][order(step)]
     case 'saturacao':
@@ -70,13 +72,10 @@ export default function Wheel({
   base = 0,
   highlight = 'nenhum',
   sat = null,
-  spin = false,
-  labels = null,
-  links = null,
+  used = [],
   onPick = null,
   className = '',
 }) {
-  const turn = spin ? -base * 30 : 0
   const half = 15
   const warm = (s) => isWarm(model, s)
 
@@ -95,7 +94,7 @@ export default function Wheel({
 
   const slices = Array.from({ length: STEPS }, (_, step) => {
     const a = step * 30
-    const shown = strength(highlight, step, base)
+    const shown = strength(highlight, step, base, used)
     const content = (
       <g className={styles.slice} style={{ opacity: shown }}>
         {RINGS.map((ring) => (
@@ -109,13 +108,6 @@ export default function Wheel({
       </g>
     )
 
-    if (links) {
-      return (
-        <a key={step} href={links[wrap(step - base)]} tabIndex={-1} className={styles.link}>
-          {content}
-        </a>
-      )
-    }
     if (onPick) {
       return (
         <g key={step} className={styles.pick} onClick={() => onPick(step)}>
@@ -133,7 +125,7 @@ export default function Wheel({
 
   return (
     <svg viewBox="-112 -112 224 224" className={`${styles.wheel} ${className}`} aria-hidden="true">
-      <g className={styles.turn} style={{ '--turn': `${turn}deg` }}>
+      <g>
         {slices}
 
         <circle r={CENTER} fill="hsl(0 0% 50%)" className={styles.cell} />
@@ -189,19 +181,10 @@ export default function Wheel({
           <circle cx={sx} cy={sy} r="6.5" className={styles.satDot} style={{ transition: 'cx .3s, cy .3s' }} />
         )}
 
-        {labels &&
-          labels.map((label, i) => {
-            const [lx, ly] = point(92, (base + i) * 30)
-            return (
-              <g key={i} transform={`translate(${lx.toFixed(2)} ${ly.toFixed(2)})`}>
-                <g className={styles.label} style={{ '--turn': `${-turn}deg` }}>
-                  <circle r="8.4" className={styles.labelDisc} />
-                  <text dy="0.36em" className={styles.labelText}>
-                    {label}
-                  </text>
-                </g>
-              </g>
-            )
+        {highlight === 'uso' &&
+          used.map((step) => {
+            const [ux, uy] = point(92, step * 30)
+            return <circle key={step} cx={ux} cy={uy} r="5" className={styles.usedDot} />
           })}
       </g>
     </svg>
