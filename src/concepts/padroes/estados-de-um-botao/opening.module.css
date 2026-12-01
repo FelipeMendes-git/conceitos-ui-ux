@@ -1,0 +1,290 @@
+/* A abertura: o nome e o botão grande à esquerda, o laboratório à direita. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3rem);
+  align-items: start;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+@container (max-width: 58rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  color: var(--eb-muted);
+  font-family: var(--eb-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  padding: clamp(0.5rem, 3cqi, 2rem) 0;
+}
+
+.title {
+  font-family: var(--eb-display);
+  font-size: clamp(3.1rem, 9.5cqi, 6.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34rem;
+  color: var(--eb-muted);
+  font-size: clamp(1.1rem, 2.2cqi, 1.3rem);
+  line-height: 1.55;
+}
+
+/* O botão grande, num palco com o nome do estado embaixo. */
+.stage {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  margin-top: 0.8rem;
+  padding: clamp(1.4rem, 4cqi, 2.2rem);
+  border: 2px dashed #c9c1ae;
+  border-radius: 22px;
+}
+
+.now {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 1rem;
+}
+
+.now span {
+  color: var(--eb-muted);
+  font-family: var(--eb-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.now strong {
+  font-family: var(--eb-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3cqi, 1.75rem);
+  border: 2px solid var(--eb-ink);
+  border-radius: 18px;
+  background: var(--eb-card);
+  box-shadow: 0 6px 0 var(--eb-ink);
+}
+
+.labTitle {
+  margin-top: -0.6rem;
+  font-family: var(--eb-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.group {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--eb-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.options,
+.options2 {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.options2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container (max-width: 27rem) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.option {
+  display: grid;
+  cursor: pointer;
+}
+
+.optionFace {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1.5px solid var(--eb-line);
+  border-radius: 10px;
+  background: var(--eb-ground);
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.tall {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 3.4rem;
+}
+
+.optionName {
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.optionCaption {
+  color: var(--eb-muted);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.option input:checked + .optionFace {
+  border-color: var(--eb-ink);
+  background: var(--eb-ink);
+  color: #fff;
+}
+
+.option input:checked + .optionFace .optionCaption {
+  color: #d9d6e2;
+}
+
+.option input:focus-visible + .optionFace {
+  outline: 3px solid var(--eb-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .option:hover input:not(:checked) + .optionFace {
+    border-color: var(--eb-ink);
+  }
+}
+
+/* Um botãozinho com a cara de cada estado. */
+.swatch {
+  --s-bg: var(--eb-accent);
+  --s-lip: var(--eb-lip);
+  --s-y: 0px;
+  --s-l: 3px;
+  flex: none;
+  width: 1.3rem;
+  height: 0.85rem;
+  border-radius: 4px;
+  background: var(--s-bg);
+  box-shadow: 0 var(--s-l) 0 var(--s-lip);
+  transform: translateY(calc(var(--s-y) - 1px));
+}
+
+.swatch[data-swatch='vivos'] {
+  background: linear-gradient(90deg, var(--eb-accent) 0 50%, var(--eb-accent-h) 50%);
+}
+
+.swatch[data-swatch='hover'] {
+  --s-bg: var(--eb-accent-h);
+  --s-l: 4px;
+  --s-y: -1px;
+}
+
+.swatch[data-swatch='focus'] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.swatch[data-swatch='pressed'] {
+  --s-bg: var(--eb-accent-p);
+  --s-l: 0px;
+  --s-y: 3px;
+}
+
+.swatch[data-swatch='selected'] {
+  --s-bg: var(--eb-ink);
+  --s-lip: #000;
+  outline: 1px solid #fff;
+}
+
+.swatch[data-swatch='disabled'] {
+  --s-bg: #cfc9bb;
+  --s-l: 0px;
+  --s-y: 3px;
+}
+
+.swatch[data-swatch='loading'] {
+  --s-bg: var(--eb-accent-p);
+  background-image: radial-gradient(circle, #fff 0 22%, transparent 26%);
+}
+
+.swatch[data-swatch='done'] {
+  --s-bg: var(--eb-ok);
+  --s-lip: var(--eb-ok-lip);
+}
+
+.swatch[data-swatch='error'] {
+  --s-bg: var(--eb-err);
+  --s-lip: var(--eb-err-lip);
+}
+
+/* ---------- Situação e ações ---------- */
+
+.status {
+  min-height: 2.8em;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: var(--eb-ground);
+  color: var(--eb-ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

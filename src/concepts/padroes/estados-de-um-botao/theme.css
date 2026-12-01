@@ -1,0 +1,539 @@
+/*
+ * Pele da tela "Estados de um botão".
+ *
+ * Papel creme, tinta quase preta e um azul-violeta forte. Os botões têm uma
+ * "beirada" embaixo (uma sombra dura) para que o pressionado afunde de
+ * verdade: o botão desce e a beirada some.
+ *
+ * Cada estado é um conjunto de variáveis (--b-*) que o .bt usa. Três coisas
+ * ligam um estado:
+ *
+ *   o navegador     :hover, :focus-visible, :active, :disabled
+ *   data-state      no próprio botão: loading, done, error, selected, ou um
+ *                   estado fixo de amostra
+ *   o laboratório   data-bt-force="<estado>" no elemento raiz põe todos os
+ *                   botões nele; data-bt-mode="sem" desliga todos os estados
+ *
+ * Contraste (WCAG 2): a tinta passa de 16:1 sobre o creme; o texto de apoio,
+ * de 7:1; o branco sobre o violeta, de 8:1; sobre o verde e o vermelho, de
+ * 5:1. O contorno de foco é a tinta, a 16:1 do fundo.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap');
+
+[data-concept='estados-de-um-botao'] {
+  --eb-ground: #f4f0e6;
+  --eb-card: #fffdf7;
+  --eb-line: #e0dacb;
+  --eb-ink: #17161c;
+  --eb-muted: #55515e;
+  --eb-accent: #3b2fd6;
+  --eb-accent-h: #2c21b5;
+  --eb-accent-p: #221a8f;
+  --eb-lip: #150f5c;
+  --eb-tint: #ebe8ff;
+  --eb-tint-p: #d9d4ff;
+  --eb-ok: #11804a;
+  --eb-ok-lip: #08502d;
+  --eb-err: #c0262d;
+  --eb-err-lip: #74121a;
+  --eb-off-bg: #e2ddd1;
+  --eb-off-fg: #78736a;
+
+  --eb-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --eb-body: 'Figtree', system-ui, sans-serif;
+  --eb-mono: 'DM Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--eb-ground);
+  --page-fg: var(--eb-ink);
+  --page-muted: var(--eb-muted);
+  --page-accent: var(--eb-accent);
+  --page-rule: var(--eb-line);
+
+  --font-display: var(--eb-display);
+  --font-body: var(--eb-body);
+
+  /* ---------- Menu: um painel de controle claro ---------- */
+  --menu-inset: 12px;
+  --menu-bg: var(--eb-card);
+  --menu-fg: var(--eb-ink);
+  --menu-muted: var(--eb-muted);
+  --menu-accent: var(--eb-accent);
+  --menu-border: 2px solid var(--eb-ink);
+  --menu-divider: 2px solid var(--eb-ink);
+  --menu-radius: 16px;
+  --menu-shadow: 0 4px 0 var(--eb-ink);
+  --menu-blur: none;
+  --menu-font: var(--eb-body);
+
+  scrollbar-color: #c4bdab var(--eb-ground);
+}
+
+/* ================================================================
+   O botão
+   ================================================================ */
+
+[data-concept='estados-de-um-botao'] .bt {
+  /* Variante: primária (cheia). */
+  --v-bg: var(--eb-accent);
+  --v-bg-h: var(--eb-accent-h);
+  --v-bg-p: var(--eb-accent-p);
+  --v-fg: #fff;
+  --v-border: var(--eb-accent);
+  --v-lip: var(--eb-lip);
+
+  /* O que cada estado muda. */
+  --b-bg: var(--v-bg);
+  --b-fg: var(--v-fg);
+  --b-border: var(--v-border);
+  --b-lip: 4px;
+  --b-lip-c: var(--v-lip);
+  --b-y: 0px;
+  --b-ring: transparent;
+  --b-mark: none;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  min-width: 8rem;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--b-border);
+  border-radius: 12px;
+  background: var(--b-bg);
+  box-shadow: 0 var(--b-lip) 0 var(--b-lip-c);
+  color: var(--b-fg);
+  font: 700 1rem/1.2 var(--eb-body);
+  letter-spacing: 0.005em;
+  text-align: center;
+  cursor: pointer;
+  outline: 3px solid var(--b-ring);
+  outline-offset: 4px;
+  transform: translateY(var(--b-y));
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.08s ease,
+    transform 0.08s ease,
+    outline-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+[data-concept='estados-de-um-botao'] .bt[data-variant='secondary'] {
+  --v-bg: var(--eb-card);
+  --v-bg-h: var(--eb-tint);
+  --v-bg-p: var(--eb-tint-p);
+  --v-fg: var(--eb-ink);
+  --v-border: var(--eb-ink);
+  --v-lip: var(--eb-ink);
+}
+
+[data-concept='estados-de-um-botao'] .bt[data-variant='danger'] {
+  --v-bg: var(--eb-card);
+  --v-bg-h: #fdeaea;
+  --v-bg-p: #f9d3d4;
+  --v-fg: var(--eb-err);
+  --v-border: var(--eb-err);
+  --v-lip: var(--eb-err-lip);
+}
+
+[data-concept='estados-de-um-botao'] .bt[data-variant='danger-solid'] {
+  --v-bg: var(--eb-err);
+  --v-bg-h: #a51f26;
+  --v-bg-p: #8a1920;
+  --v-fg: #fff;
+  --v-border: var(--eb-err);
+  --v-lip: var(--eb-err-lip);
+}
+
+[data-concept='estados-de-um-botao'] .bt[data-size='hero'] {
+  min-width: min(100%, 19rem);
+  min-height: 4.5rem;
+  padding: 1rem 2rem;
+  border-width: 3px;
+  border-radius: 18px;
+  font-size: clamp(1.15rem, 2.6cqi, 1.4rem);
+  --b-lip: 7px;
+}
+
+[data-concept='estados-de-um-botao'] .bt-sample {
+  cursor: default;
+}
+
+/* O rótulo, com o sinal de certo ou de erro antes dele. */
+[data-concept='estados-de-um-botao'] .bt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+[data-concept='estados-de-um-botao'] .bt-label::before {
+  content: var(--b-mark);
+  display: grid;
+  place-items: center;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--b-bg);
+  font-size: 0.85em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+[data-concept='estados-de-um-botao'] .bt-spin {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 1.3em;
+  height: 1.3em;
+  margin: auto;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: eb-spin 0.7s linear infinite;
+}
+
+@keyframes eb-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes eb-shake {
+  0%,
+  100% {
+    translate: 0;
+  }
+  20%,
+  60% {
+    translate: -5px;
+  }
+  40%,
+  80% {
+    translate: 5px;
+  }
+}
+
+/* ================================================================
+   Os estados
+   "vivo" = sem estado forçado pelo laboratório e com estados ligados.
+   ================================================================ */
+
+/* Passar o mouse */
+@media (hover: hover) {
+  [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+    .bt:not([data-state]):not(:disabled):not(.bt-sample):hover {
+    --b-bg: var(--v-bg-h);
+    --b-y: -2px;
+    --b-lip: 6px;
+  }
+
+  [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+    .bt[data-size='hero']:not([data-state]):hover {
+    --b-lip: 9px;
+  }
+}
+
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='hover'],
+    [data-concept='estados-de-um-botao'][data-bt-force='hover'] .bt
+  ) {
+  --b-bg: var(--v-bg-h);
+  --b-y: -2px;
+  --b-lip: 6px;
+}
+
+/* Pressionado: o botão afunda e a beirada some. */
+[data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+  .bt:not([data-state]):not(:disabled):not(.bt-sample):active,
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='pressed'],
+    [data-concept='estados-de-um-botao'][data-bt-force='pressed'] .bt
+  ) {
+  --b-bg: var(--v-bg-p);
+  --b-y: 4px;
+  --b-lip: 0px;
+}
+
+[data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+  .bt[data-size='hero']:not([data-state]):active,
+[data-concept='estados-de-um-botao'][data-bt-force='pressed'] .bt[data-size='hero'] {
+  --b-y: 7px;
+}
+
+/* Foco: um contorno grosso, afastado do botão. */
+[data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt:focus-visible,
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='focus'],
+    [data-concept='estados-de-um-botao'][data-bt-force='focus'] .bt
+  ) {
+  --b-ring: var(--eb-ink);
+}
+
+/* Sem estados, nem o foco aparece. É o que o laboratório quer mostrar. */
+[data-concept='estados-de-um-botao'][data-bt-mode='sem'] .bt:focus-visible {
+  outline-color: transparent;
+}
+
+/* Selecionado */
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='selected'],
+    [data-concept='estados-de-um-botao'][data-bt-force='selected'] .bt
+  ) {
+  --b-bg: var(--eb-ink);
+  --b-fg: #fff;
+  --b-border: var(--eb-ink);
+  --b-lip-c: #000;
+  --b-lip: 2px;
+  --b-y: 2px;
+  --b-mark: '✓';
+}
+
+/* Desabilitado: apagado, sem beirada, sem clique. */
+[data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt:disabled,
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='disabled'],
+    [data-concept='estados-de-um-botao'][data-bt-force='disabled'] .bt
+  ) {
+  --b-bg: var(--eb-off-bg);
+  --b-fg: var(--eb-off-fg);
+  --b-border: var(--eb-off-bg);
+  --b-lip: 0px;
+  --b-y: 4px;
+  cursor: not-allowed;
+}
+
+/* Sem estados, o desabilitado parece igual aos outros. */
+[data-concept='estados-de-um-botao'][data-bt-mode='sem'] .bt:disabled {
+  cursor: pointer;
+}
+
+/* Carregando: o texto some, o tamanho fica, o círculo gira. */
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='loading'],
+    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt
+  ) {
+  --b-bg: var(--v-bg-p);
+  --b-lip: 2px;
+  --b-y: 2px;
+  cursor: progress;
+}
+
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='loading'],
+    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt
+  )
+  .bt-label {
+  visibility: hidden;
+}
+
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='loading'],
+    [data-concept='estados-de-um-botao'][data-bt-force='loading'] .bt
+  )
+  .bt-spin {
+  display: block;
+}
+
+/* Concluído */
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='done'],
+    [data-concept='estados-de-um-botao'][data-bt-force='done'] .bt
+  ) {
+  --b-bg: var(--eb-ok);
+  --b-fg: #fff;
+  --b-border: var(--eb-ok);
+  --b-lip-c: var(--eb-ok-lip);
+  --b-mark: '✓';
+}
+
+/* Erro: vermelho, um sinal e um balanço curto. */
+:is(
+    [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem']) .bt[data-state='error'],
+    [data-concept='estados-de-um-botao'][data-bt-force='error'] .bt
+  ) {
+  --b-bg: var(--eb-err);
+  --b-fg: #fff;
+  --b-border: var(--eb-err);
+  --b-lip-c: var(--eb-err-lip);
+  --b-mark: '!';
+  animation: eb-shake 0.4s ease 1;
+}
+
+/* ================================================================
+   O menu também é feito de botões
+   Itens e grupos ganham forma de botão leve e seguem o laboratório.
+   ================================================================ */
+
+[data-concept='estados-de-um-botao'] #menu :is(li li > a, li li > span, h2 > button) {
+  position: relative;
+  border-radius: 9px;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease,
+    opacity 0.12s ease,
+    transform 0.08s ease;
+}
+
+[data-concept='estados-de-um-botao'] #menu li li > :is(a, span) {
+  margin-inline: -0.6rem;
+  padding-inline: 0.6rem;
+}
+
+[data-concept='estados-de-um-botao'] #menu :is(li li > a, h2 > button):hover,
+[data-concept='estados-de-um-botao'] #menu h2 > button:hover * {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  [data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+    #menu
+    :is(li li > a, h2 > button):hover {
+    background: var(--eb-tint);
+  }
+}
+
+[data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+  #menu
+  :is(li li > a, h2 > button):active {
+  background: var(--eb-tint-p);
+  transform: translateY(1px);
+}
+
+[data-concept='estados-de-um-botao']:not([data-bt-force]):not([data-bt-mode='sem'])
+  #menu
+  :is(a, button):focus-visible {
+  outline: 3px solid var(--eb-ink);
+  outline-offset: 1px;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-mode='sem'] #menu :is(a, button):focus-visible {
+  outline-color: transparent;
+}
+
+/* O laboratório no menu. */
+[data-concept='estados-de-um-botao'][data-bt-force='hover'] #menu :is(li li > a, h2 > button) {
+  background: var(--eb-tint);
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='focus'] #menu :is(li li > a, h2 > button) {
+  outline: 3px solid var(--eb-ink);
+  outline-offset: -1px;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='pressed'] #menu :is(li li > a, h2 > button) {
+  background: var(--eb-tint-p);
+  transform: translateY(1px);
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='selected'] #menu :is(li li > a, h2 > button) {
+  background: var(--eb-ink);
+  color: #fff;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='selected'] #menu h2 > button * {
+  color: #fff;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='disabled'] #menu :is(li li > a, li li > span, h2 > button, a) {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='loading'] #menu :is(li li > a, h2 > button) {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='done'] #menu :is(li li > a, h2 > button) {
+  background: #dcf1e5;
+  color: var(--eb-ok-lip);
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='error'] #menu :is(li li > a, h2 > button) {
+  background: #fbe2e3;
+  color: var(--eb-err-lip);
+}
+
+[data-concept='estados-de-um-botao']:is([data-bt-force='loading'], [data-bt-force='done'], [data-bt-force='error'])
+  #menu
+  li
+  li
+  > a::after {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: -0.55em;
+  border-radius: 50%;
+  font-size: 0.8em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='loading'] #menu li li > a::after {
+  content: '';
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: eb-spin 0.7s linear infinite;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='done'] #menu li li > a::after {
+  content: '✓';
+  background: var(--eb-ok);
+  color: #fff;
+}
+
+[data-concept='estados-de-um-botao'][data-bt-force='error'] #menu li li > a::after {
+  content: '!';
+  background: var(--eb-err);
+  color: #fff;
+}
+
+/* Quem pede menos movimento: sem balanço, sem subir e descer; o círculo do
+   carregando vira três pontos parados. */
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='estados-de-um-botao'] .bt {
+    --b-y: 0px !important;
+    animation: none !important;
+    transition: none;
+  }
+
+  [data-concept='estados-de-um-botao'] .bt-spin,
+  [data-concept='estados-de-um-botao'] #menu li li > a::after {
+    animation: none !important;
+  }
+
+  [data-concept='estados-de-um-botao'] .bt-spin {
+    width: 3em;
+    height: 1em;
+    border: 0;
+    border-radius: 0;
+    line-height: 1;
+    text-align: center;
+  }
+
+  [data-concept='estados-de-um-botao'] .bt-spin::before {
+    content: '•••';
+    letter-spacing: 0.2em;
+  }
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='estados-de-um-botao'] ::selection {
+  background: var(--eb-tint-p);
+  color: var(--eb-ink);
+}
+
+[data-concept='estados-de-um-botao'] :focus-visible {
+  outline: 3px solid var(--eb-ink);
+  outline-offset: 3px;
+}

@@ -1,0 +1,287 @@
+/* As seções: cartões claros com borda de tinta, em grades. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 60rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-self: stretch;
+  padding: 1.25rem 1.3rem;
+  border: 2px solid var(--eb-line);
+  border-radius: 16px;
+  background: var(--eb-card);
+}
+
+.name {
+  font-family: var(--eb-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.text {
+  color: var(--eb-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.push {
+  margin-top: auto;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+  border: 2px solid var(--eb-line);
+  border-radius: 16px;
+  background: var(--eb-card);
+}
+
+@container (max-width: 44rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--eb-display);
+  font-size: clamp(1.4rem, 3cqi, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.saysList {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.saysList dt {
+  font-weight: 700;
+}
+
+.saysList dd {
+  margin: 0.15rem 0 0;
+  color: var(--eb-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Veredito ---------- */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+
+.verdict[data-verdict='ok'] .mark {
+  background: #dcf3e5;
+  color: #146c3a;
+}
+
+.verdict[data-verdict='warn'] .mark {
+  background: #fdf0d9;
+  color: #8a4b06;
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  background: #fbe1e1;
+  color: #a1221f;
+}
+
+/* ---------- Custos ---------- */
+
+.label {
+  color: var(--eb-muted);
+  font-family: var(--eb-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.figure {
+  font-family: var(--eb-display);
+  font-size: clamp(1.9rem, 4cqi, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* ---------- O que não é ---------- */
+
+.not {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.not > div {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+.notMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  background: var(--eb-ground);
+  color: var(--eb-muted);
+  font-size: 0.9rem;
+}
+
+.subhead {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--eb-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.again {
+  gap: 0.7rem;
+}
+
+
+/* ---------- O palco de cada botão ---------- */
+
+.stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.7rem;
+  min-height: 8rem;
+  padding: 1.4rem 1rem 1.2rem;
+  border-radius: 12px;
+  background: var(--eb-ground);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.who {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--eb-ground);
+  color: var(--eb-muted);
+  font-family: var(--eb-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.who[data-who='você'] {
+  background: var(--eb-tint);
+  color: var(--eb-accent-p);
+}
+
+.who[data-who='o site'] {
+  background: var(--eb-ink);
+  color: #fff;
+}
+
+.note {
+  min-height: 1.35em;
+  color: var(--eb-muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.uses {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.7rem;
+  border-top: 1.5px dashed var(--eb-line);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.uses > span:first-child {
+  color: var(--eb-accent);
+  font-family: var(--eb-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--eb-accent);
+}
+
+.again > button {
+  align-self: flex-start;
+}

@@ -1,0 +1,47 @@
+/* Uma seção da página. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: clamp(1.4rem, 4vh, 2rem);
+}
+
+.number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-top: 0.2rem;
+  border-radius: 10px;
+  background: var(--eb-ink);
+  box-shadow: 0 3px 0 #000;
+  color: #fff;
+  font-family: var(--eb-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--eb-display);
+  font-size: clamp(1.9rem, 4.6cqi, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.lede {
+  max-width: 42rem;
+  margin-top: 0.6rem;
+  color: var(--eb-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
