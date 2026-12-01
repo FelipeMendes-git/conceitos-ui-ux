@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-26_de_72-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-27_de_72-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -51,7 +51,7 @@ O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho 
 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
-| Estilos visuais | 17 | 15 |
+| Estilos visuais | 17 | 16 |
 | Cores | 9 | 3 |
 | 3D e efeitos | 7 | 3 |
 | Movimento | 7 | 2 |
