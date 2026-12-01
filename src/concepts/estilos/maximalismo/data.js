@@ -300,5 +300,5 @@ export const RELATED = [
   { to: 'estilos/minimalismo', why: 'O outro lado: o mesmo sistema, sem as camadas.' },
   { to: 'estilos/brutalismo', why: 'O vizinho cru: excesso sem acabamento.' },
   { to: 'estilos/bento-grid', why: 'O mosaico de blocos que muitas lojas maximalistas usam.' },
-  { to: 'marketing/chamada-para-acao', why: 'O botão principal, em detalhe.' },
+  { to: 'padroes/chamada-para-acao', why: 'O botão principal, em detalhe.' },
 ]

@@ -211,6 +211,6 @@ export const RELATED = [
   { to: 'padroes/skeleton', why: 'A forma do conteúdo enquanto ele chega.' },
   { to: 'padroes/microinteracoes', why: 'As pequenas respostas além do botão.' },
   { to: 'padroes/formularios', why: 'Onde o botão de enviar mais erra.' },
-  { to: 'marketing/chamada-para-acao', why: 'O que o botão principal deve dizer.' },
+  { to: 'padroes/chamada-para-acao', why: 'O que o botão principal deve dizer.' },
   { to: 'ux/acessibilidade', why: 'Foco visível e tamanho de toque.' },
 ]

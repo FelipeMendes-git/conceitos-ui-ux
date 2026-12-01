@@ -47,8 +47,7 @@ const allCategories = [
     title: 'Tipografia',
     blurb: 'Como escolher, combinar e hierarquizar fontes.',
     items: [
-      { spec: '201', slug: 'anatomia-da-letra', title: 'Anatomia da letra' },
-      { spec: '202', slug: 'familias-tipograficas', title: 'Famílias tipográficas' },
+      { spec: '201', slug: 'anatomia-da-letra', title: 'Anatomia da letra e famílias' },
       { spec: '203', slug: 'personalidade-das-fontes', title: 'Personalidade das fontes' },
       { spec: '204', slug: 'hierarquia-tipografica', title: 'Hierarquia tipográfica' },
       { spec: '205', slug: 'combinacao-de-fontes', title: 'Combinação de fontes' },
@@ -87,6 +86,7 @@ const allCategories = [
       { spec: '406', slug: 'padroes-de-leitura', title: 'Padrões de leitura' },
       { spec: '407', slug: 'profundidade', title: 'Profundidade' },
       { spec: '408', slug: 'imagens-e-icones', title: 'Fotografia, ilustração e ícones' },
+      { spec: '409', slug: 'primeira-dobra', title: 'Primeira dobra' },
     ],
   },
   {
@@ -105,25 +105,8 @@ const allCategories = [
     ],
   },
   {
-    id: 'marketing',
-    number: '06',
-    title: 'Marketing e conversão',
-    blurb: 'O design a serviço de um objetivo de negócio.',
-    items: [
-      { spec: '601', slug: 'pagina-que-vende', title: 'Anatomia de uma página que vende' },
-      { spec: '602', slug: 'primeira-dobra', title: 'Primeira dobra' },
-      { spec: '603', slug: 'chamada-para-acao', title: 'Chamada para ação' },
-      { spec: '604', slug: 'prova-social', title: 'Prova social' },
-      { spec: '605', slug: 'funil', title: 'Funil e jornada do visitante' },
-      { spec: '606', slug: 'gatilhos-de-persuasao', title: 'Gatilhos de persuasão' },
-      { spec: '607', slug: 'texto-que-orienta', title: 'Texto que orienta' },
-      { spec: '608', slug: 'identidade-visual', title: 'Identidade visual' },
-      { spec: '609', slug: 'dark-patterns', title: 'Dark patterns' },
-    ],
-  },
-  {
     id: 'padroes',
-    number: '07',
+    number: '06',
     title: 'Padrões de interface',
     blurb: 'Peças e situações que se repetem em quase todo site.',
     items: [
@@ -131,6 +114,7 @@ const allCategories = [
       { spec: '702', slug: 'estados-de-carregamento', title: 'Estados de carregamento' },
       { spec: '703', slug: 'estados-vazios', title: 'Estados vazios' },
       { spec: '704', slug: 'estados-de-um-botao', title: 'Estados de um botão' },
+      { spec: '711', slug: 'chamada-para-acao', title: 'Chamada para ação' },
       { spec: '705', slug: 'avisos-e-notificacoes', title: 'Avisos e notificações' },
       { spec: '706', slug: 'janelas-sobrepostas', title: 'Janelas sobrepostas' },
       { spec: '707', slug: 'formularios', title: 'Formulários' },
@@ -141,7 +125,7 @@ const allCategories = [
   },
   {
     id: 'movimento',
-    number: '08',
+    number: '07',
     title: 'Movimento',
     blurb: 'Animação com propósito, do detalhe ao espetáculo.',
     items: [
@@ -156,7 +140,7 @@ const allCategories = [
   },
   {
     id: 'ux',
-    number: '09',
+    number: '08',
     title: 'Experiência do usuário',
     blurb: 'Por que algumas interfaces são fáceis e outras cansam.',
     items: [
@@ -165,6 +149,8 @@ const allCategories = [
       { spec: '903', slug: 'heuristicas-de-nielsen', title: 'Heurísticas de Nielsen' },
       { spec: '904', slug: 'pistas-de-uso', title: 'Pistas de uso' },
       { spec: '905', slug: 'carga-mental', title: 'Carga mental' },
+      { spec: '909', slug: 'texto-que-orienta', title: 'Texto que orienta' },
+      { spec: '910', slug: 'dark-patterns', title: 'Dark patterns' },
       { spec: '906', slug: 'design-responsivo', title: 'Design responsivo' },
       { spec: '907', slug: 'acessibilidade', title: 'Acessibilidade' },
       { spec: '908', slug: 'sistemas-de-design', title: 'Sistemas de design' },

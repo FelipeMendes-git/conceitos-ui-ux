@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-20_de_82-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-20_de_76-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -24,7 +24,7 @@ e é desenhada com ele.
 
 ## Sobre o projeto
 
-Estou desenvolvendo este projeto para estudar web design: estilos visuais, tipografia, cores, composição, 3D e efeitos interativos, e um pouco de marketing. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
+Estou desenvolvendo este projeto para estudar web design: estilos visuais, tipografia, cores, composição, 3D e efeitos interativos, e experiência do usuário. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
 
 A página sobre vidro fosco é feita de vidro fosco. A do minimalismo quase não vai ter nada. A de tipografia vai explicar cada fonte escrita nela mesma.
 
@@ -47,19 +47,18 @@ Nenhuma página mostra código. Tudo é explicado pelo que se vê.
 
 ## Andamento
 
-O guia está em construção. São 82 telas planejadas em 9 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
+O guia está em construção. São 76 telas planejadas em 8 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
 | Estilos visuais | 17 | 9 |
-| Tipografia | 7 | 1 |
+| Tipografia | 6 | 1 |
 | Cores | 9 | 3 |
-| Composição | 8 | 0 |
+| Composição | 9 | 0 |
 | 3D e efeitos | 7 | 3 |
-| Marketing e conversão | 9 | 0 |
-| Padrões de interface | 10 | 2 |
+| Padrões de interface | 11 | 2 |
 | Movimento | 7 | 2 |
-| Experiência do usuário | 8 | 0 |
+| Experiência do usuário | 10 | 0 |
 
 **Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Claymorphism; Bento grid; Personalidade das fontes; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão.
 

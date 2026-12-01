@@ -363,8 +363,7 @@ export const NOT_THIS = [
 
 /* ---------- Para ir além ---------- */
 export const RELATED = [
-  { to: 'tipografia/familias-tipograficas', why: 'Serifadas, sem serifa, de máquina: as famílias por trás das vozes.' },
-  { to: 'tipografia/anatomia-da-letra', why: 'O nome de cada parte da letra.' },
+  { to: 'tipografia/anatomia-da-letra', why: 'O nome de cada parte da letra e as famílias por trás das vozes.' },
   { to: 'tipografia/combinacao-de-fontes', why: 'Como juntar uma voz de título e uma de texto.' },
   { to: 'tipografia/legibilidade', why: 'Até onde a personalidade pode ir sem atrapalhar a leitura.' },
   { to: 'cores/psicologia-das-cores', why: 'A outra metade da voz de uma marca.' },
