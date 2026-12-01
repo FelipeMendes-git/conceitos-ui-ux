@@ -1,0 +1,98 @@
+/*
+ * A moldura da tela de Claymorphism.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter), sobre um fundo pastel que pinta a
+ * janela inteira, atrás do menu também.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--cl-ground);
+  transition: background-color 0.35s ease;
+}
+
+/* ---------- Os links "anterior" e "próxima", em duas peças ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(2.5rem, 7vh, 4.5rem) auto 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1.5rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--cl-r);
+  background: var(--cl-base);
+  box-shadow: var(--sh-out), var(--sh-lo), var(--sh-hi);
+  color: var(--cl-ink);
+  font-family: var(--cl-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform 0.15s ease;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--cl-muted);
+  font-family: var(--cl-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.page > nav:last-child a:active {
+  transform: translateY(2px);
+  box-shadow: var(--sh-press-lo), var(--sh-press-hi);
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ground {
+    transition: none;
+  }
+}

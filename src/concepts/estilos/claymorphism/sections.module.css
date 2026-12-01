@@ -1,0 +1,259 @@
+/* As seções da página: grades de peças de massinha. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: clamp(1.1rem, 2.4cqi, 1.75rem);
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 64rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: clamp(1.1rem, 2.4cqi, 1.75rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.6cqi, 1.6rem);
+}
+
+.push {
+  margin-top: auto;
+}
+
+.name {
+  font-family: var(--cl-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.text {
+  color: var(--cl-ink);
+  line-height: 1.5;
+}
+
+.subhead {
+  margin: clamp(2rem, 5vh, 3rem) 0 1.25rem;
+  font-family: var(--cl-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* ---------- Num site de verdade ---------- */
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.doseDots {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.doseDots span {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--cl-ground);
+  box-shadow: inset 2px 2px 3px var(--cl-lo);
+}
+
+.doseDots span[data-filled='true'] {
+  background: var(--cl-accent);
+  box-shadow:
+    1px 2px 3px var(--cl-drop),
+    inset -2px -2px 3px var(--cl-lo),
+    inset 2px 2px 3px rgb(255 255 255 / 0.5);
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed var(--page-rule);
+  color: var(--cl-muted);
+  font-size: 0.95rem;
+}
+
+.here span {
+  color: var(--cl-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.4rem, 3.5cqi, 2.4rem);
+}
+
+@container (max-width: 48rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--cl-display);
+  font-size: clamp(1.45rem, 3cqi, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.saysList dd {
+  margin: 0.15rem 0 0;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.45rem;
+  border-radius: 999px;
+  background: var(--cl-ground);
+  box-shadow: var(--cl-well);
+  font-weight: 800;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.verdict[data-verdict='ok'] .mark {
+  background: var(--cl-t3);
+}
+
+.verdict[data-verdict='warn'] .mark {
+  background: var(--cl-t4);
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  background: var(--cl-t2);
+}
+
+/* ---------- Quanto custa ---------- */
+
+.figure {
+  font-family: var(--cl-display);
+  font-size: clamp(1.7rem, 3.2cqi, 2.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* ---------- O que não é ---------- */
+
+.not {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.not > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.notMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-weight: 800;
+}
+
+.inlineButton {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Para ir além ---------- */
+
+.closing {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@container (max-width: 48rem) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.related ul {
+  margin: 0;
+}
+
+.related a,
+.related li > span:first-child {
+  font-family: var(--cl-display);
+  font-weight: 600;
+}
+
+.again .push {
+  align-self: flex-start;
+}
