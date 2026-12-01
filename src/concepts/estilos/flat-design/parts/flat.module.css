@@ -1,0 +1,216 @@
+/*
+ * As peças planas de que a página inteira é feita.
+ *
+ * .tile é um bloco de cor chapada (.t1 a .t4 escolhem a cor; sem classe, é
+ * um bloco do fundo das faixas). .button é um retângulo de cor forte. Nenhuma
+ * delas tem sombra, brilho, degradê ou textura. Cores e medidas vêm do
+ * theme.css.
+ */
+
+.tile {
+  --fill: var(--fl-soft);
+  --ink: var(--fl-ink);
+  border: var(--fl-edge);
+  border-radius: var(--fl-r);
+  background: var(--fill);
+  color: var(--ink);
+  transition:
+    border-radius 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.plain {
+  --fill: var(--fl-ground);
+}
+
+.t1 {
+  --fill: var(--fl-t1);
+  --ink: var(--fl-t1-ink);
+}
+.t2 {
+  --fill: var(--fl-t2);
+  --ink: var(--fl-t2-ink);
+}
+.t3 {
+  --fill: var(--fl-t3);
+  --ink: var(--fl-t3-ink);
+}
+.t4 {
+  --fill: var(--fl-t4);
+  --ink: var(--fl-t4-ink);
+}
+.deep {
+  --fill: var(--fl-deep);
+  --ink: var(--fl-deep-ink);
+}
+
+/* ---------- Ícone de silhueta ---------- */
+
+.icon {
+  display: block;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+[data-fl-off~='icones'] .icon {
+  display: none;
+}
+
+/* ---------- Botão: um retângulo de cor forte ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: var(--fl-r);
+  background: var(--fl-accent);
+  color: var(--fl-accent-ink);
+  font-family: var(--fl-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-radius 0.3s ease;
+}
+
+/* Sem relevo, a resposta ao toque é a cor: escurece ao passar e ao apertar. */
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--fl-accent) 82%, #000);
+  }
+}
+
+.button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--fl-accent) 70%, #000);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* Botões desligados: só texto sublinhado. */
+[data-fl-off~='botoes'] .button {
+  min-height: 2.75rem;
+  padding: 0.6rem 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fl-link);
+  font-family: var(--fl-body);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-fl-off~='botoes'] .button:hover:not(:disabled),
+[data-fl-off~='botoes'] .button:active:not(:disabled) {
+  background: transparent;
+}
+
+/* ---------- Controle deslizante: trilho com contorno, quadrado de cor ---------- */
+
+.range {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border: 2px solid var(--fl-ink);
+  border-radius: var(--fl-r);
+  background: var(--fl-ground);
+}
+
+.range::-moz-range-track {
+  height: 0.75rem;
+  border: 2px solid var(--fl-ink);
+  border-radius: var(--fl-r);
+  background: var(--fl-ground);
+}
+
+.range::-moz-range-progress {
+  height: 0.75rem;
+  border-radius: var(--fl-r);
+  background: var(--fl-ink);
+}
+
+.range::-webkit-slider-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: calc(-0.8rem + 0.375rem - 2px);
+  border: 0;
+  border-radius: var(--fl-r);
+  background: var(--fl-accent);
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0;
+  border-radius: var(--fl-r);
+  background: var(--fl-accent);
+}
+
+/* ---------- Chave liga e desliga ---------- */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 3.4rem;
+  height: 1.9rem;
+  border: 2px solid currentColor;
+  border-radius: var(--fl-r);
+  transition: background-color 0.2s ease;
+}
+
+.knob {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: calc(var(--fl-r) * 0.6);
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.switch[aria-checked='true'] .track {
+  background: currentColor;
+}
+
+.switch[aria-checked='true'] .knob {
+  background: var(--fill, var(--fl-ground));
+  transform: translateX(1.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .button,
+  .track,
+  .knob {
+    transition: none;
+  }
+}
