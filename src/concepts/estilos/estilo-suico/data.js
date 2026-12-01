@@ -408,7 +408,7 @@ export const NOT_THIS = [
 
 /* ---------- Para ir além ---------- */
 export const RELATED = [
-  { to: 'composicao/grade-e-ritmo', why: 'A grade em detalhe, em qualquer estilo.' },
+  { to: 'estilos/bento-grid', why: 'A grade suíça virada em caixas de tamanhos diferentes.' },
   { to: 'estilos/minimalismo', why: 'Tirar até sobrar o essencial.' },
   { to: 'estilos/flat-design', why: 'O visual chapado que herdou o suíço.' },
   { to: 'estilos/editorial', why: 'A cara de revista.' },

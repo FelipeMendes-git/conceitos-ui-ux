@@ -254,7 +254,7 @@ export const RELATED = [
   { to: 'estilos/neumorphism', why: 'O primo de relevo, sem cor própria.' },
   { to: 'estilos/glassmorphism', why: 'O primo de vidro, do mesmo autor do nome.' },
   { to: 'estilos/flat-design', why: 'O que sobra quando se desligam as sombras.' },
-  { to: 'composicao/profundidade', why: 'Como sombra e luz criam a sensação de altura.' },
+  { to: 'efeitos/3d-na-web', why: 'Quando o volume deixa de ser sombra e vira objeto de verdade.' },
   { to: 'padroes/estados-de-um-botao', why: 'Por que o botão afunda quando é apertado.' },
   { to: 'cores/contraste-e-leitura', why: 'Como ler bem sobre fundos pastel.' },
 ]
