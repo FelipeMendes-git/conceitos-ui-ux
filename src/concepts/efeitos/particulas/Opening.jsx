@@ -30,7 +30,7 @@ export default function Opening({ lab }) {
   return (
     <div className={styles.opening}>
       <div className={`${ui.panel} ${styles.hero}`}>
-        <p className={styles.eyebrow}>Spec 502 · 3D e efeitos</p>
+        <p className={styles.eyebrow}>3D e efeitos</p>
         <Name lab={lab} />
         <p className={styles.lede}>
           Centenas de pontos pequenos, cada um com posição, rumo e idade, redesenhados muitas vezes por segundo.

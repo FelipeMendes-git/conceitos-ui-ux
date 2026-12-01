@@ -18,7 +18,7 @@ export default function Opening({ lab }) {
     <div className={styles.opening}>
       <div className={styles.hero} data-sk={lab.part(0)} aria-busy={lab.part(0) === 'wait'}>
         <p className={styles.eyebrow}>
-          <span className="sk-f">Spec 701 · Padrões de interface</span>
+          <span className="sk-f">Padrões de interface</span>
         </p>
         <p className={styles.title} aria-hidden="true">
           <span className="sk-f">Skeleton</span>

@@ -50,7 +50,7 @@ export default function Opening({ lab }) {
     <div className={styles.opening}>
       <div className={styles.hero}>
         <Confetti round={lab.round} seed={0} count={5} zones={OPENING_ZONES} sizes={[3, 5.5]} />
-        <p className={styles.eyebrow}>Spec 115 · Estilos visuais</p>
+        <p className={styles.eyebrow}>Estilos visuais</p>
 
         <p className={styles.title} aria-hidden="true">
           {LETTERS.map((l, i) => (

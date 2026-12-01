@@ -10,7 +10,7 @@ export default function Placeholder({ concept }) {
   return (
     <div className={styles.wrap}>
       <p className={styles.eyebrow}>
-        {concept ? `Spec ${concept.spec} · ${concept.category.title}` : 'Erro 404'}
+        {concept ? concept.category.title : 'Erro 404'}
       </p>
       <h1 className={styles.title}>
         {concept ? concept.title : 'Esta página não existe.'}

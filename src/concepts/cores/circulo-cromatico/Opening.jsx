@@ -19,7 +19,7 @@ export default function Opening({ lab }) {
 
   return (
     <Block id="abertura" index={0} lab={lab} as="div">
-      <p className={styles.eyebrow}>Spec 301 · Cores</p>
+      <p className={styles.eyebrow}>Cores</p>
       <h1 className={styles.title}>
         Círculo{' '}
         <span className={styles.word} aria-label={WORD}>

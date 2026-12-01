@@ -17,7 +17,7 @@ export default function Opening({ lab }) {
     <div className={styles.opening}>
       <div className={`${clay.clay} ${styles.hero}`}>
         <div className={styles.heroText}>
-          <p className={styles.eyebrow}>Spec 109 · Estilos visuais</p>
+          <p className={styles.eyebrow}>Estilos visuais</p>
           <p className={styles.title} aria-hidden="true">
             <span className={`${clay.clay} ${clay.t2} ${styles.titleClay}`}>Clay</span>morphism
           </p>

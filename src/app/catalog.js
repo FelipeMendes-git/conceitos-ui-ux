@@ -5,7 +5,8 @@
  * pasta src/concepts/<categoria>/<slug>/index.jsx (ver pages.js). Até lá ela
  * aparece no menu como "em breve".
  *
- * O número de cada tela (spec) só a identifica; não define a ordem de construção.
+ * O número de cada tela (spec) só a identifica para quem trabalha no guia: não
+ * define a ordem de construção e nunca aparece escrito na tela.
  */
 
 // A Oficina também lista as pastas de rascunho que só existem na máquina de

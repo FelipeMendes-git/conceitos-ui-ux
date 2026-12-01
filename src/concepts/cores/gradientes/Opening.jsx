@@ -19,7 +19,7 @@ export default function Opening({ lab }) {
   return (
     <div className={styles.opening}>
       <div className={styles.hero}>
-        <p className={styles.eyebrow}>Spec 309 · Cores</p>
+        <p className={styles.eyebrow}>Cores</p>
         <p className={`g-text ${styles.title}`} aria-hidden="true">
           Gradientes
         </p>
