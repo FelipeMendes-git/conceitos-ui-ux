@@ -8,6 +8,12 @@
  * O número de cada tela (spec) só a identifica; não define a ordem de construção.
  */
 
+// A Oficina também lista as pastas de rascunho que só existem na máquina de
+// quem trabalha no guia, fora do Git: cada uma traz um meta.js com o título.
+const localWorkshopItems = Object.entries(
+  import.meta.glob('../concepts/oficina/*/meta.js', { eager: true, import: 'title' }),
+).map(([file, title]) => ({ spec: '000', slug: file.split('/').at(-2), title }))
+
 const allCategories = [
   {
     id: 'estilos',
@@ -171,7 +177,7 @@ const allCategories = [
     title: 'Oficina',
     blurb: 'Ferramentas de quem constrói o guia.',
     devOnly: true,
-    items: [{ spec: '000', slug: 'modelo', title: 'Tela-modelo' }],
+    items: [{ spec: '000', slug: 'modelo', title: 'Tela-modelo' }, ...localWorkshopItems],
   },
 ]
 
