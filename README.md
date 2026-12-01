@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-6_de_83-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-7_de_83-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -58,10 +58,10 @@ O guia está em construção. São 83 telas planejadas em 9 temas, e eu escolho 
 | Tipos de site | 8 | 0 |
 | Marketing e conversão | 9 | 0 |
 | Padrões de interface | 10 | 0 |
-| Movimento | 7 | 1 |
+| Movimento | 7 | 2 |
 | Experiência do usuário | 8 | 0 |
 
-**Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Regra 60-30-10; GSAP e sites premiados.
+**Prontas:** Glassmorphism; Maximalismo; Estilo suíço; Retrô e Y2K; Regra 60-30-10; Animações de rolagem; GSAP e sites premiados.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
