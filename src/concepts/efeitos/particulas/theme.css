@@ -1,0 +1,98 @@
+/*
+ * Pele da tela "Partículas".
+ *
+ * Um céu escuro cobre a janela inteira, com as partículas por cima (Sky.jsx).
+ * Texto e controles ficam em painéis quase opacos, de cantos discretos e
+ * borda fina, sem desfoque: o painel separa a leitura do movimento. O menu é
+ * mais um painel, descolado da borda, com o céu passando em volta.
+ *
+ * O laboratório escreve a paleta no elemento raiz (data-pt-palette). Página,
+ * menu e partículas mudam juntos.
+ *
+ * Contraste (WCAG 2), conferido nas quatro paletas sobre o painel: a tinta
+ * passa de 13:1; o texto de apoio, de 7:1; a letra dos botões cheios, de 7:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap');
+
+[data-concept='particulas'] {
+  /* ---------- Noite, a paleta do começo ---------- */
+  --pt-ground: #090d20;
+  --pt-panel: rgb(15 21 48 / 0.88);
+  --pt-line: rgb(184 204 255 / 0.2);
+  --pt-ink: #eef2ff;
+  --pt-muted: #b7c1df;
+  --pt-accent: #ffd27a;
+  --pt-accent-ink: #1a1406;
+
+  --pt-display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
+  --pt-radius: 10px;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--pt-ground);
+  --page-fg: var(--pt-ink);
+  --page-muted: var(--pt-muted);
+  --page-accent: var(--pt-accent);
+  --page-rule: var(--pt-line);
+
+  --font-display: var(--pt-display);
+
+  /* ---------- Menu: um painel flutuando no céu ---------- */
+  --menu-inset: 16px;
+  --menu-bg: var(--pt-panel);
+  --menu-fg: var(--pt-ink);
+  --menu-muted: var(--pt-muted);
+  --menu-accent: var(--pt-accent);
+  --menu-border: 1px solid var(--pt-line);
+  --menu-divider: 1px solid var(--pt-line);
+  --menu-radius: var(--pt-radius);
+  --menu-shadow: none;
+  --menu-blur: none;
+
+  color-scheme: dark;
+  scrollbar-color: var(--pt-line) var(--pt-ground);
+}
+
+[data-concept='particulas'][data-pt-palette='brasa'] {
+  --pt-ground: #160b07;
+  --pt-panel: rgb(33 17 10 / 0.88);
+  --pt-line: rgb(255 179 138 / 0.22);
+  --pt-ink: #fff3ea;
+  --pt-muted: #e6c6b5;
+  --pt-accent: #ffb347;
+  --pt-accent-ink: #2a1200;
+}
+
+[data-concept='particulas'][data-pt-palette='lagoa'] {
+  --pt-ground: #031b1e;
+  --pt-panel: rgb(6 37 41 / 0.88);
+  --pt-line: rgb(143 233 218 / 0.22);
+  --pt-ink: #ecfffb;
+  --pt-muted: #ade0d7;
+  --pt-accent: #7cf5d0;
+  --pt-accent-ink: #04221d;
+}
+
+/* Partículas também funcionam no claro: pontos de tinta, sem halo somando
+   luz. */
+[data-concept='particulas'][data-pt-palette='papel'] {
+  --pt-ground: #f3efe6;
+  --pt-panel: rgb(251 249 244 / 0.92);
+  --pt-line: rgb(29 42 92 / 0.2);
+  --pt-ink: #161a2b;
+  --pt-muted: #474d63;
+  --pt-accent: #b8321a;
+  --pt-accent-ink: #ffffff;
+
+  color-scheme: light;
+}
+
+[data-concept='particulas'] ::selection {
+  background: var(--pt-accent);
+  color: var(--pt-accent-ink);
+}
+
+[data-concept='particulas'] :focus-visible {
+  outline: 2px solid var(--pt-accent);
+  outline-offset: 3px;
+}
