@@ -1,0 +1,218 @@
+/* As seções da página: grades de painéis sobre a cena, numa coluna estreita
+   (a metade da direita da janela é do quadro da câmera). */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: clamp(0.9rem, 2cqi, 1.25rem);
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3,
+.grid4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container (max-width: 40rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: clamp(0.9rem, 2cqi, 1.25rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.15rem, 2.4cqi, 1.5rem);
+}
+
+.card[data-on='false'] {
+  border-style: dashed;
+}
+
+.push {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.name {
+  font-family: var(--cr-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.label {
+  color: var(--cr-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.text {
+  color: var(--cr-muted);
+}
+
+.figure {
+  color: var(--cr-accent);
+  font-family: var(--cr-display);
+  font-size: clamp(1.7rem, 3.4cqi, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Dose ---------- */
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cr-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.doseDots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.doseDots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--cr-muted);
+  border-radius: 50%;
+}
+
+.doseDots span[data-filled='true'] {
+  border-color: var(--cr-accent);
+  background: var(--cr-accent);
+  box-shadow: 0 0 8px var(--cr-accent);
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cr-line);
+  font-size: 0.95rem;
+}
+
+.here > span {
+  color: var(--cr-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: clamp(1.4rem, 3cqi, 2.25rem);
+}
+
+.saysBig {
+  font-family: var(--cr-display);
+  font-size: clamp(1.25rem, 2.4cqi, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  color: var(--cr-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.saysList dd {
+  margin: 0.2rem 0 0;
+  color: var(--cr-muted);
+}
+
+/* ---------- Veredito ---------- */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.mark {
+  color: var(--cr-accent);
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  color: var(--cr-muted);
+}
+
+/* ---------- O que não é ---------- */
+
+.not {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.notMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--cr-line);
+  border-radius: 50%;
+  color: var(--cr-accent);
+  font-size: 0.9rem;
+}
+
+.not > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.subhead {
+  width: fit-content;
+  margin: clamp(2rem, 5vh, 3rem) 0 1rem;
+  text-shadow:
+    0 0 6px var(--cr-halo),
+    0 0 14px var(--cr-halo),
+    0 0 28px var(--cr-halo);
+  font-family: var(--cr-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.related ul {
+  margin: 0;
+}
+
+.related a {
+  color: var(--cr-ink);
+}

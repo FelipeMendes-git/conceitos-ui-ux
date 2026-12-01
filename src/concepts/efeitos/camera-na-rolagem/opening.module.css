@@ -1,0 +1,209 @@
+/* A abertura: o nome da tela e, logo abaixo, o laboratório, na mesma coluna
+   do texto. A sobra da direita fica para o quadro da câmera, que muda com
+   cada controle. */
+
+.opening {
+  display: grid;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+  max-width: var(--col);
+  padding: clamp(1.25rem, 4vh, 2.5rem) var(--gutter) 0;
+}
+
+.eyebrow {
+  width: fit-content;
+  color: var(--cr-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 6px var(--cr-halo),
+    0 0 14px var(--cr-halo);
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  gap: 1rem;
+}
+
+/* O nome em letras largas e pesadas, uma palavra por linha, com um halo
+   escuro para continuar legível sobre o céu claro do pôr do sol. */
+.title {
+  display: grid;
+  color: var(--cr-ink);
+  font-family: var(--cr-display);
+  font-size: clamp(2.6rem, 6.6cqi, 4.6rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-shadow:
+    0 2px 0 rgb(20 12 50 / 0.6),
+    0 0 18px var(--cr-halo),
+    0 0 40px var(--cr-halo);
+  overflow-wrap: anywhere;
+}
+
+.title > span {
+  width: fit-content;
+}
+
+.title > span:nth-child(2) {
+  color: var(--cr-accent);
+  font-size: 0.62em;
+  line-height: 1.25;
+}
+
+.lede {
+  width: fit-content;
+  max-width: 34rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--cr-radius);
+  background: var(--cr-halo);
+  color: var(--cr-ink);
+  font-size: clamp(1.02rem, 1.8cqi, 1.15rem);
+  line-height: 1.5;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.6cqi, 1.5rem);
+}
+
+.labTitle {
+  margin-top: -0.55rem;
+  font-family: var(--cr-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.note {
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--cr-accent);
+  background: var(--cr-panel);
+  color: var(--cr-ink);
+  font-size: 0.95rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  color: var(--cr-muted);
+  font-size: 0.95rem;
+}
+
+.legend strong {
+  color: var(--cr-ink);
+}
+
+.hint {
+  color: var(--cr-muted);
+  font-size: 0.85rem;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+@container (max-width: 30rem) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Um desenho de cada trajeto, só com bordas: a linha e o ponto da peça. */
+.pathIcon {
+  position: relative;
+  width: 2.4rem;
+  height: 1.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.pathIcon::before,
+.pathIcon::after {
+  content: '';
+  position: absolute;
+}
+
+.pathIcon::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--cr-accent);
+}
+
+.pathIcon[data-path='frente']::before {
+  inset: 50% 0 auto;
+  border-top: 2px dashed var(--cr-muted);
+}
+
+.pathIcon[data-path='frente']::after {
+  top: calc(50% - 0.28rem);
+  right: 0;
+}
+
+.pathIcon[data-path='volta']::before {
+  inset: 0.15rem 0.45rem;
+  border: 2px dashed var(--cr-muted);
+  border-radius: 50%;
+}
+
+.pathIcon[data-path='volta']::after {
+  top: calc(50% - 0.28rem);
+  left: calc(50% - 0.28rem);
+}
+
+.pathIcon[data-path='alto']::before {
+  inset: 0 auto 0.2rem 0.3rem;
+  width: 1.8rem;
+  border-top: 2px dashed var(--cr-muted);
+  border-right: 2px dashed var(--cr-muted);
+  border-top-right-radius: 0.6rem;
+}
+
+.pathIcon[data-path='alto']::after {
+  bottom: 0;
+  left: 0;
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--cr-line);
+  border-radius: calc(var(--cr-radius) - 4px);
+  color: var(--cr-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout strong {
+  color: var(--cr-accent);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}

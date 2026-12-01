@@ -1,0 +1,71 @@
+/*
+ * Pele da tela "Câmera guiada pela rolagem": a página é a janela de uma
+ * câmera que anda por uma cena 3D ao entardecer (parts/Scene.jsx). O céu da
+ * cena vai do pôr do sol à noite conforme a câmera avança; o texto fica em
+ * painéis escuros quase opacos, sem desfoque, para a leitura não disputar
+ * com o movimento.
+ *
+ * A letra dos títulos é a Archivo na largura mais aberta: lembra os créditos
+ * de abertura de um filme.
+ *
+ * Contraste (WCAG 2), conferido sobre o painel: a tinta passa de 14:1; o
+ * texto de apoio, de 8:1; o destaque usado em texto, de 7:1. Os títulos que
+ * ficam direto sobre a cena levam um halo escuro atrás das letras.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&display=swap');
+
+[data-concept='camera-na-rolagem'] {
+  --cr-ground: #1a1640;
+  --cr-halo: rgb(14 11 36 / 0.85);
+  --cr-panel: rgb(17 14 42 / 0.9);
+  --cr-line: rgb(255 214 190 / 0.2);
+  --cr-ink: #fbf5ff;
+  --cr-muted: #cfc6e6;
+  --cr-accent: #ffb08a;
+  --cr-accent-ink: #2a1030;
+  --cr-shadow: 0 18px 40px -20px rgb(5 3 20 / 0.7);
+
+  --cr-display: 'Archivo', 'IBM Plex Sans', system-ui, sans-serif;
+  --cr-radius: 12px;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cr-ground);
+  --page-fg: var(--cr-ink);
+  --page-muted: var(--cr-muted);
+  --page-accent: var(--cr-accent);
+  --page-rule: var(--cr-line);
+
+  --font-display: var(--cr-display);
+
+  /* ---------- Menu: um painel flutuando na frente da cena ---------- */
+  --menu-inset: 16px;
+  --menu-bg: var(--cr-panel);
+  --menu-fg: var(--cr-ink);
+  --menu-muted: var(--cr-muted);
+  --menu-accent: var(--cr-accent);
+  --menu-border: 1px solid var(--cr-line);
+  --menu-divider: 1px solid var(--cr-line);
+  --menu-radius: var(--cr-radius);
+  --menu-shadow: var(--cr-shadow);
+  --menu-blur: none;
+
+  color-scheme: dark;
+  scrollbar-color: var(--cr-accent) var(--cr-ground);
+}
+
+/* Os títulos na letra larga. */
+[data-concept='camera-na-rolagem'] h2,
+[data-concept='camera-na-rolagem'] h3 {
+  font-stretch: 125%;
+}
+
+[data-concept='camera-na-rolagem'] ::selection {
+  background: var(--cr-accent);
+  color: var(--cr-accent-ink);
+}
+
+[data-concept='camera-na-rolagem'] :focus-visible {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 3px;
+}
