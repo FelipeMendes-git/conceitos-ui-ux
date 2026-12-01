@@ -30,6 +30,7 @@ uniform float uButton;         // botão de disparo: 0 solto, 1 apertado
 uniform float uFocus;          // giro do anel de foco
 uniform float uRing;           // giro do anel da frente, o das inscrições: quem gira é a rodinha do mouse
 uniform sampler2D uEngraving;  // as inscrições: em cima, a do anel da frente; embaixo, o nome na corcova
+uniform int uZero;             // sempre 0 (ver sceneNormal)
 out vec4 outColor;
 
 const float PI = 3.14159265;
@@ -263,9 +264,17 @@ vec2 scene(vec3 p) {
   return hit;
 }
 
+// Para que lado a superfície está virada num ponto: compara a distância em
+// quatro vizinhos, nos cantos de um tetraedro. Escrito como laço, e com o
+// limite somado a uZero, o navegador prepara a cena uma vez só aqui em vez de
+// quatro. É isso que encurta a espera na primeira visita.
 vec3 sceneNormal(vec3 p) {
-  const vec2 e = vec2(0.0016, -0.0016);
-  return normalize(e.xyy * scene(p + e.xyy).x + e.yyx * scene(p + e.yyx).x + e.yxy * scene(p + e.yxy).x + e.xxx * scene(p + e.xxx).x);
+  vec3 n = vec3(0.0);
+  for (int i = 0; i < 4 + uZero; i++) {
+    vec3 corner = 2.0 * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.0;
+    n += corner * scene(p + 0.0016 * corner).x;
+  }
+  return normalize(n);
 }
 
 float cornerShade(vec3 p, vec3 n) {
@@ -482,12 +491,12 @@ void main() {
   // Daqui em diante tudo é calculado no espaço da câmera.
   vec3 ro = toCamera(eye), rd = toCameraDir(ray);
   float t = max(-b - sqrt(disc), 0.0), end = -b + sqrt(disc);
-  float closest = 1e9, tClosest = t;
+  float closest = 1e9, tClosest = t, materialClosest = 0.0;
   vec2 hit = vec2(1e9, 0.0);
   bool found = false;
   for (int i = 0; i < 150; i++) {
     hit = scene(ro + rd * t);
-    if (hit.x < closest) { closest = hit.x; tClosest = t; }
+    if (hit.x < closest) { closest = hit.x; tClosest = t; materialClosest = hit.y; }
     if (hit.x < 0.0014) { found = true; break; }
     t += hit.x * 0.7;
     if (t > end) break;
@@ -496,7 +505,9 @@ void main() {
   float pixel = 1.0 / uScale;            // o tamanho de um ponto da tela na boca da lente
   float coverage = found ? 1.0 : 1.0 - smoothstep(0.0, pixel * 1.5, closest);
   if (coverage <= 0.0) { outColor = vec4(0.0); return; }
-  if (!found) { t = tClosest; hit = scene(ro + rd * t); }
+  // Sem encostar, vale o ponto em que o raio passou mais rente; o material
+  // dele foi guardado no caminho, sem consultar a cena de novo.
+  if (!found) { t = tClosest; hit.y = materialClosest; }
 
   vec3 p = ro + rd * t;
   vec3 c = surfaceColor(p, sceneNormal(p), hit.y, rd);

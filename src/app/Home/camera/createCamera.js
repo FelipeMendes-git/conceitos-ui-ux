@@ -7,54 +7,45 @@
  * Com o ponteiro: ela vira para onde ele está e fecha um pouco o diafragma
  * quando ele chega perto da lente. Um clique dispara; a rodinha do mouse
  * gira o anel da frente da lente.
+ *
+ * Cada aparelho recebe o que dá conta de desenhar. A página mostra primeiro
+ * uma foto parada da câmera; enquanto isso, o navegador prepara o desenho em
+ * segundo plano, sem travar a página. Pronto o desenho, mede-se quanto o
+ * aparelho leva para fazer um quadro, e ele recebe o desenho completo, o
+ * desenho com menos pontos (um pouco mais suave) ou continua com a foto.
  */
+import {
+  IDLE_AFTER_SECONDS,
+  LIGHTS,
+  SHOT_SECONDS,
+  START_SECONDS,
+  breathsUntil,
+  clamp,
+  cycleIris,
+  shotButton,
+  shotIris,
+  toLight,
+  withPupil,
+} from './motion.js'
 import { FRAGMENT_SHADER, VERTEX_SHADER } from './shaders.js'
 
-// As cores da luz atrás do diafragma, na ordem em que aparecem.
-const LIGHTS = ['#2447d8', '#e5432d', '#1f8f5f', '#f1eee7']
-
-const BREATH_SECONDS = 9 // um ciclo de abrir e fechar
-const SHOT_SECONDS = 0.46 // quanto dura um disparo
-const IDLE_AFTER_SECONDS = 2.6 // ponteiro parado por esse tempo: a câmera volta a passear
 const MAX_YAW = 0.25 // até onde ela vira para os lados, em radianos (uns 14 graus)
 const MAX_PITCH = 0.16 // e para cima e para baixo
 const RING_TURN = 0.0022 // quanto o anel gira por ponto rolado: um passo da rodinha dá uns 12 graus
 const FULL_TURN = 2 * Math.PI
 
-// A cor em hexadecimal vira luz: o desenho trabalha com luz e só no fim
-// converte para a tela, então a conta é desfeita aqui.
-function toLight(hex) {
-  const channels = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-  return channels.map((value) => Math.pow(value, 2.2) * 1.25)
-}
+// Quanto um quadro pode levar, em milissegundos. Acima disso o desenho passa
+// a ter menos pontos, até um mínimo; se nem assim couber no dobro, fica a foto.
+const FRAME_BUDGET_MS = 10
+const MIN_QUALITY = 0.42
+// Quadros por segundo: 60 com alguém mexendo, 30 com a câmera sozinha. O
+// movimento é lento; mais que isso só gastaria placa de vídeo e bateria (num
+// monitor de 144 Hz, o navegador oferece 144 quadros por segundo).
+const ACTIVE_FPS = 60
+const IDLE_FPS = 30
 
-function ease(x) {
-  return x * x * (3 - 2 * x)
-}
-
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value))
-}
-
-function buildProgram(gl) {
-  const compile = (type, source) => {
-    const shader = gl.createShader(type)
-    gl.shaderSource(shader, source)
-    gl.compileShader(shader)
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      throw new Error(gl.getShaderInfoLog(shader))
-    }
-    return shader
-  }
-  const program = gl.createProgram()
-  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX_SHADER))
-  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER))
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program))
-  }
-  return program
-}
+// Quanto dura a troca da foto pelo desenho, na página (Home.module.css).
+const HANDOVER_MS = 650
 
 // As inscrições são escritas numa imagem de duas faixas. A de cima é uma tira
 // comprida, que o desenho enrola em volta da lente; ela tem a mesma proporção
@@ -100,52 +91,47 @@ function drawEngraving(gl, texture) {
 }
 
 /**
- * Começa a desenhar a câmera em "canvas". "lens" é um elemento da página que
+ * Começa a preparar a câmera em "canvas". "lens" é um elemento da página que
  * marca onde fica a boca da lente e de que tamanho ela é: assim a posição da
  * câmera em cada largura de janela é decidida no CSS, não aqui.
  *
- * Devolve os comandos da câmera, ou null se o navegador não tem WebGL 2.
+ * Avisa por "onReady" quando o desenho estiver na tela e por "onFallback"
+ * quando o aparelho não der conta dele. Devolve os comandos da câmera, ou
+ * null se o navegador não pode desenhar com a placa de vídeo.
  */
-export function createCamera(canvas, lens, { still = false, pose = null } = {}) {
+export function createCamera(canvas, lens, { still = false, pose = null, onReady, onFallback } = {}) {
+  // A última opção faz o navegador recusar quando o desenho seria feito pelo
+  // processador, sem placa de vídeo de verdade. Nesse caso fica a foto.
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
-    powerPreference: 'high-performance',
+    failIfMajorPerformanceCaveat: true,
   })
   if (!gl) return null
 
-  const program = buildProgram(gl)
-  gl.useProgram(program)
-  const uniform = (name) => gl.getUniformLocation(program, name)
-  const uResolution = uniform('uResolution')
-  const uCenter = uniform('uCenter')
-  const uScale = uniform('uScale')
-  const uAim = uniform('uAim')
-  const uIris = uniform('uIris')
-  const uLight = uniform('uLight')
-  const uButton = uniform('uButton')
-  const uFocus = uniform('uFocus')
-  const uRing = uniform('uRing')
+  /* ---------- A preparação, em segundo plano ---------- */
 
-  const engraving = gl.createTexture()
-  drawEngraving(gl, engraving)
-  gl.uniform1i(uniform('uEngraving'), 0)
-  // A letra da casa pode chegar depois: a inscrição é reescrita quando chegar.
-  document.fonts?.load('500 32px "Host Grotesk"').then(() => {
-    if (!disposed) {
-      drawEngraving(gl, engraving)
-      if (!running) draw()
-    }
-  })
+  const compile = (type, source) => {
+    const shader = gl.createShader(type)
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    return shader
+  }
+  const shaders = [compile(gl.VERTEX_SHADER, VERTEX_SHADER), compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER)]
+  const program = gl.createProgram()
+  for (const shader of shaders) gl.attachShader(program, shader)
+  gl.linkProgram(program)
+  // Com este recurso, o navegador prepara o desenho em outra linha de trabalho
+  // e a página segue respondendo. Pergunta-se de tempos em tempos se acabou.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
 
   /* ---------- Onde a câmera fica ---------- */
 
   // Quantos pontos desenhar por ponto da tela. Em tela comum desenha-se uma
-  // vez e meia e o navegador reduz: é o que tira o serrilhado das bordas. Se a
-  // máquina não der conta, "quality" cai sozinho (ver "frame").
+  // vez e meia e o navegador reduz: é o que tira o serrilhado das bordas.
+  // "quality" diminui esse número em aparelho mais lento.
   let quality = 1
-  let sharpness = 1.5
   let center = [0, 0] // centro da lente, em pontos do desenho, a partir do canto de baixo
   let scale = 1 // raio da lente, em pontos do desenho
   let lensInViewport = { x: 0, y: 0, radius: 1 } // o mesmo, medido na janela, para o ponteiro
@@ -153,7 +139,7 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
   function place() {
     const area = canvas.getBoundingClientRect()
     const mouth = lens.getBoundingClientRect()
-    sharpness = clamp((window.devicePixelRatio || 1) * 1.5, 1.5, 2) * quality
+    const sharpness = clamp((window.devicePixelRatio || 1) * 1.5, 1.5, 2) * quality
     canvas.width = Math.max(2, Math.round(area.width * sharpness))
     canvas.height = Math.max(2, Math.round(area.height * sharpness))
     gl.viewport(0, 0, canvas.width, canvas.height)
@@ -166,7 +152,7 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
 
   /* ---------- O estado da câmera ---------- */
 
-  let time = pose ? pose.time : 0
+  let time = pose ? pose.time : START_SECONDS
   let aim = pose ? [pose.yaw, pose.pitch] : [0, 0]
   let ring = pose ? pose.ring : 0 // giro do anel da frente, em radianos
   let ringTarget = ring // aonde a rodinha mandou o anel ir
@@ -175,63 +161,79 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
   let breathsSeen = 0 // quantas fechadas do ciclo já trocaram a luz
   let shot = -1 // segundos desde o último disparo; negativo = nenhum em curso
   let shotSwapped = true
+  let lastStillShot = -Infinity // quando foi o último disparo sem movimento
   let pointer = null // { x, y, at }: última posição do mouse e quando foi
+  let ready = false
+  let fellBack = false
   let running = false
   let paused = false
   let disposed = false
   let frameId = 0
-  let last = null
-  let slowFrames = 0 // quadros lentos seguidos
+  let pollId = 0
+  let holdId = 0
+  let lastTick = null // a última vez que o navegador ofereceu um quadro
+  let lastDrawn = null // a última vez que um quadro foi desenhado
+  let owed = 0 // tempo acumulado desde o último quadro desenhado
+  let slowFrames = 0 // quadros atrasados seguidos
   let slowTime = 0 // e quanto tempo eles somam
+  let engraving = null
+  let u = null // os endereços das variáveis do desenho
 
   function nextLight() {
     lightIndex = (lightIndex + 1) % LIGHTS.length
     light = toLight(LIGHTS[lightIndex])
   }
 
-  // Quanto o diafragma está fechado no ciclo sozinho: 0 aberto, 1 fechado.
-  function breath(seconds) {
-    return ease(0.5 - 0.5 * Math.cos((2 * Math.PI * seconds) / BREATH_SECONDS))
+  function pointerActive() {
+    return pointer !== null && performance.now() - pointer.at < IDLE_AFTER_SECONDS * 1000
+  }
+
+  // Alguém está mexendo: o ponteiro andou há pouco, há um disparo em curso ou
+  // o anel ainda está girando.
+  function busy() {
+    return pointerActive() || shot >= 0 || Math.abs(ringTarget - ring) > 0.0005
   }
 
   function draw() {
-    const pointerActive = pointer && performance.now() - pointer.at < IDLE_AFTER_SECONDS * 1000
-
-    // O diafragma: o ciclo próprio, mais a "pupila" quando o ponteiro chega
-    // perto, mais o disparo, que fecha tudo por um instante.
-    let iris = pose ? pose.iris : 0.06 + 0.82 * breath(time)
-    if (pointerActive && !pose) {
+    let iris = pose ? pose.iris : cycleIris(time)
+    if (pointerActive() && !pose) {
       const distance = Math.hypot(pointer.x - lensInViewport.x, pointer.y - lensInViewport.y)
-      const near = 1 - clamp((distance / lensInViewport.radius - 0.8) / 1.6, 0, 1)
-      iris = Math.min(0.94, iris + 0.3 * ease(near))
+      iris = withPupil(iris, distance / lensInViewport.radius, shot)
     }
     let button = 0
     if (shot >= 0) {
-      const closing = clamp(shot / 0.09, 0, 1)
-      const opening = clamp((shot - 0.2) / (SHOT_SECONDS - 0.2), 0, 1)
-      iris = iris + (1.18 - iris) * ease(closing) * (1 - ease(opening))
-      button = ease(clamp(shot / 0.06, 0, 1)) * (1 - ease(clamp((shot - 0.16) / 0.2, 0, 1)))
+      iris = shotIris(shot, iris)
+      button = shotButton(shot)
     }
 
-    gl.uniform2f(uResolution, canvas.width, canvas.height)
-    gl.uniform2f(uCenter, center[0], center[1])
-    gl.uniform1f(uScale, scale)
-    gl.uniform2f(uAim, aim[0], aim[1])
-    gl.uniform1f(uIris, iris)
-    gl.uniform3f(uLight, light[0], light[1], light[2])
-    gl.uniform1f(uButton, button)
-    gl.uniform1f(uFocus, 0.2 * Math.sin(time * 0.37) + (shot >= 0 ? 0.06 * Math.sin(shot * 30) : 0))
-    gl.uniform1f(uRing, ring)
+    gl.uniform2f(u.resolution, canvas.width, canvas.height)
+    gl.uniform2f(u.center, center[0], center[1])
+    gl.uniform1f(u.scale, scale)
+    gl.uniform2f(u.aim, aim[0], aim[1])
+    gl.uniform1f(u.iris, iris)
+    gl.uniform3f(u.light, light[0], light[1], light[2])
+    gl.uniform1f(u.button, button)
+    gl.uniform1f(u.focus, 0.2 * Math.sin(time * 0.37) + (shot >= 0 ? 0.06 * Math.sin(shot * 30) : 0))
+    gl.uniform1f(u.ring, ring)
     gl.clearColor(0, 0, 0, 0)
     gl.clear(gl.COLOR_BUFFER_BIT)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+
+  // Desenha um quadro e espera a placa de vídeo terminar: devolve quanto levou.
+  const probe = new Uint8Array(4)
+  function timeFrame() {
+    const began = performance.now()
+    draw()
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, probe)
+    return performance.now() - began
   }
 
   function step(dt) {
     time += dt
 
     // A luz troca no meio de cada fechada do ciclo, quando não dá para ver.
-    const breaths = Math.floor(time / BREATH_SECONDS + 0.5)
+    const breaths = breathsUntil(time)
     if (breaths > breathsSeen) {
       breathsSeen = breaths
       nextLight()
@@ -251,7 +253,7 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
       0.11 * Math.sin(0.21 * time) + 0.045 * Math.sin(0.53 * time + 1.3),
       0.045 * Math.sin(0.27 * time + 0.6),
     ]
-    if (pointer && performance.now() - pointer.at < IDLE_AFTER_SECONDS * 1000) {
+    if (pointerActive()) {
       target = [
         clamp((pointer.x - lensInViewport.x) / (window.innerWidth * 0.6), -1, 1) * MAX_YAW,
         clamp((lensInViewport.y - pointer.y) / (window.innerHeight * 0.6), -1, 1) * MAX_PITCH,
@@ -272,37 +274,53 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
     }
   }
 
+  // Quadros atrasados seguidos: o aparelho não acompanha. Primeiro o desenho
+  // passa a ter menos pontos; no mínimo de pontos, fica a foto.
+  function watchSpeed(elapsed, interval) {
+    if (elapsed > interval * 1.6) {
+      slowFrames += 1
+      slowTime += elapsed
+    } else {
+      slowFrames = 0
+      slowTime = 0
+    }
+    if (slowFrames < 6) return
+    if (quality <= MIN_QUALITY) {
+      fallBack()
+      return
+    }
+    quality = Math.max(MIN_QUALITY, quality * Math.sqrt(interval / (slowTime / slowFrames)))
+    slowFrames = 0
+    slowTime = 0
+    place()
+  }
+
   function frame(now) {
     if (!running) return
-    if (last !== null) {
-      const dt = Math.min((now - last) / 1000, 0.1)
-      step(dt)
-      // Máquina sem fôlego: depois de seis quadros lentos seguidos, o desenho
-      // passa a ter menos pontos, na medida do atraso, em vez de engasgar.
-      // Um quadro lento isolado (a aba voltando do fundo) não conta.
-      if (dt > 0.028) {
-        slowFrames += 1
-        slowTime += dt
-      } else {
-        slowFrames = 0
-        slowTime = 0
-      }
-      if (slowFrames >= 6 && quality > 0.42) {
-        quality = Math.max(0.42, quality * Math.sqrt(0.018 / (slowTime / slowFrames)))
-        slowFrames = 0
-        slowTime = 0
-        place()
-      }
-    }
-    last = now
-    draw()
     frameId = requestAnimationFrame(frame)
+    if (lastTick === null) {
+      lastTick = now
+      lastDrawn = now
+      draw()
+      return
+    }
+    owed += now - lastTick
+    lastTick = now
+    const interval = 1000 / (busy() ? ACTIVE_FPS : IDLE_FPS)
+    if (owed < interval - 0.5) return
+    owed = Math.min(owed - interval, interval)
+    const elapsed = now - lastDrawn
+    lastDrawn = now
+    step(Math.min(elapsed / 1000, 0.1))
+    watchSpeed(elapsed, interval)
+    if (!fellBack) draw()
   }
 
   function start() {
-    if (running || paused || still || pose || disposed) return
+    if (running || paused || still || pose || disposed || !ready || fellBack) return
     running = true
-    last = null
+    lastTick = null
+    owed = 0
     frameId = requestAnimationFrame(frame)
   }
 
@@ -310,6 +328,85 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
     running = false
     cancelAnimationFrame(frameId)
   }
+
+  function fallBack() {
+    if (fellBack || disposed) return
+    fellBack = true
+    stop()
+    onFallback?.()
+  }
+
+  /* ---------- Desenho pronto: medir o aparelho e começar ---------- */
+
+  function begin() {
+    if (disposed) return
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      if (import.meta.env.DEV) console.error(gl.getShaderInfoLog(shaders[1]) || gl.getProgramInfoLog(program))
+      fallBack()
+      return
+    }
+    gl.useProgram(program)
+    const uniform = (name) => gl.getUniformLocation(program, name)
+    u = {
+      resolution: uniform('uResolution'),
+      center: uniform('uCenter'),
+      scale: uniform('uScale'),
+      aim: uniform('uAim'),
+      iris: uniform('uIris'),
+      light: uniform('uLight'),
+      button: uniform('uButton'),
+      focus: uniform('uFocus'),
+      ring: uniform('uRing'),
+    }
+    gl.uniform1i(uniform('uZero'), 0)
+    gl.uniform1i(uniform('uEngraving'), 0)
+    engraving = gl.createTexture()
+    drawEngraving(gl, engraving)
+    // A letra da casa pode chegar depois: a inscrição é reescrita quando chegar.
+    document.fonts?.load('500 32px "Host Grotesk"').then(() => {
+      if (disposed || fellBack) return
+      drawEngraving(gl, engraving)
+      if (!running) draw()
+    })
+
+    place()
+    if (!pose) {
+      // O primeiro quadro só aquece a placa; os dois seguintes dizem quanto
+      // este aparelho leva por quadro. Desenho pelo processador leva
+      // centenas de milissegundos: aí fica a foto.
+      if (timeFrame() > 400) {
+        fallBack()
+        return
+      }
+      const cost = Math.min(timeFrame(), timeFrame())
+      if (cost > FRAME_BUDGET_MS) {
+        if (cost * MIN_QUALITY * MIN_QUALITY > 2 * FRAME_BUDGET_MS) {
+          fallBack()
+          return
+        }
+        quality = Math.max(MIN_QUALITY, Math.sqrt(FRAME_BUDGET_MS / cost))
+        place()
+      }
+    }
+    draw()
+    ready = true
+    onReady?.()
+    // O desenho começa no mesmo instante da foto e espera a troca entre os
+    // dois terminar antes de se mexer: assim a troca não aparece.
+    holdId = setTimeout(start, still || pose ? 0 : HANDOVER_MS)
+  }
+
+  function whenPrepared() {
+    if (disposed) return
+    if (!parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      begin()
+      return
+    }
+    pollId = setTimeout(whenPrepared, 50)
+  }
+  // Sem o recurso de segundo plano, a preparação trava a página: espera-se
+  // ao menos o texto aparecer.
+  pollId = setTimeout(whenPrepared, parallel ? 0 : 60)
 
   /* ---------- Quem está olhando ---------- */
 
@@ -324,39 +421,43 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
   // mesmo, antes de a tela ser pintada, evita um quadro com a câmera esticada.
   const observer = new ResizeObserver(() => {
     place()
-    draw()
+    if (ready && !fellBack) draw()
   })
 
-  // Parada (pausa ou menos movimento), a câmera fica de frente, a meio caminho.
-  function settle() {
-    aim = [0, 0]
-    time = BREATH_SECONDS * 0.22
+  // Celular pode tirar a placa de vídeo da página (pouca memória, aba em
+  // segundo plano). Aí fica a foto.
+  function onContextLost(event) {
+    event.preventDefault()
+    fallBack()
   }
 
   place()
-  if (still && !pose) settle()
-  draw()
-  start()
   observer.observe(canvas)
   observer.observe(lens.parentElement)
   window.addEventListener('pointermove', onPointerMove, { passive: true })
+  canvas.addEventListener('webglcontextlost', onContextLost)
 
   return {
-    /** Dispara: o diafragma fecha num estalo e a luz troca de cor. */
+    /** Dispara: o diafragma fecha num estalo, reabre com a cor nova e volta. */
     fire() {
+      if (!ready || fellBack) return
       if (!running) {
-        // Sem movimento, o disparo só troca a luz.
+        // Sem movimento, o disparo só troca a luz, no máximo duas vezes por segundo.
+        if (performance.now() - lastStillShot < 500) return
+        lastStillShot = performance.now()
         nextLight()
         draw()
         return
       }
+      // Um disparo por vez, para a luz não piscar mais de duas vezes por segundo.
+      if (shot >= 0 && shot < 0.5) return
       shot = 0
       shotSwapped = false
     },
     /** Gira o anel da frente da lente. "pixels" é quanto a rodinha rolou. */
     turnRing(pixels) {
       ringTarget += clamp(pixels, -600, 600) * RING_TURN
-      if (!running) {
+      if (ready && !running && !fellBack) {
         // Sem movimento, o anel vai direto para o lugar.
         ring = ringTarget
         draw()
@@ -366,30 +467,31 @@ export function createCamera(canvas, lens, { still = false, pose = null } = {}) 
       paused = value
       if (paused) {
         stop()
-        draw()
+        if (ready && !fellBack) draw()
       } else {
         start()
       }
     },
     /** Só para conferir: quantos milissegundos a placa de vídeo leva por quadro. */
     timeFrames(frames = 30) {
-      const pixel = new Uint8Array(4)
-      const began = performance.now()
-      for (let i = 0; i < frames; i++) {
-        draw()
-        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
-      }
-      return { ms: (performance.now() - began) / frames, size: `${canvas.width}x${canvas.height}` }
+      if (!ready) return null
+      let total = 0
+      for (let i = 0; i < frames; i++) total += timeFrame()
+      return { ms: total / frames, size: `${canvas.width}x${canvas.height}`, quality }
     },
     dispose() {
       disposed = true
       stop()
+      clearTimeout(pollId)
+      clearTimeout(holdId)
       observer.disconnect()
       window.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('webglcontextlost', onContextLost)
       // Solta o que foi criado na placa de vídeo, mas não encerra a ligação
       // com ela: o mesmo desenho pode ser retomado em seguida (o React monta
       // a página duas vezes no modo de desenvolvimento).
-      gl.deleteTexture(engraving)
+      if (engraving) gl.deleteTexture(engraving)
+      for (const shader of shaders) gl.deleteShader(shader)
       gl.deleteProgram(program)
     },
   }

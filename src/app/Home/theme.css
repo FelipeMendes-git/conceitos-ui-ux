@@ -24,7 +24,9 @@
 
   --menu-bg: #000000;
   --menu-fg: #f3f1ec;
-  --menu-muted: #9a968f;
+  /* Mais claro que o texto apagado da página: no menu, os itens "em breve"
+     ainda ficam a 75% de opacidade e precisam de 4,5:1 sobre o preto. */
+  --menu-muted: #a3a098;
   --menu-accent: #f3f1ec;
   --menu-divider: 1px solid #1e1e1e;
   --menu-font: var(--font-body);

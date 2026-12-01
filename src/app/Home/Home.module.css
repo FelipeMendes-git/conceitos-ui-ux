@@ -2,8 +2,8 @@
  * A capa: preto total, uma câmera e pouco texto. Tudo cabe numa janela.
  *
  * Em janela deitada, a câmera fica à direita e o texto embaixo, à esquerda.
- * Em janela em pé ou quase quadrada, a câmera sobe para o meio e o texto
- * fica embaixo dela.
+ * Em janela em pé ou quase quadrada, a câmera sobe e o texto fica embaixo
+ * dela, os dois alinhados pela mesma margem.
  *
  * A página é uma grade. A câmera recebe um espaço reservado (.stage) e se
  * ajusta a ele; por isso ela nunca encosta no texto nem sai da janela,
@@ -26,27 +26,40 @@
   background: var(--page-bg);
   color: var(--page-fg);
   font-family: var(--font-body);
+  /* Um clique em qualquer ponto dispara a câmera: o ponteiro em cruz, como a
+     mira de um visor, é a pista. Links e botões mantêm a mãozinha. */
+  cursor: crosshair;
 }
 
-/* O desenho da câmera ocupa a capa inteira, por baixo do texto. */
+.page a,
+.page button {
+  cursor: pointer;
+}
+
+/* O desenho da câmera ocupa a capa inteira, por baixo do texto. Ele entra
+   devagar por cima da foto quando fica pronto, e sai do mesmo jeito se o
+   aparelho não der conta. */
 .canvas {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.6s ease-out;
 }
 
-/* O espaço da câmera: ao lado do título e acima do resto do texto. Ele sobe
-   um pouco além da margem da página, porque o alto da câmera é estreito (a
-   sapata do flash) e passa longe do botão de pausa, que fica no canto. */
+.page[data-view='live'] .canvas {
+  opacity: 1;
+}
+
+/* O espaço da câmera: ao lado do título e acima do resto do texto. */
 .stage {
   position: relative;
   grid-column: 2;
   grid-row: 1 / 3;
   min-height: 0;
-  margin-top: -2rem;
   container-type: size;
   pointer-events: none;
 }
@@ -77,6 +90,42 @@
   .lens {
     --lens: min(100cqw / 1.46, 100cqh / 1.38);
   }
+}
+
+/* A foto da câmera, de frente, no mesmo enquadramento do desenho: a imagem
+   vai de 0,74 diâmetro à esquerda do centro da lente até 0,72 à direita, e
+   de 0,73 acima até 0,53 abaixo. Medido a partir do canto do círculo, que
+   fica meio diâmetro antes do centro: -0,24 e -0,23. */
+.photo {
+  position: absolute;
+  top: -23%;
+  left: -24%;
+  width: 146%;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  transition: opacity 0.6s ease-out;
+}
+
+.page[data-view='live'] .photo {
+  opacity: 0;
+}
+
+/* Só com a foto: o miolo da lente, desenhado em 2D por cima dela. Cobre o
+   quadrado de 0,46 raio para cada lado do centro da lente. */
+.flatLens {
+  position: absolute;
+  top: 27%;
+  left: 27%;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+}
+
+/* Sem movimento pedido: a troca entre foto e desenho é imediata. */
+.page[data-still='true'] .canvas,
+.page[data-still='true'] .photo {
+  transition: none;
 }
 
 /* O texto fica por cima do desenho. */
@@ -112,6 +161,8 @@
   margin-top: 1.6rem;
   font-size: clamp(1.125rem, 1.9dvh, 1.5rem);
   line-height: 1.5;
+  /* Evita a última linha com uma palavra só. */
+  text-wrap: pretty;
 }
 
 .footer {
@@ -119,35 +170,53 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 2.5rem;
-  margin-top: 2.75rem;
+  gap: 0.75rem 2.5rem;
+  margin-top: 2.5rem;
   color: var(--page-muted);
   font-size: clamp(0.9375rem, 1.55dvh, 1.1875rem);
 }
 
+/* O convite é a única ação que a capa pede: é o texto mais forte depois do
+   título. A página sugerida muda a cada abertura. */
 .invite {
   color: var(--page-fg);
+  font-size: clamp(1.25rem, 2.4dvh, 1.875rem);
+  line-height: 1.3;
 }
 
-.footer a {
+.inviteLink {
+  color: var(--page-fg);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
+.inviteLink:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+.footer a:not(.inviteLink) {
   color: var(--page-fg);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.24em;
 }
 
-.footer a:hover {
+.footer a:not(.inviteLink):hover {
   text-decoration-thickness: 2px;
 }
 
+/* O botão de pausa parece texto sublinhado, mas a área de toque é maior do
+   que as letras: a margem negativa devolve o espaço do enchimento. */
 .pause {
   position: absolute;
   z-index: 1;
   top: 1.75rem;
   right: var(--gutter);
+  margin: -0.7rem -0.4rem;
+  padding: 0.7rem 0.4rem;
   color: var(--page-muted);
   font-size: clamp(0.875rem, 1.45dvh, 1.0625rem);
   text-decoration: underline;
-  text-decoration-color: #3a3a3a;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.3em;
 }
 
@@ -157,9 +226,9 @@
 }
 
 /* ---------- Janela em pé ou quase quadrada ----------
-   A câmera sobe para o meio e ocupa a largura toda; o título corre solto
-   embaixo dela. A segunda condição cobre a janela larga com o menu ao lado,
-   que rouba 19rem da largura. */
+   A câmera sobe e ocupa a largura que puder; o título corre solto embaixo
+   dela. A segunda condição cobre a janela larga com o menu ao lado, que
+   rouba 19rem da largura. */
 
 @media (max-aspect-ratio: 5 / 4), (min-width: 901px) and (max-aspect-ratio: 3 / 2) {
   .page {
@@ -170,7 +239,6 @@
   .stage {
     grid-column: 1;
     grid-row: 1;
-    margin-top: 0;
     margin-bottom: 1.75rem;
   }
 
@@ -182,11 +250,11 @@
     display: inline;
   }
 
-  /* No meio do espaço. A câmera avança um fio mais para a esquerda da boca
-     da lente do que para a direita, e a conta desfaz essa diferença. */
+  /* Encostada na mesma margem do texto: a câmera avança 0,74 diâmetro para
+     a esquerda do centro da lente. */
   .lens {
     right: auto;
-    left: calc(50% + 0.012 * var(--lens));
+    left: calc(0.74 * var(--lens));
     translate: -50% -50%;
   }
 }
@@ -211,10 +279,42 @@
   }
 
   .footer {
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
   }
 
   .pause {
     top: 1rem;
+  }
+}
+
+/* ---------- Janela baixa (celular deitado, zoom alto) ----------
+   Menos margem e letras um pouco menores para a capa continuar numa janela. */
+
+@media (max-height: 520px) {
+  .page {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  /* O botão de pausa fica no alto; a câmera começa logo abaixo dele. */
+  .stage {
+    margin-top: 1.75rem;
+  }
+
+  .title {
+    font-size: clamp(2rem, 10dvh, 2.5rem);
+  }
+
+  .lede {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .footer {
+    margin-top: 1rem;
+  }
+
+  .invite {
+    font-size: 1.125rem;
   }
 }
