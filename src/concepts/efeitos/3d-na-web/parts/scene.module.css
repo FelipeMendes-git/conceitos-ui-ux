@@ -1,0 +1,20 @@
+/* O fundo e o palco 3D, pintando a janela inteira, atrás do menu. */
+
+.ground,
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* O fundo muda com a luz: duas manchas grandes e suaves, como a luz de um
+   estúdio caindo numa parede. */
+.ground {
+  background:
+    radial-gradient(ellipse 60% 55% at 22% 12%, var(--td-glow1), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 88% 92%, var(--td-glow2), transparent 70%),
+    linear-gradient(180deg, var(--td-ground-top), var(--td-ground));
+}
