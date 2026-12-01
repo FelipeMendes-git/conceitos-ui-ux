@@ -1,0 +1,6 @@
+.name {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 23cqi, 15rem);
+  touch-action: pan-y;
+}
