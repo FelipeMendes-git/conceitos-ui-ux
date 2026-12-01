@@ -1,0 +1,49 @@
+/* Uma seção da página: um painel escuro sobre o degradê. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vh, 2rem) var(--gutter) 0;
+}
+
+.panel {
+  padding: clamp(1.4rem, 4cqi, 2.75rem);
+  border: 2px solid transparent;
+  border-radius: 24px;
+  background:
+    linear-gradient(var(--g-panel), var(--g-panel)) padding-box,
+    var(--g-fill) border-box;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.22);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.9rem, 2cqi, 1.4rem);
+  margin-bottom: clamp(1.4rem, 4vh, 2rem);
+}
+
+.number {
+  flex: none;
+  font-family: var(--g-display);
+  font-size: clamp(2.4rem, 6cqi, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.title {
+  font-family: var(--g-display);
+  font-size: clamp(1.75rem, 4.4cqi, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lede {
+  max-width: 42rem;
+  margin-top: 0.6rem;
+  color: var(--g-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}

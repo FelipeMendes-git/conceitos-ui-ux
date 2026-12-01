@@ -1,0 +1,90 @@
+/*
+ * A moldura da tela de Gradientes.
+ *
+ * O degradê pinta a janela inteira, atrás do menu também. As seções são
+ * painéis escuros numa coluna só (--col), com a mesma margem lateral
+ * (--gutter), e o degradê aparece entre eles.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--g-fg);
+  font-family: var(--g-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--g-fill);
+}
+
+/* ---------- Os links "anterior" e "próxima", em dois painéis ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(1.25rem, 4vh, 2rem) auto 0;
+  padding: 0 var(--gutter) clamp(1.25rem, 4vh, 2.5rem);
+  border-top: 0;
+  gap: clamp(1rem, 2cqi, 1.5rem);
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(var(--g-panel), var(--g-panel)) padding-box,
+    var(--g-fill) border-box;
+  color: var(--g-fg);
+  font-family: var(--g-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--g-muted);
+  font-family: var(--g-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    background:
+      linear-gradient(var(--g-card), var(--g-card)) padding-box,
+      var(--g-fill) border-box;
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
