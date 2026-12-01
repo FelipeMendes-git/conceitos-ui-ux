@@ -13,11 +13,14 @@ Este documento é para quem clonou o repositório e quer entender como o código
 | Fontes | Google Fonts, por uma linha no `index.html` | Fraunces, IBM Plex Sans e IBM Plex Mono são a pele padrão. Não é biblioteca, mas exige internet. Cada tela pode trocar as suas. |
 | Estilos | CSS Modules + variáveis CSS | Cada tela tem uma linguagem visual diferente; CSS Modules impede que o estilo de uma vaze para outra. |
 | Animação | GSAP 3, só na tela que fala dele (`concepts/movimento/gsap/`) | A tela é sobre a ferramenta e é feita com ela. Nas outras, transições em CSS. |
+| 3D e efeitos | Three.js e bibliotecas de partículas ou física, só nas telas do tema 05 que precisam delas | O peso fica onde o efeito é o assunto. Nas outras telas, CSS; a página inicial continua com seu próprio shader leve, sem biblioteca. |
 | Deploy | Vercel ([conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)); localmente, `npm run dev` | Site estático, sem servidor próprio. |
 
 Deliberadamente **sem** Tailwind e **sem** biblioteca de componentes: um framework visual imporia um estilo único, e o projeto existe para mostrar estilos diferentes lado a lado.
 
 As dependências instaladas são `react`, `react-dom`, `vite`, `@vitejs/plugin-react` e `gsap`. Nenhuma outra entra sem um bom motivo. O GSAP entrou com a tela que o explica; como cada tela é carregada à parte, só quem abre essa tela baixa a biblioteca (cerca de 80 kB comprimidos, junto com o código da própria tela), e a página inicial continua sem ela.
+
+A mesma regra vale para 3D, partículas e física: a biblioteca é importada só dentro da pasta da tela que a usa, modelos e texturas vão comprimidos (glTF com Draco, imagens em WebP ou KTX2), e toda cena tem uma versão parada para quem pede menos movimento ou usa um aparelho fraco. Nada de vídeo pesado como enfeite.
 
 ## Estrutura de pastas
 
@@ -86,7 +89,7 @@ Toda tela segue a mesma sequência, para que o leitor saiba onde encontrar cada 
 9. **No mundo real** — produtos e marcas conhecidos que usam o conceito.
 10. **Para ir além** — conceitos relacionados (links para outras telas).
 
-Nem toda tela usa todas as seções com o mesmo peso: uma tela de "Tipos de site" não tem a mesma anatomia que uma de estilo visual.
+Nem toda tela usa todas as seções com o mesmo peso: uma tela de "3D e efeitos" não tem a mesma anatomia que uma de estilo visual.
 
 Dentro de cada seção vale a autoaplicação em nível de exemplo: cada item explicado é mostrado usando ele mesmo. Na tela de tipografia, o parágrafo sobre uma fonte é escrito nessa fonte; na de ritmo de animação, o cartão de cada curva se move com essa curva.
 

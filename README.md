@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-12_de_83-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-12_de_82-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -24,7 +24,7 @@ e é desenhada com ele.
 
 ## Sobre o projeto
 
-Estou desenvolvendo este projeto para estudar web design: estilos visuais, tipografia, cores, composição, tipos de site e um pouco de marketing. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
+Estou desenvolvendo este projeto para estudar web design: estilos visuais, tipografia, cores, composição, 3D e efeitos interativos, e um pouco de marketing. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
 
 A página sobre vidro fosco é feita de vidro fosco. A do minimalismo quase não vai ter nada. A de tipografia vai explicar cada fonte escrita nela mesma.
 
@@ -47,7 +47,7 @@ Nenhuma página mostra código. Tudo é explicado pelo que se vê.
 
 ## Andamento
 
-O guia está em construção. São 83 telas planejadas em 9 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
+O guia está em construção. São 82 telas planejadas em 9 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
@@ -55,7 +55,7 @@ O guia está em construção. São 83 telas planejadas em 9 temas, e eu escolho 
 | Tipografia | 7 | 0 |
 | Cores | 9 | 2 |
 | Composição | 8 | 0 |
-| Tipos de site | 8 | 0 |
+| 3D e efeitos | 7 | 0 |
 | Marketing e conversão | 9 | 0 |
 | Padrões de interface | 10 | 0 |
 | Movimento | 7 | 2 |
