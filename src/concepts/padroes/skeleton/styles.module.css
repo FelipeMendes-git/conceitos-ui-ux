@@ -1,0 +1,84 @@
+/*
+ * A moldura da tela de Skeleton.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter), sobre um fundo cinza claro que pinta
+ * a janela inteira, atrás do menu também.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--sk-ink);
+  font-family: var(--sk-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--sk-ground);
+}
+
+/* ---------- Os links "anterior" e "próxima", em dois cartões ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(2.75rem, 8vh, 5rem) auto 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--sk-line);
+  border-radius: 12px;
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font-family: var(--sk-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--sk-muted);
+  font-family: var(--sk-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    border-color: var(--sk-accent);
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

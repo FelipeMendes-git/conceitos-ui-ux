@@ -1,0 +1,239 @@
+/* A abertura: o nome à esquerda, o laboratório à direita. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3cqi, 2rem);
+  align-items: start;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+@container (max-width: 56rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  color: var(--sk-muted);
+  font-family: var(--sk-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(0.5rem, 3cqi, 2.5rem) 0;
+}
+
+.title {
+  font-family: var(--sk-display);
+  font-size: clamp(3.4rem, 12cqi, 7.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.title > span {
+  --sk-r: 0.12em;
+}
+
+.lede {
+  --sk-short: 1.7em;
+  max-width: 34rem;
+  color: var(--sk-muted);
+  font-size: clamp(1.1rem, 2.2cqi, 1.3rem);
+  line-height: 1.55;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3cqi, 1.75rem);
+  border: 1px solid var(--sk-line);
+  border-radius: 16px;
+  background: var(--sk-card);
+  box-shadow: 0 1px 2px rgb(20 23 31 / 0.04), 0 12px 32px rgb(20 23 31 / 0.06);
+}
+
+.labTitle {
+  margin-top: -0.6rem;
+  font-family: var(--sk-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.group {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--sk-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.options2,
+.options3,
+.options4 {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.options2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.options3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.options4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 26rem) {
+  .options4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.option {
+  display: grid;
+  cursor: pointer;
+}
+
+.optionFace {
+  display: grid;
+  gap: 0.1rem;
+  align-content: center;
+  min-height: 3.4rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--sk-line);
+  border-radius: 10px;
+  background: var(--sk-ground);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.small {
+  min-height: 2.75rem;
+}
+
+.optionName {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.optionCaption {
+  color: var(--sk-muted);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.option input:checked + .optionFace {
+  border-color: var(--sk-accent);
+  background: #eef2fd;
+  box-shadow: inset 0 0 0 1px var(--sk-accent);
+}
+
+.option input:focus-visible + .optionFace {
+  outline: 2px solid var(--sk-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .option:hover .optionFace {
+    border-color: #b8c0d0;
+  }
+}
+
+/* ---------- Situação e ações ---------- */
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6em;
+  color: var(--sk-muted);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #1f9d55;
+}
+
+.dot[data-busy='true'] {
+  background: #d9822b;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.primary,
+.secondary {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border: 1px solid var(--sk-accent);
+  background: var(--sk-accent);
+  color: var(--sk-accent-ink);
+}
+
+.secondary {
+  border: 1px solid var(--sk-line);
+  background: var(--sk-card);
+  color: var(--sk-ink);
+}
+
+.secondary:disabled {
+  color: #8a909c;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background: #2546b4;
+  }
+
+  .secondary:not(:disabled):hover {
+    border-color: #b8c0d0;
+  }
+}
