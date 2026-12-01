@@ -240,6 +240,9 @@
   }
 }
 
+/* Cada entrada exagera um pouco o próprio gesto (sobe de mais longe, cresce
+   de menor, desfoca mais): aqui elas são demonstração, e o gesto precisa ser
+   visto e reconhecido. */
 @keyframes surge {
   from {
     opacity: 0;
@@ -249,7 +252,7 @@
 @keyframes sobe {
   from {
     opacity: 0;
-    translate: 0 2.25rem;
+    translate: 0 4.5rem;
   }
 }
 
@@ -266,7 +269,7 @@
 @keyframes foca {
   from {
     opacity: 0;
-    filter: blur(14px);
+    filter: blur(22px);
   }
 
   to {
@@ -277,14 +280,14 @@
 @keyframes cresce {
   from {
     opacity: 0;
-    scale: 0.7;
+    scale: 0.45;
   }
 }
 
 @keyframes rola {
   from {
     opacity: 0;
-    transform: perspective(40rem) rotateX(-82deg);
+    transform: perspective(40rem) rotateX(-90deg);
   }
 
   to {
@@ -299,12 +302,19 @@
   /* A coluna do cartão no andar dele: na grade de três ou na de dois. */
   --col: var(--col3);
 
-  animation-duration: 0.42s;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  /*
+   * Bem mais lentas que numa página comum, de propósito. Num site, uma
+   * entrada dura menos de meio segundo e quase não se nota; aqui ela é o
+   * assunto, e quem lê precisa ver cada uma acontecer. A curva desacelera
+   * sem pressa no começo (numa curva mais forte, quase todo o gesto cabe no
+   * primeiro décimo de segundo e o resto parece parado).
+   */
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
   animation-fill-mode: both;
   /* Cada andar entra quando chega à linha; dentro do andar, um cartão depois
-     do outro, com pouco intervalo, e o andar inteiro dura menos de 0,7 s. */
-  animation-delay: calc(var(--col) * 90ms);
+     do outro, com intervalo suficiente para os olhos irem de um ao outro. */
+  animation-delay: calc(var(--col) * 450ms);
   animation-play-state: paused;
 }
 
