@@ -1,0 +1,226 @@
+/* A abertura: o nome e a forma grande por cima, a frase e o painel do
+   laboratório embaixo. */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--gutter) 0;
+}
+
+.hero {
+  position: relative;
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+/* A forma grande: uma peça da biblioteca de formas, na cor terciária, atrás
+   do nome. Em 2025 ela gira devagar, como o indicador de carregamento do
+   Material Expressivo; em 2014 é uma folha com sombra. */
+.shapeWrap {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 0;
+  width: clamp(9rem, 30cqi, 22rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  filter: drop-shadow(var(--hero-shadow, 0 0 0 transparent));
+}
+
+:global([data-md-era='2014']) .shapeWrap {
+  --hero-shadow: 0 8px 14px rgb(0 0 0 / 0.22);
+}
+
+.shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--md-tertiary-container);
+  transition:
+    clip-path var(--md-dur) var(--md-ease),
+    background-color var(--md-dur) ease;
+}
+
+:global([data-md-era='2025']) .shape {
+  animation: spin 40s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.eyebrow,
+.title {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--md-on-surface-variant);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* O nome: a fonte variável do Material, mais pesada e mais larga em 2025.
+   "Design" vai na cor primária. */
+.title {
+  display: grid;
+  margin: 0.15em 0 0 -0.04em;
+  color: var(--md-on-surface);
+  font-size: clamp(3.2rem, 12.5cqi, 9.75rem);
+  font-weight: var(--md-display-weight);
+  font-variation-settings: 'wdth' var(--md-display-width);
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+  transition:
+    font-weight var(--md-dur) ease,
+    font-variation-settings var(--md-dur) ease;
+}
+
+.title span:last-child {
+  color: var(--md-primary);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: start;
+}
+
+@container (max-width: 58rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.lede {
+  color: var(--md-on-surface);
+  font-size: clamp(1.2rem, 2.2cqi, 1.45rem);
+  line-height: 1.42;
+}
+
+/* O que a versão escolhida está fazendo agora: num cartão tonal. */
+.state {
+  padding: 1rem 1.25rem;
+  border-radius: var(--md-r-card);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  box-shadow: var(--md-shadow-1);
+  font-size: 1rem;
+  line-height: 1.45;
+  transition: border-radius var(--md-dur) var(--md-ease);
+}
+
+/* O painel do laboratório: a superfície alta. */
+.console {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+  border-radius: var(--md-r-panel);
+  background: var(--md-panel-bg);
+  box-shadow: var(--md-shadow-2);
+  transition:
+    border-radius var(--md-dur) var(--md-ease),
+    background-color var(--md-dur) ease;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  color: var(--md-on-surface-variant);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.legend strong {
+  color: var(--md-on-surface);
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.seeds {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.5cqi, 0.85rem);
+  max-width: 26rem;
+}
+
+.swatch {
+  display: block;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+/* Cada amostra é uma forma: quadrado arredondado; a escolhida vira biscoito
+   (em 2025), círculo (2021) ou ganha só a marca (2014). */
+.swatchFace {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transition:
+    clip-path var(--md-dur) var(--md-ease),
+    transform var(--md-dur) var(--md-ease);
+}
+
+.swatch:hover .swatchFace {
+  transform: scale(1.06);
+}
+
+.swatchFace svg {
+  width: 45%;
+  height: 45%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.swatch input:checked + .swatchFace svg {
+  opacity: 1;
+}
+
+/* O anel de foco fica em volta da amostra: o recorte da forma esconderia
+   um contorno desenhado nela mesma. */
+.swatch:has(input:focus-visible) {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+  border-radius: var(--md-r-sm);
+}
+
+.hue {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 26rem;
+  margin-top: 0.9rem;
+}
+
+.small {
+  color: var(--md-on-surface-variant);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-md-era='2025']) .shape {
+    animation: none;
+  }
+}

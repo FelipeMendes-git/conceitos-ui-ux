@@ -1,0 +1,192 @@
+/*
+ * Pele da tela "Material Design".
+ *
+ * Todas as cores vêm de papéis (--md-primary, --md-surface, --md-on-surface
+ * ...), calculados em material.js a partir de uma cor de origem e escritos no
+ * elemento raiz. Nenhuma cor desta tela está escrita à mão: trocar a origem
+ * troca tudo, menu incluído.
+ *
+ * A versão do Material (data-md-era) troca a forma, a altura e o movimento:
+ *   2014  folhas brancas com sombra, cantos de 2 pontos, botões em maiúsculas
+ *   2021  altura dita pelo tom, cantos médios, botões em pílula
+ *   2025  cantos maiores, peças que mudam de forma ao toque, movimento com mola
+ *
+ * Contraste: os papéis "on-" ficam a 60 ou mais tons de distância do fundo
+ * em que pousam (por exemplo, texto do botão no 100 sobre o botão no 40), o
+ * que garante pelo menos 4,5:1 com qualquer cor de origem. A seção 1 da tela
+ * mede isso ao vivo.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:wdth,wght@75..125,300..800&display=swap');
+
+[data-concept='material-design'] {
+  --md-font: 'Roboto Flex', Roboto, system-ui, sans-serif;
+
+  /* ---------- Forma (2021, a escala do Material 3) ---------- */
+  --md-r-xs: 4px;
+  --md-r-sm: 8px;
+  --md-r-md: 12px;
+  --md-r-lg: 16px;
+  --md-r-xl: 28px;
+  --md-r-card: 16px;
+  --md-r-panel: 28px;
+  --md-r-button: 999px;
+  --md-r-pressed: 999px;
+  --md-r-fab: 16px;
+  --md-r-chip: 8px;
+
+  /* ---------- Altura: em 2021 e 2025, nenhuma sombra ---------- */
+  --md-card-bg: var(--md-surface-container);
+  --md-panel-bg: var(--md-surface-high);
+  --md-shadow-1: none;
+  --md-shadow-2: none;
+  --md-shadow-3: none;
+  --md-shadow-fab: 0 3px 6px rgb(0 0 0 / 0.18);
+
+  /* ---------- Tipo ---------- */
+  --md-display-weight: 420;
+  --md-display-width: 100;
+  --md-title-weight: 500;
+  --md-button-case: none;
+  --md-button-track: 0.01em;
+
+  /* ---------- Movimento ---------- */
+  --md-ease: cubic-bezier(0.2, 0, 0, 1);
+  --md-dur: 0.3s;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--md-surface);
+  --page-fg: var(--md-on-surface);
+  --page-muted: var(--md-on-surface-variant);
+  --page-accent: var(--md-primary);
+  --page-rule: var(--md-outline-variant);
+  --font-display: var(--md-font);
+  --font-body: var(--md-font);
+
+  /* ---------- Menu: a gaveta de navegação ---------- */
+  --menu-inset: 12px;
+  --menu-bg: var(--md-surface-low);
+  --menu-fg: var(--md-on-surface);
+  --menu-muted: var(--md-on-surface-variant);
+  --menu-accent: var(--md-on-secondary-container);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 0 solid transparent;
+  --menu-radius: var(--md-r-xl);
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--md-font);
+
+  background: var(--md-surface);
+  scrollbar-color: var(--md-outline) var(--md-surface);
+  transition: background-color var(--md-dur) var(--md-ease);
+}
+
+[data-concept='material-design'][data-md-theme='escuro'] {
+  color-scheme: dark;
+  --md-shadow-fab: 0 3px 8px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- 2014: papel e sombra ---------- */
+
+[data-concept='material-design'][data-md-era='2014'] {
+  --md-r-xs: 2px;
+  --md-r-sm: 2px;
+  --md-r-md: 2px;
+  --md-r-lg: 2px;
+  --md-r-xl: 2px;
+  --md-r-card: 2px;
+  --md-r-panel: 2px;
+  --md-r-button: 2px;
+  --md-r-pressed: 2px;
+  --md-r-fab: 999px;
+  --md-r-chip: 999px;
+
+  /* Toda folha é branca (ou cinza, no escuro); a sombra diz a altura. */
+  --md-card-bg: var(--md-surface-lowest);
+  --md-panel-bg: var(--md-surface-lowest);
+  --md-shadow-1: 0 1px 1.5px rgb(0 0 0 / 0.12), 0 1px 1px rgb(0 0 0 / 0.24);
+  --md-shadow-2: 0 3px 6px rgb(0 0 0 / 0.16), 0 3px 6px rgb(0 0 0 / 0.23);
+  --md-shadow-3: 0 10px 20px rgb(0 0 0 / 0.19), 0 6px 6px rgb(0 0 0 / 0.23);
+  --md-shadow-fab: 0 6px 10px rgb(0 0 0 / 0.2), 0 2px 4px rgb(0 0 0 / 0.25);
+
+  --md-display-weight: 330;
+  --md-title-weight: 450;
+  --md-button-case: uppercase;
+  --md-button-track: 0.07em;
+
+  --md-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --md-dur: 0.25s;
+
+  /* A gaveta de 2014: colada na borda, branca, com sombra. */
+  --menu-inset: 0px;
+  --menu-bg: var(--md-surface-lowest);
+  --menu-accent: var(--md-primary);
+  --menu-radius: 0px;
+  --menu-shadow: var(--md-shadow-2);
+}
+
+[data-concept='material-design'][data-md-era='2014'][data-md-theme='escuro'] {
+  --md-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 1px rgb(0 0 0 / 0.6);
+  --md-shadow-2: 0 3px 6px rgb(0 0 0 / 0.5), 0 3px 6px rgb(0 0 0 / 0.6);
+  --md-shadow-3: 0 10px 20px rgb(0 0 0 / 0.55), 0 6px 6px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- 2025: expressivo ---------- */
+
+[data-concept='material-design'][data-md-era='2025'] {
+  --md-r-xl: 32px;
+  --md-r-card: 28px;
+  --md-r-panel: 40px;
+  --md-r-pressed: 14px;
+  --md-r-fab: 22px;
+  --md-r-chip: 10px;
+
+  --md-display-weight: 740;
+  --md-display-width: 112;
+  --md-title-weight: 650;
+
+  /* A mola: passa um pouco do ponto e volta. */
+  --md-ease: cubic-bezier(0.34, 1.5, 0.5, 1);
+  --md-dur: 0.5s;
+}
+
+/* ---------- O item atual do menu ---------- */
+
+/* 2021 e 2025: a pílula de cor da gaveta do Material 3. */
+[data-concept='material-design'] #menu li li > a[aria-current='page'] {
+  margin-left: -1rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--md-r-button);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  transition:
+    border-radius var(--md-dur) var(--md-ease),
+    background-color var(--md-dur) var(--md-ease);
+}
+
+[data-concept='material-design'] #menu li li > a[aria-current='page']::before {
+  display: none;
+}
+
+/* 2014: faixa cinza de ponta a ponta e o texto na cor da marca. */
+[data-concept='material-design'][data-md-era='2014'] #menu li li > a[aria-current='page'] {
+  background: var(--md-surface-container);
+  color: var(--md-primary);
+}
+
+[data-concept='material-design'] ::selection {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+/* O foco do teclado: um anel grosso na cor primária, nos três tempos. */
+[data-concept='material-design'] :focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='material-design'] {
+    --md-dur: 0s;
+  }
+}

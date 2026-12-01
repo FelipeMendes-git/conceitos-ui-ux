@@ -1,0 +1,94 @@
+/*
+ * A moldura da tela de Material Design.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter), sobre o fundo de superfície que
+ * pinta a janela inteira, atrás do menu também.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1.25rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--md-on-surface);
+  font-family: var(--md-font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--md-surface);
+  transition: background-color var(--md-dur) ease;
+}
+
+/* ---------- "Anterior" e "próxima": dois botões tonais grandes ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(4rem, 10vh, 6.5rem) auto 0;
+  padding: 0 var(--gutter) 6rem;
+  border-top: 0;
+  gap: 0.75rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.25rem 1.6rem;
+  border-radius: var(--md-r-panel);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  box-shadow: var(--md-shadow-1);
+  font-family: var(--md-font);
+  font-size: 1.35rem;
+  font-weight: var(--md-title-weight);
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    border-radius var(--md-dur) var(--md-ease),
+    background-color 0.2s ease;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: inherit;
+  font-family: var(--md-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: var(--md-button-track);
+  text-transform: var(--md-button-case);
+  opacity: 0.85;
+}
+
+.page > nav:last-child a:hover {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+}
+
+/* Em 2025, a peça apertada muda de forma. */
+.page > nav:last-child a:active {
+  border-radius: var(--md-r-pressed);
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

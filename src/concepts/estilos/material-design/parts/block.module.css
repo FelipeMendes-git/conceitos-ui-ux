@@ -1,0 +1,53 @@
+/* Uma seção da página. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(4rem, 10vh, 6.5rem) var(--gutter) 0;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.5cqi, 1.5rem);
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+/* O número, dentro de uma forma na cor terciária: o contraponto da página. */
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' var(--md-display-width);
+  transition:
+    clip-path var(--md-dur) var(--md-ease),
+    background-color var(--md-dur) var(--md-ease);
+}
+
+.headText {
+  min-width: 0;
+}
+
+.title {
+  color: var(--md-on-surface);
+  font-size: clamp(1.9rem, 4.6cqi, 3.1rem);
+  font-weight: var(--md-display-weight);
+  font-variation-settings: 'wdth' var(--md-display-width);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  transition: font-weight var(--md-dur) ease;
+}
+
+.lede {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  color: var(--md-on-surface-variant);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}

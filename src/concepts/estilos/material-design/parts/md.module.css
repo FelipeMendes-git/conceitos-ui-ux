@@ -1,0 +1,324 @@
+/*
+ * As peças Material desta página: botões, botões segmentados, o controle
+ * deslizante e o botão flutuante. Forma, altura e movimento vêm das
+ * variáveis da versão escolhida (theme.css).
+ */
+
+/* ---------- Botões ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--md-r-button);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  letter-spacing: var(--md-button-track);
+  text-transform: var(--md-button-case);
+  cursor: pointer;
+  transition:
+    border-radius var(--md-dur) var(--md-ease),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Em 2025, a peça muda de forma ao ser apertada: a pílula se achata e volta
+   com mola. Nas outras versões, --md-r-pressed é igual ao canto normal. */
+.button:active {
+  border-radius: var(--md-r-pressed);
+  transition-duration: 0.12s;
+}
+
+.tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  box-shadow: var(--md-shadow-1);
+}
+
+.filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-shadow-1);
+}
+
+/* A camada de estado: ao passar o mouse, um véu da cor do texto, a 8%. */
+.tonal:hover,
+.filled:hover {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+}
+
+.button:disabled {
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--md-on-surface) 50%, var(--md-surface));
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------- Botões segmentados ---------- */
+
+.segmentedSet {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.segmented {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+}
+
+.segment {
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.segmentFace {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--md-surface-highest);
+  color: var(--md-on-surface);
+  border-radius: var(--md-r-sm);
+  text-align: center;
+  transition:
+    border-radius var(--md-dur) var(--md-ease),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* As pontas do grupo são arredondadas; os encontros, quase retos. */
+.segment:first-child .segmentFace {
+  border-start-start-radius: var(--md-r-button);
+  border-end-start-radius: var(--md-r-button);
+}
+
+.segment:last-child .segmentFace {
+  border-start-end-radius: var(--md-r-button);
+  border-end-end-radius: var(--md-r-button);
+}
+
+.segment:hover .segmentFace {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+}
+
+.segment input:checked + .segmentFace {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+/* Em 2025 a opção escolhida vira pílula inteira, separada das vizinhas. */
+:global([data-md-era='2025']) .segment input:checked + .segmentFace {
+  border-radius: var(--md-r-button);
+}
+
+/* Em 2014, o grupo é uma faixa reta, e a escolha vai na cor da marca. */
+:global([data-md-era='2014']) .segmentFace {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--md-outline-variant);
+}
+
+:global([data-md-era='2014']) .segment input:checked + .segmentFace {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.segment input:focus-visible + .segmentFace {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.check {
+  flex: none;
+  width: 0;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: width 0.2s var(--md-ease);
+}
+
+.segment input:checked + .segmentFace .check {
+  width: 1.1rem;
+}
+
+.segmentText {
+  display: grid;
+  min-width: 0;
+}
+
+.segmentName {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: var(--md-button-case);
+  letter-spacing: var(--md-button-track);
+}
+
+.segmentCaption {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  opacity: 0.85;
+}
+
+/* ---------- Controle deslizante: o do Material 3, com trilho grosso e a
+   alça em barra vertical. O trilho mostra o círculo dos matizes. ---------- */
+
+.range {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 1rem;
+  border-radius: var(--md-r-button);
+  background: var(--track);
+}
+
+.range::-moz-range-track {
+  height: 1rem;
+  border-radius: var(--md-r-button);
+  background: var(--track);
+}
+
+.range::-webkit-slider-thumb {
+  width: 0.3rem;
+  height: 2.75rem;
+  margin-top: -0.875rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--md-on-surface);
+  box-shadow: 0 0 0 4px var(--md-surface-high);
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 0.3rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--md-on-surface);
+  box-shadow: 0 0 0 4px var(--md-surface-high);
+}
+
+/* Em 2014, a alça era uma bolinha na cor de destaque. */
+:global([data-md-era='2014']) .range::-webkit-slider-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.125rem;
+  background: var(--md-accent, var(--md-primary));
+  box-shadow: none;
+}
+
+:global([data-md-era='2014']) .range::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--md-accent, var(--md-primary));
+  box-shadow: none;
+}
+
+:global([data-md-era='2014']) .range::-webkit-slider-runnable-track {
+  height: 1rem;
+}
+
+.range:focus-visible {
+  outline: none;
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+.range:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Botão flutuante ---------- */
+
+.fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0 1.25rem 0 1rem;
+  border: 0;
+  border-radius: var(--md-r-fab);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: var(--md-shadow-fab);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: var(--md-button-track);
+  text-transform: var(--md-button-case);
+  cursor: pointer;
+  animation: fabIn var(--md-dur) var(--md-ease) both;
+  transition:
+    border-radius var(--md-dur) var(--md-ease),
+    background-color 0.2s ease;
+}
+
+.fab:hover {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+}
+
+.fab:active {
+  border-radius: var(--md-r-pressed);
+}
+
+/* Em 2014, o botão flutuante usava a cor de destaque, não a da marca. */
+:global([data-md-era='2014']) .fab {
+  background: var(--md-accent);
+  color: var(--md-on-primary);
+}
+
+:global([data-md-era='2014'][data-md-theme='escuro']) .fab {
+  color: var(--md-surface);
+}
+
+.fabIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes fabIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    animation: none;
+  }
+}
