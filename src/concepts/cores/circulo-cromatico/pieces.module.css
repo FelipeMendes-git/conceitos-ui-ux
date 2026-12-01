@@ -3,17 +3,6 @@
  * círculo de amostra.
  */
 
-.state {
-  margin-top: 1.5rem;
-  color: var(--cc-muted);
-  font-size: 1rem;
-}
-
-.state strong {
-  color: var(--cc-ink);
-  font-weight: 600;
-}
-
 .cards {
   display: grid;
   gap: 1.25rem;
@@ -34,6 +23,7 @@
 
 .card {
   display: grid;
+  color: var(--cc-ink);
   grid-template-rows: auto 1fr;
   overflow: hidden;
   border: 1.5px solid var(--cc-ink);
@@ -102,7 +92,7 @@
   width: 1.8rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--deep);
+  background: var(--cc-ink);
   color: var(--cc-white);
   font-size: 0.9rem;
 }
@@ -113,9 +103,34 @@
   line-height: 1.5;
 }
 
-.body .see {
-  padding-top: 0.6rem;
-  border-top: 1px dashed var(--page-rule);
-  color: var(--cc-muted);
-  font-size: 0.95rem;
+/* No celular, cada cartão deita: o círculo pequeno à esquerda, o texto à
+   direita. A lista fica com metade da altura. */
+@container (max-width: 39.99rem) {
+  .card {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: center;
+  }
+
+  .wheel {
+    padding: 0.9rem 0 0.9rem 0.9rem;
+  }
+
+  .lightStrip {
+    height: 6rem;
+    margin: 0.9rem 0 0.9rem 0.9rem;
+  }
+
+  .lightStrip em {
+    display: none;
+  }
+
+  .body {
+    padding: 0.9rem 1rem 1rem;
+  }
+
+  .body p {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+  }
 }

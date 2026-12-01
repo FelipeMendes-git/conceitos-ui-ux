@@ -10,12 +10,6 @@
   overflow: visible;
 }
 
-/* O giro do círculo inteiro (na abertura, a seção 01 fica sempre no alto). */
-.turn {
-  transform: rotate(var(--turn, 0deg));
-  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-
 .slice {
   transition: opacity 0.35s ease;
 }
@@ -26,13 +20,11 @@
   transition: fill 0.35s ease;
 }
 
-.pick,
-.link {
+.pick {
   cursor: pointer;
 }
 
-.pick:hover .cell,
-.link:hover .cell {
+.pick:hover .cell {
   filter: brightness(1.08);
 }
 
@@ -104,23 +96,9 @@
   pointer-events: none;
 }
 
-.label {
-  transform: rotate(var(--turn, 0deg));
-  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
-  pointer-events: none;
-}
-
-.labelDisc {
+.usedDot {
   fill: var(--cc-paper);
   stroke: var(--cc-ink);
-  stroke-width: 1.2;
-}
-
-.labelText {
-  fill: var(--cc-ink);
-  font-family: var(--font-body);
-  font-size: 8.4px;
-  font-weight: 600;
-  text-anchor: middle;
-  font-variant-numeric: tabular-nums;
+  stroke-width: 2.4;
+  pointer-events: none;
 }

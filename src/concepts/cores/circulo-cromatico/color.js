@@ -12,9 +12,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'reac
  * Cada fatia guarda o matiz que ela tem na tela (o ângulo de cor do
  * monitor), para o navegador conseguir pintá-la.
  *
- * A página inteira dá uma volta no círculo: a abertura fica na fatia da cor
- * escolhida, e cada seção seguinte anda uma fatia. As cores da página são
- * escritas no elemento raiz (--cc-*), e o theme.css veste a página e o menu.
+ * O laboratório da abertura pinta a página inteira: a cor escolhida, o
+ * esquema (de que fatias sai a cor de cada seção), a saturação e a
+ * luminosidade, do claro ao escuro. As medidas são escritas no elemento raiz
+ * (--cc-*), e o theme.css veste a página e o menu a partir delas.
  */
 
 export const MODELS = {
@@ -120,74 +121,158 @@ export function sliceColor(model, step, sat = 100, light = 50) {
   return `hsl(${MODELS[model].hues[wrap(step)]} ${sat}% ${light}%)`
 }
 
+/* ---------- Os esquemas ----------
+   De que fatia sai a cor de cada faixa da página (0 é a abertura). */
+
+export const SECTION_COUNT = 7
+
+export const SCHEMES = [
+  {
+    id: 'volta',
+    name: 'A volta inteira',
+    caption: 'Cada seção anda um pedaço do círculo. A última chega perto de onde a primeira começou.',
+    offset: (i) => Math.round((i * STEPS) / SECTION_COUNT),
+  },
+  {
+    id: 'uma',
+    name: 'Uma cor só',
+    caption: 'A página inteira numa fatia. Muda só o claro e o escuro.',
+    offset: () => 0,
+  },
+  {
+    id: 'vizinhas',
+    name: 'Vizinhas',
+    caption: 'A sua cor e as duas fatias ao lado. Nada briga.',
+    offset: (i) => [0, 1, -1][i % 3],
+  },
+  {
+    id: 'opostas',
+    name: 'Opostas',
+    caption: 'A sua cor e a do outro lado do círculo, uma seção cada. Tudo salta.',
+    offset: (i) => (i % 2 ? 6 : 0),
+  },
+]
+
 /* ---------- Os controles e seus valores ---------- */
 
 export const DEFAULTS = {
   model: 'tela',
   base: 0,
+  scheme: 'volta',
   // Saturação da página: 0 é cinza, 100 é a dose que a página usa de saída.
   sat: 100,
-  // Luminosidade das placas coloridas: 0 é a sombra mais escura, 100 o tom
-  // mais claro. De saída, um tom claro, com letra escura.
-  light: 70,
+  // Luminosidade: de 0 a 49, a página escura (a cor com preto); de 50 a 100,
+  // a página clara (a cor com branco).
+  light: 72,
 }
 
-/** A luminosidade OKLCH das placas para cada posição do controle. */
-export function plateLightness(light) {
-  return 0.32 + (light / 100) * 0.64
+/*
+ * As medidas da página para cada posição da luminosidade.
+ *
+ * O meio do caminho fica de fora: num fundo de claro médio, nem letra preta
+ * nem letra branca passa no contraste. Por isso o controle pula do escuro
+ * (fundo de 0,16 a 0,36) para o claro (fundo de 0,8 a 0,97).
+ */
+export function pageTones(light) {
+  if (light < 50) {
+    const bg = 0.16 + (light / 49) * 0.2
+    return {
+      dark: true,
+      bg,
+      bgC: 0.06,
+      plate: bg + 0.16,
+      strong: 0.84,
+    }
+  }
+  const bg = 0.8 + ((light - 50) / 50) * 0.17
+  return {
+    dark: false,
+    bg,
+    // Perto do branco, a cor cabe menos: a força acompanha o claro.
+    bgC: 0.02 + (1 - (bg - 0.8) / 0.17) * 0.07,
+    plate: bg - 0.15,
+    strong: 0.42,
+  }
 }
 
 /** As palavras que descrevem um valor de saturação ou de luminosidade. */
 export function satWord(sat) {
-  if (sat === 0) return 'sem cor nenhuma: só cinza'
-  if (sat < 35) return 'apagada, quase cinza'
+  if (sat === 0) return 'sem cor: só cinza'
+  if (sat < 35) return 'apagada'
   if (sat < 75) return 'suave'
   if (sat <= 100) return 'viva'
   return 'mais viva que o normal'
 }
 
 export function lightWord(light) {
-  if (light < 25) return 'sombra: a cor com muito preto'
-  if (light < 45) return 'escura'
-  if (light < 60) return 'pura, no meio'
-  if (light < 85) return 'tom claro'
+  if (light < 20) return 'sombra, quase preto'
+  if (light < 50) return 'escura'
+  if (light < 80) return 'tom claro'
   return 'quase branca'
 }
+
+const ROOT_VARS = [
+  '--cc-h0',
+  '--cc-o0',
+  '--cc-sat',
+  '--cc-bg-l',
+  '--cc-bg-c',
+  '--cc-plate-l',
+  '--cc-strong-l',
+  '--cc-fg',
+  '--cc-fg-muted',
+  '--cc-on-strong',
+  '--cc-line',
+]
 
 export function useCirculo() {
   const [model, setModel] = useState(DEFAULTS.model)
   const [base, setBase] = useState(DEFAULTS.base)
+  const [scheme, setScheme] = useState(DEFAULTS.scheme)
   const [sat, setSat] = useState(DEFAULTS.sat)
   const [light, setLight] = useState(DEFAULTS.light)
   const [announcement, setAnnouncement] = useState('')
 
   const names = MODELS[model].names
+  const current = SCHEMES.find((s) => s.id === scheme)
 
   // Os ângulos OKLCH de cada fatia do círculo em vista, calculados uma vez.
   const okHues = useMemo(() => MODELS[model].hues.map(okHue), [model])
 
-  /** O ângulo OKLCH da seção `index` (0 é a abertura). */
-  const hueOf = useCallback((index) => okHues[wrap(base + index)], [okHues, base])
+  /** A fatia da faixa `index` da página (0 é a abertura). */
+  const stepOf = useCallback((index) => wrap(base + current.offset(index)), [base, current])
+
+  /** O ângulo OKLCH de uma fatia. */
+  const hueAt = useCallback((step) => okHues[wrap(step)], [okHues])
+
+  /** As fatias que a página usa, sem repetir. */
+  const used = useMemo(
+    () => [...new Set(Array.from({ length: SECTION_COUNT }, (_, i) => stepOf(i)))],
+    [stepOf],
+  )
 
   // Antes de pintar: a cor errada não aparece nem por um instante.
   useLayoutEffect(() => {
     const root = document.documentElement.style
-    root.setProperty('--cc-h0', hueOf(0))
-    root.setProperty('--cc-o0', hueOf(6))
+    const t = pageTones(light)
+    root.setProperty('--cc-h0', hueAt(stepOf(0)))
+    root.setProperty('--cc-o0', hueAt(stepOf(0) + 6))
     root.setProperty('--cc-sat', sat / 100)
-    const plateL = plateLightness(light)
-    root.setProperty('--cc-plate-l', plateL.toFixed(3))
-    // Placa escura pede letra branca; placa clara, letra escura.
-    root.setProperty('--cc-on-plate', plateL < 0.58 ? '#ffffff' : 'var(--cc-ink)')
-  }, [hueOf, sat, light])
+    root.setProperty('--cc-bg-l', t.bg.toFixed(3))
+    root.setProperty('--cc-bg-c', t.bgC.toFixed(3))
+    root.setProperty('--cc-plate-l', t.plate.toFixed(3))
+    root.setProperty('--cc-strong-l', t.strong)
+    root.setProperty('--cc-fg', t.dark ? '#ffffff' : '#1c1a1f')
+    root.setProperty('--cc-fg-muted', t.dark ? 'rgb(255 255 255 / 0.82)' : '#3f3b45')
+    root.setProperty('--cc-on-strong', t.dark ? '#1c1a1f' : '#ffffff')
+    root.setProperty('--cc-line', t.dark ? 'rgb(255 255 255 / 0.35)' : 'rgb(28 26 31 / 0.22)')
+  }, [hueAt, stepOf, sat, light])
 
   // Ao sair da tela, as outras não herdam as cores.
   useEffect(
     () => () => {
       const root = document.documentElement.style
-      for (const name of ['--cc-h0', '--cc-o0', '--cc-sat', '--cc-plate-l', '--cc-on-plate']) {
-        root.removeProperty(name)
-      }
+      ROOT_VARS.forEach((name) => root.removeProperty(name))
     },
     [],
   )
@@ -201,14 +286,16 @@ export function useCirculo() {
     (step) => {
       const s = wrap(step)
       setBase(s)
-      setAnnouncement(
-        `Sua cor: ${names[s]}. A oposta: ${names[wrap(s + 6)]}. A página agora começa no ${names[s]} e dá a volta no círculo.`,
-      )
+      setAnnouncement(`Sua cor: ${names[s]}. A oposta: ${names[wrap(s + 6)]}.`)
     },
     [names],
   )
 
-  const turn = useCallback((by) => chooseBase(base + by), [base, chooseBase])
+  const chooseScheme = useCallback((id) => {
+    const item = SCHEMES.find((s) => s.id === id)
+    setScheme(id)
+    setAnnouncement(`Esquema: ${item.name}. ${item.caption}`)
+  }, [])
 
   const chooseSat = useCallback((value) => {
     setSat(value)
@@ -223,22 +310,26 @@ export function useCirculo() {
   const reset = useCallback(() => {
     setModel(DEFAULTS.model)
     setBase(DEFAULTS.base)
+    setScheme(DEFAULTS.scheme)
     setSat(DEFAULTS.sat)
     setLight(DEFAULTS.light)
-    setAnnouncement('A página voltou ao começo: círculo da tela, vermelho, cor viva e tom claro.')
+    setAnnouncement('A página voltou ao começo.')
   }, [])
 
   return {
     model,
     base,
+    scheme,
     sat,
     light,
     names,
+    used,
     announcement,
-    hueOf,
+    stepOf,
+    hueAt,
     chooseModel,
     chooseBase,
-    turn,
+    chooseScheme,
     chooseSat,
     chooseLight,
     reset,

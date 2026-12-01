@@ -1,40 +1,41 @@
-import { wrap } from '../color.js'
 import styles from './block.module.css'
 
 /*
- * Um bloco da página: uma faixa de ponta a ponta no tom claro da sua fatia
- * do círculo, com o título numa placa da mesma cor e o número num disco
- * escuro dela. Os links e botões do bloco usam a cor oposta.
+ * Uma faixa da página, de ponta a ponta, pintada pela sua fatia do círculo:
+ * fundo, placa do título e disco do número saem da mesma fatia; links e
+ * botões, da oposta. Qual fatia é, quem decide é o esquema escolhido no
+ * laboratório (ver color.js).
  *
- * "index" é a posição da seção na volta: 0 é a abertura, 1 a primeira seção
- * e assim por diante, uma fatia (30 graus) por seção.
+ * "index" é a posição da faixa: 0 é a abertura, 1 a primeira seção e assim
+ * por diante.
  */
-export default function Block({ id, index, title, lede, lab, children, className = '' }) {
-  const step = wrap(lab.base + index)
+export default function Block({ id, index, title, lede, lab, children, as: Tag = 'section', className = '' }) {
+  const step = lab.stepOf(index)
   return (
-    <section
+    <Tag
       id={id}
-      data-cc-index={index}
       className={`${styles.band} ${className}`}
-      aria-labelledby={`${id}-titulo`}
-      style={{ '--h': lab.hueOf(index), '--o': lab.hueOf(index + 6) }}
+      aria-labelledby={title ? `${id}-titulo` : undefined}
+      style={{ '--h': lab.hueAt(step), '--o': lab.hueAt(step + 6) }}
     >
       <div className={styles.block}>
-        <div className={styles.head}>
-          <span className={styles.number} aria-hidden="true">
-            {String(index).padStart(2, '0')}
-          </span>
-          <h2 id={`${id}-titulo`} className={styles.title}>
-            {title}
-          </h2>
-          <span className={styles.slice}>
-            <span className={styles.sliceDot} aria-hidden="true" />
-            {lab.names[step]} · {index * 30}° depois da abertura
-          </span>
-        </div>
+        {title && (
+          <div className={styles.head}>
+            <span className={styles.number} aria-hidden="true">
+              {String(index).padStart(2, '0')}
+            </span>
+            <h2 id={`${id}-titulo`} className={styles.title}>
+              {title}
+            </h2>
+            <span className={styles.slice}>
+              <span className={styles.sliceDot} aria-hidden="true" />
+              fatia: {lab.names[step]}
+            </span>
+          </div>
+        )}
         {lede && <p className={styles.lede}>{lede}</p>}
         {children}
       </div>
-    </section>
+    </Tag>
   )
 }

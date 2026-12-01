@@ -1,32 +1,34 @@
 /*
- * Um bloco: uma faixa de cor de ponta a ponta (o tom mais claro da fatia) e,
- * dentro dela, a coluna de conteúdo (--col, no meio da área ao lado do menu).
+ * Uma faixa: a cor de ponta a ponta e, dentro dela, a coluna de conteúdo
+ * (--col, no meio da área ao lado do menu).
  *
- * As receitas de cor de um matiz (--h) e do oposto (--o):
- *   --tint      fundo da faixa: quase branco, com um fio da cor
- *   --plate     placa do título: a luminosidade vem do laboratório
- *   --deep      disco do número: a cor escura, com letra branca
- *   --opp       links e botões: a cor oposta, escura
+ * As medidas vêm do laboratório (--cc-*, no elemento raiz); o matiz, da
+ * faixa (--h) e da oposta (--o). Com elas, cada faixa monta:
+ *   fundo      a fatia, no claro (ou no escuro) escolhido
+ *   placa      a mesma fatia, um passo mais forte, atrás do título
+ *   forte      número, links e botões: escuro na página clara, claro na escura
+ *
+ * O texto (--cc-fg) é quase preto na página clara e branco na escura.
  */
 
 .band {
-  --tint: oklch(0.965 calc(0.022 * var(--cc-sat)) var(--h));
-  --tint-2: oklch(0.925 calc(0.05 * var(--cc-sat)) var(--h));
-  --plate: oklch(var(--cc-plate-l) calc(0.13 * var(--cc-sat)) var(--h));
-  --deep: oklch(0.45 calc(0.14 * var(--cc-sat)) var(--h));
-  --opp: oklch(0.45 calc(0.15 * var(--cc-sat)) var(--o));
-  --opp-tint: oklch(0.93 calc(0.05 * var(--cc-sat)) var(--o));
+  --bg: oklch(var(--cc-bg-l) calc(var(--cc-bg-c) * var(--cc-sat)) var(--h));
+  --plate: oklch(var(--cc-plate-l) calc(0.12 * var(--cc-sat)) var(--h));
+  --strong: oklch(var(--cc-strong-l) calc(0.14 * var(--cc-sat)) var(--h));
+  --opp: oklch(var(--cc-strong-l) calc(0.15 * var(--cc-sat)) var(--o));
   --pure: oklch(0.7 calc(0.17 * var(--cc-sat)) var(--h));
 
-  position: relative;
-  background: var(--tint);
-  transition: background-color 0.4s ease;
-  scroll-margin-top: 0;
-}
+  /* As peças comuns (tabela, links relacionados) leem estas. */
+  --page-fg: var(--cc-fg);
+  --page-muted: var(--cc-fg-muted);
+  --page-rule: var(--cc-line);
 
-/* Entre uma faixa e a próxima, um fio da cor pura: a costura da volta. */
-.band + .band {
-  border-top: 6px solid var(--pure);
+  position: relative;
+  background: var(--bg);
+  color: var(--cc-fg);
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
 }
 
 .band a {
@@ -40,7 +42,7 @@
   position: relative;
   max-width: var(--col);
   margin: 0 auto;
-  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+  padding: clamp(3rem, 8vh, 5rem) var(--gutter);
 }
 
 .head {
@@ -57,11 +59,12 @@
   width: 2.9rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--deep);
-  color: var(--cc-white);
+  background: var(--strong);
+  color: var(--cc-on-strong);
   font-size: 1rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  transition: background-color 0.45s ease;
 }
 
 .title {
@@ -69,22 +72,18 @@
   padding: 0.18em 0.7em 0.24em;
   border-radius: 999px;
   background: var(--plate);
-  color: var(--cc-on-plate);
   font-size: clamp(1.6rem, 5cqi, 2.6rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.01em;
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
+  transition: background-color 0.45s ease;
 }
 
-/* "vermelho, 30° adiante": em que fatia do círculo a seção está. */
 .slice {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--cc-muted);
+  color: var(--cc-fg-muted);
   font-size: 0.95rem;
   font-weight: 500;
 }
@@ -92,15 +91,15 @@
 .sliceDot {
   width: 0.85rem;
   aspect-ratio: 1;
-  border: 1.5px solid var(--cc-ink);
+  border: 1.5px solid currentColor;
   border-radius: 50%;
   background: var(--pure);
 }
 
 .lede {
   max-width: 56ch;
-  margin-top: 1.5rem;
-  font-size: clamp(1.15rem, 2.4cqi, 1.35rem);
+  margin-top: 1.4rem;
+  font-size: clamp(1.1rem, 2.3cqi, 1.3rem);
   font-weight: 500;
   line-height: 1.45;
   text-wrap: pretty;

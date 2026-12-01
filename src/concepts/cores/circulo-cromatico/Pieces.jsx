@@ -1,4 +1,4 @@
-import { MODELS, sliceColor } from './color.js'
+import { sliceColor } from './color.js'
 import { PIECES } from './data.js'
 import Block from './parts/Block.jsx'
 import Wheel from './parts/Wheel.jsx'
@@ -39,22 +39,17 @@ function Sample({ piece, lab }) {
 /*
  * "As seis peças": a anatomia do círculo. Cada cartão mostra uma peça no
  * próprio círculo, a partir da cor e do círculo (pintor ou tela) escolhidos
- * na abertura ou no laboratório.
+ * no laboratório.
  */
 export default function Pieces({ lab, index }) {
-  const model = MODELS[lab.model]
   return (
     <Block
       id="as-pecas"
       index={index}
       lab={lab}
       title="As seis peças"
-      lede="Todo círculo cromático, de escola ou de programa de computador, é feito destas seis peças. Os círculos abaixo partem da sua cor."
+      lede="Todo círculo cromático é feito destas seis peças. Os círculos abaixo partem da cor que você escolheu."
     >
-      <p className={styles.state}>
-        Em vista: <strong>{model.name.toLowerCase()}</strong>, a partir do <strong>{lab.names[lab.base]}</strong>.
-        Primárias: {model.primaries}.
-      </p>
       <ul className={styles.cards}>
         {PIECES.map((piece, i) => (
           <li key={piece.id} className={styles.card}>
@@ -67,7 +62,6 @@ export default function Pieces({ lab, index }) {
                 {piece.name}
               </h3>
               <p>{piece.does}</p>
-              <p className={styles.see}>{piece.see}</p>
             </div>
           </li>
         ))}
