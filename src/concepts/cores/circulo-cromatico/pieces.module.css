@@ -1,0 +1,121 @@
+/*
+ * As seis peças: cartões brancos de cantos redondos, cada um com o seu
+ * círculo de amostra.
+ */
+
+.state {
+  margin-top: 1.5rem;
+  color: var(--cc-muted);
+  font-size: 1rem;
+}
+
+.state strong {
+  color: var(--cc-ink);
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@container (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 62rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 1.4rem;
+  background: var(--cc-white);
+}
+
+.wheel {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem 1.25rem 0.5rem;
+}
+
+.wheel svg {
+  width: min(100%, 13rem);
+}
+
+.lightStrip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 9.5rem;
+  margin: 1.25rem 1.25rem 0.5rem;
+  overflow: hidden;
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 1rem;
+}
+
+.lightStrip span {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+  transition: background-color 0.35s ease;
+}
+
+.lightStrip span[data-pure='true'] {
+  box-shadow: inset 0 0 0 3px var(--cc-ink);
+}
+
+.lightStrip em {
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.body {
+  padding: 0.75rem 1.25rem 1.3rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--cc-white);
+  font-size: 0.9rem;
+}
+
+.body p {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.body .see {
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--page-rule);
+  color: var(--cc-muted);
+  font-size: 0.95rem;
+}

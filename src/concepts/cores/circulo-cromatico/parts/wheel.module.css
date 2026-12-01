@@ -1,0 +1,126 @@
+/*
+ * O desenho do círculo. As fatias têm um fio claro entre elas, como as
+ * amostras pintadas de um círculo de escola.
+ */
+
+.wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* O giro do círculo inteiro (na abertura, a seção 01 fica sempre no alto). */
+.turn {
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.slice {
+  transition: opacity 0.35s ease;
+}
+
+.cell {
+  stroke: var(--cc-paper);
+  stroke-width: 1.4;
+  transition: fill 0.35s ease;
+}
+
+.pick,
+.link {
+  cursor: pointer;
+}
+
+.pick:hover .cell,
+.link:hover .cell {
+  filter: brightness(1.08);
+}
+
+/* A fatia escolhida: contorno de tinta, com um fio claro por fora para
+   aparecer sobre qualquer cor. */
+.ring {
+  fill: none;
+  stroke: var(--cc-ink);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 1.2px var(--cc-paper));
+  pointer-events: none;
+}
+
+.dashedRing {
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.pointer,
+.axis {
+  stroke: var(--cc-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.axis {
+  stroke-dasharray: 5 4;
+}
+
+.triangle {
+  fill: none;
+  stroke: var(--cc-ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.dashed {
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+
+/* Quentes e frias: arco cheio e arco tracejado, por fora do círculo. Forma,
+   além da cor, para quem não distingue as duas. */
+.warmArc,
+.coolArc {
+  fill: none;
+  stroke: var(--cc-ink);
+  stroke-linecap: round;
+}
+
+.warmArc {
+  stroke-width: 4.5;
+}
+
+.coolArc {
+  stroke-width: 2.2;
+  stroke-dasharray: 2 5;
+}
+
+/* O ponto da saturação: anda do centro (cinza) até a borda (cor pura). */
+.satDot {
+  fill: var(--cc-paper);
+  stroke: var(--cc-ink);
+  stroke-width: 2.6;
+  pointer-events: none;
+}
+
+.label {
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.labelDisc {
+  fill: var(--cc-paper);
+  stroke: var(--cc-ink);
+  stroke-width: 1.2;
+}
+
+.labelText {
+  fill: var(--cc-ink);
+  font-family: var(--font-body);
+  font-size: 8.4px;
+  font-weight: 600;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
