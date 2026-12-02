@@ -24,7 +24,7 @@ e é desenhada com ele.
 
 ## Sobre o projeto
 
-Estou desenvolvendo este projeto para estudar web design: estilos visuais, cores, 3D e efeitos interativos, movimento, padrões de interface, tipografia, experiência do usuário e composição. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
+Estou desenvolvendo este projeto para estudar web design: estilos visuais, 3D e efeitos interativos, movimento, cores, padrões de interface, tipografia, experiência do usuário e composição. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
 
 A página sobre vidro fosco é feita de vidro fosco. A do minimalismo quase não tem nada. A de tipografia vai explicar cada fonte escrita nela mesma.
 
@@ -52,15 +52,15 @@ O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
 | Estilos visuais | 17 | 17 |
-| Cores | 9 | 7 |
 | 3D e efeitos | 7 | 4 |
 | Movimento | 7 | 5 |
+| Cores | 9 | 7 |
 | Padrões de interface | 11 | 2 |
 | Tipografia | 6 | 1 |
 | Experiência do usuário | 10 | 0 |
 | Composição | 5 | 0 |
 
-**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Linha do tempo dos estilos; Círculo cromático; Regra 60-30-10; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
+**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorphism; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; GSAP e sites premiados; Círculo cromático; Regra 60-30-10; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes; Skeleton; Estados de um botão; Personalidade das fontes.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 

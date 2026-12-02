@@ -42,25 +42,8 @@ const allCategories = [
     ],
   },
   {
-    id: 'cores',
-    number: '02',
-    title: 'Cores',
-    blurb: 'Quais cores combinam, o que comunicam e como montar uma paleta.',
-    items: [
-      { spec: '301', slug: 'circulo-cromatico', title: 'Círculo cromático' },
-      { spec: '302', slug: 'harmonias', title: 'Harmonias de cores' },
-      { spec: '303', slug: 'regra-60-30-10', title: 'Regra 60-30-10' },
-      { spec: '304', slug: 'psicologia-das-cores', title: 'Psicologia das cores' },
-      { spec: '305', slug: 'cores-e-marca', title: 'Cores e marca' },
-      { spec: '306', slug: 'construindo-uma-paleta', title: 'Construindo uma paleta' },
-      { spec: '307', slug: 'contraste-e-leitura', title: 'Contraste e leitura' },
-      { spec: '308', slug: 'claro-e-escuro', title: 'Modo claro e modo escuro' },
-      { spec: '309', slug: 'gradientes', title: 'Gradientes' },
-    ],
-  },
-  {
     id: 'efeitos',
-    number: '03',
+    number: '02',
     title: '3D e efeitos',
     blurb: 'Profundidade, partículas e física: o que impressiona e quanto pesa.',
     items: [
@@ -75,7 +58,7 @@ const allCategories = [
   },
   {
     id: 'movimento',
-    number: '04',
+    number: '03',
     title: 'Movimento',
     blurb: 'Animação com propósito, do detalhe ao espetáculo.',
     items: [
@@ -86,6 +69,23 @@ const allCategories = [
       { spec: '805', slug: 'transicoes-entre-paginas', title: 'Transições entre páginas' },
       { spec: '806', slug: 'gsap', title: 'GSAP e sites premiados' },
       { spec: '807', slug: 'movimento-na-medida', title: 'Movimento na medida' },
+    ],
+  },
+  {
+    id: 'cores',
+    number: '04',
+    title: 'Cores',
+    blurb: 'Quais cores combinam, o que comunicam e como montar uma paleta.',
+    items: [
+      { spec: '301', slug: 'circulo-cromatico', title: 'Círculo cromático' },
+      { spec: '302', slug: 'harmonias', title: 'Harmonias de cores' },
+      { spec: '303', slug: 'regra-60-30-10', title: 'Regra 60-30-10' },
+      { spec: '304', slug: 'psicologia-das-cores', title: 'Psicologia das cores' },
+      { spec: '305', slug: 'cores-e-marca', title: 'Cores e marca' },
+      { spec: '306', slug: 'construindo-uma-paleta', title: 'Construindo uma paleta' },
+      { spec: '307', slug: 'contraste-e-leitura', title: 'Contraste e leitura' },
+      { spec: '308', slug: 'claro-e-escuro', title: 'Modo claro e modo escuro' },
+      { spec: '309', slug: 'gradientes', title: 'Gradientes' },
     ],
   },
   {
