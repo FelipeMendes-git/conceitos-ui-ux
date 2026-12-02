@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { categories, concepts, findConcept } from '../catalog.js'
+import { categories, findConcept } from '../catalog.js'
 import { isReady } from '../pages.js'
 import { Link } from '../router.jsx'
 import styles from './Menu.module.css'
@@ -36,11 +36,6 @@ export default function Menu({ currentPath, onNavigate }) {
     })
   }
 
-  const readyCount = concepts.filter(
-    (concept) => !concept.category.devOnly && isReady(concept.key),
-  ).length
-  const totalCount = concepts.filter((concept) => !concept.category.devOnly).length
-
   return (
     <nav id="menu" className={styles.menu} aria-label="Conceitos do guia">
       <Link
@@ -57,9 +52,6 @@ export default function Menu({ currentPath, onNavigate }) {
         {categories.map((category) => {
           const isOpen = openGroups.has(category.id)
           const panelId = `menu-${category.id}`
-          const built = category.items.filter((item) =>
-            isReady(`${category.id}/${item.slug}`),
-          ).length
 
           return (
             <li key={category.id} className={styles.group}>
@@ -73,14 +65,6 @@ export default function Menu({ currentPath, onNavigate }) {
                 >
                   <span className={styles.groupNumber}>{category.number}</span>
                   <span className={styles.groupTitle}>{category.title}</span>
-                  <span className={styles.groupCount}>
-                    <span aria-hidden="true">
-                      {built}/{category.items.length}
-                    </span>
-                    <span className="sr-only">
-                      {built} de {category.items.length} telas prontas
-                    </span>
-                  </span>
                 </button>
               </h2>
 
@@ -115,12 +99,6 @@ export default function Menu({ currentPath, onNavigate }) {
           )
         })}
       </ul>
-
-      <p className={styles.footer}>
-        Em construção
-        <br />
-        {readyCount} de {totalCount} telas prontas
-      </p>
     </nav>
   )
 }

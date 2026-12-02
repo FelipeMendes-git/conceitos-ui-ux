@@ -230,8 +230,7 @@
   font-size: 1.35rem;
 }
 
-[data-concept='navegacao'][data-nav='topo'] #menu > a:first-child > span + span,
-[data-concept='navegacao'][data-nav='topo'] #menu > p {
+[data-concept='navegacao'][data-nav='topo'] #menu > a:first-child > span + span {
   display: none;
 }
 
@@ -240,6 +239,7 @@
   flex-wrap: wrap;
   flex: 1;
   align-items: stretch;
+  padding-bottom: 0;
 }
 
 /* O li fica estático: o painel se posiciona pela barra inteira, de ponta a
@@ -259,8 +259,7 @@
   white-space: nowrap;
 }
 
-[data-concept='navegacao'][data-nav='topo'] #menu h2 > button > span:first-child,
-[data-concept='navegacao'][data-nav='topo'] #menu h2 > button > span:last-child {
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button > span:first-child {
   display: none;
 }
 
