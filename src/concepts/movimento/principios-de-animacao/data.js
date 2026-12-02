@@ -175,7 +175,6 @@ export const RELATED = [
     to: 'movimento/ritmo-do-movimento',
     why: 'A aceleração e a freada de cada movimento: o que o faz parecer natural ou robótico.',
   },
-  { to: 'movimento/movimento-na-medida', why: 'Quando a animação atrapalha e quem pede menos movimento.' },
   { to: 'movimento/transicoes-entre-paginas', why: 'A continuidade levada para a troca de uma página inteira.' },
   { to: 'estilos/material-design', why: 'Um sistema de design inteiro em que o movimento tem significado.' },
 ]

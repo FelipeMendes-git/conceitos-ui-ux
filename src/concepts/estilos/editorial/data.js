@@ -168,7 +168,6 @@ export const NOT_THIS = [
 ]
 
 export const RELATED = [
-  { to: 'tipografia/hierarquia-tipografica', why: 'O salto de tamanho, a fundo.' },
   { to: 'tipografia/combinacao-de-fontes', why: 'Como juntar três famílias sem brigar.' },
   { to: 'tipografia/legibilidade', why: 'A coluna de leitura e o que mais pesa.' },
   { to: 'estilos/estilo-suico', why: 'O vizinho de grade e letra neutra.' },

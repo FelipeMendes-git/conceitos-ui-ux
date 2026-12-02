@@ -250,5 +250,4 @@ export const RELATED = [
   { to: 'estilos/maximalismo', why: 'O oposto, com as regras que o seguram num site.' },
   { to: 'estilos/flat-design', why: 'O vizinho com que o minimalismo mais se confunde.' },
   { to: 'estilos/estilo-suico', why: 'A grade e a letra que o minimalismo herdou.' },
-  { to: 'ux/carga-mental', why: 'Por que menos opções ajudam a decidir.' },
 ]

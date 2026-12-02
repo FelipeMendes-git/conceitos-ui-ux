@@ -412,5 +412,4 @@ export const RELATED = [
   { to: 'estilos/minimalismo', why: 'Tirar até sobrar o essencial.' },
   { to: 'estilos/flat-design', why: 'O visual chapado que herdou o suíço.' },
   { to: 'estilos/editorial', why: 'A cara de revista.' },
-  { to: 'tipografia/hierarquia-tipografica', why: 'Tamanho e peso guiando a leitura.' },
 ]

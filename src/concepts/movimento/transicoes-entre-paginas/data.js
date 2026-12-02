@@ -221,9 +221,4 @@ export const RELATED = [
     title: 'Princípios de animação',
     text: 'Por que a saída é mais curta que a entrada.',
   },
-  {
-    to: '/movimento/movimento-na-medida',
-    title: 'Movimento na medida',
-    text: 'Quanto movimento cabe num site sem cansar.',
-  },
 ]

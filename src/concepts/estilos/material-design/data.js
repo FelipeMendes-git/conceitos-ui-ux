@@ -261,7 +261,6 @@ export const NOT_THIS = [
 export const RELATED = [
   { to: 'estilos/flat-design', why: 'O plano de onde o Material partiu.' },
   { to: 'estilos/esqueumorfismo', why: 'O objeto de verdade que ele deixou para trás.' },
-  { to: 'ux/sistemas-de-design', why: 'O que é um kit de peças com regras.' },
   { to: 'cores/construindo-uma-paleta', why: 'Uma cor de origem, muitos tons.' },
   { to: 'cores/claro-e-escuro', why: 'Os mesmos papéis, em outros tons.' },
 ]

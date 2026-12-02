@@ -68,7 +68,6 @@ const allCategories = [
       { spec: '804', slug: 'parallax', title: 'Parallax' },
       { spec: '805', slug: 'transicoes-entre-paginas', title: 'Transições entre páginas' },
       { spec: '806', slug: 'gsap', title: 'GSAP e sites premiados' },
-      { spec: '807', slug: 'movimento-na-medida', title: 'Movimento na medida' },
     ],
   },
   {
@@ -115,7 +114,6 @@ const allCategories = [
     items: [
       { spec: '201', slug: 'anatomia-da-letra', title: 'Anatomia da letra e famílias' },
       { spec: '203', slug: 'personalidade-das-fontes', title: 'Personalidade das fontes' },
-      { spec: '204', slug: 'hierarquia-tipografica', title: 'Hierarquia tipográfica' },
       { spec: '205', slug: 'combinacao-de-fontes', title: 'Combinação de fontes' },
       { spec: '206', slug: 'legibilidade', title: 'Legibilidade' },
       { spec: '207', slug: 'tipografia-como-imagem', title: 'Tipografia como imagem' },
@@ -127,16 +125,11 @@ const allCategories = [
     title: 'Experiência do usuário',
     blurb: 'Por que algumas interfaces são fáceis e outras cansam.',
     items: [
-      { spec: '901', slug: 'ui-e-ux', title: 'UI ≠ UX' },
-      { spec: '902', slug: 'leis-de-ux', title: 'Leis de UX' },
-      { spec: '903', slug: 'heuristicas-de-nielsen', title: 'Heurísticas de Nielsen' },
       { spec: '904', slug: 'pistas-de-uso', title: 'Pistas de uso' },
-      { spec: '905', slug: 'carga-mental', title: 'Carga mental' },
       { spec: '909', slug: 'texto-que-orienta', title: 'Texto que orienta' },
       { spec: '910', slug: 'dark-patterns', title: 'Dark patterns' },
       { spec: '906', slug: 'design-responsivo', title: 'Design responsivo' },
       { spec: '907', slug: 'acessibilidade', title: 'Acessibilidade' },
-      { spec: '908', slug: 'sistemas-de-design', title: 'Sistemas de design' },
     ],
   },
   {
@@ -148,7 +141,6 @@ const allCategories = [
       { spec: '401', slug: 'hierarquia-visual', title: 'Hierarquia visual' },
       { spec: '402', slug: 'espaco-em-branco', title: 'Espaço em branco' },
       { spec: '404', slug: 'gestalt', title: 'Princípios da Gestalt' },
-      { spec: '406', slug: 'padroes-de-leitura', title: 'Padrões de leitura' },
       { spec: '409', slug: 'primeira-dobra', title: 'Primeira dobra' },
     ],
   },

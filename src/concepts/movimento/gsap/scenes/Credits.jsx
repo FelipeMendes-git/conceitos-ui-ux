@@ -29,7 +29,6 @@ const CREDITS = [
 const RELATED = [
   { to: 'movimento/principios-de-animacao', why: 'As regras clássicas do movimento.' },
   { to: 'movimento/animacoes-de-rolagem', why: 'A rolagem que conduz a cena, em profundidade.' },
-  { to: 'movimento/movimento-na-medida', why: 'Quando o movimento atrapalha, e como desligá-lo.' },
   { to: 'efeitos/3d-na-web', why: 'Quando a cena ganha profundidade de verdade.' },
 ]
 

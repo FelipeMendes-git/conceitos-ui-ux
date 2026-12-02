@@ -242,6 +242,4 @@ export const RELATED = [
   { to: 'padroes/estados-vazios', why: 'Quando não há nada para chegar.' },
   { to: 'padroes/cartoes-e-listas', why: 'As formas que o esqueleto mais copia.' },
   { to: 'padroes/estados-de-um-botao', why: 'A espera depois de um clique.' },
-  { to: 'movimento/movimento-na-medida', why: 'Por que o brilho para para quem pede menos movimento.' },
-  { to: 'ux/leis-de-ux', why: 'Por que uma espera com forma parece mais curta.' },
 ]

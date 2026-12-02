@@ -245,5 +245,4 @@ export const RELATED = [
   { to: 'movimento/animacoes-de-rolagem', why: 'Quando a rolagem move peças da página, não a câmera.' },
   { to: 'movimento/parallax', why: 'Profundidade com camadas planas, sem 3D.' },
   { to: 'movimento/gsap', why: 'A ferramenta que mais liga rolagem a animação.' },
-  { to: 'movimento/movimento-na-medida', why: 'Quanto movimento uma página aguenta.' },
 ]

@@ -199,7 +199,6 @@ export const COSTS = [
 export const RELATED = [
   { to: 'movimento/parallax', why: 'Camadas em velocidades diferentes: o uso mais famoso da animação amarrada.' },
   { to: 'movimento/gsap', why: 'A ferramenta dos sites premiados, e o que se faz com ela além do navegador.' },
-  { to: 'movimento/movimento-na-medida', why: 'Quando o movimento atrapalha, e quem pede menos.' },
   { to: 'movimento/ritmo-do-movimento', why: 'A curva que faz uma entrada parecer natural.' },
   { to: 'composicao/primeira-dobra', why: 'O que aparece antes de qualquer rolagem.' },
 ]
