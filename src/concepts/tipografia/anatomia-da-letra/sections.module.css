@@ -1,0 +1,544 @@
+/* As seções da tela. Tudo na família da página; as cores são as das réguas. */
+
+.name {
+  font-size: 1.25rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  line-height: 1.25;
+}
+
+.text {
+  margin-top: 0.4rem;
+  color: var(--al-muted);
+  line-height: 1.55;
+}
+
+/* ---------- As linhas ---------- */
+
+.specimen {
+  --lh: 1.3;
+
+  font-size: min(13rem, calc(18cqi / max(1, var(--al-wdth-n, 1))));
+  font-weight: var(--al-wght);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lines {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem clamp(1rem, 2cqi, 1.75rem);
+  margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 64rem) {
+  .lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .lines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Cada nome começa com um traço da cor da sua régua. */
+.line {
+  padding-top: 0.8rem;
+  border-top: 3px solid var(--c);
+}
+
+.line[data-line='asc'] {
+  --c: var(--al-c-asc);
+}
+
+.line[data-line='cap'] {
+  --c: var(--al-c-cap);
+}
+
+.line[data-line='x'] {
+  --c: var(--al-c-x);
+}
+
+.line[data-line='base'] {
+  --c: var(--al-c-base);
+}
+
+.line[data-line='desc'] {
+  --c: var(--al-c-desc);
+}
+
+.line .name {
+  color: color-mix(in srgb, var(--c) 70%, var(--al-ink));
+}
+
+/* ---------- As partes: células de editor de fontes ---------- */
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--al-rule);
+  border-left: 1px solid var(--al-rule);
+  list-style: none;
+}
+
+@container (max-width: 56rem) {
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 30rem) {
+  .cells {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cell {
+  min-width: 0;
+  padding: 0 clamp(1rem, 2cqi, 1.5rem) clamp(1.25rem, 2.5cqi, 1.75rem);
+  border-right: 1px solid var(--al-rule);
+  border-bottom: 1px solid var(--al-rule);
+  background: var(--al-cell);
+}
+
+/* A letra, duas vezes no mesmo lugar: a preta embaixo e a colorida em cima,
+   recortada só na parte. As medidas (--b, --x, --cap…) vêm de .al-ruled. */
+.glyph {
+  --lh: 1.3;
+  --part: var(--al-c-base);
+
+  display: grid;
+  justify-content: center;
+  margin: 0 calc(clamp(1rem, 2cqi, 1.5rem) * -1) 1rem;
+  font-size: clamp(7rem, 15cqi, 10rem);
+  font-weight: var(--al-wght);
+  font-style: normal;
+  font-stretch: 100%;
+}
+
+.glyph > span {
+  grid-area: 1 / 1;
+}
+
+.ink {
+  position: relative;
+  color: var(--al-ink);
+}
+
+.mark {
+  position: relative;
+  color: var(--part);
+}
+
+/* A altura da caixa da letra é a entrelinha; daí sai o "de baixo" do recorte. */
+.glyph[data-part='serifa'] .mark {
+  --t1: calc(var(--b) - var(--cap) * 1em - 0.02em);
+  --t2: calc(var(--b) - var(--cap) * 1em + 0.075em);
+  --b1: calc(var(--b) - 0.075em);
+  --b2: calc(var(--b) + 0.02em);
+
+  clip-path: polygon(0 var(--t1), 100% var(--t1), 100% var(--t2), 0 var(--t2), 0 var(--b1), 100% var(--b1), 100% var(--b2), 0 var(--b2));
+}
+
+.glyph[data-part='haste'] .mark {
+  clip-path: inset(calc(var(--b) - var(--asc) * 1em + 0.1em) 0 calc(var(--lh) * 1em - var(--b) + 0.09em) 0);
+}
+
+.glyph[data-part='bojo'] .mark {
+  clip-path: inset(calc(var(--b) - var(--x) * 1em - 0.03em) 0 calc(var(--lh) * 1em - var(--b) - 0.03em) 38%);
+}
+
+.glyph[data-part='barra'] .mark {
+  clip-path: inset(calc(var(--b) - var(--cap) * 0.42em) 24% calc(var(--lh) * 1em - var(--b) + var(--cap) * 0.26em) 24%);
+}
+
+.glyph[data-part='terminal'] .mark {
+  clip-path: inset(calc(var(--b) - var(--x) * 1em - 0.04em) 0 calc(var(--lh) * 1em - var(--b) + var(--x) * 1em - 0.24em) 52%);
+}
+
+/* O olho é o vazio: a cor fica atrás da letra, no meio da altura-x. */
+.counter {
+  align-self: start;
+  justify-self: center;
+  width: 0.22em;
+  height: calc(var(--x) * 0.62em);
+  margin-top: calc(var(--b) - var(--x) * 0.81em);
+  border-radius: 50%;
+  background: var(--al-c-x);
+}
+
+/* ---------- Uma família ---------- */
+
+.family {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: start;
+}
+
+@container (max-width: 56rem) {
+  .family {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ladder {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--al-rule);
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--al-rule);
+  background: none;
+  color: var(--al-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.step[aria-pressed='true'] {
+  background: var(--al-ink);
+  color: var(--al-cell);
+}
+
+@media (hover: hover) {
+  .step:hover:not([aria-pressed='true']) {
+    background: var(--al-cell);
+  }
+}
+
+.stepSample {
+  font-size: clamp(1.6rem, 3.6cqi, 2.3rem);
+  line-height: 1.15;
+}
+
+.stepName {
+  font-size: 0.95rem;
+}
+
+.stepValue {
+  margin-left: 0.3rem;
+  color: var(--al-c-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.step[aria-pressed='true'] .stepValue {
+  color: #f6a3d3;
+}
+
+.pairs {
+  display: grid;
+  gap: clamp(1.25rem, 3vh, 2rem);
+}
+
+.pair {
+  padding: 0 1.25rem 1.25rem;
+  border: 1px solid var(--al-rule);
+  background: var(--al-cell);
+}
+
+.pairGlyphs {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  margin: 0 -1.25rem 0.75rem;
+  border-bottom: 1px solid var(--al-rule);
+  font-size: 7rem;
+  font-weight: var(--al-wght);
+  line-height: 1.25;
+}
+
+.pairGlyphs > span + span {
+  color: var(--al-c-base);
+}
+
+.roman {
+  font-style: normal;
+}
+
+.italic {
+  font-style: italic;
+}
+
+/* O mesmo "a", desenhado para 8 pontos e para 144, mostrado no mesmo
+   tamanho. */
+.opszSmall,
+.opszBig {
+  font-style: normal;
+  font-optical-sizing: none;
+}
+
+.opszSmall {
+  font-variation-settings: 'opsz' 8;
+}
+
+.opszBig {
+  font-variation-settings: 'opsz' 144;
+}
+
+/* ---------- As famílias de letra ---------- */
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5cqi, 2.5rem) clamp(1rem, 2.5cqi, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 56rem) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 30rem) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.group {
+  min-width: 0;
+  border-top: 1px solid var(--al-ink);
+}
+
+/* A amostra, grande e cortada pela base: mostra a ponta das hastes, onde
+   cada grupo se diferencia. */
+.groupSample {
+  height: 1.05em;
+  margin: 0.25rem 0 0.6rem;
+  font-size: clamp(5rem, 9cqi, 6.5rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow: hidden;
+  border-bottom: 2px solid var(--al-c-base);
+}
+
+.groupName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: 1.7rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.tag {
+  padding: 0.05rem 0.45rem;
+  background: var(--al-c-x);
+  color: #fff;
+  font-family: var(--al-family);
+  font-size: 0.8rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+}
+
+.facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+}
+
+.facts dt {
+  color: var(--al-c-x);
+  font-size: 0.85rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+}
+
+.facts dd {
+  margin: 0.1rem 0 0;
+  color: var(--al-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Tabelas ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--al-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--al-ink);
+  color: var(--al-c-x);
+  font-size: 0.85rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  font-size: 1.1rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--al-muted);
+  line-height: 1.5;
+}
+
+.table td:last-child {
+  padding-right: 0;
+}
+
+.caption {
+  margin-bottom: 0.75rem;
+  color: var(--al-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: left;
+}
+
+.files {
+  color: var(--al-ink) !important;
+  font-size: 1.3rem;
+  font-weight: min(900, calc(var(--al-wght) + 100));
+  white-space: nowrap;
+}
+
+/* No celular, cada linha da tabela vira uma ficha, com o nome da coluna. */
+@container (max-width: 44rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--al-rule);
+  }
+
+  .table th,
+  .table td {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--al-c-x);
+    font-size: 0.8rem;
+    font-weight: min(900, calc(var(--al-wght) + 200));
+  }
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5cqi, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 64rem) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 30rem) {
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cost {
+  min-width: 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--al-ink);
+}
+
+.label {
+  color: var(--al-c-x);
+  font-size: 0.85rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.figure {
+  margin-top: 0.4rem;
+  font-size: clamp(1.6rem, 3cqi, 2.1rem);
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  line-height: 1.1;
+}
+
+/* ---------- O que não é ---------- */
+
+.nots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5cqi, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 40rem) {
+  .nots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.not {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--al-c-base);
+  background: var(--al-cell);
+}
+
+.subhead {
+  margin-top: clamp(2rem, 5vh, 3rem);
+  font-size: 1.5rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+}
+
+.related {
+  margin-top: 0.75rem;
+}

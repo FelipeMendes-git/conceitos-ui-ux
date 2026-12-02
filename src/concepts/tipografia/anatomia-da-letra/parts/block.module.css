@@ -1,0 +1,41 @@
+/* Uma seção: fio fino em cima, número pequeno, título com réguas e uma frase. */
+
+.block {
+  max-width: var(--col);
+  margin: clamp(3.5rem, 10vh, 6rem) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--al-ink);
+}
+
+.index {
+  color: var(--al-c-base);
+  font-size: 0.85rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.title {
+  --lh: 1.3;
+
+  margin-top: 0.4rem;
+  font-size: clamp(2.2rem, 6cqi, 4.2rem);
+  font-weight: min(900, calc(var(--al-wght) + 100));
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  color: var(--al-muted);
+  font-size: 1.12em;
+  line-height: 1.5;
+}

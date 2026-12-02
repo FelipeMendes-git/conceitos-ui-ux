@@ -1,0 +1,338 @@
+/* A abertura: o nome com as réguas e o laboratório. */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--gutter) 0;
+}
+
+.eyebrow {
+  color: var(--al-c-x);
+  font-size: 0.85rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome, com as réguas ---------- */
+
+.titleWrap {
+  position: relative;
+  margin-top: clamp(0.5rem, 2vh, 1rem);
+  font-size: min(11rem, calc(15.5cqi / max(1, var(--al-wdth-n, 1))));
+}
+
+.title {
+  --lh: 1.22;
+
+  font-size: 1em;
+  font-weight: min(900, calc(var(--al-wght) + 100));
+  letter-spacing: -0.03em;
+}
+
+.titleLine {
+  display: block;
+}
+
+/* Os nomes das réguas, à direita da primeira linha do nome. Ficam na mesma
+   escala do título (em), para cada nome cair em cima da sua régua. */
+.titleWrap .labels.labels {
+  --lh: 1.22;
+
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 15rem;
+  height: calc(var(--lh) * 1em);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: none;
+  pointer-events: none;
+}
+
+/* O item fica na escala do título (as medidas são em em); só o texto dentro
+   dele é pequeno, e sobe para ficar logo acima da régua. */
+.label {
+  position: absolute;
+  right: 0;
+  height: 0;
+}
+
+.labelText {
+  display: block;
+  padding: 0 0 0.2rem 0.5rem;
+  background: var(--al-paper);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: min(900, calc(var(--al-wght) + 100));
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-100%);
+}
+
+.label[data-line='asc'] {
+  top: calc(var(--b) - var(--asc) * 1em);
+  color: var(--al-muted);
+}
+
+.label[data-line='cap'] {
+  top: calc(var(--b) - var(--cap) * 1em);
+  color: var(--al-muted);
+}
+
+/* A altura das maiúsculas e a ascendente quase se tocam: este nome vai
+   para baixo da régua. */
+.label[data-line='cap'] .labelText {
+  transform: translateY(0.15rem);
+}
+
+.label[data-line='x'] {
+  top: calc(var(--b) - var(--x) * 1em);
+  color: var(--al-c-x);
+}
+
+.label[data-line='base'] {
+  top: var(--b);
+  color: var(--al-c-base);
+}
+
+.label[data-line='desc'] {
+  top: calc(var(--b) + var(--desc) * 1em);
+  color: var(--al-muted);
+}
+
+@container (max-width: 58rem) {
+  .titleWrap .labels.labels {
+    display: none;
+  }
+}
+
+/* As réguas se desenham da esquerda para a direita ao abrir a tela. */
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    animation: draw 1.2s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+
+  .label {
+    animation: appear 0.5s 0.9s ease-out both;
+  }
+}
+
+@keyframes draw {
+  from {
+    background-size: 0% calc(var(--lh) * 1em);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Embaixo: a frase e o laboratório ---------- */
+
+.under {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4cqi, 4rem);
+  align-items: start;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+@container (max-width: 52rem) {
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lede {
+  font-size: clamp(1.15rem, 1.9cqi, 1.4rem);
+  line-height: 1.5;
+}
+
+.lab {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.1rem, 2.5cqi, 1.6rem);
+  border: 1px solid var(--al-ink);
+  background:
+    linear-gradient(var(--al-grid) 1px, transparent 1px) 0 0 / 100% 1.5rem,
+    var(--al-cell);
+}
+
+.labHead {
+  display: grid;
+  gap: 0.2rem;
+  float: left;
+  width: 100%;
+  margin-bottom: 1.1rem;
+  padding: 0;
+}
+
+.labHead + * {
+  clear: both;
+}
+
+.labEyebrow {
+  color: var(--al-c-base);
+  font-size: 0.78rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.labTitle {
+  font-size: 1.45rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  line-height: 1.2;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  margin-top: 1rem;
+}
+
+.controlName {
+  font-weight: min(900, calc(var(--al-wght) + 200));
+}
+
+.controlValue {
+  justify-self: end;
+  color: var(--al-c-x);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O controle deslizante, desenhado como uma régua: traço fino com marcas e
+   um cursor quadrado. */
+.range {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 0.7rem;
+  border-bottom: 2px solid var(--al-ink);
+  background: repeating-linear-gradient(to right, var(--al-ink) 0 1px, transparent 1px 12.5%) 0 100% / calc(100% + 1px) 100%
+    no-repeat;
+}
+
+.range::-moz-range-track {
+  height: 0.7rem;
+  border-bottom: 2px solid var(--al-ink);
+  background: repeating-linear-gradient(to right, var(--al-ink) 0 1px, transparent 1px 12.5%) 0 100% / calc(100% + 1px) 100%
+    no-repeat;
+}
+
+.range::-webkit-slider-thumb {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  border: 2px solid var(--al-ink);
+  background: var(--al-c-base);
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--al-ink);
+  border-radius: 0;
+  background: var(--al-c-base);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.3rem;
+}
+
+.toggle {
+  display: flex;
+  border: 1px solid var(--al-ink);
+}
+
+.choice {
+  cursor: pointer;
+}
+
+.choiceFace {
+  display: block;
+  padding: 0.45rem 1rem;
+  font-size: 1.05rem;
+}
+
+.choice + .choice .choiceFace {
+  border-left: 1px solid var(--al-ink);
+}
+
+.choice input:checked + .choiceFace {
+  background: var(--al-ink);
+  color: var(--al-cell);
+}
+
+.choice input:focus-visible + .choiceFace,
+.switch input:focus-visible + .switchTrack {
+  outline: 2px solid var(--al-c-base);
+  outline-offset: 3px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+
+/* O interruptor: três réguas que ficam coloridas quando ligado. */
+.switchTrack {
+  flex: none;
+  width: 2.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--al-ink);
+  background:
+    linear-gradient(var(--al-muted), var(--al-muted)) 0 28% / 100% 1px no-repeat,
+    linear-gradient(var(--al-muted), var(--al-muted)) 0 52% / 100% 1px no-repeat,
+    linear-gradient(var(--al-muted), var(--al-muted)) 0 78% / 100% 1px no-repeat,
+    var(--al-paper);
+  transition: background-color 0.2s;
+}
+
+.switch input:checked + .switchTrack {
+  background:
+    linear-gradient(var(--al-c-asc), var(--al-c-asc)) 0 28% / 100% 2px no-repeat,
+    linear-gradient(var(--al-c-x), var(--al-c-x)) 0 52% / 100% 2px no-repeat,
+    linear-gradient(var(--al-c-base), var(--al-c-base)) 0 78% / 100% 2px no-repeat,
+    #fff;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 1.2rem;
+  color: var(--al-muted);
+  font-size: 0.95rem;
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--al-c-base);
+  font: inherit;
+  cursor: pointer;
+}

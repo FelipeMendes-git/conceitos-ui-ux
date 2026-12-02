@@ -1,0 +1,88 @@
+/*
+ * A moldura da tela "Anatomia da letra e famílias".
+ *
+ * Uma coluna só (--col), com a mesma margem lateral (--gutter), sobre o papel
+ * com a grade fina de um editor de fontes. O peso, a largura e o estilo da
+ * letra vêm do laboratório (theme.css).
+ */
+
+.page {
+  --col: 76rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--al-ink);
+  font-family: var(--al-family);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* A grade do papel, fixa atrás de tudo. */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--al-grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    linear-gradient(90deg, var(--al-grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    var(--al-paper);
+  pointer-events: none;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 4.5rem) auto 0;
+  padding: 0 var(--gutter) clamp(1.5rem, 5vh, 3rem);
+  border-top: 0;
+  gap: clamp(1rem, 2cqi, 1.5rem);
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--al-ink);
+  background: var(--al-cell);
+  color: var(--al-ink);
+  font-size: 1.4rem;
+  font-weight: min(900, calc(var(--al-wght) + 200));
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--al-c-x);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    background: var(--al-ink);
+    color: var(--al-cell);
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

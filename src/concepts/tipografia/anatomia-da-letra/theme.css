@@ -1,0 +1,143 @@
+/*
+ * Pele da tela "Anatomia da letra e famílias".
+ *
+ * A mesa de quem desenha letras: papel cinza-azulado com grade fina, tinta
+ * quase preta e réguas finas coloridas, como num editor de fontes. A página
+ * inteira, menu incluído, usa uma família só (a Roboto Serif); o laboratório
+ * (lab.js) muda o peso, a largura e o estilo dela e liga as réguas em todo
+ * o texto.
+ *
+ * Contraste sobre o papel (#e6eaec): tinta #11161a, 15:1; cinza de apoio
+ * #4a545c, 6,8:1; magenta #a3166e, 6,4:1; verde-água #00676d, 5,6:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,100..900;1,8..144,50..150,100..900&display=swap');
+
+/* As letras dos outros cinco grupos só aparecem nos nomes e nas amostras:
+   o pedido traz só as letras usadas, e cada uma pesa poucos kB. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400&family=Roboto+Slab:wght@400&family=Space+Mono&family=Caveat:wght@500&family=Abril+Fatface&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%C3%A7%C3%A3%C3%A9%C3%B5%20&display=swap');
+
+[data-concept='anatomia-da-letra'] {
+  --al-paper: #e6eaec;
+  --al-cell: #f1f4f5;
+  --al-ink: #11161a;
+  --al-muted: #4a545c;
+  --al-grid: rgb(17 22 26 / 0.055);
+  --al-rule: rgb(17 22 26 / 0.2);
+
+  /* As réguas. Uma cor para cada linha que importa; as outras em cinza. */
+  --al-c-base: #a3166e;
+  --al-c-x: #00676d;
+  --al-c-cap: #6d7a84;
+  --al-c-asc: #8f9aa2;
+  --al-c-desc: #8f9aa2;
+
+  /* Medidas de partida, trocadas pelas medidas reais assim que a letra
+     carrega (lab.js). */
+  --al-wght: 400;
+  --al-wdth: 100%;
+
+  --al-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--al-paper);
+  --page-fg: var(--al-ink);
+  --page-muted: var(--al-muted);
+  --page-accent: var(--al-c-base);
+  --page-rule: var(--al-rule);
+
+  --font-display: var(--al-family);
+  --font-body: var(--al-family);
+  --font-mono: var(--al-family);
+
+  /* ---------- Menu: a mesma folha, na mesma família ---------- */
+  --menu-bg: var(--al-cell);
+  --menu-fg: var(--al-ink);
+  --menu-muted: var(--al-muted);
+  --menu-accent: var(--al-c-base);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--al-rule);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--al-family);
+
+  scrollbar-color: #a6b0b7 var(--al-paper);
+}
+
+/* O peso, a largura e o estilo do laboratório valem para a tela toda. */
+[data-concept='anatomia-da-letra'] body {
+  font-weight: var(--al-wght);
+  font-stretch: var(--al-wdth);
+}
+
+[data-concept='anatomia-da-letra'] body * {
+  font-stretch: inherit;
+}
+
+[data-concept='anatomia-da-letra'][data-al-italic='on'] body {
+  font-style: italic;
+}
+
+/*
+ * ---------- As réguas ----------
+ *
+ * Cada régua é uma faixa de 1 px num degradê que se repete a cada linha de
+ * texto (o tamanho do ladrilho é a entrelinha). A linha de base fica onde a
+ * fonte a põe: metade da sobra da entrelinha, mais a parte de cima da caixa
+ * da fonte. As outras linhas se medem a partir dela.
+ *
+ * .al-ruled  usa as medidas da letra de título; o texto corrido, as de texto.
+ */
+[data-concept='anatomia-da-letra'] .al-ruled {
+  --fa: var(--al-t-fa, 1.05);
+  --fd: var(--al-t-fd, 0.27);
+  --x: var(--al-t-x, 0.53);
+  --cap: var(--al-t-cap, 0.71);
+  --asc: var(--al-t-asc, 0.76);
+  --desc: var(--al-t-desc, 0.21);
+}
+
+[data-concept='anatomia-da-letra'] .al-ruled,
+[data-concept='anatomia-da-letra'][data-al-rulers='on'] main :is(p, h3, dt, dd, td, th) {
+  --b: calc(((var(--lh) - var(--fa) - var(--fd)) / 2 + var(--fa)) * 1em);
+  --w: max(1px, 0.012em);
+
+  line-height: var(--lh);
+  background-image:
+    linear-gradient(transparent calc(var(--b) - var(--asc) * 1em), var(--al-c-asc) 0, var(--al-c-asc) calc(var(--b) - var(--asc) * 1em + var(--w)), transparent 0),
+    linear-gradient(transparent calc(var(--b) - var(--cap) * 1em), var(--al-c-cap) 0, var(--al-c-cap) calc(var(--b) - var(--cap) * 1em + var(--w)), transparent 0),
+    linear-gradient(transparent calc(var(--b) - var(--x) * 1em), var(--al-c-x) 0, var(--al-c-x) calc(var(--b) - var(--x) * 1em + var(--w)), transparent 0),
+    linear-gradient(transparent var(--b), var(--al-c-base) 0, var(--al-c-base) calc(var(--b) + var(--w)), transparent 0),
+    linear-gradient(transparent calc(var(--b) + var(--desc) * 1em), var(--al-c-desc) 0, var(--al-c-desc) calc(var(--b) + var(--desc) * 1em + var(--w)), transparent 0);
+  background-size: 100% calc(var(--lh) * 1em);
+  background-repeat: repeat-y;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+/* Com as réguas ligadas, o texto corrido usa as medidas da letra pequena e
+   mostra só as duas linhas que mais importam para ler: a base e a altura-x. */
+[data-concept='anatomia-da-letra'][data-al-rulers='on'] main :is(p, h3, dt, dd, td, th):not(.al-ruled) {
+  --lh: 1.6;
+  --al-c-asc: transparent;
+  --al-c-cap: transparent;
+  --al-c-desc: transparent;
+  --fa: var(--al-s-fa, 1.05);
+  --fd: var(--al-s-fd, 0.27);
+  --x: var(--al-s-x, 0.55);
+  --cap: var(--al-s-cap, 0.71);
+  --asc: var(--al-s-asc, 0.76);
+  --desc: var(--al-s-desc, 0.21);
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='anatomia-da-letra'] ::selection {
+  background: var(--al-c-x);
+  color: #fff;
+}
+
+[data-concept='anatomia-da-letra'] :focus-visible {
+  outline: 2px solid var(--al-c-base);
+  outline-offset: 3px;
+}
