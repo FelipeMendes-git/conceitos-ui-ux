@@ -1,0 +1,206 @@
+/* As seções da página: grades de folhas apoiadas no chão de cada bloco. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: clamp(0.9rem, 2cqi, 1.25rem);
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 64rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: clamp(0.9rem, 2cqi, 1.25rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.15rem, 2.4cqi, 1.5rem);
+}
+
+.card[data-on='false'] {
+  border-style: dashed;
+}
+
+.push {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.name {
+  font-family: var(--fi-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.label {
+  color: var(--fi-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.text {
+  color: var(--fi-muted);
+}
+
+.figure {
+  color: var(--fi-accent);
+  font-family: var(--fi-display);
+  font-size: clamp(2rem, 4cqi, 2.6rem);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Dose ---------- */
+
+.dose {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  color: var(--fi-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.doseDots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+/* Três bolinhas paradas sobre um risco de chão. */
+.doseDots {
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--fi-floor);
+}
+
+.doseDots span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1.5px solid var(--fi-muted);
+  border-radius: 50%;
+}
+
+.doseDots span[data-filled='true'] {
+  border-color: var(--fi-accent);
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 45%), var(--fi-accent);
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--fi-line);
+  font-size: 0.95rem;
+}
+
+.here > span {
+  color: var(--fi-accent);
+  font-weight: 600;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.4rem, 3cqi, 2.25rem);
+}
+
+@container (max-width: 48rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--fi-display);
+  font-size: clamp(1.5rem, 3.2cqi, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  color: var(--fi-accent);
+  font-weight: 600;
+}
+
+.saysList dd {
+  margin: 0.2rem 0 0;
+  color: var(--fi-muted);
+}
+
+/* ---------- Veredito ---------- */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.mark {
+  color: var(--fi-accent);
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  color: var(--fi-muted);
+}
+
+.subhead {
+  width: fit-content;
+  margin: clamp(2rem, 5vh, 3rem) 0 1rem;
+  font-family: var(--fi-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.related ul {
+  margin: 0;
+}
+
+.related a {
+  color: var(--fi-ink);
+}
+
+.worldRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}

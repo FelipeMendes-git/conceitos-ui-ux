@@ -1,0 +1,33 @@
+/* Uma seção da página. O conteúdo fica apoiado numa linha de chão grossa:
+   é nela que os blocos caem e quicam (bodies.js). */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 6rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  margin-bottom: clamp(1.2rem, 3.5vh, 2rem);
+}
+
+.title {
+  font-family: var(--fi-display);
+  font-size: clamp(2.1rem, 5.2cqi, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+  color: var(--fi-muted);
+  font-size: 1.1rem;
+}
+
+.body {
+  border-bottom: 4px solid var(--fi-floor);
+  transition: border-color 0.4s ease;
+}

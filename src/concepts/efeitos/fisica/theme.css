@@ -1,0 +1,154 @@
+/*
+ * Pele da tela "Física na interface": um laboratório de física.
+ *
+ * O fundo é a bancada; os painéis são folhas lisas apoiadas nela; a
+ * abertura é a caixa de ensaio, com papel quadriculado e um chão grosso,
+ * onde vivem as bolas do título. Os blocos da página também têm chão: uma
+ * linha grossa onde caem e quicam.
+ *
+ * O mundo escolhido no laboratório veste a página inteira, menu incluído: o
+ * elemento raiz recebe data-fi-world e as variáveis abaixo trocam juntas.
+ *
+ *   Terra     bancada cinza, cobalto e vermelho (o do começo)
+ *   Lua       cinza-escuro de rocha, bolas de pedra
+ *   Órbita    branco de estação espacial com laranja de sinalização
+ *   Júpiter   marrom-ferrugem com creme e coral, as faixas do planeta
+ *
+ * Contraste (WCAG 2), conferido nos quatro mundos sobre o painel: a tinta
+ * passa de 12:1; o texto de apoio, de 7:1; o destaque usado em texto, de 4,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&family=Albert+Sans:wght@400;600&family=Fragment+Mono&display=swap');
+
+[data-concept='fisica'] {
+  /* ---------- Terra, o mundo do começo ---------- */
+  --fi-ground: #d3d8de;
+  --fi-panel: #f7f8fa;
+  --fi-tank: #eceff3;
+  --fi-line: rgb(18 22 30 / 0.16);
+  --fi-ink: #12161e;
+  --fi-muted: #47505d;
+  --fi-accent: #2643d8;
+  --fi-accent-ink: #ffffff;
+  --fi-floor: #12161e;
+
+  /* As quatro cores das bolas e a letra de cada uma. */
+  --fi-b0: #2643d8;
+  --fi-l0: #ffffff;
+  --fi-b1: #e8432a;
+  --fi-l1: #ffffff;
+  --fi-b2: #12161e;
+  --fi-l2: #ffffff;
+  --fi-b3: #f4f5f7;
+  --fi-l3: #12161e;
+
+  --fi-display: 'Gabarito', 'Albert Sans', system-ui, sans-serif;
+  --fi-radius: 14px;
+
+  /* Uma mola calculada ponto a ponto: passa do ponto e assenta. */
+  --fi-spring: linear(0, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.077 20.4%, 1.149 24.3%, 1.163 27%, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991 46.6%, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--fi-ground);
+  --page-fg: var(--fi-ink);
+  --page-muted: var(--fi-muted);
+  --page-accent: var(--fi-accent);
+  --page-rule: var(--fi-line);
+
+  --font-display: var(--fi-display);
+  --font-body: 'Albert Sans', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'Fragment Mono', 'IBM Plex Mono', Consolas, monospace;
+
+  /* ---------- Menu: mais uma folha apoiada na bancada ---------- */
+  --menu-inset: 14px;
+  --menu-bg: var(--fi-panel);
+  --menu-fg: var(--fi-ink);
+  --menu-muted: var(--fi-muted);
+  --menu-accent: var(--fi-accent);
+  --menu-border: 1px solid var(--fi-line);
+  --menu-divider: 1px solid var(--fi-line);
+  --menu-radius: var(--fi-radius);
+  --menu-shadow: 0 6px 0 -2px var(--fi-line);
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  color-scheme: light;
+  scrollbar-color: var(--fi-muted) var(--fi-ground);
+}
+
+[data-concept='fisica'][data-fi-world='lua'] {
+  --fi-ground: #1b1c20;
+  --fi-panel: #27282e;
+  --fi-tank: #202126;
+  --fi-line: rgb(240 236 226 / 0.16);
+  --fi-ink: #f0ece2;
+  --fi-muted: #bdb8ac;
+  --fi-accent: #e6dfcb;
+  --fi-accent-ink: #1b1c20;
+  --fi-floor: #8c8a84;
+
+  --fi-b0: #8d8f96;
+  --fi-l0: #16171a;
+  --fi-b1: #e6dfcb;
+  --fi-l1: #16171a;
+  --fi-b2: #4c4e56;
+  --fi-l2: #f0ece2;
+  --fi-b3: #b5b0a2;
+  --fi-l3: #16171a;
+
+  color-scheme: dark;
+}
+
+[data-concept='fisica'][data-fi-world='orbita'] {
+  --fi-ground: #e9e9e4;
+  --fi-panel: #ffffff;
+  --fi-tank: #f6f6f3;
+  --fi-line: rgb(17 17 17 / 0.15);
+  --fi-ink: #111111;
+  --fi-muted: #4d4d4d;
+  --fi-accent: #c23e00;
+  --fi-accent-ink: #ffffff;
+  --fi-floor: #ff5a1f;
+
+  --fi-b0: #ff5a1f;
+  --fi-l0: #111111;
+  --fi-b1: #151515;
+  --fi-l1: #ffffff;
+  --fi-b2: #ffffff;
+  --fi-l2: #111111;
+  --fi-b3: #c8ccd2;
+  --fi-l3: #111111;
+}
+
+[data-concept='fisica'][data-fi-world='jupiter'] {
+  --fi-ground: #2c150e;
+  --fi-panel: #3b1f15;
+  --fi-tank: #331a11;
+  --fi-line: rgb(255 214 190 / 0.18);
+  --fi-ink: #fff1e6;
+  --fi-muted: #e6c3ad;
+  --fi-accent: #ffa37a;
+  --fi-accent-ink: #2c150e;
+  --fi-floor: #e89a62;
+
+  --fi-b0: #c8643c;
+  --fi-l0: #fff1e6;
+  --fi-b1: #f2d3b3;
+  --fi-l1: #2c150e;
+  --fi-b2: #8e3b22;
+  --fi-l2: #fff1e6;
+  --fi-b3: #e89a62;
+  --fi-l3: #2c150e;
+
+  color-scheme: dark;
+}
+
+[data-concept='fisica'] ::selection {
+  background: var(--fi-accent);
+  color: var(--fi-accent-ink);
+}
+
+[data-concept='fisica'] :focus-visible {
+  outline: 2px solid var(--fi-accent);
+  outline-offset: 3px;
+}

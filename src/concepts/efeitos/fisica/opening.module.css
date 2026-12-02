@@ -1,0 +1,218 @@
+/* A abertura: a caixa de ensaio com o título de bolas e, embaixo, o
+   laboratório numa faixa larga. */
+
+.opening {
+  display: grid;
+  gap: clamp(0.9rem, 2cqi, 1.25rem);
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vh, 2.5rem) var(--gutter) 0;
+}
+
+/* ---------- A caixa de ensaio ---------- */
+
+.hero {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(0.9rem, 2cqi, 1.25rem);
+}
+
+.kicker {
+  color: var(--fi-muted);
+  font-size: 0.95rem;
+}
+
+/* Papel quadriculado, como o de um caderno de física, e um chão grosso. As
+   bolas são posicionadas pelo motor (engine.js). */
+.arena {
+  position: relative;
+  height: clamp(19rem, 56vh, 34rem);
+  border-radius: calc(var(--fi-radius) - 4px);
+  background:
+    linear-gradient(var(--fi-line) 1px, transparent 1px) 0 0 / 100% 2rem,
+    linear-gradient(90deg, var(--fi-line) 1px, transparent 1px) 0 0 / 2rem 100%,
+    var(--fi-tank);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  transition: background-color 0.4s ease;
+}
+
+.floor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: var(--fi-floor);
+}
+
+/* Uma bola: cor da paleta com luz por cima e sombra por baixo, desenhadas. */
+.ball {
+  --c: var(--fi-b0);
+  --l: var(--fi-l0);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--ball, 80px);
+  height: var(--ball, 80px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 38%),
+    radial-gradient(circle at 62% 78%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0) 58%),
+    var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 calc(var(--ball, 80px) * 0.08) calc(var(--ball, 80px) * 0.12) -0.1rem rgb(0 0 0 / 0.28);
+  color: var(--l);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  transition: background-color 0.4s ease;
+}
+
+.ball[data-tone='1'] {
+  --c: var(--fi-b1);
+  --l: var(--fi-l1);
+}
+
+.ball[data-tone='2'] {
+  --c: var(--fi-b2);
+  --l: var(--fi-l2);
+}
+
+.ball[data-tone='3'] {
+  --c: var(--fi-b3);
+  --l: var(--fi-l3);
+}
+
+.ball[data-held='true'] {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.arena[data-paused='true'] .ball {
+  cursor: default;
+}
+
+.letter {
+  font-family: var(--fi-display);
+  font-size: calc(var(--ball, 80px) * 0.6);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.heroFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.lede {
+  max-width: 44rem;
+  font-size: clamp(1.05rem, 2cqi, 1.2rem);
+  line-height: 1.5;
+}
+
+/* ---------- O laboratório, numa faixa ---------- */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.1rem 2rem;
+  padding: clamp(1.1rem, 2.6cqi, 1.6rem);
+}
+
+@container (max-width: 52rem) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.labTitle,
+.note {
+  grid-column: 1 / -1;
+}
+
+.labTitle {
+  font-family: var(--fi-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.note {
+  padding: 0.7rem 0.9rem;
+  border-left: 4px solid var(--fi-accent);
+  font-size: 0.95rem;
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  color: var(--fi-muted);
+  font-size: 0.95rem;
+}
+
+.legend strong {
+  color: var(--fi-ink);
+}
+
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.g {
+  margin-left: 0.5rem;
+  color: var(--fi-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.readout {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--fi-line);
+  border-radius: calc(var(--fi-radius) - 4px);
+  color: var(--fi-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout strong {
+  color: var(--fi-ink);
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
