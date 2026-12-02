@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Menu from './Menu/Menu.jsx'
 import { Link } from './router.jsx'
+import BrandName from './BrandName.jsx'
 import styles from './Shell.module.css'
 
 /*
@@ -20,7 +21,7 @@ export default function Shell({ skin, path, title, children }) {
   }, [skin])
 
   useEffect(() => {
-    document.title = title ? `${title} · Conceitos UI/UX` : 'Conceitos UI/UX'
+    document.title = title ? `${title} · conceitosUI` : 'conceitosUI'
   }, [title])
 
   // Ao trocar de tela: volta ao topo e leva o foco para o conteúdo, para quem
@@ -51,7 +52,7 @@ export default function Shell({ skin, path, title, children }) {
       {/* Barra do topo: só existe em telas estreitas. */}
       <header className={styles.topbar}>
         <Link to="/" className={styles.topbarBrand}>
-          Conceitos <span>UI/UX</span>
+          <BrandName />
         </Link>
         <button
           type="button"

@@ -31,6 +31,7 @@
 
   --menu-bg: var(--to-plate);
   --menu-fg: var(--to-white);
+  --menu-brand: #ff8a7a; /* o "UI" do nome do guia: um vermelho que se lê neste fundo */
   --menu-muted: var(--to-white);
   --menu-accent: var(--to-white);
   --menu-divider: 0 solid transparent;

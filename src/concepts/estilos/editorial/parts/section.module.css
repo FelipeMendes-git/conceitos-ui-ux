@@ -99,6 +99,15 @@
   text-transform: uppercase;
 }
 
+/* O nome do guia mantém as minúsculas; o "UI" sai na segunda tinta da revista. */
+.guide {
+  text-transform: none;
+}
+
+.guide span {
+  color: var(--ed-spot);
+}
+
 .pageNumber {
   margin-left: auto;
   color: var(--ed-ink);

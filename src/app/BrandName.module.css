@@ -1,0 +1,18 @@
+/* O nome é sempre "conceitosUI": nenhuma tela troca as maiúsculas dele. */
+.name {
+  text-transform: none;
+}
+
+/* O vermelho é o de uma das luzes da câmera da capa. O menu muda de cor em cada
+   tela, então o tom acompanha a letra em volta: com letra clara (fundo escuro)
+   fica o vermelho da luz; com letra escura (fundo claro), um mais fechado. Onde
+   nem assim ele se destaca, o theme.css da tela escolhe o tom em --menu-brand. */
+.ui {
+  color: var(--menu-brand, #e5432d);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .ui {
+    color: var(--menu-brand, oklch(from currentColor clamp(0.5, (l - 0.6) * 100, 0.63) 0.2 30));
+  }
+}

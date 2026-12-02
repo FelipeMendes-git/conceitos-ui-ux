@@ -50,7 +50,8 @@ const HANDOVER_MS = 650
 // As inscrições são escritas numa imagem de duas faixas. A de cima é uma tira
 // comprida, que o desenho enrola em volta da lente; ela tem a mesma proporção
 // do anel, para as letras não saírem esticadas. A de baixo guarda, no começo,
-// o nome que vai gravado na corcova do visor.
+// o nome que vai gravado na corcova do visor. O que está em vermelho na imagem
+// (o "UI" do nome) sai em vermelho na câmera; o resto sai em branco.
 function drawEngraving(gl, texture) {
   const strip = document.createElement('canvas')
   strip.width = 4096
@@ -64,9 +65,19 @@ function drawEngraving(gl, texture) {
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
 
+  // Escreve o nome do guia centrado em x, com o "UI" em vermelho.
+  const writeName = (x, y) => {
+    const start = x - ctx.measureText('conceitosUI').width / 2
+    ctx.textAlign = 'left'
+    ctx.fillText('conceitos', start, y)
+    ctx.fillStyle = '#f00'
+    ctx.fillText('UI', start + ctx.measureText('conceitos').width, y)
+    ctx.fillStyle = '#fff'
+    ctx.textAlign = 'center'
+  }
+
   // Posição de cada trecho em volta do anel: 0 é o alto, 0,5 é embaixo.
   const pieces = [
-    ['CONCEITOS UI/UX', 0.89],
     ['GUIA VISUAL', 0.12],
     ['1:1.4/50', 0.4],
     ['Ø67', 0.6],
@@ -75,11 +86,12 @@ function drawEngraving(gl, texture) {
     const x = turn * strip.width
     for (const wrap of [-strip.width, 0, strip.width]) ctx.fillText(text, x + wrap, 26)
   }
+  writeName(0.89 * strip.width, 26)
 
   // O nome cabe nos primeiros 192 pontos, a mesma proporção da plaquinha.
   ctx.font = '500 30px "Host Grotesk", system-ui, sans-serif'
   ctx.letterSpacing = '0.5px'
-  ctx.fillText('Conceitos', 96, 73)
+  writeName(96, 73)
 
   gl.bindTexture(gl.TEXTURE_2D, texture)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip)

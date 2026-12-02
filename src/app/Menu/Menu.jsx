@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { categories, findConcept } from '../catalog.js'
 import { isReady } from '../pages.js'
 import { Link } from '../router.jsx'
+import BrandName from '../BrandName.jsx'
 import styles from './Menu.module.css'
 
 /*
@@ -44,8 +45,10 @@ export default function Menu({ currentPath, onNavigate }) {
         aria-current={currentPath === '/' ? 'page' : undefined}
         onClick={onNavigate}
       >
-        <span className={styles.brandName}>Conceitos</span>
-        <span className={styles.brandTag}>UI/UX · guia visual</span>
+        <span className={styles.brandName}>
+          <BrandName />
+        </span>
+        <span className={styles.brandTag}>Guia visual de web design</span>
       </Link>
 
       <ul className={styles.groups}>

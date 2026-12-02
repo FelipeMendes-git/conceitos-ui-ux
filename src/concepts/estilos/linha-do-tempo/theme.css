@@ -117,6 +117,7 @@
 /* O menu de couro escuro precisa de letra clara. */
 [data-concept='linha-do-tempo'][data-lt-era='esqueumorfismo'] {
   --menu-fg: #eef1f5;
+  --menu-brand: #ff8a7a; /* o "UI" do nome do guia: um vermelho que se lê neste fundo */
   --menu-muted: #c4cad3;
   --menu-accent: #8ec0ff;
 }

@@ -31,7 +31,9 @@ export default function Section({ id, page, kicker, title, lede, headNote, folio
         <footer className={styles.foot}>
           <div className={styles.margin}>{folioNote && <Note label={folioNote.label}>{folioNote.text}</Note>}</div>
           <p className={styles.folio} aria-hidden="true">
-            <span>Conceitos UI/UX</span>
+            <span className={styles.guide}>
+              conceitos<span>UI</span>
+            </span>
             <span>Editorial</span>
             <span className={styles.pageNumber}>{page}</span>
           </p>

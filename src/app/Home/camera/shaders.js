@@ -376,6 +376,12 @@ vec3 bladesColor(vec2 q, vec3 nWorld, vec3 view) {
   return c;
 }
 
+// A tinta das inscrições: branca, ou o vermelho do "UI" do nome. Onde a imagem
+// tem vermelho sem verde, a letra é vermelha.
+vec3 inkColor(vec2 ink) {
+  return mix(vec3(0.95, 0.07, 0.03), vec3(0.78, 0.77, 0.74), ink.g / max(ink.r, 0.001));
+}
+
 vec3 surfaceColor(vec3 p, vec3 n, float material, vec3 rayDir) {
   vec3 nWorld = toWorldDir(n);
   vec3 view = -toWorldDir(rayDir);
@@ -437,14 +443,14 @@ vec3 surfaceColor(vec3 p, vec3 n, float material, vec3 rayDir) {
     float across = 1.0 - (r - 0.915) / 0.066;
     // O anel gira com a rodinha do mouse, e as inscrições giram com ele.
     vec2 uv = vec2(fract((atan(p.x, p.y) - uRing) / (2.0 * PI)), 0.5 * clamp(across, 0.0, 1.0));
-    float ink = texture(uEngraving, uv).r * step(0.0, across) * step(across, 1.0);
-    c = mix(c, vec3(0.78, 0.77, 0.74) * (0.30 + 0.9 * diffuse), ink);
+    vec2 ink = texture(uEngraving, uv).rg * step(0.0, across) * step(across, 1.0);
+    c = mix(c, inkColor(ink) * (0.30 + 0.9 * diffuse), ink.r);
   }
   // O nome gravado na plaquinha da corcova, como a marca numa câmera.
   vec2 label = (p.xy - vec2(-0.28, 1.375)) / vec2(0.56, 0.14);
   if (material == PLATE && n.z > 0.8 && abs(p.z + 1.75) < 0.03 && label.x > 0.0 && label.x < 1.0 && label.y > 0.0 && label.y < 1.0) {
-    float ink = texture(uEngraving, vec2(label.x * 0.046875, 1.0 - 0.5 * label.y)).r;   // o nome ocupa os primeiros 192 pontos da faixa de baixo
-    c = mix(c, vec3(0.78, 0.77, 0.74) * (0.30 + 0.9 * diffuse), ink);
+    vec2 ink = texture(uEngraving, vec2(label.x * 0.046875, 1.0 - 0.5 * label.y)).rg;   // o nome ocupa os primeiros 192 pontos da faixa de baixo
+    c = mix(c, inkColor(ink) * (0.30 + 0.9 * diffuse), ink.r);
   }
   // E os tracinhos da escala, pintados no anel de abertura.
   if (material == METAL && p.z < -1.07 && p.z > -1.16 && r > 1.0) {

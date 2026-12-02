@@ -37,6 +37,7 @@
 
   --menu-bg: var(--dp-panel);
   --menu-fg: var(--dp-ink);
+  --menu-brand: #8f0a00; /* o "UI" do nome do guia: um vermelho que se lê neste fundo */
   --menu-muted: var(--dp-ink);
   --menu-accent: var(--dp-ink);
   --menu-divider: 2px solid var(--dp-ink);

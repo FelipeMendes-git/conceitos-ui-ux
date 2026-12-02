@@ -77,6 +77,7 @@
   --menu-inset: 0px;
   --menu-bg: var(--fl-deep);
   --menu-fg: var(--fl-deep-ink);
+  --menu-brand: #ff8a7a; /* o "UI" do nome do guia: um vermelho que se lê neste fundo */
   --menu-muted: var(--fl-deep-muted);
   --menu-accent: var(--fl-deep-accent);
   --menu-border: 0 solid transparent;
@@ -231,6 +232,7 @@
   --fl-deep-ink: var(--fl-ink);
   --fl-deep-muted: var(--fl-muted);
   --fl-deep-accent: var(--fl-link);
+  --menu-brand: initial; /* menu claro: volta o vermelho comum do nome */
   --fl-edge: 1px solid var(--fl-rule);
   --menu-divider: 1px solid var(--fl-rule);
 }

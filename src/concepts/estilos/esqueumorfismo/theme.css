@@ -133,6 +133,7 @@
     var(--sk-tx-fine), var(--sk-tx-material),
     linear-gradient(180deg, var(--sk-base), var(--sk-base-dark));
   --menu-fg: var(--sk-on-desk);
+  --menu-brand: #ff8a7a; /* o "UI" do nome do guia: um vermelho que se lê neste fundo */
   --menu-muted: var(--sk-on-desk-muted);
   --menu-accent: #ffd98a;
   --menu-border: 1px solid rgb(0 0 0 / 0.45);

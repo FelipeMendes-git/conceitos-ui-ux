@@ -42,6 +42,7 @@
   --menu-inset: 0px;
   --menu-bg: var(--rm-cobalt);
   --menu-fg: var(--rm-paper);
+  --menu-brand: #ff8a7a; /* o "UI" do nome do guia: um vermelho que se lê neste fundo */
   --menu-muted: rgb(244 242 255 / 0.78);
   --menu-accent: var(--rm-lime);
   --menu-border: 0 solid transparent;

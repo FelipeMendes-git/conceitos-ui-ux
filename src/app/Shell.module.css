@@ -90,13 +90,6 @@
     text-decoration: none;
   }
 
-  .topbarBrand span {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: var(--menu-muted);
-  }
-
   .topbarButton {
     padding: 0.35rem 0.8rem;
     border: 1px solid currentColor;
