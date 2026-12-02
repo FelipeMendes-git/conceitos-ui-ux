@@ -1,0 +1,34 @@
+.block {
+  max-width: var(--col);
+  margin: clamp(3.5rem, 11vh, 6rem) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 100%;
+  padding: 0.42em 0.75em 0.42em 0.6em;
+  border-radius: 0.35em;
+  background: var(--to-plate);
+  box-shadow:
+    inset 0 0 0 0.1em var(--to-plate),
+    inset 0 0 0 0.17em var(--to-white);
+  color: var(--to-white);
+  font-size: clamp(1.7rem, 4.2cqi, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.arrow {
+  flex: none;
+  width: 0.8em;
+}
+
+.lede {
+  max-width: 44rem;
+  margin: 1rem 0 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}

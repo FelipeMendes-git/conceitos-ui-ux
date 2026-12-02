@@ -1,0 +1,140 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5cqi, 4rem);
+  align-items: start;
+}
+
+.form {
+  padding: clamp(1.25rem, 3cqi, 2.25rem);
+  border-radius: 1rem;
+  background: var(--to-white);
+  box-shadow: inset 0 0 0 3px var(--to-ink);
+}
+
+.label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.input {
+  width: 100%;
+  min-height: 3.4rem;
+  margin-top: 0.9rem;
+  padding: 0 1rem;
+  border: 2px solid var(--to-ink);
+  border-radius: 0.6rem;
+  background: var(--to-white);
+  color: var(--to-ink);
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--to-stop);
+  border-width: 4px;
+}
+
+.message {
+  min-height: 3.2em;
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.message[data-state='error'],
+.message[data-state='blocked'] {
+  color: var(--to-stop);
+}
+
+.summary {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--to-panel);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.submit,
+.again {
+  min-height: 3.2rem;
+  padding: 0 1.4rem;
+  border-radius: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.submit {
+  background: var(--to-plate);
+  color: var(--to-white);
+}
+
+.again {
+  box-shadow: inset 0 0 0 2px var(--to-ink);
+}
+
+@media (hover: hover) {
+  .submit:hover {
+    background: var(--to-ink);
+  }
+
+  .again:hover {
+    background: var(--to-panel);
+  }
+}
+
+/* O trajeto: uma linha com uma parada para cada palavra. */
+.stops li {
+  position: relative;
+  display: grid;
+  padding: 0 0 1.35rem 2.75rem;
+}
+
+.stops li::before {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 4px solid var(--to-ink);
+  border-radius: 50%;
+  background: var(--to-ground);
+}
+
+.stops li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.7rem;
+  bottom: -0.2rem;
+  left: calc(0.75rem - 2px);
+  width: 4px;
+  background: var(--to-ink);
+}
+
+.stops li[data-lit='true']::before {
+  background: var(--to-plate);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--to-plate) 30%, transparent);
+}
+
+.stops strong {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.stops q {
+  margin-top: 0.15rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 46rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

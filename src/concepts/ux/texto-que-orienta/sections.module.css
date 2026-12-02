@@ -1,0 +1,68 @@
+.name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Cada regra: a frase ruim riscada e a boa, grande, logo abaixo. */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 5cqi, 4rem);
+}
+
+.from {
+  margin-top: 0.6rem;
+  color: var(--to-stop);
+  font-size: 1.15rem;
+}
+
+.to {
+  margin: 0.1rem 0 0.4rem;
+  font-size: clamp(1.6rem, 3.4cqi, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 4cqi, 3rem);
+}
+
+.terms dd {
+  margin-top: 0.4rem;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 5cqi, 4rem);
+}
+
+.figures p {
+  max-width: 36rem;
+}
+
+.figure {
+  display: block;
+  font-size: clamp(2.6rem, 6cqi, 4rem);
+  line-height: 1.1;
+}
+
+.after {
+  margin-top: 1.75rem;
+}
+
+.further {
+  margin-top: 3rem;
+}
+
+@container (max-width: 46rem) {
+  .rules,
+  .terms,
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

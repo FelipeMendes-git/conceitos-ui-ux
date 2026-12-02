@@ -1,0 +1,62 @@
+/*
+ * Pele da tela "Texto que orienta".
+ *
+ * Placas de estrada: chapa de cor com filete branco, sobre um cinza de
+ * asfalto claro. A redação da vez (lab.js, data-to-voice) troca a cor das
+ * placas e do menu: verde orienta, rosa enrola, cinza fala de máquina.
+ *
+ * Barlow, desenhada a partir de placas e sinalização de rua. Branco sobre as
+ * três chapas passa de 6:1; o vermelho de erro, de 5:1 sobre o fundo.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap');
+
+[data-concept='texto-que-orienta'] {
+  --to-plate: #00603a;
+  --to-ground: #e6e9eb;
+  --to-panel: #d6dbde;
+  --to-ink: #15191c;
+  --to-white: #ffffff;
+  --to-stop: #b0151b;
+
+  --page-bg: var(--to-ground);
+  --page-fg: var(--to-ink);
+  --page-muted: var(--to-ink);
+  --page-accent: var(--to-plate);
+  --page-rule: rgb(21 25 28 / 0.35);
+
+  --font-display: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-bg: var(--to-plate);
+  --menu-fg: var(--to-white);
+  --menu-muted: var(--to-white);
+  --menu-accent: var(--to-white);
+  --menu-divider: 0 solid transparent;
+  --menu-font: var(--font-body);
+
+  scrollbar-color: var(--to-ink) var(--to-ground);
+}
+
+[data-concept='texto-que-orienta'][data-to-voice='enrola'] {
+  --to-plate: #a3155f;
+  --to-ground: #fbe3ee;
+  --to-panel: #f4cfe0;
+}
+
+[data-concept='texto-que-orienta'][data-to-voice='sistema'] {
+  --to-plate: #41484d;
+  --to-ground: #cfd3d5;
+  --to-panel: #bcc2c5;
+}
+
+[data-concept='texto-que-orienta'] ::selection {
+  background: var(--to-ink);
+  color: var(--to-white);
+}
+
+[data-concept='texto-que-orienta'] :focus-visible {
+  outline: 3px solid var(--to-ink);
+  outline-offset: 3px;
+}

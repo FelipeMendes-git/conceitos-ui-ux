@@ -1,0 +1,35 @@
+/* A moldura: uma coluna só (--col) e a mesma margem (--gutter) em tudo. */
+
+.page {
+  --col: 76rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.75rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0 0 4rem;
+  font-size: 1.125rem;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum fica só para leitores de tela: o título
+   desenhado é o da placa. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page > nav:last-child {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--col) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.page > nav:last-child a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
