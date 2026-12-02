@@ -1,0 +1,127 @@
+/*
+ * A moldura da tela de Chamada para ação.
+ *
+ * Uma coluna só (--col), no meio da área ao lado do menu, com a mesma margem
+ * lateral (--gutter) em todos os blocos. O papel pinta a janela inteira.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1.1rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--ca-ink);
+  font-family: var(--ca-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum fica para leitores de tela; o título
+   desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ca-paper);
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
+  border-top: 0;
+}
+
+/* ---------- A barra de baixo ---------- */
+
+.bar {
+  position: fixed;
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.5rem;
+  border: 1px solid var(--ca-line);
+  border-radius: 10px;
+  background: rgb(251 250 247 / 0.96);
+  box-shadow: 0 10px 30px -12px rgb(17 17 17 / 0.35);
+  transform: translateX(-50%);
+  animation: ca-bar-in 0.22s ease-out;
+}
+
+@media (min-width: 900px) {
+  /* Centrada na área ao lado do menu. */
+  .bar {
+    left: calc(50% + (var(--menu-width) + 2 * var(--menu-inset)) / 2);
+  }
+}
+
+.reset {
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ca-ink);
+  font: 500 0.95rem/1.2 var(--ca-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 3px solid var(--ca-ink);
+  outline-offset: 2px;
+}
+
+.barCta {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .bar {
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+
+  .barCta {
+    flex: 1;
+    justify-content: center;
+    white-space: normal;
+  }
+}
+
+@keyframes ca-bar-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

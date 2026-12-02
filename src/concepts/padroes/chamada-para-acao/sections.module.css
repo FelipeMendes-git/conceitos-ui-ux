@@ -1,0 +1,368 @@
+/*
+ * As seções da tela de Chamada para ação. Régua fina, número em letra de
+ * máquina, nada de cartões com sombra: a página é calma de propósito, para a
+ * laranja da chamada ser a única coisa que chama.
+ */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  margin-bottom: clamp(1.5rem, 4vh, 2.25rem);
+}
+
+.number {
+  padding-top: 0.55rem;
+  border-top: 2px solid var(--ca-ink);
+  font-family: var(--ca-mono);
+  font-size: 0.85rem;
+}
+
+.title {
+  padding-top: 0.35rem;
+  border-top: 2px solid var(--ca-ink);
+  font-family: var(--ca-display);
+  font-size: clamp(1.9rem, 4.6cqi, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.lede {
+  grid-column: 2;
+  max-width: 40rem;
+  margin-top: 0.75rem;
+  color: var(--ca-muted);
+  font-size: 1.1rem;
+}
+
+.sub {
+  margin: clamp(2.25rem, 6vh, 3rem) 0 1rem;
+  font-family: var(--ca-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  color: var(--ca-muted);
+}
+
+/* ---------- As quatro decisões ---------- */
+
+.decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--ca-line);
+  background: var(--ca-line);
+}
+
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+  background: var(--ca-sheet);
+}
+
+.decisionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-family: var(--ca-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.decisionTitle span {
+  font-family: var(--ca-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.option {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--ca-ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ca-ink);
+  font: 500 0.95rem/1.2 var(--ca-body);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+@media (hover: hover) {
+  .option:hover {
+    background: rgb(17 17 17 / 0.07);
+  }
+}
+
+/* A escolhida fica em tinta, nunca em laranja: a laranja é da chamada. */
+.option[aria-pressed='true'] {
+  background: var(--ca-ink);
+  color: var(--ca-paper);
+}
+
+.option:focus-visible {
+  outline: 3px solid var(--ca-ink);
+  outline-offset: 2px;
+}
+
+@container (max-width: 44rem) {
+  .decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Num site de verdade ---------- */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.table th,
+.table td {
+  padding: 1rem 1rem 1rem 0;
+  border-bottom: 1px solid var(--ca-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  padding-top: 0;
+  border-bottom: 2px solid var(--ca-ink);
+  color: var(--ca-muted);
+  font-family: var(--ca-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  font-family: var(--ca-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.quote,
+.quoteAlt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+}
+
+.quoteAlt {
+  font-weight: 400;
+}
+
+.quote i {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.25);
+}
+
+.how {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ca-muted);
+  font-size: 0.92rem;
+}
+
+@container (max-width: 40rem) {
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--ca-line);
+  }
+
+  .table th,
+  .table td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .table td + td {
+    margin-top: 0.5rem;
+  }
+}
+
+.rules,
+.says,
+.notThis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.rules dt,
+.says dt,
+.notThis dt {
+  font-weight: 700;
+}
+
+.rules dd,
+.says dd,
+.notThis dd {
+  margin: 0.2rem 0 0;
+  color: var(--ca-muted);
+}
+
+.says {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(2rem, 5vh, 2.75rem);
+}
+
+.notThis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.origin {
+  max-width: 44rem;
+  margin-top: 2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--ca-ink);
+  color: var(--ca-muted);
+  font-size: 0.98rem;
+}
+
+@container (max-width: 48rem) {
+  .rules,
+  .says,
+  .notThis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.verdicts {
+  margin: 0;
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cost {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ca-ink);
+}
+
+.cost dt {
+  color: var(--ca-muted);
+  font-family: var(--ca-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cost dd {
+  margin: 0.5rem 0 0;
+  color: var(--ca-muted);
+  font-size: 0.98rem;
+}
+
+.cost strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ca-ink);
+  font-family: var(--ca-display);
+  font-size: clamp(2rem, 4cqi, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@container (max-width: 56rem) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- O fim ---------- */
+
+.related {
+  margin: 0;
+}
+
+/* A faixa preta da chamada final: de ponta a ponta, conteúdo na coluna. */
+.final {
+  margin-top: clamp(3.5rem, 10vh, 6rem);
+  padding: clamp(3rem, 10vh, 5.5rem) max(var(--gutter), calc((100% - var(--col)) / 2 + var(--gutter)));
+  background: var(--ca-ink);
+  color: var(--ca-paper);
+}
+
+.finalTitle {
+  max-width: 16ch;
+  font-family: var(--ca-display);
+  font-size: clamp(2.2rem, 6cqi, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.finalText {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  color: #c9c6bd;
+  font-size: 1.1rem;
+}
+
+.finalText strong {
+  color: var(--ca-paper);
+}
+
+.finalActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: 2rem;
+}
+
+/* Na faixa preta, a alternativa troca a tinta pelo papel. */
+.final .finalActions :global(.cta-alt) {
+  border-color: var(--ca-paper);
+  color: var(--ca-paper);
+}

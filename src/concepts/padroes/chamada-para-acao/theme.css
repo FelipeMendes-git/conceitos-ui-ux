@@ -1,0 +1,218 @@
+/*
+ * Pele da tela "Chamada para ação".
+ *
+ * Papel quase branco, tinta quase preta e cinzas. Uma cor só de destaque, a
+ * laranja-sinal, e ela é reservada para a chamada principal: nada mais na
+ * página é laranja. É a regra da tela aplicada a ela mesma.
+ *
+ * A chamada é a classe .cta (Cta.jsx); a alternativa, .cta-alt. O
+ * laboratório (lab.js) escreve no elemento raiz:
+ *
+ *   data-cta-weight  destaque | igual | texto
+ *   data-cta-count   um | todos    (todos = todo botão e link grita, menu
+ *                                   incluído)
+ *   data-cta-place   comeco-e-fim | fixo | so-no-fim
+ *
+ * Contraste (WCAG 2): a tinta passa de 17:1 sobre o papel; o texto de apoio,
+ * de 7:1; a tinta sobre a laranja, de 5,5:1; a laranja contra o papel, de
+ * 3,4:1, e contra a faixa preta do fim, de 5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+[data-concept='chamada-para-acao'] {
+  --ca-paper: #f3f2ee;
+  --ca-sheet: #fbfaf7;
+  --ca-line: #d6d3cb;
+  --ca-ink: #111111;
+  --ca-muted: #514f49;
+  --ca-signal: #f0440a;
+  --ca-signal-h: #d63a05;
+  --ca-signal-p: #b83204;
+
+  --ca-display: 'Epilogue', 'IBM Plex Sans', system-ui, sans-serif;
+  --ca-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --ca-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--ca-paper);
+  --page-fg: var(--ca-ink);
+  --page-muted: var(--ca-muted);
+  /* O destaque da moldura comum (links, foco) é a tinta: a laranja é só da
+     chamada. */
+  --page-accent: var(--ca-ink);
+  --page-rule: var(--ca-line);
+
+  --font-display: var(--ca-display);
+  --font-body: var(--ca-body);
+
+  /* ---------- Menu: uma coluna de papel, sem cor ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--ca-sheet);
+  --menu-fg: var(--ca-ink);
+  --menu-muted: var(--ca-muted);
+  --menu-accent: var(--ca-ink);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--ca-line);
+  --menu-radius: 0px;
+  --menu-shadow: 1px 0 0 var(--ca-line);
+  --menu-blur: none;
+  --menu-font: var(--ca-body);
+
+  scrollbar-color: #bdb9af var(--ca-paper);
+}
+
+/* ================================================================
+   A chamada principal
+   ================================================================ */
+
+[data-concept='chamada-para-acao'] .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 3rem;
+  padding: 0.8rem 1.35rem;
+  border: 2px solid var(--ca-signal);
+  border-radius: 6px;
+  background: var(--ca-signal);
+  color: var(--ca-ink);
+  font-family: var(--ca-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+[data-concept='chamada-para-acao'] .cta-l {
+  min-height: 3.75rem;
+  padding: 1rem 1.75rem;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+}
+
+[data-concept='chamada-para-acao'] .cta-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  [data-concept='chamada-para-acao'] .cta:hover {
+    border-color: var(--ca-signal-h);
+    background: var(--ca-signal-h);
+  }
+
+  [data-concept='chamada-para-acao'] .cta:hover .cta-arrow {
+    transform: translateX(0.25em);
+  }
+}
+
+[data-concept='chamada-para-acao'] .cta:active {
+  border-color: var(--ca-signal-p);
+  background: var(--ca-signal-p);
+}
+
+[data-concept='chamada-para-acao'] :is(.cta, .cta-alt):focus-visible {
+  outline: 3px solid var(--ca-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- A alternativa: contorno, sem cor ---------- */
+
+[data-concept='chamada-para-acao'] .cta-alt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--ca-ink);
+  border-radius: 6px;
+  color: var(--ca-ink);
+  font-family: var(--ca-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  [data-concept='chamada-para-acao'] .cta-alt:hover {
+    background: rgb(17 17 17 / 0.07);
+  }
+}
+
+/* ================================================================
+   O laboratório
+   ================================================================ */
+
+/* Peso igual: a chamada se veste como a alternativa. */
+[data-concept='chamada-para-acao'][data-cta-weight='igual'] .cta {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+}
+
+/* Só texto: um link sublinhado, sem caixa nem cor. */
+[data-concept='chamada-para-acao'][data-cta-weight='texto'] .cta {
+  min-height: 0;
+  padding: 0.25rem 0;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-concept='chamada-para-acao'][data-cta-weight='texto'] .cta-arrow {
+  display: none;
+}
+
+/* Só no fim: a abertura perde a chamada. O lugar dela fica vazio, com as
+   anotações apontando para o nada, e a alternativa fica sozinha. */
+[data-concept='chamada-para-acao'][data-cta-place='so-no-fim'] [data-hero-actions] .cta {
+  visibility: hidden;
+}
+
+/* Todos gritam: todo botão e link da página, menu incluído, vira chamada. */
+[data-concept='chamada-para-acao'][data-cta-count='todos']
+  main
+  :is(a, button):not(.cta),
+[data-concept='chamada-para-acao'][data-cta-count='todos'] #menu :is(li li > a, h2 > button) {
+  border: 2px solid var(--ca-signal);
+  border-radius: 6px;
+  background: var(--ca-signal);
+  color: var(--ca-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+[data-concept='chamada-para-acao'][data-cta-count='todos'] #menu h2 > button * {
+  color: var(--ca-ink);
+}
+
+[data-concept='chamada-para-acao'][data-cta-count='todos'] main :is(h2, h3) {
+  color: var(--ca-signal-p);
+}
+
+/* O menu também tem um botão de destaque a menos: a tela atual em tinta. */
+[data-concept='chamada-para-acao'] #menu li li > a[aria-current='page'] {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='chamada-para-acao'] :is(.cta, .cta-arrow, .cta-alt) {
+    transition: none;
+  }
+}
+
+/* Mesmo gritando, a opção escolhida do laboratório continua marcada. */
+[data-concept='chamada-para-acao'][data-cta-count='todos'] main button[aria-pressed='true'] {
+  border-color: var(--ca-ink);
+  background: var(--ca-ink);
+  color: var(--ca-paper);
+}

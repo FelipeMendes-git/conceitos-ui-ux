@@ -1,0 +1,160 @@
+/*
+ * A abertura: a primeira tela de uma página de conversão. Título grande,
+ * uma frase, e a chamada com as suas quatro anotações.
+ */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 6rem) var(--gutter) clamp(2.5rem, 7vh, 4.5rem);
+  border-bottom: 1px solid var(--ca-line);
+}
+
+.eyebrow {
+  color: var(--ca-muted);
+  font-family: var(--ca-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 12ch;
+  margin-top: 1rem;
+  font-family: var(--ca-display);
+  font-size: clamp(2.9rem, 9.5cqi, 7.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 3vh, 1.75rem);
+  color: var(--ca-muted);
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+}
+
+/* ---------- A chamada e as anotações ---------- */
+
+.stage {
+  margin-top: clamp(2.25rem, 6vh, 3.5rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem 1.5rem;
+}
+
+/* O espaço em volta, desenhado: uma moldura tracejada que nada atravessa. */
+.air {
+  position: relative;
+  display: inline-flex;
+  padding: 1.1rem;
+  border: 1px dashed #9a968c;
+  border-radius: 12px;
+}
+
+.altWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ca-ink);
+  color: var(--ca-paper);
+  font-family: var(--ca-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.badge[data-at='verbo'] {
+  top: 0.2rem;
+  left: 1.6rem;
+}
+
+.badge[data-at='cor'] {
+  top: 0.2rem;
+  right: 0.2rem;
+}
+
+.badge[data-at='ar'] {
+  bottom: -0.75rem;
+  left: -0.75rem;
+}
+
+.badge[data-at='alternativa'] {
+  top: -0.75rem;
+  right: -0.75rem;
+}
+
+.dest {
+  margin-top: 1rem;
+  color: var(--ca-muted);
+  font-size: 0.95rem;
+}
+
+.dest span {
+  margin-right: 0.4rem;
+  font-family: var(--ca-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2rem, 5vh, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  gap: 0.65rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--ca-ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.note strong {
+  display: block;
+  font-weight: 600;
+}
+
+.noteNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ca-ink);
+  color: var(--ca-paper);
+  font-family: var(--ca-mono);
+  font-size: 0.75rem;
+}
+
+@container (max-width: 52rem) {
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 26rem) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
