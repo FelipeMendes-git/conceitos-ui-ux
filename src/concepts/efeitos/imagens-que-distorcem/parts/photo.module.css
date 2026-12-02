@@ -1,0 +1,35 @@
+/* A foto e o quadro de desenho exatamente um sobre o outro. A imagem comum
+   só some quando o desenho está pronto (data-gl="on"). */
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--id-ink);
+  touch-action: pan-y;
+}
+
+.img,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.img {
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo[data-gl='on'] .canvas {
+  opacity: 1;
+}
+
+.photo[data-gl='on'] .img {
+  opacity: 0;
+}

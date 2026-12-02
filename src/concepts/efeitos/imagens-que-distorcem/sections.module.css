@@ -1,0 +1,351 @@
+/* O miolo da página: fotos grandes em grade de galeria, listas com fios
+   finos e células sem caixa. Nenhum cartão com sombra: quem tem volume
+   aqui são as fotos. */
+
+.text {
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* ---------- Os cinco efeitos: uma galeria ---------- */
+
+.effects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vh, 3rem) clamp(1rem, 2.5cqi, 2rem);
+}
+
+.effect {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.effect[data-shape='liquido'],
+.effect[data-shape='mosaico'] {
+  grid-column: span 7;
+}
+
+.effect[data-shape='lente'],
+.effect[data-shape='cores'] {
+  grid-column: span 5;
+}
+
+.effect[data-shape='rolagem'] {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.effectPhoto {
+  height: clamp(16rem, 32cqi, 27rem);
+}
+
+.effect[data-shape='rolagem'] .effectPhoto {
+  height: clamp(9rem, 22cqi, 19rem);
+}
+
+.effectBody {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+/* Na foto larga, o texto vira uma linha de três colunas embaixo dela. */
+.effect[data-shape='rolagem'] .effectBody {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2rem;
+  align-items: start;
+}
+
+.effect[data-shape='rolagem'] .effectBody > :first-child {
+  grid-column: 1 / -1;
+}
+
+.effectName {
+  font-family: var(--id-display);
+  font-size: clamp(1.6rem, 3cqi, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.effect[data-on='true'] .effectName {
+  color: var(--id-accent);
+}
+
+.where {
+  color: var(--id-muted);
+  font-size: 0.95rem;
+}
+
+.on {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--id-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Num site de verdade: uma lista com fios ---------- */
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--id-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 0.4rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--id-line);
+}
+
+.fit {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A palavra diz tudo; o fio na frente só reforça. */
+.fit::before {
+  content: '';
+  display: inline-block;
+  width: 1.4rem;
+  height: 3px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+.fit[data-fit='entra'] {
+  color: var(--id-accent);
+}
+
+.fit[data-fit='cuidado'] {
+  color: var(--id-ink);
+}
+
+.fit[data-fit='cuidado']::before {
+  background: repeating-linear-gradient(to right, currentColor 0 4px, transparent 4px 7px);
+}
+
+.fit[data-fit='fora'] {
+  color: var(--id-muted);
+}
+
+.fit[data-fit='fora']::before {
+  width: 0.7rem;
+}
+
+.rowName {
+  font-family: var(--id-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+
+.saysBig {
+  font-family: var(--id-display);
+  font-size: clamp(1.45rem, 2.8cqi, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.saysList dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.98rem;
+}
+
+.grid3,
+.grid4 {
+  display: grid;
+  gap: 2rem clamp(1rem, 2.5cqi, 2rem);
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--id-ink);
+}
+
+.cellName {
+  font-family: var(--id-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.verdict[data-verdict='ok'] {
+  color: var(--id-accent);
+}
+
+.verdict[data-verdict='avoid'] {
+  color: var(--id-muted);
+}
+
+/* ---------- Quanto custa ---------- */
+
+.figure {
+  font-family: var(--id-display);
+  font-size: clamp(1.5rem, 2.6cqi, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.push {
+  margin-top: 0.4rem;
+}
+
+/* ---------- O fim ---------- */
+
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  margin-top: clamp(3rem, 8vh, 4.5rem);
+}
+
+.subhead {
+  margin-bottom: 0.75rem;
+  font-family: var(--id-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.related {
+  margin-top: 0;
+}
+
+.last {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--id-sheet);
+  border-top: 3px solid var(--id-accent);
+}
+
+/* ---------- Larguras ---------- */
+
+@container (max-width: 64rem) {
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+
+  .row > .text,
+  .row > .here {
+    grid-column: 2;
+  }
+}
+
+@container (max-width: 52rem) {
+  .effect[data-shape] {
+    grid-column: 1 / -1;
+  }
+
+  .effectPhoto,
+  .effect[data-shape='rolagem'] .effectPhoto {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .effect[data-shape='rolagem'] .effectPhoto {
+    aspect-ratio: 16 / 7;
+  }
+
+  .effect[data-shape='rolagem'] .effectBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .says,
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 34rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row > .text,
+  .row > .here {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,76 @@
+/*
+ * A moldura da tela "Imagens que se distorcem".
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter).
+ */
+
+.page {
+  --col: 78rem;
+  --gutter: clamp(1rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  max-width: none;
+  padding: 0;
+  color: var(--id-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela,
+   mas não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(4rem, 10vh, 6rem) auto 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1.5rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.25rem 0 0;
+  border-top: 3px solid var(--id-ink);
+  color: var(--id-ink);
+  font-family: var(--id-display);
+  font-size: clamp(1.3rem, 2.6cqi, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.4rem;
+  color: var(--id-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    border-color: var(--id-accent);
+    color: var(--id-accent);
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

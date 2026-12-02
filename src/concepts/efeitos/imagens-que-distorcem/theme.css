@@ -1,0 +1,79 @@
+/*
+ * Pele da tela "Imagens que se distorcem": a página de um estúdio de foto.
+ *
+ * Papel claro e frio, tinta quase preta, fios finos e cantos retos: o fundo
+ * neutro de uma galeria, para as fotos de satélite (vermelhas, azuis,
+ * amarelas) serem a única cor forte. A letra dos títulos é a Syne, larga e
+ * de traço estranho, comum em sites de agência e portfólio, onde este
+ * efeito mora.
+ *
+ * O efeito escolhido no laboratório escreve data-id-effect no elemento raiz
+ * e troca a cor de destaque da página e do menu junto com as fotos.
+ *
+ * Contraste (WCAG 2), conferido sobre o papel: a tinta passa de 16:1; o
+ * texto de apoio, de 7:1; cada um dos cinco destaques, de 5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap');
+
+[data-concept='imagens-que-distorcem'] {
+  --id-paper: #f1f1ee;
+  --id-sheet: #fbfbf9;
+  --id-ink: #121211;
+  --id-muted: #4f4e49;
+  --id-line: rgb(18 18 17 / 0.16);
+  --id-accent: #1238e6;
+  --id-accent-ink: #ffffff;
+
+  --id-display: 'Syne', 'IBM Plex Sans', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--id-paper);
+  --page-fg: var(--id-ink);
+  --page-muted: var(--id-muted);
+  --page-accent: var(--id-accent);
+  --page-rule: var(--id-line);
+
+  --font-display: var(--id-display);
+
+  /* ---------- Menu: uma folha encostada, com fio fino ---------- */
+  --menu-bg: var(--id-sheet);
+  --menu-fg: var(--id-ink);
+  --menu-muted: var(--id-muted);
+  --menu-accent: var(--id-accent);
+  --menu-border: 1px solid var(--id-line);
+  --menu-divider: 1px solid var(--id-line);
+  --menu-radius: 0;
+  --menu-shadow: none;
+  --menu-blur: none;
+
+  color-scheme: light;
+  scrollbar-color: var(--id-ink) var(--id-paper);
+}
+
+/* Um destaque para cada efeito. Muda junto com as fotos. */
+[data-concept='imagens-que-distorcem'][data-id-effect='lente'] {
+  --id-accent: #c0112e;
+}
+
+[data-concept='imagens-que-distorcem'][data-id-effect='rolagem'] {
+  --id-accent: #00704a;
+}
+
+[data-concept='imagens-que-distorcem'][data-id-effect='cores'] {
+  --id-accent: #b8006a;
+}
+
+[data-concept='imagens-que-distorcem'][data-id-effect='mosaico'] {
+  --id-accent: #a03f00;
+}
+
+[data-concept='imagens-que-distorcem'] ::selection {
+  background: var(--id-accent);
+  color: var(--id-accent-ink);
+}
+
+[data-concept='imagens-que-distorcem'] :focus-visible {
+  outline: 2px solid var(--id-accent);
+  outline-offset: 3px;
+}

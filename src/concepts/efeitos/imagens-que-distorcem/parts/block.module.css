@@ -1,0 +1,57 @@
+/* Uma seção: fio grosso em cima, número em letra de máquina à esquerda,
+   título grande e a frase curta ao lado dele no monitor largo. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(4rem, 11vh, 7rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: 1.5rem;
+  row-gap: 0.75rem;
+  padding-top: 1rem;
+  margin-bottom: clamp(1.75rem, 4.5vh, 2.75rem);
+  border-top: 3px solid var(--id-ink);
+}
+
+.number {
+  align-self: start;
+  padding-top: 0.35rem;
+  color: var(--id-accent);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: color 0.4s ease;
+}
+
+.title {
+  font-family: var(--id-display);
+  font-size: clamp(2rem, 4.6cqi, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.lede {
+  max-width: 30rem;
+  color: var(--id-muted);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 52rem) {
+  .head {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .lede {
+    grid-column: 2;
+  }
+}

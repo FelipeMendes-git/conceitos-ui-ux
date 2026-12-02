@@ -1,0 +1,113 @@
+/* As peças de interface da tela: botão, trilho de força e etiqueta. Cantos
+   retos e fios finos, como o resto da página. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1.5px solid var(--id-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--id-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.button.solid {
+  border-color: var(--id-accent);
+  background: var(--id-accent);
+  color: var(--id-accent-ink);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    border-color: var(--id-accent);
+    color: var(--id-accent);
+  }
+
+  .button.solid:not(:disabled):hover {
+    background: var(--id-ink);
+    border-color: var(--id-ink);
+    color: var(--id-paper);
+  }
+}
+
+/* A seta do botão, desenhada com dois fios. */
+.arrow {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+/* ---------- O trilho de força ---------- */
+
+.range {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--id-accent) var(--fill, 50%), var(--id-line) var(--fill, 50%));
+}
+
+.range::-moz-range-track {
+  height: 3px;
+  background: var(--id-line);
+}
+
+.range::-moz-range-progress {
+  height: 3px;
+  background: var(--id-accent);
+}
+
+.range::-webkit-slider-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: calc(-0.55rem + 1.5px);
+  border: 2px solid var(--id-ink);
+  border-radius: 0;
+  background: var(--id-sheet);
+  -webkit-appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--id-ink);
+  border-radius: 0;
+  background: var(--id-sheet);
+}
+
+/* ---------- Etiqueta de lugar e coordenadas ---------- */
+
+.tag {
+  color: var(--id-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
