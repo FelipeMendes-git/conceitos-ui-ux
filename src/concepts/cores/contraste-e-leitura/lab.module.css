@@ -1,0 +1,337 @@
+/*
+ * O painel de teste: um instrumento escuro, com cores próprias e fixas.
+ *
+ * Nada aqui usa as cores do controle (--cl-*). É a única parte da página que
+ * continua legível quando o visitante apaga o resto.
+ */
+
+.panel {
+  --ink: #f4f3ee;
+  --dim: #b9b8b1; /* 9,9 : 1 sobre o fundo do painel */
+  --bg: #141413;
+  --edge: #3a3a37;
+  --ok: #7ee2a0;
+  --no: #ff8f80;
+
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.panel :focus-visible,
+.pill :focus-visible {
+  outline: 3px solid #ffdd00;
+  outline-offset: 3px;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.readout {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(4rem, 9vw, 7rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.readoutUnit {
+  color: var(--dim);
+  font-weight: 300;
+}
+
+/* ---------- O controle deslizante ----------
+   A trilha vai do quase invisível ao papel cheio: é o próprio contraste. */
+
+.slider {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2a2a28, #f4f3ee);
+}
+
+.slider::-moz-range-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2a2a28, #f4f3ee);
+}
+
+.slider::-webkit-slider-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.5rem;
+  border: 3px solid #141413;
+  border-radius: 50%;
+  background: #ffdd00;
+  box-shadow: 0 0 0 2px #f4f3ee;
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 3px solid #141413;
+  border-radius: 50%;
+  background: #ffdd00;
+  box-shadow: 0 0 0 2px #f4f3ee;
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.preset {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.3rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset:hover {
+  border-color: var(--dim);
+}
+
+.preset[aria-pressed='true'] {
+  border-color: var(--ink);
+  color: var(--bg);
+  background: var(--ink);
+}
+
+.presetValue {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* ---------- O verificador ---------- */
+
+.checker {
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.caption {
+  padding-bottom: 0.75rem;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.55rem 0.5rem 0.55rem 0;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  color: var(--dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.55rem;
+  border-radius: 2px;
+  vertical-align: -0.1rem;
+  box-shadow: 0 0 0 1px #f4f3ee;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.result[data-pass='true'] {
+  color: var(--ok);
+}
+
+.result[data-pass='false'] {
+  color: var(--no);
+}
+
+/* Passa: um visto. Não passa: um x. A forma diz o mesmo que a cor. */
+.mark {
+  position: relative;
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+}
+
+[data-pass='true'] .mark::before {
+  content: '';
+  position: absolute;
+  left: 0.28rem;
+  top: 0;
+  width: 0.35rem;
+  height: 0.7rem;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+[data-pass='false'] .mark::before,
+[data-pass='false'] .mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.05rem;
+  width: 3px;
+  height: 1rem;
+  margin-left: -1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+[data-pass='false'] .mark::after {
+  transform: rotate(-45deg);
+}
+
+.note {
+  margin: 1rem 0 0;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+/* ---------- A versão resumida, no canto ---------- */
+
+.pill {
+  --ink: #f4f3ee;
+  --dim: #b9b8b1;
+  --bg: #141413;
+
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(8rem, 13rem) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  font-size: 0.9rem;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pill[data-shown='false'] {
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+}
+
+.pill .slider {
+  height: 2rem;
+}
+
+.pillLabel {
+  white-space: nowrap;
+}
+
+.pillLabel strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.pillCount {
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.pillReset {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: 0.3rem;
+  color: var(--bg);
+  background: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .pill {
+    left: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .pillCount {
+    display: none;
+  }
+
+  .table thead th:nth-child(3),
+  .table td:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: none;
+  }
+}

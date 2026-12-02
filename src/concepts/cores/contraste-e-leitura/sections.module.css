@@ -1,0 +1,245 @@
+/*
+ * Os blocos depois da abertura. Toda letra usa a tinta do controle
+ * (--cl-*), menos os quatro erros do bloco 02, que têm cores fixas.
+ */
+
+.block {
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.number {
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--cl-text);
+  color: var(--cl-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  max-width: 20ch;
+  margin: 1rem 0 0;
+  color: var(--cl-text);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  color: var(--cl-text);
+  font-size: 1.125rem;
+}
+
+/* ---------- 01. Daltonismo ---------- */
+
+.visions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Parado: borda (papel "bordas dos botões"). Escolhido: botão cheio. */
+.vision {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 3rem;
+  padding: 0.45rem 0.95rem;
+  border: 2px solid var(--cl-line);
+  border-radius: 0.35rem;
+  color: var(--cl-text);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.vision:hover {
+  border-color: var(--cl-text);
+}
+
+.vision[aria-pressed='true'] {
+  border-color: var(--cl-button);
+  color: #fff;
+  background: var(--cl-button);
+}
+
+.visionDetail {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.notice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cl-line);
+  color: var(--cl-muted);
+}
+
+.notice strong {
+  color: var(--cl-text);
+}
+
+/* ---------- 02. Os erros ---------- */
+
+.mistakes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mistake {
+  min-width: 0;
+}
+
+.mistake p {
+  margin: 0.75rem 0 0;
+  color: var(--cl-text);
+}
+
+.mistakeTitle {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.measure {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.yellow,
+.photo {
+  display: inline-block;
+  padding: 0.2em 0.45em;
+  color: #fff;
+}
+
+.photo {
+  background: linear-gradient(100deg, var(--from) 35%, var(--to) 95%);
+}
+
+.yellowFix {
+  padding: 0 0.3em;
+  color: #141413;
+  font-weight: 700;
+}
+
+
+
+/* ---------- 03. Vereditos ---------- */
+
+.verdicts {
+  margin-top: 2rem;
+}
+
+/* ---------- 04. Custos ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.cost {
+  min-width: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cl-line);
+}
+
+.cost dt {
+  color: var(--cl-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cost dd {
+  margin: 0.5rem 0 0;
+  color: var(--cl-muted);
+  font-size: 0.95rem;
+}
+
+.costValue {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--cl-text);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 05. Quem faz bem ---------- */
+
+.makers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.makers li {
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--cl-text);
+}
+
+.makers h3 {
+  margin: 0;
+  color: var(--cl-text);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.makers p {
+  margin: 0.5rem 0 0;
+  color: var(--cl-text);
+}
+
+.related {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notice,
+  .makers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .mistakes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

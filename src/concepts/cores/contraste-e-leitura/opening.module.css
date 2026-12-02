@@ -1,0 +1,162 @@
+/*
+ * A abertura: o título, a carta de contraste e os três números, sobre o
+ * papel. Toda letra que não é da carta nem dos números usa a tinta do
+ * controle (--cl-*).
+ */
+
+.head {
+  padding-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--cl-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--cl-text);
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
+  color: var(--cl-text);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+/* ---------- A carta ---------- */
+
+.chart {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--cl-text);
+}
+
+.triplets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.triplet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Letras largas e iguais, com espaço entre elas, como numa carta de exame. */
+.letters {
+  font-size: clamp(2rem, 5.2vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.18em;
+}
+
+.ratio {
+  padding-top: 0.4rem;
+  color: var(--cl-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A barra de uso: cheia, tracejada ou nenhuma. */
+.triplet[data-use='text'] .ratio {
+  border-top: 4px solid var(--cl-text);
+}
+
+.triplet[data-use='large'] .ratio {
+  border-top: 4px dashed var(--cl-text);
+}
+
+.triplet[data-use='none'] .ratio {
+  border-top: 4px solid transparent;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--cl-muted);
+  font-size: 0.9rem;
+}
+
+.legend > span:first-child {
+  flex-basis: 100%;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.keyBar {
+  display: inline-block;
+  width: 2rem;
+  border-top: 4px solid var(--cl-text);
+}
+
+.keyBar[data-use='large'] {
+  border-top-style: dashed;
+}
+
+.keyBar[data-use='none'] {
+  border-top: 1px solid var(--cl-line);
+}
+
+/* ---------- Os três números ---------- */
+
+.thresholds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: clamp(3rem, 7vw, 4.5rem) 0;
+}
+
+.threshold dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.big {
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.bigUnit {
+  color: var(--cl-muted);
+  font-weight: 600;
+}
+
+.threshold dd {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cl-line);
+  color: var(--cl-text);
+}
+
+@media (max-width: 760px) {
+  .triplets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thresholds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

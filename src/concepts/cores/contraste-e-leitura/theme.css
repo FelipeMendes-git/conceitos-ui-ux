@@ -1,0 +1,82 @@
+/*
+ * Pele da tela "Contraste e leitura".
+ *
+ * Papel claro e tinta calculada. As cores de texto, links, linhas, foco e
+ * botão não são fixas: o laboratório (ink.js) calcula cada uma a partir do
+ * contraste escolhido e escreve no elemento raiz:
+ *
+ *   --cl-text    texto corrido          --cl-line    bordas e linhas
+ *   --cl-muted   texto discreto, menu   --cl-focus   anel de foco
+ *   --cl-link    links                  --cl-button  fundo do botão cheio
+ *
+ * Os valores abaixo são o ponto de partida (texto a 15 para 1), antes do
+ * primeiro cálculo.
+ *
+ * Letra: Public Sans, feita para os sites do governo americano, de desenho
+ * neutro e muito legível. Nenhuma outra tela a usa.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap');
+
+[data-concept='contraste-e-leitura'] {
+  --cl-font: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+  --cl-paper: #f4f3ee;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cl-paper);
+  --page-fg: var(--cl-text, #2a2a2a);
+  --page-muted: var(--cl-muted, #606060);
+  --page-accent: var(--cl-link, #2c3fb0);
+  --page-rule: var(--cl-line, #8c8c8c);
+
+  --font-display: var(--cl-font);
+  --font-body: var(--cl-font);
+  --font-mono: var(--cl-font);
+
+  /* ---------- Menu ----------
+     O menu também obedece ao controle: é texto da página. */
+  --menu-inset: 0px;
+  --menu-bg: #ebeae4;
+  --menu-fg: var(--cl-text, #2a2a2a);
+  --menu-muted: var(--cl-muted, #606060);
+  --menu-accent: var(--cl-link, #2c3fb0);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--cl-line, #8c8c8c);
+  --menu-radius: 0;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--cl-font);
+}
+
+[data-concept='contraste-e-leitura'] ::selection {
+  background: #ffdd00;
+  color: #141413;
+}
+
+[data-concept='contraste-e-leitura'] :focus-visible {
+  outline: 3px solid var(--cl-focus);
+  outline-offset: 3px;
+}
+
+/* Links sempre sublinhados: a cor sozinha não diz que é link. */
+[data-concept='contraste-e-leitura'] main a {
+  color: var(--cl-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* A troca de contraste é suave, para o olho ver a página apagar. */
+:where([data-concept='contraste-e-leitura'] body *) {
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    outline-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-concept='contraste-e-leitura'] body *) {
+    transition: none;
+  }
+}
