@@ -1,0 +1,107 @@
+/* A mesa, a folha e o puxador. */
+
+.desk {
+  --edge: 2.75rem;
+
+  padding: 2rem var(--edge) 3rem;
+  /* A volta ao trecho que a pessoa lia é feita pelo laboratório. */
+  overflow-anchor: none;
+}
+
+.sheet {
+  position: relative;
+  width: var(--dr-shown, 100%);
+  margin-inline: auto;
+  background: var(--dr-paper);
+  box-shadow:
+    0 1px 2px rgb(6 43 51 / 0.5),
+    0 1.5rem 3rem -0.5rem rgb(6 43 51 / 0.6);
+}
+
+/* Aqui dentro vale a largura da arrumação, reduzida para caber na folha. */
+.content {
+  --page-bg: var(--dr-paper);
+  --page-fg: var(--dr-ink);
+  --page-muted: var(--dr-soft);
+  --page-accent: var(--dr-ink);
+  --page-rule: rgb(6 43 51 / 0.35);
+
+  width: var(--dr-layout, 100%);
+  color: var(--dr-ink);
+  overflow: clip;
+  zoom: var(--dr-scale, 1);
+}
+
+.content :focus-visible {
+  outline: 3px solid var(--dr-ink);
+}
+
+/* O puxador acompanha a rolagem, preso à borda da folha. */
+.rail {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 0;
+  pointer-events: none;
+}
+
+.handle {
+  position: sticky;
+  top: calc(50vh - 1rem);
+  display: grid;
+  width: 2.75rem;
+  height: 8rem;
+  margin: 10rem 0 4rem;
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+  place-items: center start;
+}
+
+.grip {
+  width: 1.85rem;
+  height: 100%;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background:
+    linear-gradient(90deg, var(--dr-ink) 0 3px, transparent 3px 8px, var(--dr-ink) 8px 11px) 50% 50% / 11px 2.4rem
+      no-repeat,
+    var(--dr-coral);
+  box-shadow: 0 0.5rem 1rem -0.25rem rgb(6 43 51 / 0.7);
+  transition: width 0.15s;
+}
+
+.handle:is(:hover, :active) .grip {
+  width: 2.25rem;
+}
+
+.handle:focus-visible {
+  outline: 3px solid var(--dr-paper);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .desk {
+    --edge: 1rem;
+
+    padding-block: 1rem 12rem;
+  }
+
+  .handle {
+    height: 5.5rem;
+    margin-left: -1.75rem;
+    place-items: center end;
+  }
+
+  .grip {
+    width: 1rem;
+    border-radius: 0 0.4rem 0.4rem 0;
+    background: var(--dr-coral);
+    box-shadow: none;
+  }
+
+  .handle:is(:hover, :active) .grip {
+    width: 1rem;
+  }
+}

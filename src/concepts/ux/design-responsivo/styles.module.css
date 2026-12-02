@@ -1,0 +1,171 @@
+/*
+ * A folha por dentro. O artigo é o contêiner "folha": todas as mudanças daqui
+ * para baixo perguntam a largura dele. Limites: 600, 900 e 1280 px, os mesmos
+ * de ARRANGEMENTS (data.js).
+ */
+
+.page {
+  container: folha / inline-size;
+  max-width: none;
+  padding: 0 0 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* Só os títulos e as medidas acompanham a folha por inteiro. O texto corrido
+   varia pouco (theme.css), para continuar fácil de ler. */
+.page :is(h1, h2, h3) {
+  font-stretch: var(--dr-wdth, 100%);
+}
+
+.opening {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 1.25rem 1.75rem;
+}
+
+.opening > p:first-child {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.opening h1 {
+  margin: 0;
+  font-size: 18.5cqi;
+  font-weight: 750;
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  text-wrap: wrap;
+}
+
+.page p,
+.page dd {
+  text-wrap: pretty;
+}
+
+.opening > p:last-child {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Seções e rodapé: o mesmo recuo da abertura ---------- */
+
+.page > section {
+  margin: 0;
+  padding: 3rem 1.25rem;
+}
+
+.page > section > header {
+  padding: 0;
+  border: 0;
+}
+
+.page > section > header h2 {
+  font-size: 2.375rem;
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.page > nav:last-child {
+  margin: 0 1.25rem;
+}
+
+.page > nav:last-child a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tablet ---------- */
+
+@container folha (min-width: 600px) {
+  .opening {
+    padding-inline: 2.5rem;
+  }
+
+  .opening h1 {
+    font-size: 17cqi;
+  }
+
+  .page > section {
+    padding: 3.5rem 2.5rem;
+  }
+
+  .page > section > header h2 {
+    font-size: 3rem;
+  }
+
+  .page > nav:last-child {
+    margin-inline: 2.5rem;
+  }
+}
+
+/* ---------- Notebook: duas linhas enormes, a frase encaixada ao lado de "Design" ---------- */
+
+@container folha (min-width: 900px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    padding: 2.25rem 3.5rem 2rem;
+  }
+
+  .opening > p:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .opening h1 {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    font-size: 16cqi;
+  }
+
+  .opening > p:last-child {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 1.25rem;
+  }
+
+  .page > section {
+    padding: 4.75rem 3.5rem;
+  }
+
+  .page > section > header h2 {
+    font-size: 3.5rem;
+  }
+
+  .page > nav:last-child {
+    margin-inline: 3.5rem;
+  }
+}
+
+/* ---------- Monitor: uma linha só ---------- */
+
+@container folha (min-width: 1280px) {
+  .opening {
+    padding-inline: 4.5rem;
+  }
+
+  .opening h1 {
+    font-size: 9cqi;
+  }
+
+  .opening > p:last-child {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    max-width: none;
+    font-size: 1.5rem;
+  }
+
+  .page > section {
+    padding: 5rem 4.5rem;
+  }
+
+  .page > nav:last-child {
+    margin-inline: 4.5rem;
+  }
+}

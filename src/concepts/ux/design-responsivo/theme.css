@@ -1,0 +1,119 @@
+/*
+ * Pele da tela "Design responsivo".
+ *
+ * A página é uma folha de papel sobre uma mesa petróleo. O menu é outra folha,
+ * verde-água, na mesma mesa. O coral aparece só no puxador e nas medidas, para
+ * a pessoa achar de longe o que se mexe e o que mudou.
+ *
+ * O laboratório (lab.js) escreve no elemento raiz a largura da folha e o jeito
+ * do menu. Anek Latin tem largura variável: a letra estreita e alarga com a
+ * folha, inclusive no menu.
+ *
+ * Contraste: tinta sobre papel, verde-água, amarelo e coral, sempre acima de 5:1; papel
+ * sobre a mesa, 9:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap');
+
+[data-concept='design-responsivo'] {
+  --dr-desk: #0b4650;
+  --dr-desk-deep: #062b33;
+  --dr-paper: #fff3df;
+  --dr-ink: #062b33;
+  --dr-soft: #34565b;
+  --dr-aqua: #a9ded4;
+  --dr-coral: #ff6f5b;
+  --dr-sun: #ffd35c;
+
+  /* A casca usa estas fora da folha; a folha troca as dela (sheet.module.css). */
+  --page-bg: var(--dr-desk);
+  --page-fg: var(--dr-paper);
+  --page-muted: var(--dr-paper);
+  --page-accent: var(--dr-coral);
+  --page-rule: rgb(255 243 223 / 0.3);
+
+  --font-display: 'Anek Latin', 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-width: 17.5rem;
+  --menu-inset: 14px;
+  --menu-bg: var(--dr-aqua);
+  --menu-fg: var(--dr-ink);
+  --menu-muted: #12393f;
+  --menu-accent: var(--dr-ink);
+  --menu-divider: 0 solid transparent;
+  --menu-font: var(--font-body);
+
+  font-stretch: clamp(92%, var(--dr-wdth, 100%), 108%);
+  scrollbar-color: var(--dr-aqua) var(--dr-desk-deep);
+}
+
+[data-concept='design-responsivo'] ::selection {
+  background: var(--dr-coral);
+  color: var(--dr-ink);
+}
+
+@media (min-width: 901px) {
+  /* O foco do teclado nunca para debaixo da régua presa no alto. */
+  [data-concept='design-responsivo'] {
+    scroll-padding-top: 9rem;
+  }
+
+  /* ---------- O menu acompanha a folha ----------
+     Folha de celular ou de tablet: o menu se recolhe e deixa só os números.
+     Com o mouse em cima ou o foco dentro, ele abre por cima da mesa. */
+  [data-concept='design-responsivo'][data-dr-menu='recolhido'] {
+    --menu-width: 3.5rem;
+  }
+
+  [data-dr-menu='recolhido'] #menu {
+    width: 3.5rem;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-dr-menu='recolhido'] #menu > * {
+    flex-shrink: 0;
+    width: 17.5rem;
+  }
+
+  [data-dr-menu='recolhido'] #menu:is(:hover, :focus-within) {
+    width: 17.5rem;
+    box-shadow: 0 1rem 3rem rgb(6 43 51 / 0.55);
+  }
+
+  /* Do nome do guia, sobra o C; dos grupos, o número. */
+  [data-dr-menu='recolhido'] #menu:not(:hover, :focus-within) {
+    & > a span {
+      width: 0.43em;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    & h2 span:first-child {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    & > a span + span,
+    & > p,
+    & h2 span:not(:first-child) {
+      visibility: hidden;
+    }
+
+    & ul ul {
+      display: none;
+    }
+  }
+
+  /* "Só encolhe": o menu também vira miniatura, com tudo dentro. */
+  [data-concept='design-responsivo'][data-dr-menu='miniatura'] {
+    --menu-width: 8.75rem;
+  }
+
+  [data-dr-menu='miniatura'] #menu {
+    zoom: 0.5;
+  }
+}

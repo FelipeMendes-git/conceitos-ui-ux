@@ -1,0 +1,30 @@
+/* Quatro recortes do mesmo desenho: em pé, deitado, largo e panorama. */
+
+.figure {
+  aspect-ratio: 4 / 5;
+  background: #1d6f78;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@container folha (min-width: 600px) {
+  .figure {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@container folha (min-width: 900px) {
+  .figure {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+@container folha (min-width: 1280px) {
+  .figure {
+    aspect-ratio: 7 / 2;
+  }
+}
