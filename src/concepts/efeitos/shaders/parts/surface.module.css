@@ -1,0 +1,25 @@
+/* A superfície viva e o degradê fixo por baixo dela, pintando a janela
+   inteira, atrás do menu. */
+
+.ground,
+.surface {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Sem placa de vídeo, este degradê fica no lugar da textura: as mesmas cores
+   da matéria, paradas. */
+.ground {
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 20%, var(--sh-c2), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 15% 80%, var(--sh-c3), transparent 70%),
+    var(--sh-c1);
+}
+
+:global([data-sh-gl='off']) .surface {
+  display: none;
+}

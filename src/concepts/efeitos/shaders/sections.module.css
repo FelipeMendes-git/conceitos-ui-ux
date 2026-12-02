@@ -1,0 +1,245 @@
+/* Os blocos da tela: grades de folhas de papel sobre a textura viva. Os vãos
+   entre as folhas são de propósito: é por eles que a textura aparece. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: clamp(0.75rem, 1.8cqi, 1.1rem);
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 64rem) {
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 52rem) {
+  .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: clamp(0.75rem, 1.8cqi, 1.1rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.4cqi, 1.4rem);
+}
+
+/* Empurra o último item do cartão para o pé, alinhando os botões. */
+.push {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.name {
+  font-family: var(--sh-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- As peças: um visor em cima, a folha embaixo ---------- */
+
+.piece {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.pieceVisor {
+  height: clamp(4.5rem, 9cqi, 6.5rem);
+  border-bottom: 0;
+}
+
+.piece .card {
+  gap: 0.55rem;
+}
+
+/* Peça desligada: o visor ganha uma faixa diagonal fina, para o cartão dizer
+   "desligada" também pela forma, não só pela palavra. */
+.piece[data-on='false'] .pieceVisor {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--sh-paper) 70%, transparent) 10px 12px
+  );
+}
+
+.piece[data-on='false'] .name {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Dose ---------- */
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--sh-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.doseMarks {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.doseMarks > span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1.5px solid var(--sh-ink);
+}
+
+.doseMarks > span[data-filled='true'] {
+  background: var(--sh-accent);
+  border-color: var(--sh-accent);
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--sh-soft);
+  font-size: 0.95rem;
+}
+
+.here > span {
+  color: var(--sh-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+}
+
+.saysBig {
+  font-family: var(--sh-display);
+  font-size: clamp(1.5rem, 3cqi, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.saysList {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.saysList dt {
+  color: var(--sh-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@container (max-width: 44rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Veredito ---------- */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1.5px solid var(--sh-ink);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.verdict[data-verdict='ok'] .mark {
+  background: var(--sh-accent);
+  border-color: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  background: var(--sh-ink);
+  color: var(--sh-paper);
+}
+
+/* ---------- Quanto custa ---------- */
+
+.label {
+  color: var(--sh-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.figure {
+  font-family: var(--sh-display);
+  font-size: clamp(1.5rem, 2.6cqi, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Para ir além ---------- */
+
+.related {
+  --page-rule: var(--sh-soft);
+  --page-muted: var(--sh-muted);
+}
+
+.related a {
+  color: var(--sh-ink);
+  text-decoration-color: var(--sh-accent);
+  text-decoration-thickness: 2px;
+}
+
+.related > li:last-child {
+  border-bottom: 0;
+}

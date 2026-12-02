@@ -1,0 +1,84 @@
+/*
+ * A moldura da tela de Shaders.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter), sobre a superfície viva que pinta a
+ * janela inteira.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--sh-ink);
+  font-family: var(--sh-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura, pintado pelo shader. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima", em duas folhas ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 5rem) auto 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.25rem 1.5rem;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 0;
+  background: var(--sh-paper);
+  color: var(--sh-ink);
+  font-family: var(--sh-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--sh-muted);
+  font-family: var(--sh-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    background: var(--sh-ink);
+    color: var(--sh-paper);
+  }
+
+  .page > nav:last-child a:hover > span:first-child {
+    color: inherit;
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

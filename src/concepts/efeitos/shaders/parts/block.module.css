@@ -1,0 +1,53 @@
+/* Uma seção: a folha do título e, ao lado, um visor para a textura. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+  gap: 0;
+  margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.label {
+  padding: clamp(1.1rem, 3cqi, 1.75rem) clamp(1.1rem, 3cqi, 2rem);
+}
+
+/* O visor cola na folha: as duas dividem o mesmo fio. */
+.visor {
+  min-height: 6rem;
+  border-left: 0;
+}
+
+.title {
+  font-family: var(--sh-display);
+  font-size: clamp(1.9rem, 4.6cqi, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 0.7rem;
+  color: var(--sh-muted);
+  font-size: 1.1rem;
+}
+
+@container (max-width: 40rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visor {
+    min-height: 2.75rem;
+    border-left: 1.5px solid var(--sh-line);
+    border-bottom: 0;
+    order: -1;
+  }
+}

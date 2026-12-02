@@ -1,0 +1,116 @@
+/*
+ * Pele da tela "Shaders e texturas vivas": papel sobre uma superfície viva.
+ *
+ * O fundo da janela inteira, atrás do menu, é o shader (parts/Surface.jsx).
+ * Por cima, o texto fica em folhas de papel lisas e opacas, de canto vivo e
+ * fio fino na cor da tinta, sem sombra: a leitura nunca disputa com a
+ * textura, e a textura aparece pelos vãos entre as folhas e pelos visores.
+ *
+ * Cada matéria do laboratório (data-sh-matter no elemento raiz) troca o
+ * papel, a tinta e o destaque da página e do menu. O papel tem a mesma cor
+ * que o shader usa para pintar o papel da abertura (paper() em stage.js).
+ *
+ * A letra dos títulos é a Syne, larga e de desenho gráfico; a do texto, a
+ * Albert Sans. Nenhuma das duas aparece em outra tela do guia.
+ *
+ * Contraste (WCAG 2), conferido nas quatro matérias sobre o papel: a tinta
+ * passa de 12:1; o texto de apoio, de 7:1; a letra dos botões cheios, de 5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Albert+Sans:wght@400;500;600&display=swap');
+
+[data-concept='shaders'] {
+  /* ---------- Seda, a matéria do começo ---------- */
+  --sh-paper: #f9f4ed;
+  --sh-ink: #2e172b;
+  --sh-muted: #5e4256;
+  --sh-line: #2e172b;
+  --sh-soft: rgb(46 23 43 / 0.16);
+  --sh-accent: #a8361f;
+  --sh-accent-ink: #ffffff;
+  /* O degradê parado, para quando não há placa de vídeo */
+  --sh-c1: #f2e3d6;
+  --sh-c2: #e8775c;
+  --sh-c3: #5a2a4c;
+
+  --sh-display: 'Syne', 'Albert Sans', system-ui, sans-serif;
+  --sh-body: 'Albert Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--sh-c1);
+  --page-fg: var(--sh-ink);
+  --page-muted: var(--sh-muted);
+  --page-accent: var(--sh-accent);
+  --page-rule: var(--sh-soft);
+
+  --font-display: var(--sh-display);
+  --font-body: var(--sh-body);
+
+  /* ---------- Menu: mais uma folha de papel sobre a textura ---------- */
+  --menu-inset: 14px;
+  --menu-bg: var(--sh-paper);
+  --menu-fg: var(--sh-ink);
+  --menu-muted: var(--sh-muted);
+  --menu-accent: var(--sh-accent);
+  --menu-border: 1.5px solid var(--sh-line);
+  --menu-divider: 1px solid var(--sh-soft);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--sh-body);
+
+  color-scheme: light;
+  scrollbar-color: var(--sh-ink) var(--sh-paper);
+}
+
+[data-concept='shaders'][data-sh-matter='marmore'] {
+  --sh-paper: #f4f5f1;
+  --sh-ink: #172b26;
+  --sh-muted: #3d554d;
+  --sh-line: #172b26;
+  --sh-soft: rgb(23 43 38 / 0.16);
+  --sh-accent: #1d6352;
+  --sh-accent-ink: #ffffff;
+  --sh-c1: #eef0eb;
+  --sh-c2: #c9d6cf;
+  --sh-c3: #9fb5ab;
+}
+
+[data-concept='shaders'][data-sh-matter='holografico'] {
+  --sh-paper: #f3f3f7;
+  --sh-ink: #212138;
+  --sh-muted: #474763;
+  --sh-line: #212138;
+  --sh-soft: rgb(33 33 56 / 0.16);
+  --sh-accent: #5236c4;
+  --sh-accent-ink: #ffffff;
+  --sh-c1: #e6e8f2;
+  --sh-c2: #f3c6e6;
+  --sh-c3: #c6e9dc;
+}
+
+/* Magma: a única matéria escura. O papel vira carvão e a tinta, brasa clara. */
+[data-concept='shaders'][data-sh-matter='magma'] {
+  --sh-paper: #140c0d;
+  --sh-ink: #ffdbb8;
+  --sh-muted: #e3b79c;
+  --sh-line: #ffdbb8;
+  --sh-soft: rgb(255 219 184 / 0.2);
+  --sh-accent: #ff7a2e;
+  --sh-accent-ink: #1a0806;
+  --sh-c1: #1a0a0b;
+  --sh-c2: #8a1a0c;
+  --sh-c3: #3a0d0a;
+
+  color-scheme: dark;
+}
+
+[data-concept='shaders'] ::selection {
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+[data-concept='shaders'] :focus-visible {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 3px;
+}
