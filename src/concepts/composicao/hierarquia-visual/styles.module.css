@@ -1,0 +1,581 @@
+/*
+ * Todo tamanho, peso e espaço daqui passa por uma variável do laboratório
+ * (explicadas no theme.css). Um texto fora do combinado não responderia
+ * quando a ferramenta é desligada.
+ */
+
+.page {
+  position: relative;
+  max-width: none;
+  padding: 0;
+}
+
+.wrap,
+.header > *,
+.page > nav {
+  width: min(100% - 2 * var(--hv-gutter), var(--hv-column));
+  margin-inline: auto;
+}
+
+/* ---------- Abertura: o nome da tela é o número 1 ---------- */
+
+.header {
+  container-type: inline-size;
+  padding-block: var(--hv-space-all, clamp(1.5rem, 5vh, 3rem));
+  border-bottom-right-radius: clamp(4rem, 14vw, 12rem);
+  background: var(--hv-hot);
+}
+
+.header > p {
+  color: var(--page-fg);
+  font-size: var(--hv-size-all, 1.125rem);
+  font-weight: var(--hv-weight-all, 500);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.header > h1 {
+  margin-top: var(--hv-space-all, 1rem);
+  font-size: var(--hv-size-name, var(--hv-size-all, min(19cqi, 14.25rem)));
+  font-weight: var(--hv-weight-all, 900);
+  line-height: var(--hv-leading-name, var(--hv-leading-all, 0.82));
+  letter-spacing: var(--hv-tracking-name, var(--hv-tracking-all, -0.055em));
+}
+
+.opening {
+  padding-top: var(--hv-space-all, clamp(1.75rem, 5vh, 3rem));
+}
+
+.lede {
+  max-width: var(--hv-measure-all, 27em);
+  background: var(--hv-loud-2, transparent);
+  font-size: var(--hv-size-all, clamp(1.5rem, 2.6vw, 2.125rem));
+  font-weight: var(--hv-weight-all, 600);
+  line-height: var(--hv-leading-all, 1.18);
+  letter-spacing: var(--hv-tracking-all, -0.02em);
+}
+
+.note {
+  max-width: var(--hv-measure-all, 64ch);
+  margin-top: var(--hv-space-all, 1.25rem);
+  background: var(--hv-loud-3, transparent);
+  color: var(--hv-on-loud-3, var(--hv-soft));
+  font-size: var(--hv-size-all, 1.0625rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.5);
+}
+
+/* ---------- Papéis de texto ---------- */
+
+.block {
+  padding-top: var(--hv-space-all, clamp(5rem, 13vh, 8.5rem));
+}
+
+.title {
+  font-size: var(--hv-size-all, clamp(2.375rem, 5.4vw, 4.25rem));
+  font-weight: var(--hv-weight-all, 800);
+  line-height: var(--hv-leading-all, 0.98);
+  letter-spacing: var(--hv-tracking-all, -0.04em);
+}
+
+/* O título que sai da frente quando o número 1 está logo abaixo. */
+.quietTitle {
+  font-size: var(--hv-size-all, 1.375rem);
+  font-weight: var(--hv-weight-all, 600);
+  line-height: var(--hv-leading-all, 1.3);
+}
+
+.intro {
+  background: var(--hv-loud-4, transparent);
+  max-width: var(--hv-measure-all, 48ch);
+  margin-top: var(--hv-space-all, 1rem);
+  font-size: var(--hv-size-all, 1.25rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.4);
+}
+
+.sub {
+  background: var(--hv-loud-2, transparent);
+  color: var(--page-fg);
+  font-size: var(--hv-size-all, 1.75rem);
+  font-weight: var(--hv-weight-all, 700);
+  line-height: var(--hv-leading-all, 1.1);
+  letter-spacing: var(--hv-tracking-all, -0.025em);
+}
+
+.small {
+  font-size: var(--hv-size-all, 1.25rem);
+  font-weight: var(--hv-weight-all, 700);
+  line-height: var(--hv-leading-all, 1.3);
+}
+
+.body {
+  background: var(--hv-loud-4, transparent);
+  max-width: var(--hv-measure-all, 56ch);
+  font-size: var(--hv-size-all, 1.125rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.5);
+}
+
+.source {
+  background: var(--hv-loud-3, transparent);
+  color: var(--hv-on-loud-3, var(--hv-soft));
+  font-size: var(--hv-size-all, 0.9375rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.45);
+}
+
+/* O bloco de tangerina do número 1, com o mesmo canto da abertura. */
+.slab {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--hv-space-all, 0.22em) var(--hv-inset-all, 0.7em) var(--hv-space-all, 0.28em)
+    var(--hv-inset-all, 0.35em);
+  border-bottom-right-radius: 0.7em;
+  text-wrap: balance;
+  background: var(--hv-hot);
+  color: var(--hv-cocoa);
+}
+
+/* ---------- Os quatro quadros ---------- */
+
+.demos {
+  display: grid;
+  grid-template-columns: var(--hv-cols, repeat(2, minmax(0, 1fr)));
+  gap: var(--hv-space-all, 1.25rem);
+  margin-top: var(--hv-space-all, 2.5rem);
+}
+
+/* Dentro do quadro, tudo empatado: mesmo tamanho, peso médio, marrom. A folga
+   à esquerda guarda lugar para as marcas do olhar. */
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hv-space-all, 1rem);
+  min-width: 0;
+  padding: var(--hv-space-all, 2.5rem) var(--hv-inset-all, clamp(1.5rem, 3vw, 2.5rem)) var(--hv-space-all, 2.75rem)
+    var(--hv-inset-all, clamp(2rem, 4.5vw, 3.5rem));
+  border-bottom-right-radius: 4rem;
+  background: var(--hv-panel);
+}
+
+.demo > * {
+  font-size: var(--hv-size-all, 1.375rem);
+  font-weight: var(--hv-weight-all, 500);
+  line-height: var(--hv-leading-all, 1.3);
+}
+
+.demo[data-demo='tamanho'] h3 {
+  font-size: var(--hv-size-all, clamp(2.75rem, 4.8vw, 4.75rem));
+  line-height: var(--hv-leading-all, 0.95);
+  letter-spacing: var(--hv-tracking-all, -0.04em);
+}
+
+.demo[data-demo='tamanho'] p:nth-child(2) {
+  font-size: var(--hv-size-all, 1.875rem);
+}
+
+.demo[data-demo='tamanho'] p:nth-child(3) {
+  font-size: var(--hv-size-all, 1.0625rem);
+  line-height: var(--hv-leading-all, 1.5);
+}
+
+.demo[data-demo='peso'] > * {
+  font-size: var(--hv-size-all, 1.75rem);
+  line-height: var(--hv-leading-all, 1.2);
+}
+
+.demo[data-demo='peso'] h3 {
+  font-weight: var(--hv-weight-all, 900);
+}
+
+.demo[data-demo='peso'] p:nth-child(3) {
+  font-weight: var(--hv-weight-all, 300);
+}
+
+.demo[data-demo='cor'] h3 {
+  width: fit-content;
+  margin-left: var(--hv-inset-all, -0.5em);
+  padding: 0.1em var(--hv-inset-all, 0.5em);
+  background: var(--hv-hot);
+}
+
+.demo[data-demo='cor'] p:nth-child(3) {
+  color: var(--hv-soft);
+}
+
+.demo[data-demo='posicao'] h3 {
+  padding-bottom: var(--hv-space-all, 5rem);
+}
+
+.demo[data-demo='posicao'] p {
+  margin-left: var(--hv-inset-all, 34%);
+}
+
+.demo[data-demo='posicao'] p:nth-child(3) {
+  margin-top: var(--hv-space-all, -0.75rem);
+}
+
+/* Só quando tudo grita: cada texto do quadro ganha a sua cor. */
+.demo p:nth-child(2) {
+  background: var(--hv-loud-3, transparent);
+  color: var(--hv-on-loud-3, inherit);
+}
+
+.demo p:nth-child(3) {
+  background: var(--hv-loud-4, transparent);
+}
+
+/* ---------- Três níveis ---------- */
+
+.levels {
+  display: grid;
+  gap: var(--hv-space-all, 2.25rem);
+  margin-top: var(--hv-space-all, 1.25rem);
+}
+
+.levels p {
+  background: var(--hv-loud-4, transparent);
+  max-width: var(--hv-measure-all, 48ch);
+  margin-top: var(--hv-space-all, 0.75rem);
+  font-size: var(--hv-size-all, 1.125rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.5);
+}
+
+.levels li[data-level='1'] h3 {
+  width: fit-content;
+  padding: var(--hv-space-all, 0.14em) var(--hv-inset-all, 0.5em) var(--hv-space-all, 0.2em)
+    var(--hv-inset-all, 0.22em);
+  border-bottom-right-radius: 0.6em;
+  text-wrap: balance;
+  background: var(--hv-hot);
+  font-size: var(--hv-size-all, clamp(2.75rem, 6.5vw, 5.9rem));
+  font-weight: var(--hv-weight-all, 900);
+  line-height: var(--hv-leading-all, 0.92);
+  letter-spacing: var(--hv-tracking-all, -0.045em);
+}
+
+.levels li[data-level='2'] h3 {
+  background: var(--hv-loud-2, transparent);
+  font-size: var(--hv-size-all, clamp(2rem, 4.2vw, 3.375rem));
+  font-weight: var(--hv-weight-all, 700);
+  line-height: var(--hv-leading-all, 1);
+  letter-spacing: var(--hv-tracking-all, -0.035em);
+}
+
+.levels li[data-level='3'] h3 {
+  color: var(--hv-soft);
+  font-size: var(--hv-size-all, 1.125rem);
+  font-weight: var(--hv-weight-all, 500);
+  line-height: var(--hv-leading-all, 1.5);
+}
+
+.levels li[data-level='3'] p {
+  margin-top: 0;
+  color: var(--hv-soft);
+}
+
+.levels + .source {
+  margin-top: var(--hv-space-all, 2rem);
+}
+
+.source + .sub {
+  margin-top: var(--hv-space-all, 3.5rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: var(--hv-cols, repeat(3, minmax(0, 1fr)));
+  gap: var(--hv-space-all, 1.5rem 3rem);
+  margin-top: var(--hv-space-all, 1.25rem);
+}
+
+.steps li {
+  background: var(--hv-loud-4, transparent);
+  font-size: var(--hv-size-all, 1.125rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.5);
+}
+
+.steps strong {
+  font-weight: var(--hv-weight-all, 700);
+}
+
+/* ---------- Olho apertado: o único bloco de marrom cheio ---------- */
+
+.deep {
+  margin-top: var(--hv-space-all, clamp(5rem, 13vh, 8.5rem));
+  padding-block: var(--hv-space-all, clamp(4rem, 11vh, 7rem));
+  border-bottom-right-radius: clamp(4rem, 14vw, 12rem);
+  --hv-ring: var(--hv-on-deep);
+  background: var(--hv-deep);
+  color: var(--hv-on-deep);
+}
+
+.squint {
+  display: grid;
+  justify-items: start;
+  gap: var(--hv-space-all, 2.25rem);
+  margin-top: var(--hv-space-all, 1.5rem);
+}
+
+.deep .body:last-child {
+  color: var(--hv-on-deep-soft);
+}
+
+.action {
+  min-height: 2.75rem;
+  font-size: var(--hv-size-all, clamp(1.875rem, 5.4vw, 4.25rem));
+  font-weight: var(--hv-weight-all, 900);
+  line-height: var(--hv-leading-all, 1);
+  letter-spacing: var(--hv-tracking-all, -0.035em);
+  text-align: left;
+}
+
+.action:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+/* ---------- Pesquisa ---------- */
+
+.research {
+  display: grid;
+  grid-template-columns: var(--hv-cols, minmax(0, 1.25fr) minmax(0, 1fr));
+  gap: var(--hv-space-all, 2.5rem 4.5rem);
+  margin-top: var(--hv-space-all, 2.5rem);
+}
+
+.research li:first-child {
+  grid-row: var(--hv-span, span 2);
+}
+
+.research li > p {
+  margin-top: var(--hv-space-all, 0.75rem);
+}
+
+.research li:first-child .body {
+  background: var(--hv-loud-4, transparent);
+  max-width: var(--hv-measure-all, 26em);
+  margin-top: var(--hv-space-all, 1.5rem);
+  font-size: var(--hv-size-all, 1.375rem);
+  line-height: var(--hv-leading-all, 1.35);
+}
+
+.figure {
+  font-size: var(--hv-size-all, clamp(7rem, 14vw, 14.5rem));
+  font-weight: var(--hv-weight-all, 900);
+  line-height: var(--hv-leading-all, 0.8);
+  letter-spacing: var(--hv-tracking-all, -0.06em);
+}
+
+.figure.slab {
+  padding: var(--hv-space-all, 0.14em) var(--hv-inset-all, 0.28em) var(--hv-space-all, 0.14em)
+    var(--hv-inset-all, 0.1em);
+  border-bottom-right-radius: 0.36em;
+}
+
+/* ---------- Sites medidos ---------- */
+
+.sites {
+  margin-top: var(--hv-space-all, 2rem);
+}
+
+.sites li {
+  display: grid;
+  grid-template-columns: var(--hv-cols, 7rem 10rem minmax(0, 1fr));
+  gap: var(--hv-space-all, 0.5rem 2.75rem);
+  align-items: center;
+  padding-block: var(--hv-space-all, 0.7rem);
+  border-bottom: 1px solid var(--page-rule);
+}
+
+.specimen {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-weight: var(--hv-weight-all, 600);
+  line-height: 0.95;
+}
+
+.specimen span:first-child {
+  font-size: var(--hv-size-all, var(--title));
+  letter-spacing: -0.03em;
+}
+
+.specimen span:last-child {
+  font-size: var(--hv-size-all, var(--body));
+}
+
+.ratio {
+  width: fit-content;
+  font-size: var(--hv-size-all, 2.25rem);
+  font-weight: var(--hv-weight-all, 700);
+  line-height: var(--hv-leading-all, 1);
+  letter-spacing: var(--hv-tracking-all, -0.03em);
+  font-variant-numeric: tabular-nums;
+}
+
+.ratio.slab {
+  margin-left: 0;
+  font-weight: var(--hv-weight-all, 900);
+}
+
+/* ---------- O que comunica e quanto custa ---------- */
+
+.says {
+  display: grid;
+  gap: var(--hv-space-all, 2rem);
+  margin-top: var(--hv-space-all, 1.25rem);
+}
+
+/* "Tudo igual" e "Tudo grita": nome à esquerda, explicação ao lado. */
+.says li:not(:first-child) {
+  display: grid;
+  grid-template-columns: var(--hv-cols, 12rem minmax(0, 1fr));
+  gap: var(--hv-space-all, 0.5rem 2rem);
+  align-items: baseline;
+}
+
+.says li:not(:first-child) .body {
+  margin-top: 0;
+}
+
+.says li:first-child .body {
+  background: var(--hv-loud-4, transparent);
+  max-width: var(--hv-measure-all, 30em);
+  font-size: var(--hv-size-all, 1.375rem);
+  line-height: var(--hv-leading-all, 1.35);
+}
+
+.says li:first-child .body,
+.costs .body {
+  margin-top: var(--hv-space-all, 0.75rem);
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: var(--hv-cols, repeat(3, minmax(0, 1fr)));
+  gap: var(--hv-space-all, 2.75rem 3rem);
+  margin-top: var(--hv-space-all, 2.25rem);
+}
+
+.costs li:first-child {
+  grid-column: var(--hv-span, 1 / -1);
+}
+
+.costs .slab {
+  font-size: var(--hv-size-all, clamp(2rem, 6vw, 5rem));
+  font-weight: var(--hv-weight-all, 900);
+}
+
+.costs li:not(:first-child) .sub {
+  font-size: var(--hv-size-all, 1.375rem);
+}
+
+/* ---------- Peças comuns, vestidas com os papéis daqui ---------- */
+
+.verdicts,
+.related {
+  margin-top: var(--hv-space-all, 1.5rem);
+}
+
+.verdicts li,
+.related li {
+  padding-block: var(--hv-space-all, 1rem);
+}
+
+.verdicts :is(h3, p),
+.related li > * {
+  max-width: var(--hv-measure-all, 64ch);
+  font-size: var(--hv-size-all, 1.0625rem);
+  font-weight: var(--hv-weight-all, 400);
+  line-height: var(--hv-leading-all, 1.45);
+}
+
+.verdicts li h3,
+.related li > :first-child {
+  background: var(--hv-loud-2, transparent);
+  font-size: var(--hv-size-all, 1.375rem);
+  font-weight: var(--hv-weight-all, 700);
+}
+
+.verdicts h3 + p {
+  font-weight: var(--hv-weight-all, 600);
+}
+
+.verdicts li > p:last-child,
+.related li > :last-child {
+  background: var(--hv-loud-3, transparent);
+  color: var(--hv-on-loud-3, var(--hv-soft));
+}
+
+.related li {
+  grid-template-columns: var(--hv-cols, minmax(0, 19rem) minmax(0, 1fr));
+}
+
+.related li a {
+  padding-block: 0.65rem;
+}
+
+.page > nav {
+  margin-top: 0;
+  padding-block: var(--hv-space-all, 2.5rem);
+  border-top: 0;
+}
+
+.page > nav a,
+.page > nav a > span {
+  font-size: var(--hv-size-all, 1.5rem);
+  font-weight: var(--hv-weight-all, 700);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.page > nav a > span {
+  font-size: var(--hv-size-all, 0.9375rem);
+  font-weight: var(--hv-weight-all, 400);
+}
+
+/* A folga entre o último bloco e a barra do laboratório. */
+.end {
+  height: var(--hv-space-all, 5rem);
+}
+
+/* ---------- Telas estreitas ---------- */
+
+@media (max-width: 760px) {
+  .demos,
+  .research,
+  .steps,
+  .says li:not(:first-child),
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .research li:first-child,
+  .costs li:first-child {
+    grid-area: auto;
+  }
+
+  .sites li {
+    grid-template-columns: var(--hv-cols, minmax(0, 1fr) auto);
+  }
+
+  .sites li > div {
+    grid-column: 1 / -1;
+  }
+
+  .related li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Gritando num celular, o tipo de site e o veredito não cabem lado a lado. */
+@media (max-width: 760px) {
+  :global([data-hv-grita]) .verdicts li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

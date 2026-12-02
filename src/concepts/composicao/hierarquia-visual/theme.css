@@ -1,0 +1,238 @@
+/*
+ * Pele da tela "Hierarquia visual".
+ *
+ * Azul pálido, marrom-chocolate e uma tangerina que só aparece no número 1 de
+ * cada bloco. Uma letra só, Gantari, com saltos grandes de tamanho e de peso.
+ *
+ * Como o laboratório funciona: cada texto da página declara o seu tamanho
+ * assim, font-size: var(--hv-size-all, 5rem). Enquanto --hv-size-all não
+ * existe, vale o tamanho próprio; quando a ferramenta é desligada, ela passa a
+ * existir aqui e todos ficam iguais. Peso e espaço seguem a mesma ideia. As
+ * cores são trocadas direto.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Gantari:wght@300;400;500;600;700;800;900&display=swap');
+
+[data-concept='hierarquia-visual'] {
+  /* Fixas: a barra do laboratório e as marcas do olhar usam estas. */
+  --hv-cocoa: #2a120b;
+  --hv-ice: #d3e4f6;
+  --hv-tangerine: #ff8a2b;
+
+  /* Papéis: estas o laboratório troca. */
+  --hv-hot: var(--hv-tangerine);
+  --hv-panel: #e6f0fb;
+  --hv-deep: var(--hv-cocoa);
+  --hv-on-deep: var(--hv-ice);
+  --hv-on-deep-soft: #b9c6d6;
+  --hv-soft: #6b483c;
+  --hv-trace: #8a5a45;
+
+  --hv-column: 62rem;
+  --hv-gutter: clamp(1.5rem, 6vw, 4.5rem);
+
+  --page-bg: var(--hv-ice);
+  --page-fg: var(--hv-cocoa);
+  --page-muted: var(--hv-soft);
+  --page-accent: var(--hv-cocoa);
+  --page-rule: rgb(42 18 11 / 0.22);
+
+  --font-display: 'Gantari', 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-bg: #c2d8ef;
+  --menu-fg: var(--hv-cocoa);
+  --menu-muted: #5c3b30;
+  --menu-accent: var(--hv-cocoa);
+  --menu-divider: 0 solid transparent;
+
+  scrollbar-color: var(--hv-cocoa) var(--hv-ice);
+  /* O laboratório já segura o lugar de quem lê; o navegador não ajuda de novo. */
+  overflow-anchor: none;
+  /* O que recebe foco pelo teclado para acima da barra. */
+  scroll-padding-bottom: 8rem;
+}
+
+/* ---------- As ferramentas desligadas ---------- */
+
+[data-concept='hierarquia-visual'][data-hv-off~='tamanho'] {
+  --hv-size-all: 1.125rem;
+  --hv-menu-size-all: 1rem;
+  --hv-leading-all: 1.5;
+  --hv-tracking-all: 0;
+}
+
+[data-concept='hierarquia-visual'][data-hv-off~='peso'] {
+  --hv-weight-all: 400;
+}
+
+[data-concept='hierarquia-visual'][data-hv-off~='cor'] {
+  --hv-hot: transparent;
+  --hv-panel: transparent;
+  --hv-deep: transparent;
+  --hv-on-deep: var(--hv-cocoa);
+  --hv-on-deep-soft: var(--hv-cocoa);
+  --hv-soft: var(--hv-cocoa);
+  --page-rule: transparent;
+  --menu-bg: var(--hv-ice);
+  --menu-muted: var(--hv-cocoa);
+}
+
+/* As linhas entre os temas do menu também são cor. */
+[data-concept='hierarquia-visual'][data-hv-off~='cor'] #menu :is(li, p) {
+  border-color: transparent;
+}
+
+/* Sem posição não há margem, coluna nem respiro: só uma pilha. */
+[data-concept='hierarquia-visual'][data-hv-off~='posicao'] {
+  --hv-space-all: 0.2rem;
+  --hv-inset-all: 0px;
+  --hv-cols: minmax(0, 1fr);
+  --hv-span: auto;
+  --hv-measure-all: none;
+}
+
+/* ---------- Tudo grita ---------- */
+
+[data-concept='hierarquia-visual'][data-hv-grita] {
+  --hv-size-all: clamp(1.75rem, 4.4vw, 3.25rem);
+  /* O nome da tela já gritava: continua do tamanho dele. */
+  --hv-size-name: min(19cqi, 14.25rem);
+  --hv-leading-name: 0.82;
+  --hv-tracking-name: -0.055em;
+  --hv-menu-size-all: 1.5rem;
+  --hv-leading-all: 1.12;
+  --hv-tracking-all: -0.02em;
+  --hv-weight-all: 900;
+  --hv-measure-all: none;
+  --hv-cols: minmax(0, 1fr);
+  --hv-span: auto;
+  --page-bg: #6ab8ff;
+  --hv-panel: #ffe14a;
+  --hv-deep: #d3005f;
+  --hv-on-deep: #ffffff;
+  --hv-on-deep-soft: #ffe14a;
+  --hv-loud-2: #ffe14a;
+  --hv-loud-3: #d3005f;
+  --hv-loud-4: var(--hv-tangerine);
+  --hv-on-loud-3: #ffffff;
+  --hv-soft: var(--hv-cocoa);
+  --page-rule: var(--hv-cocoa);
+  --menu-bg: #ffe14a;
+  --menu-muted: #a3003f;
+}
+
+/* ---------- Olho apertado ----------
+   Tudo se desfoca, menos a barra, que traz o botão de saída. */
+
+[data-concept='hierarquia-visual'][data-hv-olho] :is(#menu, main article > *:not([data-hv-control])) {
+  -webkit-filter: blur(9px);
+  filter: blur(9px);
+}
+
+/* ---------- Menu ----------
+   O menu também tem três níveis: o nome do guia, os temas e as telas. A tela
+   atual é o número 1 dele. */
+
+[data-concept='hierarquia-visual'] #menu > a {
+  padding: var(--hv-space-all, 1.75rem) 1.5rem var(--hv-space-all, 1.5rem);
+}
+
+[data-concept='hierarquia-visual'] #menu > a span:first-child {
+  font-size: var(--hv-menu-size-all, 2.6rem);
+  font-weight: var(--hv-weight-all, 900);
+  letter-spacing: var(--hv-tracking-all, -0.045em);
+}
+
+[data-concept='hierarquia-visual'] #menu > a span:last-child {
+  margin-top: var(--hv-space-all, 0.5rem);
+  font-size: var(--hv-menu-size-all, 0.875rem);
+  font-weight: var(--hv-weight-all, 500);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-concept='hierarquia-visual'] #menu h2 button {
+  min-height: 2.75rem;
+  padding-block: var(--hv-space-all, 0.7rem);
+}
+
+[data-concept='hierarquia-visual'][data-hv-off~='posicao'] #menu h2 button {
+  display: flex;
+  gap: 0.4rem;
+}
+
+[data-concept='hierarquia-visual'] #menu h2 button span {
+  font-size: var(--hv-menu-size-all, 0.8125rem);
+  font-weight: var(--hv-weight-all, 400);
+}
+
+[data-concept='hierarquia-visual'] #menu h2 button span:nth-child(2) {
+  font-size: var(--hv-menu-size-all, 1.1875rem);
+  font-weight: var(--hv-weight-all, 800);
+  letter-spacing: var(--hv-tracking-all, -0.02em);
+}
+
+[data-concept='hierarquia-visual'][data-hv-off~='posicao'] #menu ul ul {
+  padding: 0 1.5rem;
+}
+
+[data-concept='hierarquia-visual'] #menu ul ul li > * {
+  font-size: var(--hv-menu-size-all, 0.9375rem);
+  font-weight: var(--hv-weight-all, 400);
+  opacity: 1;
+}
+
+[data-concept='hierarquia-visual'] #menu ul ul a[aria-current='page'] {
+  margin: var(--hv-space-all, 0.35rem) 0 var(--hv-space-all, 0.35rem) -0.7rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0 0 1rem 0;
+  background: var(--hv-hot);
+  font-size: var(--hv-menu-size-all, 1.1875rem);
+  font-weight: var(--hv-weight-all, 800);
+}
+
+/* O marcador quadrado some: o bloco de cor já diz onde a pessoa está. */
+[data-concept='hierarquia-visual'] #menu ul ul a[aria-current='page']::before {
+  content: none;
+}
+
+[data-concept='hierarquia-visual'][data-hv-off~='posicao'] #menu ul ul a[aria-current='page'] {
+  margin: 0;
+  padding: 0.28rem 0;
+}
+
+[data-concept='hierarquia-visual'][data-hv-grita] #menu ul ul li:nth-child(odd) > * {
+  background: #d3005f;
+  color: #ffffff;
+}
+
+[data-concept='hierarquia-visual'][data-hv-grita] #menu ul ul li:nth-child(even) > * {
+  background: var(--hv-tangerine);
+  color: var(--hv-cocoa);
+}
+
+[data-concept='hierarquia-visual'] #menu > p {
+  padding-block: var(--hv-space-all, 1.1rem);
+  font-size: var(--hv-menu-size-all, 0.8125rem);
+  font-weight: var(--hv-weight-all, 400);
+  letter-spacing: 0;
+}
+
+/* ---------- O que o navegador desenha ---------- */
+
+[data-concept='hierarquia-visual'] ::selection {
+  background: var(--hv-cocoa);
+  color: var(--hv-ice);
+}
+
+[data-concept='hierarquia-visual'] :focus-visible {
+  /* Nos blocos de marrom, --hv-ring troca o anel para azul claro. */
+  outline: 3px solid var(--hv-ring, var(--hv-cocoa));
+  outline-offset: 3px;
+}
+
+[data-concept='hierarquia-visual'][data-hv-grita] #menu > a span:first-child {
+  font-size: 2.6rem;
+}

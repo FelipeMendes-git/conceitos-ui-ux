@@ -1,0 +1,172 @@
+/*
+ * Medidas e cores próprias, fixas: nenhuma variável do laboratório entra aqui.
+ * A tangerina também não: ela é só do número 1 de cada bloco.
+ */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  --hv-ring: var(--hv-ice);
+  container-type: inline-size;
+  background: var(--hv-cocoa);
+  color: var(--hv-ice);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.inner {
+  width: min(100% - 2 * var(--hv-gutter), var(--hv-column));
+  margin-inline: auto;
+  padding: 0.7rem 0 0.8rem;
+}
+
+.status {
+  min-height: 1.5em;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.row,
+.tools,
+.views {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.row {
+  justify-content: space-between;
+}
+
+.switch,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.switch {
+  gap: 0.5rem;
+  padding: 0 0.6rem 0 0.2rem;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 2.1rem;
+  height: 1.25rem;
+  border: 2px solid var(--hv-ice);
+  border-radius: 1rem;
+  transition: background 0.15s;
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--hv-ice);
+  transition: transform 0.15s;
+}
+
+.switch[aria-checked='true'] .track {
+  background: var(--hv-ice);
+}
+
+.switch[aria-checked='true'] .track::after {
+  background: var(--hv-cocoa);
+  transform: translateX(0.85rem);
+}
+
+.button {
+  padding: 0 0.8rem;
+  background: #4a2c22;
+}
+
+.button:hover {
+  background: #60402f;
+}
+
+.button[aria-pressed='true'] {
+  background: var(--hv-ice);
+  color: var(--hv-cocoa);
+}
+
+.more {
+  display: none;
+}
+
+/* Área estreita: as ferramentas viram uma fileira própria, que recolhe. */
+@container (max-width: 61rem) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(4, auto) 1fr 1fr;
+  }
+
+  .views > * {
+    flex: 1 1 0;
+  }
+
+  .more {
+    display: inline-flex;
+  }
+
+  .dock[data-open='false'] .tools {
+    display: none;
+  }
+
+  /* Recolhida, a frase some da vista, mas continua sendo anunciada. */
+  .dock[data-open='false'] .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-width: 46rem) {
+  .tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .switch {
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 3.4rem;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .tools .button {
+    grid-column: span 2;
+  }
+
+  .button {
+    padding: 0 0.35rem;
+    font-size: 0.875rem;
+    white-space: normal;
+  }
+
+  /* Duas linhas sempre reservadas: a barra não pula quando a frase cresce. */
+  .status {
+    min-height: 2.8em;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
