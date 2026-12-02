@@ -1,0 +1,149 @@
+/*
+ * O seletor fixo no canto de baixo, à direita. Fechado, é um botão com a
+ * curva da página; aberto, a lista sobe de dentro dele, no ritmo da página.
+ */
+
+.switch {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.4rem 1.1rem 0.4rem 0.5rem;
+  border: 2px solid var(--rm-cobalt);
+  border-radius: 0;
+  background: var(--rm-lime);
+  color: var(--rm-cobalt);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0.35rem 0.35rem 0 var(--rm-ink);
+  transition: transform var(--rm-quick) var(--rm-ease);
+}
+
+.toggle:hover {
+  transform: translate(-0.15rem, -0.15rem);
+}
+
+.toggle:active {
+  transform: translate(0.2rem, 0.2rem);
+}
+
+/* O gráfico pequeno do botão, em azul sobre o limão. */
+.mini {
+  width: 3.4rem;
+  --rm-line: rgb(26 47 224 / 0.3);
+  --rm-paper-soft: var(--rm-cobalt);
+  --rm-lime: var(--rm-cobalt);
+  --rm-paper: var(--rm-cobalt);
+  --rm-deep: var(--rm-lime);
+}
+
+.label {
+  display: grid;
+  line-height: 1.05;
+}
+
+.small {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.panel {
+  width: min(17rem, calc(100vw - 1.5rem));
+  padding: 0.9rem;
+  border: 2px solid var(--rm-paper);
+  background: var(--rm-ink);
+  box-shadow: 0.35rem 0.35rem 0 var(--rm-lime);
+  transform-origin: bottom right;
+  animation: rm-panel var(--rm-enter) var(--rm-ease);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes rm-panel {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.92);
+  }
+}
+
+.panelTitle {
+  margin: 0 0 0.6rem;
+  color: var(--rm-paper-soft);
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.options {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rm-paper);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--rm-quick) var(--rm-ease),
+    border-color var(--rm-quick) var(--rm-ease);
+}
+
+.option:hover {
+  border-color: var(--rm-line);
+}
+
+.option[aria-pressed='true'] {
+  background: var(--rm-lime);
+  color: var(--rm-cobalt);
+}
+
+.optionName {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.optionKind {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}

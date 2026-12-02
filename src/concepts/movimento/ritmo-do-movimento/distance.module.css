@@ -1,0 +1,122 @@
+/*
+ * Três trajetos, do curto ao longo. A pista de cada um tem o comprimento do
+ * trajeto (--share da largura toda); a peça é uma barra limão.
+ */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 2px solid var(--rm-paper);
+}
+
+.toggle button,
+.go {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rm-paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--rm-quick) var(--rm-ease),
+    color var(--rm-quick) var(--rm-ease),
+    transform var(--rm-quick) var(--rm-ease);
+}
+
+.toggle button[aria-pressed='true'] {
+  background: var(--rm-paper);
+  color: var(--rm-cobalt);
+}
+
+.go {
+  border: 2px solid var(--rm-lime);
+  background: var(--rm-lime);
+  color: var(--rm-cobalt);
+}
+
+.go:active {
+  transform: scale(0.96);
+}
+
+.trips {
+  display: grid;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.05rem;
+}
+
+.ms {
+  color: var(--rm-lime);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.lane {
+  --piece: 3rem;
+
+  position: relative;
+  display: block;
+  width: calc(var(--piece) + 0.6rem + (100% - var(--piece) - 0.6rem) * var(--share));
+  height: 2.6rem;
+  border: 2px dashed var(--rm-line);
+}
+
+/* O trilho da peça: a pista menos a própria peça. Deslocar 100% dele leva
+   a peça de uma ponta à outra. */
+.slot {
+  /* O trilho é só desenho: deslocado, ele passa por cima dos botões vizinhos
+     e não pode roubar o clique deles. */
+  pointer-events: none;
+  --at: 0;
+
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0.3rem;
+  right: calc(0.3rem + var(--piece));
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.piece {
+  display: block;
+  width: var(--piece);
+  height: 100%;
+  background: var(--rm-lime);
+}
+
+@container (max-width: 40rem) {
+  .trip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}

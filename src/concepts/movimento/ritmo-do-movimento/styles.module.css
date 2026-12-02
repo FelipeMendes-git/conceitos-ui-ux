@@ -1,0 +1,68 @@
+/*
+ * A moldura da tela: uma coluna só (--rm-col), no meio da área ao lado do
+ * menu, com a mesma margem dos dois lados. Embaixo sobra espaço para o
+ * seletor de ritmo, fixo no canto.
+ */
+
+.page {
+  --rm-col: 72rem;
+  --rm-gutter: clamp(1.25rem, 5cqi, 4rem);
+
+  container-type: inline-size;
+  max-width: none;
+  padding: 0 0 8rem;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O título da moldura comum fica para leitores de tela; o desenhado é o da
+   abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* Os links "anterior" e "próxima". */
+.page > nav:last-child {
+  max-width: var(--rm-col);
+  margin: clamp(3rem, 8vh, 5rem) auto 0;
+  padding: 2rem var(--rm-gutter) 0;
+  border-top: 0;
+}
+
+.page > nav:last-child a {
+  color: var(--rm-paper);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 850;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--rm-lime);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}

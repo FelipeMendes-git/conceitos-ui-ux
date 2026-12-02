@@ -1,0 +1,85 @@
+/*
+ * Pele da tela "Ritmo do movimento": azul cobalto de ponta a ponta, texto
+ * claro e um verde-limão que marca o que se move e o que está escolhido.
+ * Um rosa entra só como segunda voz (as marcas de tempo, a curva secundária,
+ * a ressalva).
+ *
+ * A letra dos títulos é a Big Shoulders Display, estreita e pesada como os
+ * números de um painel de cronômetro; o texto corrido é a Commissioner.
+ *
+ * O laboratório escreve a curva escolhida em --rm-ease, no elemento raiz.
+ * Tudo o que se move na página usa essa variável, inclusive o menu.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600..900&family=Commissioner:wght@400..700&display=swap');
+
+[data-concept='ritmo-do-movimento'] {
+  --rm-cobalt: #1a2fe0;
+  --rm-deep: #1222b0;
+  --rm-ink: #0a1060;
+  --rm-paper: #f4f2ff;
+  --rm-paper-soft: rgb(244 242 255 / 0.8);
+  --rm-line: rgb(244 242 255 / 0.28);
+  --rm-lime: #d6ff3d;
+  --rm-pink: #ff8fc4;
+
+  /* A curva padrão (o laboratório troca) e as durações das transições. */
+  --rm-ease: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --rm-quick: 220ms;
+  --rm-enter: 700ms;
+
+  --page-bg: var(--rm-cobalt);
+  --page-fg: var(--rm-paper);
+  --page-muted: var(--rm-paper-soft);
+  --page-accent: var(--rm-lime);
+  --page-rule: var(--rm-line);
+
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Commissioner', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  /* Menu: o mesmo cobalto, separado por um fio claro. */
+  --menu-inset: 0px;
+  --menu-bg: var(--rm-cobalt);
+  --menu-fg: var(--rm-paper);
+  --menu-muted: rgb(244 242 255 / 0.78);
+  --menu-accent: var(--rm-lime);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--rm-line);
+  --menu-radius: 0px;
+  --menu-shadow: inset -2px 0 0 var(--rm-line);
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  caret-color: var(--rm-lime);
+  scrollbar-color: var(--rm-lime) var(--rm-ink);
+}
+
+/* Os itens do menu também deslizam no ritmo da página ao passar o mouse. */
+[data-concept='ritmo-do-movimento'] #menu li li a {
+  transition:
+    transform var(--rm-quick) var(--rm-ease),
+    color var(--rm-quick) var(--rm-ease);
+}
+
+[data-concept='ritmo-do-movimento'] #menu li li a:hover {
+  transform: translateX(0.35rem);
+}
+
+[data-concept='ritmo-do-movimento'] ::selection {
+  background: var(--rm-lime);
+  color: var(--rm-cobalt);
+}
+
+[data-concept='ritmo-do-movimento'] :focus-visible {
+  outline: 3px solid var(--rm-lime);
+  outline-offset: 3px;
+}
+
+/* Quem pediu menos movimento: nada desliza. */
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='ritmo-do-movimento'] {
+    --rm-quick: 0ms;
+    --rm-enter: 0ms;
+  }
+}

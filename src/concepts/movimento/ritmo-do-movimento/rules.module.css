@@ -1,0 +1,86 @@
+/*
+ * Quatro cartões em grade, sem sombra nem canto arredondado: painéis do azul
+ * fundo com um fio claro. A curva de cada um fica no pé, ao lado do botão.
+ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem 1.2rem;
+  border: 2px solid var(--rm-line);
+  background: var(--rm-deep);
+}
+
+.count {
+  color: var(--rm-pink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.2rem + 1.3cqi, 2.3rem);
+  font-weight: 850;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.text {
+  flex: 1;
+  margin: 0.7rem 0 0;
+  color: var(--rm-paper-soft);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.graph {
+  width: 5.5rem;
+  flex: none;
+}
+
+.play {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--rm-lime);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rm-lime);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--rm-quick) var(--rm-ease),
+    color var(--rm-quick) var(--rm-ease);
+}
+
+.play:hover {
+  background: var(--rm-lime);
+  color: var(--rm-cobalt);
+}
+
+@container (max-width: 44rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,46 @@
+/* O gráfico de uma curva, sobre o azul fundo. */
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid line {
+  stroke: var(--rm-line);
+  stroke-width: 0.6;
+  stroke-dasharray: 1.5 2.5;
+}
+
+.goal {
+  stroke: var(--rm-paper-soft);
+  stroke-width: 0.7;
+  stroke-dasharray: 3 2.5;
+  opacity: 0.7;
+}
+
+.axis {
+  stroke: var(--rm-paper-soft);
+  stroke-width: 0.9;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--rm-lime);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curve[data-second] {
+  stroke: var(--rm-pink);
+  stroke-dasharray: 5 4;
+  stroke-width: 2.4;
+}
+
+.dot {
+  fill: var(--rm-paper);
+  stroke: var(--rm-deep);
+  stroke-width: 1.6;
+}

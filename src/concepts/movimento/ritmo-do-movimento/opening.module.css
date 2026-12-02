@@ -1,0 +1,170 @@
+/*
+ * A abertura: título gigante, estreito e em caixa alta, que sobe letra por
+ * letra de dentro de uma fresta; ao lado, a partitura do ritmo atual.
+ */
+
+.opening {
+  max-width: var(--rm-col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--rm-gutter) 0;
+}
+
+.kicker {
+  margin: 0 0 1rem;
+  color: var(--rm-lime);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 16cqi, 13.5rem);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Cada linha é uma fresta: as letras sobem de baixo dela. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+}
+
+.line:last-child {
+  color: var(--rm-lime);
+}
+
+.letter {
+  display: inline-block;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5cqi, 4.5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 5vh, 3.25rem);
+}
+
+.lede {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.8cqi, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hint {
+  margin: 1.4rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rm-lime);
+  color: var(--rm-paper-soft);
+  font-size: 1.05rem;
+}
+
+/* ---------- A partitura ---------- */
+
+.score {
+  margin: 0;
+  padding: 1.25rem 1.4rem 1.2rem;
+  border: 2px solid var(--rm-line);
+  background: var(--rm-deep);
+}
+
+.scoreHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.scoreLabel {
+  color: var(--rm-paper-soft);
+  font-size: 0.95rem;
+}
+
+.scoreName {
+  color: var(--rm-lime);
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 850;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.graph {
+  margin-top: 0.4rem;
+  max-height: 15rem;
+  aspect-ratio: 1.75;
+}
+
+.axes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.4rem;
+  color: var(--rm-paper-soft);
+  font-size: 0.85rem;
+}
+
+/* A régua do disco. --at vai de 0 (esquerda) a 1 (direita); a mola passa
+   um pouco além, e a régua tem sobra para isso. */
+.rail {
+  --disk: 2.4rem;
+
+  position: relative;
+  height: var(--disk);
+  margin: 1.2rem calc(var(--disk) * 0.35) 0 0;
+  border-bottom: 2px solid var(--rm-line);
+}
+
+.tick {
+  position: absolute;
+  bottom: -2px;
+  left: calc(var(--at) * (100% - var(--disk)) + var(--disk) / 2 - 1px);
+  width: 2px;
+  height: 0.8rem;
+  background: var(--rm-pink);
+}
+
+/* O trilho do disco tem a largura da régua menos o disco: deslocar 100% dele
+   leva o disco de uma ponta à outra. */
+.slot {
+  /* O trilho é só desenho: deslocado, ele passa por cima dos botões vizinhos
+     e não pode roubar o clique deles. */
+  pointer-events: none;
+  --at: 0;
+
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0;
+  width: calc(100% - var(--disk));
+  height: var(--disk);
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.disk {
+  display: block;
+  width: var(--disk);
+  height: var(--disk);
+  border-radius: 50%;
+  background: var(--rm-lime);
+  box-shadow: 0 0 0 6px rgb(214 255 61 / 0.18);
+}
+
+.caption {
+  margin-top: 0.9rem;
+  color: var(--rm-paper-soft);
+  font-size: 0.95rem;
+}
+
+@container (max-width: 46rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

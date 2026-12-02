@@ -1,0 +1,158 @@
+/*
+ * As cinco pistas. Cada linha: o gráfico da curva, o nome e o que ela passa,
+ * a pista com o corredor e o botão que a põe na página. A pista escolhida
+ * fica em verde-limão.
+ */
+
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.9rem;
+}
+
+.race,
+.use {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--rm-paper);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rm-paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--rm-quick) var(--rm-ease),
+    color var(--rm-quick) var(--rm-ease),
+    transform var(--rm-quick) var(--rm-ease);
+}
+
+.race:hover,
+.use:hover {
+  background: var(--rm-paper);
+  color: var(--rm-cobalt);
+}
+
+.race:active,
+.use:active {
+  transform: scale(0.96);
+}
+
+.lanes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--rm-line);
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 17rem) minmax(0, 1fr) 10.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 2px solid var(--rm-line);
+}
+
+.graph {
+  width: 6.5rem;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 850;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.kind {
+  margin: 0.25rem 0 0;
+  color: var(--rm-pink);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.says {
+  margin: 0.45rem 0 0;
+  color: var(--rm-paper-soft);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* A pista: um fio com a chegada marcada; o corredor anda num trilho da
+   largura da pista menos ele mesmo. */
+.track {
+  --size: 2rem;
+
+  position: relative;
+  height: var(--size);
+  margin-right: calc(var(--size) * 0.4);
+  border-bottom: 2px solid var(--rm-line);
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  width: 2px;
+  height: 1.4rem;
+  background: var(--rm-paper-soft);
+}
+
+.slot {
+  /* O trilho é só desenho: deslocado, ele passa por cima dos botões vizinhos
+     e não pode roubar o clique deles. */
+  pointer-events: none;
+  --at: 0;
+
+  position: absolute;
+  bottom: 0.35rem;
+  left: 0;
+  width: calc(100% - var(--size));
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.runner {
+  display: block;
+  width: var(--size);
+  height: calc(var(--size) * 0.6);
+  background: var(--rm-paper);
+}
+
+.lane[data-active] .runner {
+  background: var(--rm-lime);
+}
+
+.lane[data-active] .name {
+  color: var(--rm-lime);
+}
+
+.use[aria-pressed='true'] {
+  border-color: var(--rm-lime);
+  background: var(--rm-lime);
+  color: var(--rm-cobalt);
+}
+
+@container (max-width: 60rem) {
+  .lane {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.9rem 1.25rem;
+  }
+
+  .graph {
+    width: 5.5rem;
+  }
+
+  .track {
+    grid-column: 1 / -1;
+  }
+
+  .use {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
