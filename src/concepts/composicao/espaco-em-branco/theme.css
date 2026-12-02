@@ -1,0 +1,224 @@
+/*
+ * Pele da tela "Espaço em branco".
+ *
+ * O vazio aqui tem cor cheia: concha (rosa), garrafa (verde-escuro) ou
+ * girassol. Não há linha, caixa nem sombra separando nada, nem no menu: só
+ * espaço.
+ *
+ * Variáveis:
+ *   --eb-r               o Respiro: multiplica todos os espaços da página
+ *   --eb-h               o mesmo, na horizontal
+ *   --eb-s1 … --eb-s6    a escala de espaços, antes do Respiro
+ *   --eb-frame           a margem lateral das seções
+ *   --eb-field / -soft   a cor do vazio e a faixa vizinha, um pouco diferente
+ *   --eb-deep / -on-deep a faixa escura e a letra sobre ela
+ *   --eb-ink / -accent   a tinta e o destaque (ameixa, na pele de chegada)
+ *   --eb-p-*             as quatro tintas de "Pintar o vazio"
+ *
+ * Atributos escritos no elemento raiz pelo laboratório: data-eb-vazio (cor),
+ * data-eb-pintar, data-eb-igual (todos os vãos do mesmo tamanho).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&family=Young+Serif&display=swap');
+
+/* Registrado como número para o Respiro crescer aos poucos, e não aos saltos. */
+@property --eb-r {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+[data-concept='espaco-em-branco'] {
+  --eb-r: 1;
+  /* O Respiro na horizontal. Para apertar, é igual; para folgar, cresce menos,
+     porque a janela não fica mais larga e o texto viraria uma tira. */
+  --eb-h: min(var(--eb-r), 0.65 + 0.35 * var(--eb-r));
+  transition: --eb-r 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+  /* Quem segura o lugar da leitura quando a página cresce é o laboratório. */
+  overflow-anchor: none;
+
+  --eb-s1: 6px;
+  --eb-s2: 14px;
+  --eb-s3: 28px;
+  --eb-s4: 48px;
+  --eb-s5: 72px;
+  --eb-s6: 120px;
+  --eb-frame: clamp(22px, 7vw, 104px);
+
+  --eb-field: #f6b9ad;
+  --eb-soft: #fbd0c6;
+  --eb-deep: #0f3a2f;
+  --eb-on-deep: #fbd9d0;
+  --eb-ink: #0f3a2f;
+  --eb-accent: #6d1a48;
+
+  --eb-p-moldura: #6fb8a4;
+  --eb-p-grupo: #8c2560;
+  --eb-p-item: #ff7a2f;
+  --eb-p-linha: #fff09a;
+  --eb-on-grupo: #ffffff;
+
+  --page-bg: var(--eb-field);
+  --page-fg: var(--eb-ink);
+  --page-muted: var(--eb-ink);
+  --page-accent: var(--eb-accent);
+  --page-rule: transparent;
+
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-body: 'Mulish', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  --menu-width: calc(15.5rem + 3.5rem * var(--eb-h));
+  --menu-bg: var(--eb-field);
+  --menu-fg: var(--eb-ink);
+  --menu-muted: var(--eb-ink);
+  --menu-accent: var(--eb-accent);
+  --menu-divider: 0 solid transparent;
+  --menu-font: var(--font-body);
+
+  scrollbar-color: var(--eb-ink) var(--eb-field);
+}
+
+[data-concept='espaco-em-branco'][data-eb-vazio='garrafa'] {
+  --eb-field: #0f3a2f;
+  --eb-soft: #1a4b3e;
+  --eb-deep: #f6b9ad;
+  --eb-on-deep: #0f3a2f;
+  --eb-ink: #fbd9d0;
+  --eb-accent: #ffa08f;
+  --eb-p-moldura: #3f8f7b;
+  --eb-p-grupo: #e0568f;
+  --eb-on-grupo: #1c0713;
+  --eb-p-linha: #6b5d1a;
+}
+
+[data-concept='espaco-em-branco'][data-eb-vazio='girassol'] {
+  --eb-field: #ffc93c;
+  --eb-soft: #ffdc7d;
+  --eb-deep: #3d0f2b;
+  --eb-on-deep: #ffd972;
+  --eb-ink: #3d0f2b;
+  --eb-accent: #0c5a47;
+  --eb-p-moldura: #62b59c;
+  --eb-p-linha: #fff6c9;
+}
+
+/* "Igualar os vãos": a mesma quantidade de vazio, sem nenhuma diferença. */
+[data-concept='espaco-em-branco'][data-eb-igual] {
+  --eb-s1: 30px;
+  --eb-s2: 30px;
+  --eb-s3: 30px;
+  --eb-s4: 30px;
+  --eb-s5: 30px;
+  --eb-s6: 30px;
+}
+
+/* ---------- O menu respira junto ----------
+   Os vãos do menu são bordas transparentes: assim "Pintar o vazio" só precisa
+   dar cor a elas. */
+[data-concept='espaco-em-branco'] #menu {
+  border: 0 solid transparent;
+  border-width: calc(20px * var(--eb-r)) calc(22px * var(--eb-h) + 2px);
+  overflow-x: hidden;
+  transition: border-color 0.35s;
+}
+
+[data-concept='espaco-em-branco'] #menu > a {
+  padding: 0;
+}
+
+[data-concept='espaco-em-branco'] #menu > ul {
+  border-top: calc(var(--eb-s3) * var(--eb-r)) solid transparent;
+}
+
+[data-concept='espaco-em-branco'] #menu > ul > li {
+  border-top: 0;
+}
+
+[data-concept='espaco-em-branco'] #menu > ul > li + li {
+  border-top: calc(var(--eb-s2) * var(--eb-r)) solid transparent;
+}
+
+[data-concept='espaco-em-branco'] #menu h2 button {
+  min-height: 28px;
+  padding: 0;
+}
+
+[data-concept='espaco-em-branco'] #menu li li {
+  border-top: calc(var(--eb-s1) * var(--eb-r)) solid transparent;
+}
+
+[data-concept='espaco-em-branco'] #menu li ul {
+  padding: 0 0 0 1.9rem;
+}
+
+[data-concept='espaco-em-branco'] #menu li li > * {
+  padding: 0.08rem 0;
+  opacity: 1;
+}
+
+[data-concept='espaco-em-branco'] #menu li li > [aria-current='page']::before {
+  top: 0.5em;
+}
+
+/* "Em breve": itálico, porque letra apagada sobre cor cheia some. */
+[data-concept='espaco-em-branco'] #menu li li > span {
+  font-style: italic;
+}
+
+[data-concept='espaco-em-branco'] #menu > p {
+  padding: 0;
+  border-top: calc(var(--eb-s3) * var(--eb-r)) solid transparent;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+[data-concept='espaco-em-branco'] #menu > a span + span {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-concept='espaco-em-branco'] #menu h2 button span:not(:nth-child(2)) {
+  font-size: 0.8125rem;
+}
+
+[data-concept='espaco-em-branco'][data-eb-pintar] #menu {
+  border-color: var(--eb-p-moldura);
+}
+
+[data-concept='espaco-em-branco'][data-eb-pintar] #menu > :is(ul, p),
+[data-concept='espaco-em-branco'][data-eb-pintar] #menu > ul > li + li {
+  border-top-color: var(--eb-p-grupo);
+}
+
+/* A sobra abaixo da lista também é moldura. */
+[data-concept='espaco-em-branco'][data-eb-pintar] #menu > ul {
+  background: var(--eb-p-moldura);
+  background-clip: padding-box;
+}
+
+[data-concept='espaco-em-branco'][data-eb-pintar] #menu > ul > li {
+  background: var(--eb-field);
+  background-clip: padding-box;
+}
+
+[data-concept='espaco-em-branco'][data-eb-pintar] #menu li li {
+  border-top-color: var(--eb-p-item);
+}
+
+[data-concept='espaco-em-branco'] ::selection {
+  background: var(--eb-ink);
+  color: var(--eb-field);
+}
+
+[data-concept='espaco-em-branco'] :focus-visible {
+  outline: 3px solid var(--eb-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='espaco-em-branco'] {
+    transition: none;
+  }
+}

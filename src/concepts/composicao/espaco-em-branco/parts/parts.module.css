@@ -1,0 +1,41 @@
+/* ---------- Um vão ---------- */
+
+.gap {
+  position: relative;
+  height: calc(var(--step) * var(--eb-r));
+  transition: background-color 0.35s;
+}
+
+:global([data-eb-pintar]) .gap {
+  background-color: var(--eb-p-item);
+}
+
+:global([data-eb-pintar]) .gap[data-kind='grupo'] {
+  background-color: var(--eb-p-grupo);
+}
+
+/* O tamanho do vão, escrito dentro dele. */
+:global([data-eb-pintar]) .gap::after {
+  content: attr(data-px);
+  position: absolute;
+  inset: 0 auto 0 0.5rem;
+  display: flex;
+  align-items: center;
+  color: #2b0a1d;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+:global([data-eb-pintar]) .gap[data-kind='grupo']::after {
+  color: var(--eb-on-grupo);
+}
+
+/* ---------- O mapa de uma janela ---------- */
+
+.map {
+  display: block;
+  width: 100%;
+  background: var(--eb-field);
+  color: var(--eb-ink);
+}

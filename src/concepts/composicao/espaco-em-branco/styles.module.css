@@ -1,0 +1,554 @@
+/*
+ * Todo espaço desta página passa pelo Respiro: --eb-r na vertical, --eb-h na
+ * horizontal. Os verticais são elementos (parts/Gap.jsx); os laterais e os
+ * vãos entre colunas estão aqui.
+ *
+ * Para pintar um vão entre colunas, o fundo da grade recebe a tinta e cada
+ * coluna volta a ter a cor da seção: a tinta só aparece entre elas.
+ */
+
+/* A página e, à direita, o lugar reservado da régua. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  line-height: calc(1.08 + 0.5 * var(--eb-r) - 0.04 * var(--eb-r) * var(--eb-r));
+}
+
+/* O título de verdade, para leitor de tela e buscador. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Seção: moldura e coluna ---------- */
+
+.section {
+  --here: var(--eb-field);
+  padding-inline: max(var(--eb-frame) * var(--eb-h), (100% - 72rem) / 2);
+  background-color: var(--here);
+  transition: background-color 0.35s;
+}
+
+.section[data-tone='soft'] {
+  --here: var(--eb-soft);
+}
+
+.section[data-tone='deep'] {
+  --here: var(--eb-deep);
+  color: var(--eb-on-deep);
+}
+
+.wrap {
+  background-color: var(--here);
+  transition: background-color 0.35s;
+}
+
+.wrap h2,
+.wrap h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.wrap .heading {
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: calc(0.98 + 0.1 * var(--eb-r));
+  letter-spacing: -0.015em;
+}
+
+.wrap h3 {
+  font-size: 1.375rem;
+  line-height: calc(1 + 0.2 * var(--eb-r));
+}
+
+.wrap p {
+  font-size: 1.0625rem;
+}
+
+.wrap .body {
+  max-width: 62ch;
+  font-size: 1.1875rem;
+}
+
+.wrap .small {
+  max-width: 46ch;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Pintar o vazio ---------- */
+
+:global([data-eb-pintar]) .section {
+  background-color: var(--eb-p-moldura);
+}
+
+/* Entre linhas: uma faixa acima e outra abaixo de cada linha de texto. */
+:global([data-eb-pintar]) .wrap :is(p, h2, h3) {
+  --half: max(0px, (1lh - 1em) / 2);
+  background-image: linear-gradient(
+    var(--eb-p-linha) 0 var(--half),
+    transparent var(--half) calc(100% - var(--half)),
+    var(--eb-p-linha) calc(100% - var(--half))
+  );
+  background-size: 100% 1lh;
+}
+
+/* Na faixa escura, a tinta clara apagaria a letra clara. */
+:global([data-eb-pintar]) .section[data-tone='deep'] {
+  --eb-p-linha: color-mix(in srgb, #ffd84a 32%, var(--eb-deep));
+}
+
+.start,
+.two,
+.jobs,
+.says,
+.sites,
+.costs {
+  display: grid;
+  gap: calc(var(--eb-s4) * var(--eb-r)) calc(var(--eb-s4) * var(--eb-h));
+  transition: background-color 0.35s;
+}
+
+.start > *,
+.two > *,
+.jobs > *,
+.says > *,
+.sites > *,
+.costs > * {
+  min-width: 0;
+  background-color: var(--here);
+}
+
+:global([data-eb-pintar]) :is(.start, .two, .says, .sites, .costs) {
+  background-color: var(--eb-p-grupo);
+}
+
+/* ---------- Abertura ---------- */
+
+.wrap .theme {
+  font-weight: 800;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.wrap .name {
+  width: min-content;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 9.6vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+.lonely {
+  display: grid;
+  gap: calc(18px * var(--eb-r) + 2px);
+  align-content: center;
+  padding-inline-start: min(150px * var(--eb-h), 45%);
+}
+
+/* O vazio em volta do ponto é moldura: existe para destacar o que cerca. */
+:global([data-eb-pintar]) .lonely {
+  background-color: var(--eb-p-moldura);
+}
+
+.point {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--eb-accent);
+}
+
+.wrap .pointNote {
+  max-width: 14rem;
+  background-color: var(--here);
+  font-size: 0.9375rem;
+}
+
+.start {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.wrap .lede {
+  max-width: 52ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+}
+
+.wrap .colorTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.colorRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(16px * var(--eb-r) + 2px);
+  margin-top: calc(14px * var(--eb-r) + 2px);
+}
+
+.color {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.color input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip {
+  position: relative;
+  width: 84px;
+  height: 56px;
+  outline: 2px solid var(--eb-ink);
+  outline-offset: -2px;
+}
+
+/* A escolhida leva o ponto da abertura. */
+.color:has(:checked) .chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.color:has(:focus-visible) .chip {
+  outline: 3px solid var(--eb-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- As quatro funções ---------- */
+
+.jobs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--eb-s3) * var(--eb-r)) calc(var(--eb-s3) * var(--eb-h));
+}
+
+:global([data-eb-pintar]) .jobs {
+  background-color: var(--eb-p-item);
+}
+
+/* O fundo do desenho é o vazio; as barras são as coisas. */
+.drawing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 190px;
+  overflow: hidden;
+  background: var(--paint);
+}
+
+.drawing i {
+  flex: none;
+  display: block;
+  background: var(--eb-ink);
+}
+
+.drawing[data-job='moldura'] {
+  --paint: var(--eb-p-moldura);
+  padding: clamp(6px, 34px * var(--eb-r), 50px);
+}
+
+.drawing[data-job='moldura'] i:first-child {
+  flex: 1;
+}
+
+.drawing[data-job='moldura'] i:not(:first-child) {
+  display: none;
+}
+
+.drawing[data-job='grupo'] {
+  --paint: var(--eb-p-grupo);
+}
+
+.drawing[data-job='grupo'] i {
+  height: 26px;
+}
+
+.drawing[data-job='grupo'] i:nth-child(odd) {
+  border-bottom: 2px solid var(--here);
+}
+
+.drawing[data-job='grupo'] i:nth-child(3) {
+  margin-top: min(82px, 48px * var(--eb-r));
+}
+
+.drawing[data-job='item'] {
+  --paint: var(--eb-p-item);
+  gap: min(32px, 14px * var(--eb-r));
+}
+
+.drawing[data-job='item'] i {
+  height: 22px;
+}
+
+.drawing[data-job='linha'] {
+  --paint: var(--eb-p-linha);
+  gap: min(36px, 20px * var(--eb-r));
+}
+
+.drawing[data-job='linha'] i {
+  height: 8px;
+}
+
+.drawing[data-job='linha'] i:last-child {
+  width: 58%;
+}
+
+/* ---------- Perto e longe ---------- */
+
+.two {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: calc(var(--eb-s5) * var(--eb-r)) calc(var(--eb-s5) * var(--eb-h));
+}
+
+.action {
+  min-height: 52px;
+  padding: 0 1.4rem;
+  background: var(--eb-accent);
+  color: var(--eb-field);
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.action:hover,
+.action[aria-pressed='true'] {
+  background: var(--eb-ink);
+}
+
+/* ---------- A escala ---------- */
+
+.steps {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: calc(6px * var(--eb-r) + 3px);
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+}
+
+.use {
+  flex: none;
+  width: 11.5rem;
+  font-weight: 600;
+}
+
+.bar {
+  flex: 1 1 0;
+  max-width: 12rem;
+  height: 40px;
+  background: var(--eb-ink);
+}
+
+.across {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: calc(var(--step) * var(--eb-r));
+  /* No celular o degrau maior não cabe no "Vazio demais": as barras ficam. */
+  max-width: calc(100% - 11.5rem - 24px);
+  transition: background-color 0.35s;
+}
+
+:global([data-eb-pintar]) .across {
+  background: var(--eb-p-item);
+}
+
+:global([data-eb-pintar]) .across::after {
+  content: attr(data-px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: #2b0a1d;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+/* ---------- Vazio ativo ---------- */
+
+.wrap .whisper {
+  font-size: 1.1875rem;
+  text-align: center;
+}
+
+.wrap .whisperNote {
+  max-width: 54ch;
+}
+
+/* ---------- O que comunica ----------
+   Cada bloco pratica o que diz: um largo e solto, outro espremido. */
+
+.says {
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+}
+
+.says h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+}
+
+.says [data-say='muito'] {
+  padding: calc(60px * var(--eb-r)) calc(64px * var(--eb-h));
+  background: var(--eb-soft);
+}
+
+.says [data-say='pouco'] {
+  --eb-p-linha: color-mix(in srgb, #ffd84a 28%, var(--eb-accent));
+  padding: 8px;
+  background: var(--eb-accent);
+  color: var(--eb-field);
+  line-height: 1.25;
+}
+
+.says [data-say='pouco'] h3 {
+  line-height: 1;
+}
+
+/* ---------- Sites medidos ---------- */
+
+.sites {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wrap .site {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  font-size: 1.1875rem;
+}
+
+.wrap .sites p {
+  font-size: 0.9375rem;
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--eb-s4) * var(--eb-r)) calc(var(--eb-s5) * var(--eb-h));
+}
+
+.verdicts li {
+  align-content: start;
+  gap: calc(6px * var(--eb-r)) 1rem;
+  padding: 0;
+  background-color: var(--here);
+}
+
+:global([data-eb-pintar]) .verdicts {
+  background-color: var(--eb-p-grupo);
+}
+
+/* ---------- Custos e ligações ---------- */
+
+.costs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--eb-s5) * var(--eb-r)) calc(var(--eb-s5) * var(--eb-h));
+}
+
+.related li {
+  padding: calc(8px * var(--eb-r)) 0;
+}
+
+.related a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+/* Anterior e próxima: a moldura comum, na mesma coluna das seções. */
+.page > nav {
+  gap: calc(var(--eb-s4) * var(--eb-r)) calc(var(--eb-s4) * var(--eb-h));
+  margin: 0;
+  padding: 0 max(var(--eb-frame) * var(--eb-h), (100% - 72rem) / 2) calc(var(--eb-s5) * var(--eb-r));
+  border: 0;
+}
+
+.page > nav span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 1099px) {
+  .layout {
+    display: block;
+  }
+
+  .jobs,
+  .sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .start,
+  .two,
+  .says,
+  .verdicts,
+  .costs,
+  .sites,
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wrap .name {
+    font-size: clamp(3.25rem, 19vw, 5.5rem);
+  }
+
+  .lonely {
+    padding: calc(64px * var(--eb-r)) 0 0 calc(22vw * var(--eb-h));
+  }
+
+  .says [data-say='muito'] {
+    padding: calc(40px * var(--eb-r)) calc(26px * var(--eb-h));
+  }
+
+  .drawing {
+    height: 150px;
+  }
+
+  .drawing[data-job='item'] i {
+    height: 13px;
+  }
+
+  .across {
+    max-width: calc(100% - 8rem - 24px);
+  }
+
+  .use {
+    width: 8rem;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+}
