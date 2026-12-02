@@ -1,0 +1,112 @@
+/* A régua de caracteres. --lg-char vem do laboratório. */
+
+.ruler {
+  margin: 0;
+}
+
+.scale {
+  --step: var(--lg-char);
+
+  position: relative;
+  height: 3.25rem;
+  overflow: hidden;
+  border-bottom: 2px solid var(--lg-ink);
+  /* Os riscos: pequenos a cada 5 caracteres, grandes a cada 10. */
+  background-image:
+    repeating-linear-gradient(90deg, var(--lg-ink) 0 1px, transparent 1px calc(var(--step) * 10)),
+    repeating-linear-gradient(90deg, var(--lg-muted) 0 1px, transparent 1px calc(var(--step) * 5));
+  background-size:
+    100% 1.1rem,
+    100% 0.55rem;
+  background-position:
+    left bottom,
+    left bottom;
+  background-repeat: repeat-x;
+}
+
+/* A faixa confortável, de 45 a 75 caracteres. */
+.zone {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--step) * 45);
+  width: calc(var(--step) * 30);
+  height: 100%;
+  border-inline: 2px solid var(--lg-green);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(29 107 80 / 0.16) 0 6px,
+    rgb(29 107 80 / 0.06) 6px 12px
+  );
+}
+
+.tick {
+  position: absolute;
+  top: 0.2rem;
+  left: calc(var(--step) * var(--at));
+  transform: translateX(-50%);
+  color: var(--lg-green);
+  font-family: var(--lg-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* Onde a coluna da página termina. */
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--step) * var(--at));
+  width: 3px;
+  background: var(--lg-red);
+  transition: left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -5px;
+  border: 6.5px solid transparent;
+  border-top: 8px solid var(--lg-red);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.7rem;
+  color: var(--lg-muted);
+  font-family: var(--lg-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  word-spacing: 0;
+  line-height: 1.4;
+}
+
+.key {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+}
+
+.key[data-key='zone'] {
+  border: 2px solid var(--lg-green);
+  background: rgb(29 107 80 / 0.16);
+}
+
+.key[data-key='mark'] {
+  width: 3px;
+  margin-left: 0.6rem;
+  background: var(--lg-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

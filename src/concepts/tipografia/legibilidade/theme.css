@@ -1,0 +1,85 @@
+/*
+ * Pele da tela "Legibilidade".
+ *
+ * Uma folha de prova de leitura: papel azul-acinzentado, tinta azul-noite e o
+ * vermelho da régua nas medidas. A letra é a Merriweather, desenhada para ler
+ * em tela; as fichas e os controles usam a irmã sem serifa, Merriweather Sans.
+ *
+ * As medidas do texto (--lg-*) vêm do laboratório (legibilidade.js). Os
+ * valores abaixo são os do começo, para a página não piscar antes dele.
+ *
+ * Contraste: a tinta (#13202b) dá 14,5:1 sobre o papel (#e8edf0); o cinza de
+ * apoio (#465463), 6,8:1; o vermelho (#a8320d), 5,6:1; o verde da faixa
+ * (#1d6b50), 5,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wdth,wght@0,18..144,87..112,300..900;1,18..144,87..112,300..900&family=Merriweather+Sans:wght@300..800&display=swap');
+
+[data-concept='legibilidade'] {
+  --lg-paper: #e8edf0;
+  --lg-sheet: #f3f6f7;
+  --lg-ink: #13202b;
+  --lg-muted: #465463;
+  --lg-red: #a8320d;
+  --lg-green: #1d6b50;
+  --lg-rule: rgb(19 32 43 / 0.16);
+  --lg-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --lg-sans: 'Merriweather Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --lg-size: 19px;
+  --lg-lh: 1.6;
+  --lg-measure: 66;
+  --lg-char: 10.4px;
+  --lg-track: 0em;
+  --lg-word: 0em;
+  --lg-para: 1;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--lg-paper);
+  --page-fg: var(--lg-ink);
+  --page-muted: var(--lg-muted);
+  --page-accent: var(--lg-red);
+  --page-rule: var(--lg-rule);
+
+  --font-display: var(--lg-serif);
+  --font-body: var(--lg-serif);
+  --font-mono: var(--lg-sans);
+
+  /* ---------- Menu: a mesma folha, com as mesmas medidas ---------- */
+  --menu-bg: var(--lg-sheet);
+  --menu-fg: var(--lg-ink);
+  --menu-muted: var(--lg-muted);
+  --menu-accent: var(--lg-red);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--lg-rule);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--lg-serif);
+
+  scrollbar-color: #9aa8b3 var(--lg-paper);
+}
+
+/* O laboratório alcança o menu: os nomes das telas crescem, encolhem, se
+   apertam e se espaçam junto com o texto da página. */
+[data-concept='legibilidade'] #menu {
+  letter-spacing: var(--lg-track);
+  word-spacing: var(--lg-word);
+}
+
+[data-concept='legibilidade'] #menu li a,
+[data-concept='legibilidade'] #menu li button {
+  font-size: calc(var(--lg-size) * 0.76);
+  line-height: calc(var(--lg-lh) * 0.85);
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='legibilidade'] ::selection {
+  background: var(--lg-ink);
+  color: var(--lg-paper);
+}
+
+[data-concept='legibilidade'] :focus-visible {
+  outline: 3px solid var(--lg-red);
+  outline-offset: 3px;
+}

@@ -1,0 +1,98 @@
+/*
+ * A moldura da tela "Legibilidade".
+ *
+ * Todo texto corrido da página sai das medidas do laboratório (--lg-*, no
+ * elemento raiz). A coluna larga (--col) guarda tabelas e cartões; o texto
+ * corrido para na largura medida em caracteres. Quando a medida passa da
+ * coluna larga, a coluna cresce junto: é assim que a "linha sem fim" aparece.
+ */
+
+.page {
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+  --col: max(70rem, calc(var(--lg-measure) * var(--lg-char) + 2 * var(--gutter)));
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--lg-ink);
+  font-family: var(--lg-serif);
+  font-size: var(--lg-size);
+  line-height: var(--lg-lh);
+  letter-spacing: var(--lg-track);
+  word-spacing: var(--lg-word);
+  overflow-x: clip;
+}
+
+/* O espaço entre parágrafos também é medida do laboratório. */
+.page p + p {
+  margin-top: calc(var(--lg-para) * 1em);
+}
+
+:global([data-lg-align='justify']) .page p {
+  text-align: justify;
+}
+
+/* "Mostrar as linhas": cada linha de texto ganha um fio embaixo e cada
+   parágrafo, a borda tracejada da sua coluna. */
+:global([data-lg-guias]) .page p {
+  background-image: linear-gradient(to bottom, transparent calc(1lh - 1px), rgb(168 50 13 / 0.45) calc(1lh - 1px));
+  background-size: 100% 1lh;
+  outline: 1px dashed rgb(168 50 13 / 0.6);
+  outline-offset: 2px;
+}
+
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 5rem) auto 0;
+  padding: 0 var(--gutter) clamp(1.5rem, 5vh, 3rem);
+  border-top: 0;
+  gap: clamp(1rem, 2cqi, 1.5rem);
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.3rem;
+  border-top: 3px solid var(--lg-ink);
+  background: var(--lg-sheet);
+  color: var(--lg-ink);
+  font-family: var(--lg-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--lg-red);
+  font-family: var(--lg-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    background: var(--lg-ink);
+    color: var(--lg-paper);
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
