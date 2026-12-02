@@ -1,0 +1,357 @@
+/* A abertura: o nome e o esquema das camadas à esquerda, o laboratório à
+   direita. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: start;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+@container (max-width: 58rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  color: var(--js-muted);
+  font-family: var(--js-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  padding: clamp(0.5rem, 3cqi, 2rem) 0;
+}
+
+.title {
+  font-family: var(--js-display);
+  font-size: clamp(3rem, 8.6cqi, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 33rem;
+  color: var(--js-muted);
+  font-size: clamp(1.1rem, 2.2cqi, 1.28rem);
+  line-height: 1.55;
+}
+
+/* ================================================================
+   O esquema das camadas
+   A página (camada 1) e a janela (camada 2), desenhadas como duas folhas.
+   A janela muda de lugar e de forma conforme o tipo escolhido, e o véu
+   escurece a página quando ela fica bloqueada.
+   ================================================================ */
+
+.stack {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  aspect-ratio: 16 / 11;
+  margin-top: 0.8rem;
+}
+
+.sheet,
+.veil,
+.win {
+  position: absolute;
+  border-radius: 10px;
+}
+
+.sheet {
+  inset: 0 2rem 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 2.6rem 1.4rem 1.4rem;
+  border: 1px solid var(--js-line);
+  background: var(--js-paper);
+  box-shadow: 10px 10px 0 -1px var(--js-ground), 10px 10px 0 0 var(--js-line);
+}
+
+.sheetLabel,
+.winLabel {
+  position: absolute;
+  top: 0.8rem;
+  left: 1rem;
+  color: var(--js-muted);
+  font-family: var(--js-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.line {
+  display: block;
+  height: 0.55rem;
+  border-radius: 99px;
+  background: #e3e8ee;
+}
+
+.short {
+  width: 55%;
+}
+
+/* O botão da página que abre o balão. */
+.anchor {
+  position: absolute;
+  top: 58%;
+  left: 1.4rem;
+  width: 4.8rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  background: var(--js-cobalt);
+}
+
+.veil {
+  inset: 0 2rem 1.5rem 0;
+  background: var(--js-scrim);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.stack[data-blocking='true'] .veil {
+  opacity: 1;
+}
+
+.win {
+  border: 1px solid #c9d1db;
+  background: var(--js-paper);
+  box-shadow: var(--js-lift);
+  transition:
+    top 0.5s var(--ease),
+    left 0.5s var(--ease),
+    width 0.5s var(--ease),
+    height 0.5s var(--ease),
+    border-radius 0.5s var(--ease);
+}
+
+.winLabel {
+  color: var(--js-cobalt);
+}
+
+/* O conteúdo da janela no esquema: título, duas linhas e o botão. */
+.win {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2.2rem 1rem 0.8rem;
+  overflow: hidden;
+}
+
+.winTitle {
+  flex: none;
+  width: 70%;
+  height: 0.85rem;
+  border-radius: 99px;
+  background: var(--js-ink);
+}
+
+.win .line {
+  flex: none;
+  height: 0.45rem;
+}
+
+.winButton {
+  flex: none;
+  align-self: flex-end;
+  width: 3.6rem;
+  height: 1.2rem;
+  margin-top: auto;
+  border-radius: 5px;
+  background: var(--js-cobalt);
+}
+
+.stack[data-type='balao'] .win .line,
+.stack[data-type='balao'] .winButton {
+  display: none;
+}
+
+/* Modal: no meio. */
+.stack[data-type='modal'] .win {
+  top: 18%;
+  left: 16%;
+  width: 60%;
+  height: 54%;
+}
+
+/* Gaveta: colada à direita, de cima a baixo. */
+.stack[data-type='gaveta'] .win {
+  top: 0;
+  left: 52%;
+  width: calc(48% - 2rem);
+  height: calc(100% - 1.5rem);
+  border-radius: 10px 0 0 10px;
+}
+
+/* Folha: sobe de baixo, com as pontas de cima arredondadas. */
+.stack[data-type='folha'] .win {
+  top: 50%;
+  left: 0;
+  width: calc(100% - 2rem);
+  height: calc(50% - 1.5rem);
+  border-radius: 18px 18px 0 0;
+}
+
+/* Balão: pequeno, logo abaixo do botão, com a ponta apontando para ele. */
+.stack[data-type='balao'] .win {
+  top: calc(58% + 2.6rem);
+  left: 0.6rem;
+  width: 46%;
+  height: 24%;
+}
+
+.stack[data-type='balao'] .win::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 2.6rem;
+  width: 12px;
+  height: 12px;
+  border-top: 1px solid #c9d1db;
+  border-left: 1px solid #c9d1db;
+  background: var(--js-paper);
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win,
+  .veil {
+    transition: none;
+  }
+}
+
+/* ================================================================
+   O laboratório
+   ================================================================ */
+
+.lab {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+  border: 1px solid var(--js-line);
+  border-radius: 12px;
+  background: var(--js-paper);
+  box-shadow: 10px 10px 0 -1px var(--js-ground), 10px 10px 0 0 var(--js-line);
+}
+
+.labTitle {
+  margin-top: -0.6rem;
+  font-family: var(--js-display);
+  font-size: clamp(1.7rem, 3.4cqi, 2.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.group {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group:disabled {
+  opacity: 0.45;
+}
+
+.legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.options2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@container (max-width: 30rem) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.option {
+  display: grid;
+  cursor: pointer;
+}
+
+.group:disabled .option {
+  cursor: not-allowed;
+}
+
+.face {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--js-line);
+  border-radius: 8px;
+  background: #f1f4f7;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.option:hover .face {
+  border-color: var(--js-ink);
+}
+
+/* A opção escolhida sobe: ganha fundo branco e a sombra de uma janela. */
+.option input:checked + .face {
+  border-color: var(--js-cobalt);
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--js-cobalt),
+    0 10px 22px -12px rgb(42 61 201 / 0.55);
+}
+
+.option input:focus-visible + .face {
+  outline: 3px solid var(--js-cobalt);
+  outline-offset: 2px;
+}
+
+.optionName {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.optionCap {
+  color: var(--js-muted);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.status {
+  min-height: 3em;
+  color: var(--js-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}

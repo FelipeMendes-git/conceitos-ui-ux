@@ -1,0 +1,94 @@
+/*
+ * Pele da tela "Janelas sobrepostas".
+ *
+ * A tela é feita de camadas. O fundo é um cinza-azulado frio, como uma mesa;
+ * as janelas são folhas brancas que pairam sobre ela, com sombra longa e
+ * macia. Os cartões da página têm a borda de uma segunda folha logo atrás,
+ * deslocada: tudo aqui está empilhado sobre alguma coisa. O azul-cobalto
+ * marca as ações e os números das peças de cada janela.
+ *
+ * Títulos em Gloock, uma serifa de alto contraste; texto em Sofia Sans;
+ * rótulos de camada em Spline Sans Mono.
+ *
+ * Contraste (WCAG 2): a tinta passa de 14:1 sobre o fundo; o texto de apoio,
+ * de 6:1; o branco sobre o cobalto, de 7:1; o cobalto como texto sobre o
+ * fundo, de 5,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Gloock&family=Sofia+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap');
+
+[data-concept='janelas-sobrepostas'] {
+  --js-ground: #dce1e7;
+  --js-paper: #fbfcfd;
+  --js-line: #aeb8c4;
+  --js-ink: #121826;
+  --js-muted: #465163;
+  --js-cobalt: #2a3dc9;
+  --js-cobalt-h: #1d2c9c;
+  --js-cobalt-soft: #dfe3fb;
+  --js-scrim: rgb(10 14 24 / 0.6);
+  --js-lift: 0 1px 2px rgb(18 24 38 / 0.12), 0 18px 40px -12px rgb(18 24 38 / 0.35),
+    0 40px 90px -30px rgb(18 24 38 / 0.45);
+
+  --js-display: 'Gloock', Georgia, serif;
+  --js-body: 'Sofia Sans', system-ui, sans-serif;
+  --js-mono: 'Spline Sans Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--js-ground);
+  --page-fg: var(--js-ink);
+  --page-muted: var(--js-muted);
+  --page-accent: var(--js-cobalt);
+  --page-rule: var(--js-line);
+
+  --font-display: var(--js-display);
+  --font-body: var(--js-body);
+
+  /* ---------- Menu: também é uma folha sobre a mesa ---------- */
+  --menu-inset: 12px;
+  --menu-bg: var(--js-paper);
+  --menu-fg: var(--js-ink);
+  --menu-muted: var(--js-muted);
+  --menu-accent: var(--js-cobalt);
+  --menu-border: 1px solid var(--js-line);
+  --menu-divider: 1px solid #dfe4ea;
+  --menu-radius: 10px;
+  --menu-shadow: 0 1px 2px rgb(18 24 38 / 0.08), 0 12px 30px -14px rgb(18 24 38 / 0.3);
+  --menu-blur: none;
+  --menu-font: var(--js-body);
+
+  scrollbar-color: #9ea9b6 var(--js-ground);
+}
+
+/* ================================================================
+   O botão de ação desta página (laboratório e janelas)
+   ================================================================ */
+
+[data-concept='janelas-sobrepostas'] .js-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--js-cobalt);
+  color: #fff;
+  font: 600 1.05rem/1.2 var(--js-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+[data-concept='janelas-sobrepostas'] .js-action:hover {
+  background: var(--js-cobalt-h);
+}
+
+[data-concept='janelas-sobrepostas'] :is(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--js-cobalt);
+  outline-offset: 2px;
+}
+
+[data-concept='janelas-sobrepostas'] section[tabindex='-1']:focus {
+  outline: none;
+}

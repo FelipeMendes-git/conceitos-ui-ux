@@ -1,0 +1,375 @@
+/* As seções da página. Todas ficam na mesma coluna da abertura. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: clamp(1.4rem, 4vh, 2rem);
+}
+
+/* O número da seção, num rótulo de camada. */
+.number {
+  flex: none;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--js-cobalt);
+  border-radius: 5px;
+  color: var(--js-cobalt);
+  font-family: var(--js-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.title {
+  font-family: var(--js-display);
+  font-size: clamp(1.9rem, 4.4cqi, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  color: var(--js-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+/* ---------- Cartões: uma folha com outra logo atrás ---------- */
+
+.card {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1.25rem 1.3rem 1.35rem;
+  border: 1px solid var(--js-line);
+  border-radius: 10px;
+  background: var(--js-paper);
+  box-shadow: 7px 7px 0 -1px var(--js-ground), 7px 7px 0 0 var(--js-line);
+}
+
+.grid4,
+.grid3 {
+  display: grid;
+  gap: 1.3rem;
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@container (max-width: 62rem) {
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 44rem) {
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 34rem) {
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tag {
+  color: var(--js-muted);
+  font-family: var(--js-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.figure {
+  font-family: var(--js-display);
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.name {
+  font-family: var(--js-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.text {
+  color: var(--js-muted);
+  line-height: 1.5;
+}
+
+/* ================================================================
+   Qual janela para qual tarefa
+   Uma tabela de quatro colunas no monitor; no celular, cada linha vira
+   um cartão.
+   ================================================================ */
+
+.tasks {
+  display: grid;
+  border: 1px solid var(--js-line);
+  border-radius: 12px;
+  background: var(--js-paper);
+  box-shadow: 10px 10px 0 -1px var(--js-ground), 10px 10px 0 0 var(--js-line);
+  list-style: none;
+  overflow: hidden;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.4fr) auto;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+  padding: 1.1rem 1.3rem;
+}
+
+.task + .task {
+  border-top: 1px solid #e1e6ec;
+}
+
+.taskName {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.taskAnswer {
+  color: var(--js-cobalt);
+  font-family: var(--js-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.task[data-none='true'] .taskAnswer {
+  color: var(--js-ink);
+}
+
+.taskWhy {
+  color: var(--js-muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.try,
+.noTry {
+  justify-self: end;
+  min-width: 9.5rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.try {
+  min-height: 2.6rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--js-cobalt);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--js-cobalt);
+  font: 600 0.95rem/1.2 var(--js-body);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.try:hover {
+  background: var(--js-cobalt);
+  color: #fff;
+}
+
+.noTry {
+  color: var(--js-muted);
+  font-family: var(--js-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 52rem) {
+  .task {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .try,
+  .noTry {
+    justify-self: start;
+    margin-top: 0.4rem;
+    text-align: left;
+  }
+}
+
+/* ================================================================
+   As quatro saídas
+   ================================================================ */
+
+.exits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.3rem;
+  list-style: none;
+}
+
+@container (max-width: 62rem) {
+  .exits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .exits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.exit {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  min-width: 0;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--js-ink);
+}
+
+/* A saída escrita como uma tecla. */
+.key {
+  justify-self: start;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--js-line);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: var(--js-paper);
+  font-family: var(--js-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ================================================================
+   Onde aplicar
+   ================================================================ */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  margin-bottom: 2rem;
+}
+
+@container (max-width: 52rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--js-display);
+  font-size: clamp(1.4rem, 2.8cqi, 1.8rem);
+  line-height: 1.3;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  font-family: var(--js-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--js-cobalt);
+}
+
+.saysList dd {
+  margin: 0.2rem 0 0;
+  color: var(--js-muted);
+}
+
+.verdicts {
+  padding: 0.4rem 1.3rem;
+  border: 1px solid var(--js-line);
+  border-radius: 12px;
+  background: var(--js-paper);
+}
+
+/* ================================================================
+   O termo com balão
+   ================================================================ */
+
+.term {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--js-cobalt);
+  background: none;
+  color: var(--js-cobalt);
+  font: inherit;
+  font-weight: 600;
+  cursor: help;
+}
+
+.termPop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c9d1db;
+  border-radius: 10px;
+  background: var(--js-paper);
+  box-shadow: var(--js-lift);
+  color: var(--js-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow: visible;
+}
+
+.termPop::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: var(--arrow, 50%);
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid #c9d1db;
+  border-left: 1px solid #c9d1db;
+  background: var(--js-paper);
+  rotate: 45deg;
+  translate: -50% 0;
+}
+
+/* ================================================================
+   Para ir além
+   ================================================================ */
+
+.beyond {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 4rem) var(--gutter) 0;
+}
+
+.subhead {
+  margin-bottom: 1rem;
+  font-family: var(--js-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.related {
+  margin: 0;
+}
