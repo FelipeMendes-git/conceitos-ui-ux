@@ -1,0 +1,139 @@
+/*
+ * Pele da tela "Formulários".
+ *
+ * Papel de impresso: fundo verde-acinzentado, folha quase branca, tinta
+ * verde-quase-preta e linhas finas. Azul-caneta só para foco e para o botão
+ * de enviar; vermelho só para erro, sempre com a palavra "Erro:"; verde só
+ * para a confirmação.
+ *
+ * O laboratório (lab.js) e o formulário escrevem no elemento raiz:
+ *
+ *   data-fm-label   acima | dentro   (dentro: os títulos da página toda
+ *                                     viram texto cinza de exemplo)
+ *   data-fm-cols    uma | duas       (duas: o texto da página toda em duas
+ *                                     colunas, em zigue-zague)
+ *   data-fm-size    grande           (o guia inteiro com letra maior)
+ *   data-fm-site    ecommerce | ...  (marca a linha em "Onde aplicar")
+ *
+ * Contraste (WCAG 2): tinta sobre o papel, 15:1; texto de apoio, 7:1; azul
+ * sobre a folha, 7,6:1; vermelho, 6,3:1; verde, 6,6:1. O cinza de "Dentro
+ * do campo" fica em 2:1 de propósito: é o defeito que a tela mostra.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;800;900&family=Overpass+Mono:wght@500;600&display=swap');
+
+[data-concept='formularios'] {
+  --fm-ground: #e9ede6;
+  --fm-sheet: #f8faf6;
+  --fm-line: #c4cdc1;
+  --fm-ink: #0f2119;
+  --fm-muted: #45544b;
+  --fm-pen: #1f45c9;
+  --fm-pen-h: #17369f;
+  --fm-error: #b42318;
+  --fm-error-bg: #fbeceb;
+  --fm-ok: #13693f;
+  --fm-ok-bg: #e4f2e8;
+  --fm-faint: #a3ada5;
+
+  --fm-display: 'Overpass', system-ui, sans-serif;
+  --fm-body: 'Overpass', system-ui, sans-serif;
+  --fm-mono: 'Overpass Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--fm-ground);
+  --page-fg: var(--fm-ink);
+  --page-muted: var(--fm-muted);
+  --page-accent: var(--fm-pen);
+  --page-rule: var(--fm-line);
+
+  --font-display: var(--fm-display);
+  --font-body: var(--fm-body);
+
+  /* ---------- Menu: uma folha com linhas de impresso ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--fm-sheet);
+  --menu-fg: var(--fm-ink);
+  --menu-muted: var(--fm-muted);
+  --menu-accent: var(--fm-pen);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--fm-line);
+  --menu-radius: 0px;
+  --menu-shadow: 1px 0 0 var(--fm-line), 4px 0 0 var(--fm-ground), 5px 0 0 var(--fm-line);
+  --menu-blur: none;
+  --menu-font: var(--fm-body);
+
+  scrollbar-color: #aab5ad var(--fm-ground);
+}
+
+/* ================================================================
+   O que o formulário "Ajuste esta página" muda
+   ================================================================ */
+
+/* Letra grande: o elemento raiz cresce e tudo que é medido nele cresce
+   junto, menu incluído. */
+html[data-concept='formularios'][data-fm-size='grande'] {
+  font-size: 118.75%;
+}
+
+/* O tipo de site escolhido marca a sua linha em "Onde aplicar". A ordem
+   das linhas é a fixa dos seis tipos de site. */
+[data-concept='formularios'][data-fm-site='ecommerce'] [data-verdicts] li:nth-child(1),
+[data-concept='formularios'][data-fm-site='landing'] [data-verdicts] li:nth-child(2),
+[data-concept='formularios'][data-fm-site='dashboard'] [data-verdicts] li:nth-child(3),
+[data-concept='formularios'][data-fm-site='app'] [data-verdicts] li:nth-child(4),
+[data-concept='formularios'][data-fm-site='blog'] [data-verdicts] li:nth-child(5),
+[data-concept='formularios'][data-fm-site='portfolio'] [data-verdicts] li:nth-child(6) {
+  position: relative;
+  outline: 2px solid var(--fm-pen);
+  outline-offset: 0.35rem;
+  background: rgb(31 69 201 / 0.06);
+}
+
+[data-concept='formularios'][data-fm-site='ecommerce'] [data-verdicts] li:nth-child(1)::after,
+[data-concept='formularios'][data-fm-site='landing'] [data-verdicts] li:nth-child(2)::after,
+[data-concept='formularios'][data-fm-site='dashboard'] [data-verdicts] li:nth-child(3)::after,
+[data-concept='formularios'][data-fm-site='app'] [data-verdicts] li:nth-child(4)::after,
+[data-concept='formularios'][data-fm-site='blog'] [data-verdicts] li:nth-child(5)::after,
+[data-concept='formularios'][data-fm-site='portfolio'] [data-verdicts] li:nth-child(6)::after {
+  content: 'Seu site';
+  position: absolute;
+  top: -0.95rem;
+  right: 0;
+  padding: 0.1rem 0.5rem;
+  background: var(--fm-pen);
+  color: #fff;
+  font: 600 0.75rem/1.4 var(--fm-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ================================================================
+   O laboratório na página inteira
+   ================================================================ */
+
+/* Rótulo dentro do campo: todo título da página vira texto de exemplo,
+   cinza-claro e magro, como o que some quando se começa a digitar. */
+[data-concept='formularios'][data-fm-label='dentro'] [data-fm-heading] {
+  color: var(--fm-faint);
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+/* Duas colunas: o texto corrido da página inteira em zigue-zague. */
+[data-concept='formularios'][data-fm-cols='duas'] [data-flow] {
+  display: block;
+  columns: 2;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  max-width: none;
+}
+
+[data-concept='formularios'][data-fm-cols='duas'] [data-flow] > div {
+  break-inside: avoid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='formularios'] [data-fm-heading] {
+    transition: none;
+  }
+}

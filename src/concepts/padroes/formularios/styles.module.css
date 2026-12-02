@@ -1,0 +1,155 @@
+/*
+ * A moldura da tela de Formulários.
+ *
+ * Uma coluna só (--col), no meio da área ao lado do menu, com a mesma margem
+ * lateral (--gutter) em todos os blocos. O papel pinta a janela inteira.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1.1rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--fm-ink);
+  font-family: var(--fm-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* O papel, com as linhas finas de um impresso a cada 2rem. */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), rgb(15 33 25 / 0.045) calc(2rem - 1px) 2rem),
+    var(--fm-ground);
+}
+
+/* ---------- Abertura ---------- */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 4.5rem) var(--gutter) 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--fm-ink);
+  font: 600 0.8rem/1.4 var(--fm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 1rem;
+  font-family: var(--fm-display);
+  font-size: clamp(3rem, 10cqi, 7rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.lede {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  color: var(--fm-muted);
+  font-size: clamp(1.1rem, 1rem + 0.4cqi, 1.3rem);
+  line-height: 1.5;
+}
+
+/* O formulário e o laboratório, lado a lado quando cabe. */
+.bench {
+  display: grid;
+  gap: clamp(1.5rem, 3cqi, 2.5rem);
+  margin-top: clamp(2rem, 6vh, 3rem);
+}
+
+@container (min-width: 60rem) {
+  .bench {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
+  border-top: 0;
+}
+
+/* ---------- A faixa de "Voltar ao normal" ---------- */
+
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 1rem max(0.6rem, env(safe-area-inset-bottom));
+  border-top: 3px double var(--fm-ink);
+  background: var(--fm-sheet);
+  animation: fm-bar-in 0.2s ease-out;
+}
+
+@media (min-width: 900px) {
+  .bar {
+    left: calc(var(--menu-width) + 2 * var(--menu-inset));
+  }
+}
+
+.barText {
+  color: var(--fm-muted);
+  font-size: 0.95rem;
+}
+
+.reset {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--fm-ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--fm-ink);
+  font: 600 0.95rem/1.2 var(--fm-body);
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 3px solid var(--fm-pen);
+  outline-offset: 2px;
+}
+
+@keyframes fm-bar-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

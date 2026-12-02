@@ -1,0 +1,397 @@
+/*
+ * O formulário "Ajuste esta página".
+ *
+ * Uma folha de impresso: borda de tinta, cabeçalho com régua dupla e cada
+ * pergunta num quadro separado por linha fina. Rótulo em cima, ajuda logo
+ * abaixo em letra menor, campo largo e erro dito em palavras, com a borda
+ * vermelha à esquerda do quadro.
+ */
+
+.form {
+  border: 1.5px solid var(--fm-ink);
+  background: var(--fm-sheet);
+  min-width: 0;
+}
+
+.formHead {
+  padding: 1.25rem clamp(1.1rem, 3cqi, 2rem) 1.1rem;
+  border-bottom: 4px double var(--fm-ink);
+}
+
+.formKicker {
+  font: 600 0.78rem/1.4 var(--fm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fm-muted);
+}
+
+.formTitle {
+  margin-top: 0.2rem;
+  font-family: var(--fm-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.4cqi, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.formLede {
+  margin-top: 0.4rem;
+  color: var(--fm-muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- Os quadros ---------- */
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1.15rem clamp(1.1rem, 3cqi, 2rem) 1.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--fm-line);
+  border-left: 4px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.field[data-invalid] {
+  border-left-color: var(--fm-error);
+  background: linear-gradient(to right, var(--fm-error-bg), transparent 60%);
+}
+
+/* O grupo de escolhas: a legenda faz o papel do rótulo. */
+.legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.legend + * {
+  clear: both;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.optional {
+  color: var(--fm-muted);
+  font-weight: 400;
+}
+
+.star {
+  color: var(--fm-error);
+  font-weight: 800;
+}
+
+.help {
+  display: block;
+  max-width: 38rem;
+  color: var(--fm-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+/* ---------- Campos ---------- */
+
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.8rem 0.5rem;
+  border: 1.5px solid var(--fm-ink);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--fm-ink);
+  font: 500 1.05rem/1.3 var(--fm-body);
+}
+
+.input::placeholder {
+  color: var(--fm-faint);
+  opacity: 1;
+}
+
+.short {
+  max-width: 9rem;
+  font-family: var(--fm-mono);
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+  max-width: 24rem;
+}
+
+.selectWrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.95rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--fm-ink);
+  border-bottom: 2px solid var(--fm-ink);
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.selectWrap .input {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.selectWrap .input[data-empty] {
+  color: var(--fm-muted);
+}
+
+.field[data-invalid] .input {
+  border-color: var(--fm-error);
+  border-width: 2px;
+}
+
+.input:focus-visible,
+.choice input:focus-visible,
+.check input:focus-visible {
+  outline: 3px solid var(--fm-pen);
+  outline-offset: 2px;
+}
+
+/* As opções ficam em caixas largas: o alvo do clique é a frase inteira. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice,
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.45rem 0.95rem 0.4rem 0.75rem;
+  border: 1.5px solid var(--fm-line);
+  border-radius: 3px;
+  background: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.check {
+  align-self: flex-start;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--fm-ink);
+  box-shadow: inset 0 0 0 1px var(--fm-ink);
+}
+
+@media (hover: hover) {
+  .choice:hover,
+  .check:hover {
+    border-color: var(--fm-ink);
+  }
+}
+
+.choice input,
+.check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--fm-pen);
+  flex: none;
+}
+
+/* ---------- Erros ---------- */
+
+.error {
+  color: var(--fm-error);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.errorTag {
+  font-family: var(--fm-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85em;
+}
+
+/* "Só ao enviar": tudo de uma vez, no topo, longe dos campos. */
+.summary {
+  margin: 0;
+  padding: 1rem clamp(1.1rem, 3cqi, 2rem);
+  border-bottom: 2px solid var(--fm-error);
+  background: var(--fm-error-bg);
+  color: var(--fm-error);
+}
+
+.summary:focus {
+  outline: none;
+}
+
+.summaryTitle {
+  font-weight: 800;
+}
+
+.summary ul {
+  margin-top: 0.4rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Envio ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1.25rem clamp(1.1rem, 3cqi, 2rem);
+}
+
+.submit {
+  min-height: 3.1rem;
+  padding: 0.7rem 1.5rem 0.6rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--fm-pen);
+  color: #fff;
+  font: 800 1.05rem/1.2 var(--fm-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .submit:hover {
+    background: var(--fm-pen-h);
+  }
+}
+
+.submit:focus-visible,
+.undo:focus-visible {
+  outline: 3px solid var(--fm-ink);
+  outline-offset: 3px;
+}
+
+.undo {
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--fm-ink);
+  font: 500 0.98rem/1.2 var(--fm-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.done {
+  margin: 0 clamp(1.1rem, 3cqi, 2rem) 1.5rem;
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--fm-ok);
+  background: var(--fm-ok-bg);
+  animation: fm-done-in 0.25s ease-out;
+}
+
+.done:focus {
+  outline: none;
+}
+
+.doneTitle {
+  font-weight: 800;
+  color: var(--fm-ok);
+}
+
+.doneTag {
+  font-family: var(--fm-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85em;
+}
+
+.done ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.98rem;
+}
+
+.done a {
+  color: var(--fm-pen);
+}
+
+/* Os campos de "Tudo que dá" chegam com um fundo de aviso: são o excesso. */
+.extra {
+  animation: fm-extra-in 0.3s ease-out;
+}
+
+@keyframes fm-extra-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@keyframes fm-done-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ================================================================
+   O laboratório
+   ================================================================ */
+
+/* Dentro do campo: rótulo e ajuda saem de vista (continuam para leitores
+   de tela); a pergunta passa a morar dentro da caixa, em cinza. */
+:global([data-fm-label='dentro']) .field > label .label,
+:global([data-fm-label='dentro']) .field > .help,
+:global([data-fm-label='dentro']) .field > label .optional {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:global([data-fm-label='dentro']) .legend .label {
+  color: var(--fm-faint);
+  font-weight: 400;
+}
+
+/* Duas colunas: os quadros em zigue-zague. */
+:global([data-fm-cols='duas']) .fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:global([data-fm-cols='duas']) .field:nth-child(odd) {
+  border-right: 1px solid var(--fm-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .choice,
+  .check,
+  .submit {
+    transition: none;
+  }
+
+  .extra,
+  .done {
+    animation: none;
+  }
+}

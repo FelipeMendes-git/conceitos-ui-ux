@@ -1,0 +1,147 @@
+/*
+ * O laboratório: uma ficha de tinta ao lado da folha branca do formulário.
+ * Os grupos de escolha são de verdade (escolha única com legenda), só que
+ * desenhados como uma régua de opções.
+ */
+
+.lab {
+  min-width: 0;
+  padding: clamp(1.25rem, 3cqi, 1.75rem);
+  background: var(--fm-ink);
+  color: #eef2ec;
+}
+
+.title {
+  font-family: var(--fm-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.lede {
+  margin-top: 0.35rem;
+  color: #b9c5bc;
+  font-size: 0.95rem;
+}
+
+.group {
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid rgb(238 242 236 / 0.22);
+}
+
+.legend {
+  float: left;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0;
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+
+.legend + * {
+  clear: both;
+}
+
+.legend span {
+  font: 600 0.8rem/1 var(--fm-mono);
+  color: #b9c5bc;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding-top: 0.6rem;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+/* O círculo nativo some da vista, mas o campo continua de verdade: o
+   teclado e o leitor de tela o encontram normalmente. */
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem 0.35rem;
+  border: 1.5px solid rgb(238 242 236 / 0.55);
+  margin-left: -1.5px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  transition: background-color 0.12s ease;
+}
+
+.option:first-child span {
+  margin-left: 0;
+}
+
+@media (hover: hover) {
+  .option:hover span {
+    background: rgb(238 242 236 / 0.1);
+  }
+}
+
+.option input:checked + span {
+  position: relative;
+  border-color: #eef2ec;
+  background: #eef2ec;
+  color: var(--fm-ink);
+}
+
+.option input:focus-visible + span {
+  z-index: 1;
+  outline: 3px solid #8fa8ff;
+  outline-offset: 2px;
+}
+
+.text {
+  margin-top: 0.7rem;
+  color: #c9d3cc;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.reset {
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid #eef2ec;
+  border-radius: 3px;
+  background: transparent;
+  color: #eef2ec;
+  font: 600 0.95rem/1.2 var(--fm-body);
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 3px solid #8fa8ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option span {
+    transition: none;
+  }
+}
