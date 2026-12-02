@@ -1,0 +1,417 @@
+/* A abertura e as seções. Tudo fica na mesma coluna (--col). */
+
+/* ================================================================
+   Abertura
+   ================================================================ */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: end;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--gutter) 0;
+}
+
+@container (max-width: 58rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.eyebrow {
+  color: var(--cl-muted);
+  font-family: var(--cl-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+}
+
+.bigTitle {
+  font-family: var(--cl-display);
+  font-size: clamp(3rem, 9.4cqi, 6.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+/* O "e" pequeno, em vermelhão: o título é duas palavras-coleção. */
+.bigTitle span {
+  color: var(--cl-red);
+  font-weight: 500;
+}
+
+.heroLede {
+  max-width: 34rem;
+  color: var(--cl-muted);
+  font-size: clamp(1.1rem, 2.2cqi, 1.28rem);
+  line-height: 1.55;
+}
+
+.count {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-self: start;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--cl-ink);
+  border-radius: 999px;
+  background: var(--cl-ochre);
+  font-family: var(--cl-mono);
+  font-size: 0.82rem;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.2rem, 3cqi, 1.8rem);
+  border: 1px solid var(--cl-ink);
+  border-radius: 16px;
+  background: var(--cl-paper);
+}
+
+.labTitle {
+  font-family: var(--cl-display);
+  font-size: clamp(1.5rem, 3cqi, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.85rem 0.8rem 0.8rem;
+  border: 1px solid var(--cl-hair);
+  border-radius: 12px;
+  background: var(--cl-bone);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.choice:hover .face {
+  border-color: var(--cl-ink);
+}
+
+.choice input:checked + .face {
+  border-color: var(--cl-red);
+  background: var(--cl-red);
+  color: #fff;
+}
+
+.choice input:focus-visible + .face {
+  outline: 3px solid var(--cl-red);
+  outline-offset: 3px;
+}
+
+.choiceName {
+  font-family: var(--cl-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.choiceVerb {
+  font-family: var(--cl-mono);
+  font-size: 0.74rem;
+  opacity: 0.85;
+}
+
+/* O desenho de cada forma: quatro blocos, quatro linhas ou uma grade. */
+.glyph {
+  display: grid;
+  gap: 3px;
+  width: 2.6rem;
+  height: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.glyph span {
+  border: 1.5px solid currentColor;
+}
+
+.glyph[data-form='cartoes'] {
+  grid-template-columns: 1fr 1fr;
+}
+
+.glyph[data-form='cartoes'] span {
+  border-radius: 3px;
+}
+
+.glyph[data-form='lista'] span {
+  border-width: 0 0 1.5px;
+}
+
+.glyph[data-form='tabela'] {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.glyph[data-form='tabela'] span {
+  border-width: 0 1px 1px 0;
+}
+
+.glyph[data-form='tabela'] span:nth-child(-n + 3) {
+  background: currentColor;
+}
+
+.status {
+  min-height: 3em;
+  color: var(--cl-muted);
+  line-height: 1.5;
+}
+
+@container (max-width: 26rem) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .face {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .glyph {
+    margin: 0;
+  }
+  .choiceVerb {
+    justify-self: end;
+  }
+}
+
+/* ================================================================
+   Seções
+   ================================================================ */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 10vh, 6rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: clamp(1.4rem, 4vh, 2.2rem);
+  padding-top: 1rem;
+  border-top: 2px solid var(--cl-ink);
+}
+
+.number {
+  margin-top: 0.3rem;
+  color: var(--cl-red);
+  font-family: var(--cl-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--cl-display);
+  font-size: clamp(1.9rem, 4.6cqi, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  color: var(--cl-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.subhead {
+  margin: clamp(2rem, 6vh, 3rem) 0 1rem;
+  font-family: var(--cl-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Quantas colunas cada coleção tem quando vira cartões. */
+.three {
+  --cols: 3;
+}
+
+.four {
+  --cols: 4;
+}
+
+/* ---------- 02. A planta do cartão ---------- */
+
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5cqi, 4rem);
+  align-items: center;
+}
+
+@container (max-width: 46rem) {
+  .anatomy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O cartão grande, com as peças afastadas o bastante para o número caber. */
+.specimen {
+  position: relative;
+  display: grid;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--cl-ink);
+  border-radius: 16px;
+  background: var(--cl-paper);
+  box-shadow: 0 22px 40px -28px rgb(27 25 21 / 0.55);
+}
+
+.specimen > p {
+  position: relative;
+  padding: 0 1.4rem 0 3.2rem;
+}
+
+/* O número de cada peça: um selo vermelhão na margem do cartão. */
+.specimen i {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--cl-red);
+  color: #fff;
+  font: 500 0.78rem/1 var(--cl-mono);
+  font-style: normal;
+  translate: 0 -50%;
+}
+
+.sTag {
+  padding-block: 0.65rem !important;
+  border-bottom: 1px solid var(--cl-ink);
+  background: var(--cl-ochre);
+  font-family: var(--cl-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sFigure {
+  padding-top: 1.4rem !important;
+  font-family: var(--cl-display);
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.sTitle {
+  padding-top: 0.9rem !important;
+  font-family: var(--cl-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.sText {
+  padding-block: 0.5rem 1.3rem !important;
+  color: var(--cl-muted);
+}
+
+.sText i,
+.sFigure i,
+.sTitle i {
+  top: 1.35em;
+}
+
+.sFigure i {
+  top: calc(1.4rem + 1.6rem);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+
+.sMeta {
+  padding-block: 0.8rem !important;
+  border-top: 1px solid var(--cl-hair);
+  font-family: var(--cl-mono);
+  font-size: 0.82rem;
+}
+
+.parts {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: baseline;
+}
+
+.partN {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--cl-red);
+  border-radius: 50%;
+  color: var(--cl-red);
+  font: 500 0.78rem/1 var(--cl-mono);
+}
+
+.parts strong {
+  font-weight: 700;
+}
+
+/* ---------- Para ir além ---------- */
+
+.beyond {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vh, 3rem) var(--gutter) 0;
+}
+
+.beyond .subhead {
+  margin-top: 0;
+}
+
+.related a {
+  color: var(--cl-ink);
+  text-decoration-color: var(--cl-red);
+}

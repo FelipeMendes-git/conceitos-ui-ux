@@ -1,0 +1,137 @@
+/*
+ * Pele da tela "Cartões e listas".
+ *
+ * Um balcão de catálogo: fundo cor de osso, cartões de papel branco quente
+ * com borda fina de tinta, etiquetas em ocre claro. O vermelhão marca as
+ * ações e os números das peças do cartão.
+ *
+ * Títulos em Radio Canada Big, uma grotesca larga e firme; texto em Wix
+ * Madefor Text; rótulos e dados em Sometype Mono.
+ *
+ * Contraste (WCAG 2): a tinta passa de 15:1 sobre o osso e o papel; o texto
+ * de apoio, de 7:1; o branco sobre o vermelhão, de 5,6:1; o vermelhão como
+ * texto sobre o osso, de 4,9:1; a tinta sobre o ocre, de 12:1.
+ *
+ * O laboratório escreve data-cl-form no elemento raiz. É por ele que o menu,
+ * que fica fora da tela, vira cartões, lista ou tabela junto com a página.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Sometype+Mono:wght@500&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap');
+
+[data-concept='cartoes-e-listas'] {
+  --cl-bone: #eeeae0;
+  --cl-paper: #fffdf7;
+  --cl-ink: #1b1915;
+  --cl-muted: #514b42;
+  --cl-line: #1b1915;
+  --cl-hair: #cfc8b9;
+  --cl-ochre: #f1dc9c;
+  --cl-red: #b8341a;
+  --cl-red-h: #962812;
+  --cl-stripe: #f6f2e8;
+
+  --cl-display: 'Radio Canada Big', 'Helvetica Neue', Arial, sans-serif;
+  --cl-body: 'Wix Madefor Text', system-ui, sans-serif;
+  --cl-mono: 'Sometype Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cl-bone);
+  --page-fg: var(--cl-ink);
+  --page-muted: var(--cl-muted);
+  --page-accent: var(--cl-red);
+  --page-rule: var(--cl-hair);
+
+  --font-display: var(--cl-display);
+  --font-body: var(--cl-body);
+
+  /* ---------- Menu ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--cl-bone);
+  --menu-fg: var(--cl-ink);
+  --menu-muted: var(--cl-muted);
+  --menu-accent: var(--cl-red);
+  --menu-border: 0;
+  --menu-divider: 1px solid var(--cl-hair);
+  --menu-radius: 0;
+  --menu-shadow: inset -1px 0 0 var(--cl-ink);
+  --menu-blur: none;
+  --menu-font: var(--cl-body);
+
+  scrollbar-color: #a59d8d var(--cl-bone);
+}
+
+/* ================================================================
+   O menu muda de forma junto com a página
+   ================================================================ */
+
+/* Cartões: cada tela do menu vira um bloquinho com borda, em duas colunas. */
+[data-concept='cartoes-e-listas'][data-cl-form='cartoes'] #menu ul ul:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0.2rem 1.25rem 1rem;
+}
+
+[data-concept='cartoes-e-listas'][data-cl-form='cartoes'] #menu ul ul > li > :is(a, span) {
+  display: block;
+  height: 100%;
+  min-height: 3.6rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--cl-ink);
+  border-radius: 8px;
+  background: var(--cl-paper);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+[data-concept='cartoes-e-listas'][data-cl-form='cartoes'] #menu ul ul > li > a[aria-current='page'] {
+  border-color: var(--cl-red);
+  background: var(--cl-ochre);
+}
+
+[data-concept='cartoes-e-listas'][data-cl-form='cartoes'] #menu ul ul > li > a[aria-current='page']::before {
+  display: none;
+}
+
+/* Lista: uma linha por tela, separadas por fios. */
+[data-concept='cartoes-e-listas'][data-cl-form='lista'] #menu ul ul > li > :is(a, span) {
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--cl-hair);
+  border-radius: 0;
+}
+
+/* Tabela: linhas alternadas e o nome em letra de dado. */
+[data-concept='cartoes-e-listas'][data-cl-form='tabela'] #menu ul ul {
+  padding-inline: 1.25rem;
+}
+
+[data-concept='cartoes-e-listas'][data-cl-form='tabela'] #menu ul ul > li > :is(a, span) {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--cl-hair);
+  border-radius: 0;
+  font-family: var(--cl-mono);
+  font-size: 0.78rem;
+}
+
+[data-concept='cartoes-e-listas'][data-cl-form='tabela'] #menu ul ul > li:nth-child(odd) > :is(a, span) {
+  background: var(--cl-paper);
+}
+
+/* ================================================================
+   O botão de escolha desta página (laboratório e barra fixa)
+   ================================================================ */
+
+[data-concept='cartoes-e-listas'] :is(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--cl-red);
+  outline-offset: 2px;
+}
+
+[data-concept='cartoes-e-listas'] section[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* A troca de forma: a página toda se desfaz e se refaz em um instante. */
+[data-concept='cartoes-e-listas']::view-transition-old(root),
+[data-concept='cartoes-e-listas']::view-transition-new(root) {
+  animation-duration: 0.32s;
+}

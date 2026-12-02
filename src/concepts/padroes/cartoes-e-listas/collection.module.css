@@ -1,0 +1,361 @@
+/*
+ * As três formas de uma coleção.
+ *
+ * Os mesmos dados ganham três desenhos. O que muda entre eles é o que este
+ * guia ensina: o cartão separa e destaca, a lista alinha, a tabela nomeia
+ * as colunas.
+ */
+
+/* ================================================================
+   Cartões
+   ================================================================ */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6cqi, 1.1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 62rem) {
+  .cards {
+    grid-template-columns: repeat(min(var(--cols, 3), 2), minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Todos os cartões de uma fileira têm a mesma altura, e o rodapé de todos
+   fica na mesma linha: as peças estão sempre no mesmo lugar. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--cl-ink);
+  border-radius: 14px;
+  background: var(--cl-paper);
+  transition:
+    border-color 0.15s ease,
+    translate 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card > * {
+  padding-inline: 1.15rem;
+}
+
+.card .tag {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--cl-ink);
+  background: var(--cl-ochre);
+  font-family: var(--cl-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.card .figure {
+  padding-top: 1.1rem;
+  font-family: var(--cl-display);
+  font-size: clamp(1.7rem, 3.2cqi, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.card .name {
+  padding-top: 0.9rem;
+}
+
+.card .figure + .name {
+  padding-top: 0.55rem;
+}
+
+.card .title {
+  font-family: var(--cl-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.card .body {
+  padding-block: 0.45rem 1.15rem;
+}
+
+.card .text {
+  color: var(--cl-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.card .meta {
+  margin-top: auto;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--cl-hair);
+  font-family: var(--cl-mono);
+  font-size: 0.8rem;
+}
+
+/* Cartão com destino: o cartão inteiro responde ao mouse. */
+.card[data-link='true']:hover {
+  border-color: var(--cl-red);
+  box-shadow: 0 18px 30px -22px rgb(27 25 21 / 0.6);
+  translate: 0 -3px;
+}
+
+.card[data-link='true']:hover .tag {
+  background: var(--cl-red);
+  color: #fff;
+}
+
+.card[data-link='true']:hover .meta {
+  color: var(--cl-red);
+}
+
+/* ================================================================
+   Lista
+   ================================================================ */
+
+.list {
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--cl-ink);
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 11rem);
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding: 0.95rem 0.5rem;
+  border-bottom: 1px solid var(--cl-hair);
+  transition: background-color 0.15s ease;
+}
+
+.row .title {
+  font-family: var(--cl-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.row .tag {
+  margin-top: 0.3rem;
+  color: var(--cl-red);
+  font-family: var(--cl-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.row .text {
+  color: var(--cl-muted);
+  font-size: 1rem;
+}
+
+.row .under {
+  margin-top: 0.2rem;
+  font-family: var(--cl-mono);
+  font-size: 0.78rem;
+}
+
+.row .side {
+  font-family: var(--cl-mono);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+/* Sem dado à direita, o texto ocupa as duas últimas colunas. */
+.row:not(:has(.side)) .body {
+  grid-column: span 2;
+}
+
+.row[data-link='true']:hover {
+  background: var(--cl-paper);
+}
+
+.row[data-link='true']:hover .title {
+  color: var(--cl-red);
+}
+
+@container (max-width: 44rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .row .name {
+    grid-column: 1;
+  }
+  .row .body {
+    grid-column: 1 / -1 !important;
+    grid-row: 2;
+  }
+  .row .side {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* ================================================================
+   Tabela
+   ================================================================ */
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--cl-ink);
+  background: var(--cl-paper);
+}
+
+.table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.table thead th {
+  padding: 0.6rem 0.9rem;
+  background: var(--cl-ink);
+  color: var(--cl-paper);
+  font-family: var(--cl-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table tbody :is(th, td) {
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid var(--cl-hair);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--cl-stripe);
+}
+
+.table tbody th {
+  min-width: 9rem;
+  font-family: var(--cl-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.table td[data-role='text'] {
+  color: var(--cl-muted);
+}
+
+.table td:is([data-role='tag'], [data-role='figure'], [data-role='meta']) {
+  font-family: var(--cl-mono);
+  font-size: 0.82rem;
+}
+
+.table td[data-role='tag'],
+.table td[data-role='figure'] {
+  min-width: 8rem;
+}
+
+/* Tela estreita: cada linha da tabela vira um bloco, e o cabeçalho de cada
+   coluna aparece ao lado do dado. */
+@container (max-width: 40rem) {
+  .tableWrap {
+    overflow: visible;
+  }
+  .table {
+    min-width: 0;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table :is(tbody, tr, th, td) {
+    display: block;
+  }
+  .table tbody tr {
+    padding: 0.4rem 0 0.7rem;
+    border-top: 1px solid var(--cl-ink);
+  }
+  .table tbody tr:first-child {
+    border-top: 0;
+  }
+  .table tbody :is(th, td) {
+    padding: 0.3rem 0.9rem;
+    border-top: 0;
+  }
+  .table tbody td::before {
+    content: attr(data-label) ' ';
+    display: block;
+    color: var(--cl-muted);
+    font-family: var(--cl-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+}
+
+.out {
+  color: inherit;
+  text-decoration-color: var(--cl-red);
+  text-underline-offset: 0.2em;
+}
+
+/* ================================================================
+   O link que estica pelo cartão ou pela linha inteira
+   ================================================================ */
+
+.stretch {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.stretch:focus-visible {
+  outline: none;
+}
+
+.stretch:focus-visible::after {
+  outline: 3px solid var(--cl-red);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+.card .stretch:focus-visible::after {
+  border-radius: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card .tag,
+  .row {
+    transition: none;
+  }
+  .card[data-link='true']:hover {
+    translate: none;
+  }
+}
