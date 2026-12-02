@@ -1,0 +1,232 @@
+/*
+ * A abertura e o laboratório "O clima".
+ *
+ * Nada aqui tem cor própria: tudo lê o clima (--ps-ground, --ps-surface,
+ * --ps-ink). As únicas cores fixas são as amostras dos botões e os avisos.
+ */
+
+.opening {
+  padding-top: clamp(2.5rem, 8vh, 5.5rem);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ps-ink-soft);
+}
+
+/* O título não tem cor: na mesa neutra, a única coisa que pesa é a tinta. */
+.title {
+  margin: 0;
+  font-size: clamp(2.6rem, 1rem + 7cqi, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.1rem, 1rem + 0.5cqi, 1.35rem);
+  line-height: 1.45;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  margin-top: clamp(2rem, 5vh, 3rem);
+  border: 1px solid var(--ps-ink);
+  background: var(--ps-surface);
+  transition: background-color 0.4s ease;
+}
+
+.controls {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.1rem, 2.5cqi, 1.75rem);
+  border-inline-end: 1px solid var(--ps-ink);
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.65rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hues {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.hue,
+.tone {
+  border: 1px solid var(--ps-ink);
+  background: transparent;
+  color: var(--ps-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hue {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.95rem;
+  text-align: start;
+}
+
+.chip {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  outline: 1px solid #111;
+}
+
+.hue[aria-pressed='true'] {
+  background: var(--ps-ink);
+  color: var(--ps-ground);
+  font-weight: 700;
+}
+
+.hue[aria-pressed='true'] .chip {
+  outline-color: var(--ps-ground);
+}
+
+.tones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.tone {
+  display: grid;
+  padding: 0;
+  text-align: start;
+}
+
+/* A amostra do tom: a cor escolhida, naquele tom. */
+.toneChip {
+  display: block;
+  height: clamp(2.5rem, 7vh, 3.75rem);
+  border-bottom: 1px solid var(--ps-ink);
+}
+
+.toneName {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.95rem;
+}
+
+.tone[aria-pressed='true'] {
+  outline: 3px solid var(--ps-ink);
+  outline-offset: -3px;
+}
+
+.tone[aria-pressed='true'] .toneName {
+  font-weight: 700;
+}
+
+.hue:hover,
+.tone:hover {
+  background: color-mix(in oklch, var(--ps-ink) 8%, transparent);
+}
+
+.hue[aria-pressed='true']:hover {
+  background: var(--ps-ink);
+}
+
+/* ---------- A leitura ---------- */
+
+.reading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.25rem, 3cqi, 2.25rem);
+}
+
+.readingLabel {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ps-ink-soft);
+}
+
+.mood {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(2rem, 1rem + 4cqi, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.feel {
+  max-width: 30rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.feel em {
+  font-style: normal;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.signals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@container (max-width: 56rem) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--ps-ink);
+  }
+
+  .signals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 30rem) {
+  .hues {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab,
+  .hue,
+  .tone {
+    transition: none;
+  }
+}

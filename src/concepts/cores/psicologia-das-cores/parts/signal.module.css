@@ -1,0 +1,118 @@
+/*
+ * O aviso: uma tira de papel branco, cantos retos e sem sombra, com a borda
+ * num tom escuro da cor do sinal. O papel é sempre branco, qualquer que seja
+ * o clima da página: o sinal não muda com o clima.
+ *
+ * A borda é escura de propósito. O amarelo e o verde-claro têm quase a mesma
+ * claridade da mesa cinza: diferença de cor não é diferença de claridade.
+ */
+
+.signal {
+  --sig: var(--ps-erro);
+  --sig-dark: var(--ps-erro-dark);
+  --sig-on: #fff;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  border: 2px solid var(--sig-dark);
+  background: #fff;
+  color: #111;
+  transition: background-color 0.3s ease;
+}
+
+.signal[data-kind='atencao'] {
+  --sig: var(--ps-atencao);
+  --sig-dark: var(--ps-atencao-dark);
+  --sig-on: #111;
+}
+
+.signal[data-kind='certo'] {
+  --sig: var(--ps-certo);
+  --sig-dark: var(--ps-certo-dark);
+}
+
+.signal[data-kind='nota'] {
+  --sig: var(--ps-nota);
+  --sig-dark: var(--ps-nota-dark);
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: stretch;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  background: var(--sig);
+  color: var(--sig-on);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.shape {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  fill: var(--sig-on);
+}
+
+/* O desenho dentro da forma é vazado: a cor do sinal aparece por ele. */
+.glyph {
+  fill: none;
+  stroke: var(--sig);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.body {
+  padding: 0.7rem 1rem 0.8rem;
+  line-height: 1.5;
+}
+
+.term {
+  font-weight: 700;
+}
+
+/* ---------- "Só a cor" ----------
+   A forma e a palavra saem da vista e ficam para o leitor de tela. O papel
+   ganha um tom da cor do sinal: é só ela que sobra para separar um aviso
+   do outro. */
+:global(html[data-so-cor]) .signal {
+  grid-template-columns: minmax(0, 1fr);
+  background: color-mix(in oklch, var(--sig) 22%, #fff);
+}
+
+:global(html[data-so-cor]) .tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (max-width: 30rem) {
+  .signal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tag {
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .signal {
+    border-width: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal {
+    transition: none;
+  }
+}

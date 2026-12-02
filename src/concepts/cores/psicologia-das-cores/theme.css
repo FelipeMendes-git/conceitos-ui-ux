@@ -1,0 +1,86 @@
+/*
+ * Pele da tela "Psicologia das cores".
+ *
+ * Duas camadas de cor, e só duas:
+ *
+ *   O clima    fundo, painéis, destaque e tinta da página e do menu. Quem
+ *              escreve é o laboratório (clima.js), no elemento raiz:
+ *              --ps-ground, --ps-surface, --ps-accent, --ps-ink,
+ *              --ps-ink-soft. Os valores abaixo são os de saída: a mesa
+ *              cinza-neutra, perto do cinza que a indústria gráfica usa nas
+ *              cabines em que confere cor.
+ *
+ *   Os sinais  erro, atenção, certo e nota. Fixos: não mudam com o clima.
+ *              Cada um tem a cor, um tom escuro para a borda e a tinta que
+ *              vai sobre ele (branco, ou preto no âmbar).
+ *
+ * Nenhuma outra coisa na página usa as cores dos sinais. Botões e links são
+ * da tinta da página, sublinhados.
+ *
+ * Letra: Inclusive Sans, desenhada a partir de pesquisa de legibilidade,
+ * com I, l e 1 que não se confundem. As frases em chinês da segunda seção
+ * usam um recorte da Noto Sans SC com só os caracteres usados.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inclusive+Sans:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&display=swap&text=%E5%AF%86%E7%A0%81%E4%B8%8D%E8%83%BD%E4%B8%BA%E7%A9%BA%E4%B8%8A%E8%AF%81%E6%8C%87%E6%95%B0');
+
+[data-concept='psicologia-das-cores'] {
+  --ps-ground: oklch(0.84 0 0);
+  --ps-surface: oklch(0.95 0 0);
+  --ps-accent: oklch(0.5 0 0);
+  --ps-ink: #111111;
+  --ps-ink-soft: #333333;
+
+  --ps-erro: #c4261d;
+  --ps-erro-dark: #86170f;
+  --ps-atencao: #f2b01e;
+  --ps-atencao-dark: #7a5000;
+  --ps-certo: #2a7a37;
+  --ps-certo-dark: #174d21;
+  --ps-nota: #1f5fbf;
+  --ps-nota-dark: #123c7d;
+
+  --ps-font: 'Inclusive Sans', 'Segoe UI', system-ui, sans-serif;
+  --ps-han: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--ps-ground);
+  --page-fg: var(--ps-ink);
+  --page-muted: var(--ps-ink-soft);
+  --page-accent: var(--ps-ink);
+  --page-rule: var(--ps-ink);
+
+  --font-display: var(--ps-font);
+  --font-body: var(--ps-font);
+  --font-mono: var(--ps-font);
+
+  /* ---------- Menu ----------
+     Parte da mesa: o mesmo fundo, a mesma tinta, um fio de 1 px. Muda de
+     clima junto com a página. */
+  --menu-inset: 0px;
+  --menu-bg: var(--ps-ground);
+  --menu-fg: var(--ps-ink);
+  --menu-muted: var(--ps-ink-soft);
+  --menu-accent: var(--ps-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--ps-ink);
+  --menu-radius: 0;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--ps-font);
+
+  caret-color: var(--ps-ink);
+  scrollbar-color: var(--ps-ink-soft) var(--ps-ground);
+}
+
+[data-concept='psicologia-das-cores'] ::selection {
+  background: var(--ps-ink);
+  color: var(--ps-ground);
+}
+
+/* O foco não muda com o clima de cor: é sempre da tinta, com folga. */
+[data-concept='psicologia-das-cores'] :focus-visible {
+  outline: 3px solid var(--ps-ink);
+  outline-offset: 3px;
+}

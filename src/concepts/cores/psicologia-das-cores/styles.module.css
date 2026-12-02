@@ -1,0 +1,58 @@
+/*
+ * A moldura da tela de Psicologia das cores.
+ *
+ * A mesa (o fundo de clima) vai de ponta a ponta, atrás de tudo; o conteúdo
+ * entra numa coluna centralizada. Não há faixas: o clima é um só, da página
+ * inteira, e o laboratório troca todo ele de uma vez.
+ */
+
+.page {
+  --col: 70rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  container-type: inline-size;
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 0 var(--gutter) 1rem;
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  transition: color 0.4s ease;
+}
+
+/* O cabeçalho da moldura comum continua para leitores de tela, mas não
+   aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ps-ground);
+  transition: background-color 0.4s ease;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  border-top: 1px solid var(--ps-ink);
+}
+
+.page > nav:last-child a {
+  color: var(--ps-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .ground {
+    transition: none;
+  }
+}
