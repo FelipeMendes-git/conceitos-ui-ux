@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-35_de_72-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-36_de_72-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -52,7 +52,7 @@ O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
 | Estilos visuais | 17 | 17 |
-| Cores | 9 | 6 |
+| Cores | 9 | 7 |
 | 3D e efeitos | 7 | 4 |
 | Movimento | 7 | 5 |
 | Padrões de interface | 11 | 2 |
@@ -60,7 +60,7 @@ O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho 
 | Experiência do usuário | 10 | 0 |
 | Composição | 5 | 0 |
 
-**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Linha do tempo dos estilos; Círculo cromático; Regra 60-30-10; Cores e marca; Contraste e leitura; Modo claro e modo escuro; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
+**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Linha do tempo dos estilos; Círculo cromático; Regra 60-30-10; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
