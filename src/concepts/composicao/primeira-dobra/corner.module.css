@@ -1,0 +1,130 @@
+/*
+ * O canto dobrado. Preso embaixo à direita, com a ponta de cima virada, como
+ * página de livro marcada. Cores fixas: nenhuma abertura muda esta peça.
+ */
+
+.corner {
+  --ear: 1.9rem;
+
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(23rem, 100vw);
+  padding: 0.5rem 1rem 0.5rem 1.1rem;
+  background: #33060f;
+  /* O fio separa a peça do fundo escuro de "Só clima". */
+  box-shadow: inset 0 2px #ffcb2e;
+  color: #ffeda6;
+  clip-path: polygon(var(--ear) 0, 100% 0, 100% 100%, 0 100%, 0 var(--ear));
+  visibility: hidden;
+  transform: translateY(100%);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.3s;
+}
+
+.corner[data-visible='true'] {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* O verso da folha, na ponta virada. */
+.corner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ear);
+  height: var(--ear);
+  background: linear-gradient(135deg, transparent 50%, #ffcb2e 50% 82%, #e0a50c);
+}
+
+.status:not(:empty) {
+  padding: 0.45rem 0 0.8rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.options[hidden] {
+  display: none;
+}
+
+.option,
+.toggle {
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.option {
+  padding: 0.4rem 0.75rem;
+  background: #5b1a25;
+  text-align: left;
+}
+
+.option:hover {
+  background: #7a2633;
+}
+
+.option[aria-pressed='true'] {
+  background: #ffcb2e;
+  color: #33060f;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.place {
+  margin-right: auto;
+  padding-left: 1.4rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.corner[data-open='true'] .place {
+  padding-left: 0;
+}
+
+.toggle {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+
+.toggle:hover {
+  color: #ffcb2e;
+}
+
+/* O anel fica para dentro: o recorte da peça cortaria um anel de fora. */
+.corner button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
+.corner .option[aria-pressed='true']:focus-visible {
+  outline-color: #33060f;
+  outline-offset: -5px;
+}
+
+@media (max-width: 480px) {
+  .corner[data-open='true'] {
+    width: 100%;
+    max-width: none;
+  }
+}

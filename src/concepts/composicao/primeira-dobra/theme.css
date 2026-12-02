@@ -1,0 +1,205 @@
+/*
+ * Pele da tela "Primeira dobra".
+ *
+ * A escala é a de um mapa de calor: vermelho vivo onde o olho fica, amarelo,
+ * amarelo pálido e, dali em diante, um azul-cinza cada vez mais frio. Só uma
+ * tinta, vinho quase preto, que se lê sobre todas as faixas.
+ *
+ * Letras: Mozilla Headline, apertada e pesada, nos títulos; Mozilla Text no
+ * texto.
+ *
+ * data-pd-abertura (escrito pelo laboratório no elemento raiz):
+ *   clima      dobras de papel no lugar das faixas; o menu se esconde
+ *   espremida  página e menu inteiros numa janela só
+ *   falso      uma cor só, sem dobra à vista; menu e página parecem acabar
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Mozilla+Headline:wdth,wght@75..100,300..700&family=Mozilla+Text:wght@400..700&display=swap');
+
+[data-concept='primeira-dobra'] {
+  --pd-hot: #ff4d3a;
+  --pd-warm: #ffcb2e;
+  --pd-mild: #ffeda6;
+  --pd-cold: #dde8e6;
+  --pd-cold-2: #c6dadc;
+  --pd-cold-3: #a9c8cf;
+  --pd-cold-4: #8cb4be;
+  --pd-ink: #33060f;
+
+  /* As faixas: uma por janela, na altura que a janela tem na chegada. */
+  --pd-bands: linear-gradient(
+    var(--pd-hot) 0 100svh,
+    var(--pd-warm) 100svh 200svh,
+    var(--pd-mild) 200svh 300svh,
+    var(--pd-cold) 300svh 400svh,
+    var(--pd-cold-2) 400svh 500svh,
+    var(--pd-cold-3) 500svh 600svh,
+    var(--pd-cold-4) 600svh 100%
+  );
+  /* O vinco: sombra logo acima da dobra e um fio de luz logo abaixo. */
+  --pd-crease: repeating-linear-gradient(
+    rgb(255 255 255 / 0.55) 0 2px,
+    transparent 2px calc(100svh - 34px),
+    rgb(51 6 15 / 0.17) 100svh
+  );
+
+  --page-bg: var(--pd-cold);
+  --page-fg: var(--pd-ink);
+  --page-muted: var(--pd-ink);
+  --page-accent: var(--pd-ink);
+  --page-rule: rgb(51 6 15 / 0.28);
+
+  --font-display: 'Mozilla Headline', 'Arial Narrow', sans-serif;
+  --font-body: 'Mozilla Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  /* O menu não tem fundo: as faixas da página passam por trás dele. */
+  --menu-width: 17.5rem;
+  --menu-bg: transparent;
+  --menu-fg: var(--pd-ink);
+  --menu-muted: var(--pd-ink);
+  --menu-accent: var(--pd-ink);
+  --menu-divider: 0 solid transparent;
+
+  scrollbar-color: var(--pd-ink) var(--pd-cold);
+  overflow-anchor: none;
+}
+
+/* Na gaveta do celular e na barra do topo ele precisa de fundo próprio. */
+@media (max-width: 900px) {
+  [data-concept='primeira-dobra'] {
+    --menu-bg: var(--pd-hot);
+  }
+}
+
+[data-concept='primeira-dobra'] #menu > a span:first-child {
+  font-size: 2.1rem;
+  font-weight: 700;
+  font-stretch: 75%;
+}
+
+[data-concept='primeira-dobra'] #menu > a span:last-child,
+[data-concept='primeira-dobra'] #menu > p {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-concept='primeira-dobra'] #menu ul ul a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+[data-concept='primeira-dobra'] #menu ul ul a[aria-current='page']::before {
+  content: none;
+}
+
+/* ---------- Só clima ---------- */
+
+[data-concept='primeira-dobra'][data-pd-abertura='clima'] {
+  /* Um leque de papel: as dobras saem de um ponto abaixo da janela. */
+  --pd-fan: repeating-conic-gradient(
+    from -70deg at 30% 135%,
+    #5a0a18 0deg,
+    #d4202a 2.4deg,
+    #ff5a3c 4.6deg,
+    #ffc23a 6.6deg,
+    #fff0b0 7.1deg,
+    #7d0f20 7.2deg,
+    #5a0a18 8deg
+  );
+  --page-bg: #33060f;
+  --page-fg: #ffeda6;
+  --page-muted: #ffeda6;
+  --page-accent: #ffcb2e;
+  --page-rule: rgb(255 237 166 / 0.3);
+  --menu-fg: #ffeda6;
+  --menu-muted: #ffeda6;
+  --menu-accent: #ffeda6;
+  --menu-bg: #33060f;
+  scrollbar-color: #ffeda6 #33060f;
+}
+
+/* Como em muito site de clima, o menu só aparece para quem o procura. */
+@media (min-width: 901px) {
+  [data-concept='primeira-dobra'][data-pd-abertura='clima'] #menu {
+    background: transparent;
+    transition: background-color 0.25s;
+  }
+
+  [data-concept='primeira-dobra'][data-pd-abertura='clima'] #menu > * {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  [data-concept='primeira-dobra'][data-pd-abertura='clima'] #menu:is(:hover, :focus-within) {
+    background: #33060f;
+  }
+
+  [data-concept='primeira-dobra'][data-pd-abertura='clima'] #menu:is(:hover, :focus-within) > * {
+    opacity: 1;
+  }
+}
+
+/* ---------- Tudo espremido ---------- */
+
+[data-concept='primeira-dobra'][data-pd-abertura='espremida'] {
+  --page-bg: var(--pd-hot);
+  scrollbar-color: var(--pd-ink) var(--pd-hot);
+}
+
+/* O menu também põe tudo acima da dobra: todos os temas abertos, em miúdo. */
+@media (min-width: 901px) {
+  [data-concept='primeira-dobra'][data-pd-abertura='espremida'] #menu > ul {
+    columns: 2;
+    column-gap: 0;
+    zoom: 0.5;
+  }
+
+  [data-concept='primeira-dobra'][data-pd-abertura='espremida'] #menu ul ul {
+    display: block;
+    padding-bottom: 0.2rem;
+  }
+
+  [data-concept='primeira-dobra'][data-pd-abertura='espremida'] #menu ul ul a {
+    padding-block: 0.05rem;
+  }
+}
+
+/* ---------- Fundo falso ---------- */
+
+[data-concept='primeira-dobra'][data-pd-abertura='falso'] {
+  --pd-bands: linear-gradient(var(--pd-cold), var(--pd-cold));
+  --pd-crease: none;
+  --menu-bg: var(--pd-cold);
+  /* Sem a barra de rolagem some a última pista de que a página continua. */
+  scrollbar-width: none;
+}
+
+/* O menu conta a mesma mentira: depois do terceiro tema, um vazio de uma
+   janela inteira. O resto está lá embaixo. */
+[data-concept='primeira-dobra'][data-pd-abertura='falso'] #menu {
+  scrollbar-width: none;
+}
+
+[data-concept='primeira-dobra'][data-pd-abertura='falso'] #menu > ul > li:nth-child(3) {
+  border-bottom: 6px solid var(--pd-ink);
+}
+
+[data-concept='primeira-dobra'][data-pd-abertura='falso'] #menu > ul > li:nth-child(4) {
+  margin-top: 100svh;
+}
+
+/* ---------- O que o navegador desenha ---------- */
+
+[data-concept='primeira-dobra'] ::selection {
+  background: var(--pd-ink);
+  color: var(--pd-warm);
+}
+
+[data-concept='primeira-dobra'] :focus-visible {
+  outline: 3px solid var(--page-accent);
+  outline-offset: 3px;
+}

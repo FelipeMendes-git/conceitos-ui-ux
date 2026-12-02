@@ -1,0 +1,583 @@
+/*
+ * Desenho da tela. Não há cartão nem caixa: o que separa as coisas é a cor da
+ * janela e o tamanho da letra.
+ *
+ * --u é 1% da largura da folha. Em "Tudo espremido" vira uma medida fixa, do
+ * tamanho de uma coluna.
+ */
+
+.sheet {
+  --u: 1cqi;
+  --gutter: clamp(1.25rem, 5 * var(--u), 4.5rem);
+  /* O título que a dobra corta. A abertura reserva espaço para ele. */
+  --cut-size: min(11.1 * var(--u), 8.4rem);
+
+  container-type: inline-size;
+}
+
+.page {
+  max-width: none;
+  padding: 0;
+}
+
+.hiddenHeader {
+  display: none;
+}
+
+.wrap {
+  display: block;
+  width: 100%;
+  max-width: calc(64rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- As faixas de cor ---------- */
+
+.ground {
+  position: absolute;
+  top: calc(-1 * var(--pd-top, 0px));
+  right: 0;
+  bottom: 0;
+  left: calc(-1 * var(--menu-width));
+  z-index: -1;
+  /* Sem isto, os números das janelas que sobram esticariam a página. */
+  overflow: clip;
+  background: var(--pd-crease), var(--pd-bands);
+}
+
+.windowNumber {
+  position: absolute;
+  top: calc(var(--i) * 100svh + 0.5rem);
+  right: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .ground {
+    left: 0;
+  }
+
+  .windowNumber {
+    right: 0.35rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Abertura ---------- */
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--pd-top, 0px));
+  /* A fatia de baixo é da metade de cima do próximo título. */
+  padding-bottom: calc(var(--cut-size) * 0.5);
+}
+
+.openingInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(0.9rem, 4svh, 3rem);
+}
+
+.theme {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.name {
+  margin: 0.06em 0 0 -0.045em;
+  font-family: var(--font-display);
+  font-size: min(18.8 * var(--u), 30svh, 13.8rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3svh, 2rem) clamp(2rem, 6 * var(--u), 5rem);
+  align-items: end;
+  margin-block: auto;
+  padding-top: clamp(0.75rem, 3svh, 2.75rem);
+}
+
+.promise {
+  font-size: clamp(1.5rem, min(4.2 * var(--u), 6svh), 3.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.audience {
+  font-size: 1.0625rem;
+}
+
+.button {
+  min-height: 3.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.6rem;
+  background: var(--pd-ink);
+  color: var(--pd-warm);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--pd-warm);
+  color: var(--pd-ink);
+}
+
+.meter {
+  max-width: 34rem;
+  padding-block: 0.75rem 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+@container (max-width: 44rem) {
+  .name {
+    margin-top: 0.15em;
+    font-size: min(29 * var(--u), 17svh);
+    line-height: 0.84;
+    white-space: normal;
+  }
+
+  .pitch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+/* Tablet em pé: sobra altura, e o nome a ocupa em duas linhas. */
+@media (min-height: 900px) {
+  @container (min-width: 44rem) and (max-width: 50rem) {
+    .name {
+      font-size: min(33 * var(--u), 24svh);
+      line-height: 0.86;
+      white-space: normal;
+    }
+  }
+}
+
+/* ---------- Blocos ---------- */
+
+.block {
+  padding-block: clamp(3rem, 6 * var(--u), 5rem);
+}
+
+.title {
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.2 * var(--u), 4.75rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* A borda da janela passa no meio das letras: em cima fica o bastante para
+   ler, embaixo o que falta para completar. */
+.cut {
+  padding-top: 0;
+}
+
+.cut .title {
+  max-width: none;
+  margin: calc(var(--cut-size) * -0.5) 0 0 -0.03em;
+  font-size: var(--cut-size);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.intro {
+  max-width: 44ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1.9 * var(--u), 1.375rem);
+  line-height: 1.45;
+}
+
+.body {
+  max-width: 62ch;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+
+.source {
+  max-width: 70ch;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+/* Cada porcentagem cresce com o que ela vale. */
+.attention {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.75rem;
+  align-items: flex-end;
+  margin-top: 1.5rem;
+}
+
+.attention b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: calc(1.4rem + var(--share) * 0.2 * var(--u));
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.answers {
+  margin-top: 2rem;
+}
+
+.answers > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
+  gap: 0.35rem 2rem;
+  align-items: baseline;
+  padding-block: 0.85rem;
+  border-top: 2px solid var(--page-fg);
+}
+
+.answers dt,
+.costs h3,
+.sites h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1.1;
+}
+
+.here span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.screens {
+  margin-top: 1.75rem;
+}
+
+.screens li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 0.2rem 2rem;
+  align-items: baseline;
+  padding-block: 0.6rem;
+}
+
+.screens b {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sites {
+  margin-top: 1.5rem;
+}
+
+.sites li {
+  display: grid;
+  grid-template-columns: 5.5rem 5.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  align-items: start;
+  padding-block: 0.7rem;
+}
+
+.sites .sitesHead {
+  padding-block: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.sites b {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sites .both {
+  grid-column: span 2;
+}
+
+.sites p {
+  max-width: 58ch;
+}
+
+/* A linha medida ao vivo leva o vermelho da primeira janela. */
+.sites .mine,
+.screens .mine {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  background: var(--pd-hot);
+  color: var(--pd-ink);
+}
+
+.kinds {
+  margin-top: 1.5rem;
+}
+
+.kinds li {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  align-items: center;
+  padding-block: 0.35rem;
+}
+
+/* Nomes grandes que são os próprios botões. */
+.kinds button {
+  min-height: 2.75rem;
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8 * var(--u), 3rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1.1;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+
+.kinds button:hover,
+.kinds button[aria-pressed='true'] {
+  margin-left: -0.25em;
+  padding-inline: 0.25em;
+  background: var(--pd-ink);
+  color: var(--pd-warm);
+  text-decoration-color: transparent;
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin-top: 1.25rem;
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 3rem;
+  margin-top: 1.75rem;
+}
+
+.costs p {
+  margin-top: 0.35rem;
+}
+
+.related {
+  margin-top: 1rem;
+}
+
+/* Anterior e próxima, na coluna da página. O pé tem folga para o canto dobrado. */
+.page > nav {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 64rem;
+  margin: 1rem auto 0;
+  padding-bottom: 6rem;
+  border-top-width: 2px;
+}
+
+.page > nav a {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-stretch: 75%;
+}
+
+.page > nav span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container (max-width: 44rem) {
+  .answers > div,
+  .screens li,
+  .kinds li,
+  .verdicts,
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sites li {
+    grid-template-columns: 5.2rem 3.4rem minmax(0, 1fr);
+    gap: 0.3rem 0.4rem;
+  }
+
+  .sites li > div {
+    grid-column: 1 / -1;
+  }
+
+  .sites b {
+    font-size: 2.25rem;
+  }
+
+  .attention {
+    gap: 0.75rem 1.75rem;
+  }
+
+  .attention b {
+    font-size: calc(1.5rem + var(--share) * 0.075rem);
+  }
+}
+
+/* ---------- Só clima ---------- */
+
+/* O leque ocupa a primeira janela; abaixo, papel escuro com vincos leves. */
+:global([data-pd-abertura='clima']) .ground {
+  background:
+    var(--pd-fan) 0 0 / 100% 100svh no-repeat,
+    repeating-linear-gradient(102deg, #33060f 0, #4f0c1a 9rem, #2a040b 9.2rem, #33060f 10rem);
+}
+
+:global([data-pd-abertura]:not([data-pd-abertura='espremida'])) .windowNumber {
+  display: none;
+}
+
+.mood {
+  justify-content: flex-end;
+  padding: 0 max(var(--gutter), (100% - 64rem) / 2) 12svh;
+}
+
+.moodWord {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  text-shadow:
+    0 0 2rem #33060f,
+    0 0 0.8rem #33060f,
+    0 0 0.3rem #33060f;
+}
+
+/* No celular o canto aberto cobre o pé da janela: a palavra sobe. */
+@media (max-width: 480px) {
+  .mood {
+    padding-bottom: 17rem;
+  }
+}
+
+:global([data-pd-abertura='clima']) .title {
+  margin-top: 0;
+  font-size: clamp(3.5rem, 11 * var(--u), 9rem);
+  font-weight: 300;
+  white-space: normal;
+}
+
+:global([data-pd-abertura='clima']) .cut {
+  padding-top: 6rem;
+}
+
+/* ---------- Tudo espremido ---------- */
+
+:global([data-pd-abertura='espremida']) .sheet {
+  --u: 8px;
+  --gutter: 2rem;
+  --cut-size: 4.1rem;
+  container-type: normal;
+  height: calc((100svh - var(--pd-top, 0px)) / var(--pd-zoom, 0.3));
+  overflow: hidden;
+  columns: 4;
+  column-gap: 0;
+  column-fill: auto;
+  zoom: var(--pd-zoom, 0.3);
+}
+
+/* Num monitor grande a página quase caberia: os títulos brigam mais alto. */
+@media (min-width: 1700px) {
+  :global([data-pd-abertura='espremida']) .sheet {
+    --u: 14px;
+    --cut-size: 5.6rem;
+  }
+}
+
+@media (max-width: 900px) {
+  :global([data-pd-abertura='espremida']) .sheet {
+    columns: 2;
+  }
+}
+
+:global([data-pd-abertura='espremida']) .opening {
+  min-height: 0;
+  padding-bottom: 2rem;
+}
+
+:global([data-pd-abertura='espremida']) :is(.name, .cut .title) {
+  white-space: normal;
+}
+
+:global([data-pd-abertura='espremida']) .cut .title {
+  margin-top: 0;
+}
+
+:global([data-pd-abertura='espremida']) :is(.pitch, .kinds li, .verdicts) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:global([data-pd-abertura='espremida']) .block {
+  padding-block: 1.5rem;
+}
+
+:global([data-pd-abertura='espremida']) .mine {
+  background: var(--pd-warm);
+}
+
+:global([data-pd-abertura='espremida']) .page > nav {
+  padding-bottom: 0;
+}
+
+/* ---------- Fundo falso ---------- */
+
+.endNote {
+  margin-top: 2.5rem;
+  padding-block: 1.1rem;
+  border-top: 6px solid var(--pd-ink);
+  font-weight: 600;
+}
+
+:global([data-pd-abertura='falso']) .opening {
+  padding-bottom: 0;
+}
+
+:global([data-pd-abertura='falso']) .openingInner {
+  flex: none;
+}
+
+:global([data-pd-abertura='falso']) .name {
+  font-size: min(12 * var(--u), 18svh, 9rem);
+}
+
+/* Cada bloco termina como se fosse o último, seguido de um vazio. */
+:global([data-pd-abertura='falso']) .block {
+  min-height: 100svh;
+  padding-block: 40svh 0;
+}
+
+:global([data-pd-abertura='falso']) .cut .title {
+  margin-top: 0;
+}
