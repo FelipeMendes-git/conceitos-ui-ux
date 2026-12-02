@@ -52,7 +52,7 @@ function writeStored(storage, key, value) {
   }
 }
 
-// A página sugerida no convite: uma das prontas, sorteada a cada vez que a
+// A página que o botão da capa abre: uma das prontas, sorteada a cada vez que a
 // capa abre, sem repetir a última sugerida nesta aba.
 function pickSuggestion() {
   const ready = concepts.filter((concept) => !concept.category.devOnly && isReady(concept.key))
@@ -226,17 +226,16 @@ export default function Home() {
       </h1>
       <div className={styles.rest}>
         <p className={styles.lede}>
-          Um guia sobre o que faz um site ser bonito e fácil de usar. Cada
-          página explica uma ideia e é feita com ela.
+          Um guia visual de web design. Cada página mostra um conceito
+          aplicado nela mesma: é só olhar para entender.
         </p>
         <div className={styles.footer}>
           {suggestion ? (
             <p className={styles.invite}>
-              Comece por{' '}
               <Link to={suggestion.path} className={styles.inviteLink}>
-                {suggestion.title}
+                Abrir uma página ao acaso
               </Link>
-              .
+              <span>ou escolha no menu</span>
             </p>
           ) : (
             <p className={styles.invite}>Escolha uma página no menu.</p>

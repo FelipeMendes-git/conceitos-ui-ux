@@ -176,22 +176,27 @@
   font-size: clamp(0.9375rem, 1.55dvh, 1.1875rem);
 }
 
-/* O convite é a única ação que a capa pede: é o texto mais forte depois do
-   título. A página sugerida muda a cada abertura. */
+/* O botão é a única ação que a capa pede: claro sobre o preto, é a peça mais
+   forte depois do título. Ele abre uma página sorteada; quem já sabe o que
+   quer ver escolhe no menu. */
 .invite {
-  color: var(--page-fg);
-  font-size: clamp(1.25rem, 2.4dvh, 1.875rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  font-size: clamp(1.0625rem, 1.9dvh, 1.5rem);
   line-height: 1.3;
 }
 
-.inviteLink {
-  color: var(--page-fg);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.2em;
+.page .inviteLink {
+  padding: 0.7em 1.15em;
+  background: var(--page-fg);
+  color: var(--page-bg);
+  text-decoration: none;
 }
 
-.inviteLink:hover {
-  text-decoration-thickness: 0.12em;
+.page .inviteLink:hover {
+  background: #ffffff;
 }
 
 .footer a:not(.inviteLink) {
@@ -315,6 +320,6 @@
   }
 
   .invite {
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
 }
