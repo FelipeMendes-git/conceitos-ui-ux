@@ -60,7 +60,7 @@ O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho 
 | Experiência do usuário | 10 | 0 |
 | Composição | 5 | 0 |
 
-**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Animações de rolagem; Parallax; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
+**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Princípios de animação; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
