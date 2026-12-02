@@ -1,0 +1,90 @@
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+.theme {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.under {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 5cqi, 4rem);
+  margin-top: clamp(1.25rem, 4vh, 2.25rem);
+}
+
+.lede {
+  font-size: clamp(1.2rem, 2.2cqi, 1.5rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.lab {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* O botão de verdade fica escondido dentro do rótulo: posição relativa para a
+   página não pular quando ele recebe o foco. */
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.face {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--ti-ink);
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.option input:checked + .face {
+  background: var(--ti-ink);
+  color: var(--ti-paper);
+}
+
+.option input:focus-visible + .face {
+  outline: 3px solid var(--ti-ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .option:hover input:not(:checked) + .face {
+    background: var(--ti-panel);
+  }
+}
+
+/* Altura reservada: trocar de jeito não empurra o resto da página. */
+.now {
+  min-height: 4.6em;
+  margin-top: 0.9rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 46rem) {
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
