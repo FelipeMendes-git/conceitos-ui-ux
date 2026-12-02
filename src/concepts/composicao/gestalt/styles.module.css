@@ -1,0 +1,557 @@
+/*
+ * Desenho da página. As cores vêm do theme.css, por papel, para o laboratório
+ * poder trocá-las. Todo vão aceita --ge-gap: ela só existe quando a
+ * proximidade está desligada, e aí todos os vãos ficam iguais.
+ */
+
+.page {
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  padding: 0 0 8rem;
+  overflow-x: clip;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.header,
+.wrap,
+.page > nav {
+  width: 100%;
+  max-width: calc(var(--ge-column) + var(--ge-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--ge-gutter);
+}
+
+/* ---------- A faixa que passa por trás ----------
+   O desenho é uma onda que se repete na vertical e emenda em si mesma. */
+
+.ribbon {
+  position: absolute;
+  inset-block: 0;
+  right: calc(max(0px, (100% - var(--ge-column)) / 2 - var(--ge-gutter)) - 60px);
+  z-index: -1;
+  width: 420px;
+  background: var(--ge-band);
+  -webkit-mask: var(--wave) center top / 420px 900px repeat-y;
+  mask: var(--wave) center top / 420px 900px repeat-y;
+  pointer-events: none;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 900'%3E%3Cpath d='M240 -20V0C240 130 350 100 350 225S240 320 240 450 130 550 130 675 240 770 240 900v20' fill='none' stroke='%23000' stroke-width='68'/%3E%3C/svg%3E");
+}
+
+/* Continuidade desligada: a onda vira pedaços que não se encontram. */
+:global([data-ge-off~='continuidade']) .ribbon {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 900'%3E%3Cg fill='none' stroke='%23000' stroke-width='68'%3E%3Cpath d='M60 0L130 130M330 130L250 300M90 330L60 470M370 440L300 600M150 620L230 760M390 760L340 900'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Abertura ---------- */
+
+.header {
+  padding-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+.header > p {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* O corte: um risco de fundo atravessa cada linha do título, e o olho emenda
+   as letras. Só nas letras grandes: numa pequena, pareceria texto riscado. */
+.header h1,
+.title {
+  /* Folga para a perna do "g" e do "p", que a máscara cortaria. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  -webkit-mask-image: var(--cut);
+  mask-image: var(--cut);
+  --cut: repeating-linear-gradient(
+    #000 0 calc(0.55lh - var(--ge-slit) / 2),
+    transparent calc(0.55lh - var(--ge-slit) / 2) calc(0.55lh + var(--ge-slit) / 2),
+    #000 calc(0.55lh + var(--ge-slit) / 2) 1lh
+  );
+}
+
+.header h1 {
+  max-width: none;
+  margin-top: var(--ge-gap, 0.6rem);
+  font-size: min((100vw - var(--menu-width)) * 0.155, 11rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.opening {
+  padding-block: var(--ge-gap, 1.75rem) var(--ge-gap, 5rem);
+}
+
+.lede {
+  max-width: 19ch;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  max-width: 34rem;
+  margin-top: var(--ge-gap, 1.1rem);
+}
+
+/* ---------- Os seis princípios ----------
+   Cada um é uma faixa: a frase grande em cima, o nome e o uso embaixo. */
+
+.principle {
+  padding-block: var(--ge-gap, clamp(3rem, 8vh, 4.75rem));
+}
+
+.principle[data-principle='semelhanca'],
+.block[data-tone='wine'] {
+  background: var(--ge-wine);
+  color: var(--ge-on-wine);
+  --ge-here: var(--ge-on-wine);
+  --ge-ring: var(--ge-fix-coral);
+}
+
+.principle[data-principle='proximidade'],
+.principle[data-principle='fechamento'] {
+  background: var(--ge-foam);
+}
+
+.phrase {
+  font-size: clamp(1.85rem, 4.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 32rem);
+  gap: var(--ge-gap, 0.4rem) 1.5rem;
+  align-items: baseline;
+  margin-top: var(--ge-gap, 2.25rem);
+}
+
+.rule h2 {
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.near {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ge-gap, 4rem) var(--ge-gap, 2rem);
+  font-size: clamp(1.85rem, 3.7vw, 3rem);
+}
+
+.near span {
+  display: block;
+}
+
+.alike b {
+  color: var(--ge-spot);
+  font-weight: inherit;
+}
+
+.curve {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.curve path {
+  fill: none;
+  stroke: var(--ge-band);
+  stroke-width: 76;
+}
+
+.curve .rail {
+  stroke: none;
+}
+
+.curve text {
+  fill: var(--ge-ink);
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Quem ouve a página recebe a frase por aqui. Na massa, sem a curva, ela
+   aparece como texto comum. */
+.curveText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:global([data-ge-massa][data-ge-off~='continuidade']) .curveText {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+/* Só a metade de cima de cada linha é pintada. */
+.half {
+  font-size: clamp(2.4rem, 5.6vw, 4.9rem);
+  line-height: 1.1;
+  -webkit-mask-image: repeating-linear-gradient(#000 0 var(--ge-half, 0.64lh), transparent var(--ge-half, 0.64lh) 1lh);
+  mask-image: repeating-linear-gradient(#000 0 var(--ge-half, 0.64lh), transparent var(--ge-half, 0.64lh) 1lh);
+}
+
+/* Duas cores que trocam de papel no meio da frase. A letra é recortada de um
+   fundo igual ao do painel, só que invertido. */
+.principle[data-principle='figura'] {
+  padding-top: 0;
+}
+
+.principle[data-principle='figura'] .wrap {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.principle[data-principle='figura'] .rule {
+  width: 100%;
+  max-width: calc(var(--ge-column) + var(--ge-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--ge-gutter);
+}
+
+.flip {
+  --a: var(--ge-wine);
+  --b: var(--ge-foam);
+  font-size: clamp(1.85rem, 3.3vw, 3rem);
+  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%);
+}
+
+.flip span {
+  display: block;
+  padding: clamp(2.5rem, 8vh, 4.5rem) max(var(--ge-gutter), calc((100% - var(--ge-column)) / 2));
+  background: linear-gradient(90deg, var(--ge-on-wine) 50%, var(--ge-ink) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  text-wrap: balance;
+}
+
+:global([data-ge-massa][data-ge-off~='semelhanca']) .flip span {
+  background: none;
+}
+
+.inside span {
+  padding: 0.05em 0.28em 0.12em;
+  background: var(--ge-wine);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--ge-on-wine);
+}
+
+.principle[data-principle='regiao'] .phrase {
+  line-height: 1.32;
+}
+
+/* ---------- Blocos ---------- */
+
+.block {
+  padding-block: var(--ge-gap, clamp(3.5rem, 9vh, 5.5rem));
+}
+
+.block[data-tone='foam'] {
+  background: var(--ge-foam);
+}
+
+.title {
+  font-size: clamp(2.2rem, 5.4vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  max-width: 38rem;
+  margin-top: var(--ge-gap, 0.9rem);
+}
+
+.block h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.duels {
+  display: grid;
+  gap: var(--ge-gap, 3rem);
+  margin-top: var(--ge-gap, 2.75rem);
+}
+
+.block .duel {
+  font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.duels p {
+  margin-top: var(--ge-gap, 0.9rem);
+}
+
+.duel[data-duel='perto'] {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ge-gap, 1rem);
+}
+
+/* Com as letras espalhadas, os dois lados não cabem na mesma linha do celular. */
+:global([data-ge-off~='proximidade']) .duel[data-duel='perto'] {
+  flex-wrap: wrap;
+}
+
+.duel i {
+  color: var(--ge-mark);
+  font-style: normal;
+}
+
+.duel[data-duel='caixa'] span {
+  padding: 0.04em 0.16em 0.12em 0.02em;
+  background: var(--ge-wine);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--ge-on-wine);
+}
+
+.stepsTitle {
+  margin-top: var(--ge-gap, 3.5rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ge-gap, 2rem);
+  margin-top: var(--ge-gap, 1.25rem);
+  counter-reset: passo;
+}
+
+.steps h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.steps h4::before {
+  content: counter(passo) '. ';
+  counter-increment: passo;
+}
+
+.steps p {
+  margin-top: var(--ge-gap, 0.25rem);
+}
+
+/* ---------- Rodapés medidos ---------- */
+
+.footers {
+  display: grid;
+  gap: var(--ge-gap, 2.4rem);
+  margin-top: var(--ge-gap, 2.75rem);
+}
+
+.footers li {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: var(--ge-gap, 0.35rem) 1.5rem;
+  align-items: center;
+}
+
+.footers h3 {
+  grid-row: 1;
+}
+
+.count {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.ticks {
+  grid-row: 1;
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem var(--ge-tick-gap, clamp(6px, 1.6vw, 22px));
+}
+
+/* Cada traço tem a largura de --tick; a metade é tinta, a metade é vão. */
+.ticks > span {
+  --tick: clamp(3px, 0.45vw, 5px);
+  width: calc(var(--n) * var(--tick));
+  height: 1.9rem;
+  background: repeating-linear-gradient(90deg, var(--ge-ink) 0 60%, transparent 60% 100%) 0 0 / var(--tick) 100%;
+}
+
+:global([data-ge-off~='proximidade']) .ticks {
+  --ge-tick-gap: 0px;
+}
+
+.measure {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+/* ---------- Listas ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ge-gap, 2.5rem);
+  margin-top: var(--ge-gap, 2.5rem);
+}
+
+.says h3 {
+  color: var(--ge-spot);
+}
+
+.says p,
+.costs p {
+  margin-top: var(--ge-gap, 0.4rem);
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 24rem));
+  gap: var(--ge-gap, 2.25rem) var(--ge-gap, 3.5rem);
+  margin-top: var(--ge-gap, 2.25rem);
+}
+
+.verdicts {
+  margin-top: var(--ge-gap, 2rem);
+}
+
+/* Sem linhas entre as linhas: só a distância diz o que é de quem. */
+.verdicts li {
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: var(--ge-gap, 0.15rem) 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.verdicts li + li {
+  margin-top: var(--ge-gap, 1.5rem);
+}
+
+.verdicts li > h3 {
+  grid-row: span 2;
+}
+
+.verdicts li > p {
+  grid-column: 2;
+  font-size: 1.125rem;
+}
+
+.verdicts li > p[data-verdict] {
+  font-weight: 700;
+}
+
+.related {
+  margin-top: var(--ge-gap, 1.5rem);
+}
+
+.related li {
+  padding: var(--ge-gap, 0.6rem) 0;
+  border: 0;
+}
+
+.related li > span {
+  font-size: 1.125rem;
+}
+
+.related a {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.page > nav {
+  margin-top: 0;
+  padding-block: var(--ge-gap, 3rem);
+  border: 0;
+}
+
+.page > nav a {
+  font-weight: 700;
+}
+
+.page > nav span {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Áreas estreitas ---------- */
+
+/* Aqui o menu vira gaveta, e o título ganha a janela toda. */
+@media (max-width: 900px) {
+  .header h1 {
+    font-size: 15.8vw;
+  }
+}
+
+@media (max-width: 1150px) {
+  /* Sem margem larga para morar, a faixa afina e fica junto da beira. */
+  .ribbon {
+    right: calc((var(--ge-gutter) - 62px) / 2 - 8px);
+    width: 62px;
+    -webkit-mask-size: 62px 420px;
+    mask-size: 62px 420px;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 420'%3E%3Cpath d='M31 -9V0C31 50 48 60 48 105S31 160 31 210 14 270 14 315 31 370 31 420v9' fill='none' stroke='%23000' stroke-width='24'/%3E%3C/svg%3E");
+  }
+
+  :global([data-ge-off~='continuidade']) .ribbon {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 420'%3E%3Cpath d='M14 0L30 70M48 70L34 150M12 165L22 240M50 235L38 310M14 320L34 420' fill='none' stroke='%23000' stroke-width='24'/%3E%3C/svg%3E");
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rule,
+  .footers li,
+  .verdicts li {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  /* Título pequeno com risco fino pareceria texto riscado. */
+  :global(html:not([data-ge-off~='fechamento'])) .title {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rule,
+  .footers li,
+  .verdicts li,
+  .says,
+  .steps,
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footers li > *,
+  .verdicts li > *,
+  .verdicts li > p {
+    grid-area: auto;
+  }
+
+  .near p + p {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,458 @@
+/*
+ * Pele da tela "Princípios da Gestalt".
+ *
+ * Água (turquesa claro), vinho e coral, com uma letra só, Parkinsans. As cores
+ * são poucas e fortes porque aqui elas trabalham: dizem o que é painel, o que
+ * é letra e o que pertence ao mesmo conjunto.
+ *
+ * O laboratório escreve no elemento raiz:
+ *   data-ge-off    os princípios desligados
+ *   data-ge-massa  quando a pessoa está reconstruindo a página a partir do zero
+ * Sem a massa, desligar estraga; com ela, desligado quer dizer neutro.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;700;800&display=swap');
+
+[data-concept='gestalt'] {
+  /* Fixas: só o laboratório usa. */
+  --ge-fix-water: #8bdde0;
+  --ge-fix-foam: #dcf7f5;
+  --ge-fix-wine: #3d0a1e;
+  --ge-fix-coral: #ff9a7d;
+
+  /* Papéis: estes o laboratório troca. */
+  --ge-ground: var(--ge-fix-water);
+  --ge-foam: var(--ge-fix-foam);
+  --ge-wine: var(--ge-fix-wine);
+  --ge-ink: var(--ge-fix-wine);
+  --ge-on-wine: var(--ge-fix-foam);
+  --ge-spot: var(--ge-fix-coral);
+  --ge-mark: #b3263f;
+  --ge-band: var(--ge-fix-coral);
+
+  /* Quanto do corte some dos títulos, medido em linhas. */
+  --ge-slit: 0.045lh;
+
+  --ge-column: 62rem;
+  --ge-gutter: clamp(1.5rem, 6vw, 4.5rem);
+
+  --page-bg: var(--ge-ground);
+  --page-fg: var(--ge-ink);
+  --page-muted: var(--ge-ink);
+  --page-accent: var(--ge-ink);
+  --page-rule: transparent;
+
+  --font-display: 'Parkinsans', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-bg: var(--ge-wine);
+  --menu-fg: var(--ge-on-wine);
+  --menu-muted: var(--ge-on-wine);
+  --menu-accent: var(--ge-spot);
+  --menu-divider: 0 solid transparent;
+
+  scrollbar-color: var(--ge-fix-wine) var(--ge-fix-water);
+  /* O laboratório já segura o lugar de quem lê; o navegador não ajuda de novo. */
+  overflow-anchor: none;
+  scroll-padding-bottom: 7rem;
+}
+
+/* ---------- Menu ---------- */
+
+[data-concept='gestalt'] #menu > a span:first-child {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+[data-concept='gestalt'] #menu > a span:last-child {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-concept='gestalt'] #menu > ul > li {
+  border-top: 0;
+}
+
+[data-concept='gestalt'] #menu h2 button {
+  min-height: 2.75rem;
+}
+
+[data-concept='gestalt'] #menu h2 button span {
+  font-size: 0.8125rem;
+}
+
+[data-concept='gestalt'] #menu h2 button span:nth-child(2) {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+[data-concept='gestalt'] #menu ul ul li > * {
+  opacity: 1;
+}
+
+/* A tela atual fica dentro da própria região, cor de água, que avança até a
+   borda e se funde com a página. */
+[data-concept='gestalt'] #menu ul ul a[aria-current='page'] {
+  margin: 0.3rem -1.5rem 0.3rem -0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ge-ground);
+  color: var(--ge-ink);
+  font-weight: 700;
+}
+
+[data-concept='gestalt'] #menu ul ul a[aria-current='page']::before {
+  content: none;
+}
+
+/* =====================================================================
+   ESTRAGAR: a página pronta perde um princípio
+   ===================================================================== */
+
+/* Proximidade: a distância entre palavras fica igual à distância entre letras,
+   e todo vão da página fica do mesmo tamanho. */
+[data-concept='gestalt'][data-ge-off~='proximidade']:not([data-ge-massa]) {
+  --ge-gap: 1.9rem;
+  --ge-spread: 0.34em;
+  --ge-join: -0.6em;
+}
+
+[data-concept='gestalt'][data-ge-off~='proximidade']:not([data-ge-massa])
+  :is(#menu, main article > :not([data-ge-control]))
+  :is(h1, h2, h3, h4, p, a, span) {
+  letter-spacing: var(--ge-spread);
+  word-spacing: var(--ge-join);
+}
+
+[data-concept='gestalt'][data-ge-off~='proximidade']:not([data-ge-massa]) main [data-ge-curva] text {
+  letter-spacing: 0.28em;
+  word-spacing: -0.5em;
+  font-size: 36px;
+}
+
+/* Espalhadas, as letras grandes não cabem mais: o título e a marca encolhem. */
+[data-concept='gestalt'][data-ge-off~='proximidade']:not([data-ge-massa]) main header h1 {
+  font-size: min(7vw, 6.1rem);
+}
+
+[data-concept='gestalt'][data-ge-off~='proximidade']:not([data-ge-massa]) #menu > a span:first-child {
+  font-size: 1.6rem;
+}
+
+@media (max-width: 900px) {
+  [data-concept='gestalt'][data-ge-off~='proximidade']:not([data-ge-massa]) main header h1 {
+    font-size: 8.6vw;
+  }
+}
+
+/* Semelhança: textos com a mesma função ganham roupas diferentes. Cada fundo
+   vem com a cor de letra dele, para continuar dando para ler. */
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa])
+  :is(main article section:nth-child(3n + 1) h2, main li:nth-child(4n + 2) :is(h3, a), #menu li:nth-child(4n + 2) > :is(a, h2)) {
+  --menu-muted: currentColor;
+  --menu-accent: currentColor;
+  background: #16307a;
+  color: #ffe9a8;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.9rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa])
+  :is(main article section:nth-child(3n + 2) h2, main li:nth-child(4n + 3) :is(h3, a), #menu li:nth-child(4n + 3) > :is(a, h2)) {
+  --menu-muted: currentColor;
+  --menu-accent: currentColor;
+  background: #ffe9a8;
+  color: #16307a;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa])
+  :is(main article section:nth-child(3n) h2, main li:nth-child(4n) :is(h3, a), #menu li:nth-child(4n) > :is(a, h2)) {
+  --menu-muted: currentColor;
+  --menu-accent: currentColor;
+  background: #0c5c3c;
+  color: #ffffff;
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa])
+  main
+  :is(section:nth-child(even) p:nth-of-type(odd), li:nth-child(odd) p) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa])
+  main
+  :is(section:nth-child(odd) p:nth-of-type(odd), li:nth-child(even) p) {
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa]) main header h1::first-line {
+  color: #16307a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa]) main div[data-ge-bloco] p:nth-of-type(2) {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+}
+
+[data-concept='gestalt'][data-ge-off~='semelhanca']:not([data-ge-massa]) main b:nth-of-type(odd) {
+  color: #a9d4ff;
+}
+
+/* Continuidade: nada mais começa na mesma linha. */
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main section:nth-child(odd) :is(h2, h3),
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main li:nth-child(3n + 1) {
+  margin-left: 18%;
+  rotate: -2.5deg;
+}
+
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main section:nth-child(even) :is(h2, h3),
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main li:nth-child(3n + 2) {
+  margin-left: 6%;
+  rotate: 2deg;
+}
+
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main section p,
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main li:nth-child(3n) {
+  padding-left: 9%;
+  rotate: 1.2deg;
+}
+
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) main header h1 {
+  margin-left: 8%;
+  rotate: -5deg;
+  transform-origin: left;
+}
+
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) #menu > ul > li:nth-child(odd) {
+  margin-left: 2.2rem;
+  rotate: -2deg;
+}
+
+[data-concept='gestalt'][data-ge-off~='continuidade']:not([data-ge-massa]) #menu li li:nth-child(even) {
+  margin-left: 1.6rem;
+}
+
+/* Fechamento: o corte que era um risco leva quase meia linha de todo texto. */
+[data-concept='gestalt'][data-ge-off~='fechamento']:not([data-ge-massa]) {
+  --ge-slit: 0.44lh;
+  --ge-half: 0.36lh;
+}
+
+[data-concept='gestalt'][data-ge-off~='fechamento']:not([data-ge-massa])
+  :is(main article > :not([data-ge-control]) :is(section h2, h3, h4, p, a), #menu > a, #menu li li > *, #menu h2 button span) {
+  -webkit-mask-image: repeating-linear-gradient(#000 0 0.36lh, transparent 0.36lh 0.68lh, #000 0.68lh 1lh);
+  mask-image: repeating-linear-gradient(#000 0 0.36lh, transparent 0.36lh 0.68lh, #000 0.68lh 1lh);
+}
+
+/* Figura e fundo: a letra quase se iguala ao fundo, e a faixa, que era fundo,
+   passa por cima de tudo. */
+[data-concept='gestalt'][data-ge-off~='figura']:not([data-ge-massa]) {
+  --ge-ink: #6fb9bf;
+  --ge-foam: #9fe2e3;
+  --ge-on-wine: #5f2a3f;
+  --ge-spot: #6b2c3c;
+  --ge-mark: #8cc9ca;
+}
+
+[data-concept='gestalt'][data-ge-off~='figura']:not([data-ge-massa]) [data-ge-faixa] {
+  z-index: 3;
+}
+
+/* Região comum: sem painel, tudo mora no mesmo fundo, menu incluído. O coral
+   não se lê sobre água, então a frase escondida vira carmim. */
+[data-concept='gestalt'][data-ge-off~='regiao'] {
+  --ge-foam: transparent;
+  --ge-wine: transparent;
+  --ge-on-wine: var(--ge-ink);
+  --ge-spot: #9c0f35;
+  --menu-bg: var(--ge-ground);
+}
+
+/* =====================================================================
+   CONSTRUIR: da massa para a página, um princípio por vez
+   ===================================================================== */
+
+/* O que não faz sentido numa massa de palavras. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade'] main [data-ge-traco],
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='continuidade'] main :is([data-ge-faixa], [data-ge-curva]) {
+  display: none;
+}
+
+/* Sem proximidade, tudo escorre em linha, uma coisa atrás da outra. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade'] main article {
+  padding: 1.5rem var(--ge-gutter) 8rem;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade']
+  main
+  article
+  > :not([data-ge-control], [data-ge-faixa]),
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade']
+  main
+  article
+  > :not([data-ge-control], [data-ge-faixa])
+  :not(svg, svg *, .sr-only) {
+  display: inline;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Um espaço entre os pedaços, para as palavras não grudarem. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade'] main article :is(h1, h2, h3, h4, p, a, li > span, a > span)::after {
+  content: ' ';
+}
+
+/* Sem continuidade, as beiradas não se alinham. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='continuidade'] main article > :not([data-ge-control]) {
+  text-align: center;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='continuidade'][data-ge-off~='proximidade'] main article {
+  text-align: justify;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='continuidade'][data-ge-off~='proximidade'] main [data-ge-bloco] {
+  text-align: justify;
+}
+
+/* Com continuidade e sem proximidade, cada coisa volta a começar na margem. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade']:not([data-ge-off~='continuidade'])
+  main
+  article
+  > :not([data-ge-control])
+  :is(h1, h2, h3, h4, p):not(.sr-only) {
+  display: block;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade']:not([data-ge-off~='continuidade'])
+  main
+  article
+  > [data-ge-faixa] {
+  display: block;
+}
+
+/* Com região comum e sem proximidade, os painéis seguram pedaços da massa. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade']:not([data-ge-off~='regiao'])
+  main
+  article
+  :is([data-ge-bloco], [data-ge-bloco][data-tone]) {
+  display: block;
+  padding: 1.5rem var(--ge-gutter);
+  margin-inline: calc(var(--ge-gutter) * -1);
+}
+
+/* Sem semelhança, ninguém se destaca nem se parece com ninguém. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='semelhanca']
+  :is(main article > :not([data-ge-control]), #menu)
+  :is(div, section, ul, ol, li, h1, h2, h3, h4, p, a, b, i, span, button):not(.sr-only),
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='semelhanca'] #menu > * {
+  color: var(--ge-here, var(--ge-ink));
+  font-size: 1.1875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='semelhanca'] #menu {
+  --ge-here: var(--ge-on-wine);
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='semelhanca'] main [aria-hidden='true'] {
+  background: none;
+}
+
+/* Sem fechamento não há corte nenhum para completar. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='fechamento'] {
+  --ge-slit: 0lh;
+  --ge-half: 1lh;
+}
+
+/* Só com os cortes de volta, cada título mostra a metade de cima, como a frase
+   grande da página faz. Um risco fino sumiria em letra deste tamanho. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='semelhanca']:not([data-ge-off~='fechamento'])
+  main
+  article
+  :is(h1, h2, h3, h4) {
+  -webkit-mask-image: repeating-linear-gradient(#000 0 0.6lh, transparent 0.6lh 1lh);
+  mask-image: repeating-linear-gradient(#000 0 0.6lh, transparent 0.6lh 1lh);
+}
+
+/* Sem figura e fundo, a letra fica a meio caminho do fundo. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='figura'] {
+  --ge-ink: #3f8f97;
+  --ge-on-wine: #a26577;
+  --ge-mark: #3f8f97;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='figura'][data-ge-off~='regiao'] {
+  --ge-on-wine: #3f8f97;
+  --ge-spot: #3f8f97;
+}
+
+/* O menu na massa: as linhas se fecham. */
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade'] #menu :is(button, ul, li, a) {
+  min-height: 0;
+  margin: 0;
+  padding-block: 0;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade'] #menu ul ul {
+  padding-left: 1.5rem;
+}
+
+[data-concept='gestalt'][data-ge-massa][data-ge-off~='proximidade'] #menu ul ul a[aria-current='page'] {
+  padding: 0;
+}
+
+/* ---------- O que o navegador desenha ---------- */
+
+[data-concept='gestalt'] ::selection {
+  background: var(--ge-fix-wine);
+  color: var(--ge-fix-foam);
+}
+
+[data-concept='gestalt'] :focus-visible {
+  outline: 3px solid var(--ge-ring, var(--ge-fix-wine));
+  outline-offset: 3px;
+}
+
+[data-concept='gestalt']:not([data-ge-off~='regiao']) #menu {
+  --ge-ring: var(--ge-fix-coral);
+}
+
+/* Com menos movimento pedido, a troca é seca de verdade. Uma transição, por mais
+   curta que seja, faria a posição de leitura ser medida antes da hora. */
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='gestalt'] *,
+  [data-concept='gestalt'] *::before,
+  [data-concept='gestalt'] *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,174 @@
+/*
+ * O laboratório usa só cores fixas (--ge-fix-*): o que ele desliga na página
+ * não o atinge.
+ */
+
+.control {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  color: var(--ge-fix-foam);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Botão e anel são uma peça só: o anel morde o fim do botão. */
+.bar {
+  display: flex;
+  align-items: center;
+}
+
+.all {
+  height: 3.25rem;
+  margin-right: -2rem;
+  padding: 0 2.75rem 0 1.25rem;
+  background: var(--ge-fix-coral);
+  /* O mesmo contorno do anel: sem ele, o botão se funde com a faixa coral. */
+  box-shadow: 0 0 0 4px var(--ge-fix-water);
+  color: var(--ge-fix-wine);
+  font-weight: 700;
+}
+
+.all:hover {
+  background: #ffb39c;
+}
+
+.ring {
+  z-index: 1;
+  width: 4.75rem;
+  height: 4.75rem;
+  border: 4px solid var(--ge-fix-water);
+  border-radius: 50%;
+  background: var(--ge-fix-wine);
+}
+
+.ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ring text {
+  fill: var(--ge-fix-foam);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--ge-fix-coral);
+  stroke-width: 8;
+  stroke-dasharray: 48 312;
+  transition: stroke-dasharray 0.25s;
+}
+
+.arc[data-off] {
+  stroke-dasharray: 0 360;
+}
+
+.ring:hover {
+  background: #5c1230;
+}
+
+.panel {
+  width: 18.5rem;
+  max-width: 100%;
+  padding: 1.1rem 1.25rem 0.6rem;
+  background: var(--ge-fix-wine);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* Altura reservada para três linhas: os botões não pulam quando a frase muda. */
+.status {
+  min-height: 4.5rem;
+  line-height: 1.35;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.switch:hover {
+  color: var(--ge-fix-coral);
+}
+
+.switch[aria-checked='false'] {
+  font-weight: 400;
+}
+
+/* Ligado: a barra fecha. Desligado: ela se parte em dois pedaços afastados. */
+.bars {
+  display: flex;
+  justify-content: space-between;
+  width: 3rem;
+  height: 0.85rem;
+}
+
+.bars::before,
+.bars::after {
+  content: '';
+  width: 50%;
+  background: var(--ge-fix-coral);
+  transition: width 0.2s;
+}
+
+.switch[aria-checked='false'] .bars::before,
+.switch[aria-checked='false'] .bars::after {
+  width: 0.4rem;
+  background: var(--ge-fix-foam);
+}
+
+.control button:focus-visible {
+  outline: 3px solid var(--ge-fix-foam);
+  outline-offset: -4px;
+}
+
+.control button.all:focus-visible {
+  outline-color: var(--ge-fix-wine);
+}
+
+@media (max-width: 600px) {
+  .control {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .ring {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+}
+
+/* Janela baixa, como um celular deitado: a lista rola dentro dela mesma. */
+@media (max-height: 560px) {
+  .panel {
+    max-height: calc(100dvh - 9rem);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc,
+  .bars::before,
+  .bars::after {
+    transition: none;
+  }
+}
