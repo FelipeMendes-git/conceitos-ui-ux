@@ -1,0 +1,107 @@
+/*
+ * A moldura da tela de Avisos e notificações.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter). A faixa de aviso fica presa no topo
+ * da página, de ponta a ponta, com o texto dentro da mesma coluna.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--nn-ink);
+  font-family: var(--nn-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua para leitores de tela, mas não
+   aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--nn-ground);
+}
+
+/* ---------- A faixa ---------- */
+
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  animation: nn-banner-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* No celular, a faixa prende logo abaixo da barra do menu (60 px). */
+@media (max-width: 900px) {
+  .banner {
+    top: 3.75rem;
+  }
+}
+
+@keyframes nn-banner-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(2.75rem, 8vh, 5rem) auto 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1rem;
+}
+
+.page > nav:last-child a {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--nn-line);
+  border-radius: 10px;
+  background: var(--nn-paper);
+  color: var(--nn-ink);
+  font-family: var(--nn-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 0.15s ease;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--nn-muted);
+  font-family: var(--nn-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.page > nav:last-child a:hover {
+  border-color: var(--nn-ink);
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

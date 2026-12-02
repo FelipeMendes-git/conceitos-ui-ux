@@ -1,0 +1,140 @@
+/*
+ * Pele da tela "Avisos e notificações".
+ *
+ * Um cinza-claro frio, como o papel de um painel de controle, e tinta
+ * grafite. A cor forte é só dos avisos: azul de informação, verde de
+ * sucesso, âmbar de atenção, vermelho de erro, e o vermelho do contador.
+ * Fora deles, a página não usa cor; assim, quando um aviso chega, ele se vê.
+ *
+ * Os títulos usam a Familjen Grotesk, apertada e firme; o texto, a Atkinson
+ * Hyperlegible Next, desenhada para ser lida em condições difíceis, como um
+ * aviso que passa depressa; os rótulos e o tempo, a Fragment Mono.
+ *
+ * O laboratório escreve no elemento raiz:
+ *   data-nn-volume  'medida', 'barulhenta' ou 'muda'
+ *   --nn-badge      o número do contador desta tela no menu (sem ele, nada)
+ * O menu fica fora da tela, por isso os contadores dele são desenhados aqui.
+ *
+ * Contraste (WCAG 2): a tinta passa de 14:1 sobre o fundo; o texto de apoio,
+ * de 6:1; a tinta de cada tom sobre o fundo do tom, de 7:1; o branco sobre o
+ * vermelho do contador, de 5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Fragment+Mono&display=swap');
+
+[data-concept='avisos-e-notificacoes'] {
+  --nn-ground: #e8ebee;
+  --nn-paper: #fbfcfc;
+  --nn-line: #cdd3d9;
+  --nn-ink: #161a1f;
+  --nn-muted: #4b5560;
+  --nn-night: #1b2026;
+
+  --nn-red: #d4241a;
+
+  /* Os quatro tons: fundo, traço e tinta. */
+  --nn-info-bg: #e2ecfa;
+  --nn-info: #2c68cf;
+  --nn-info-ink: #113c80;
+  --nn-ok-bg: #e0f2e6;
+  --nn-ok: #1f8a4c;
+  --nn-ok-ink: #0e532b;
+  --nn-warn-bg: #fcefd2;
+  --nn-warn: #c08300;
+  --nn-warn-ink: #613f00;
+  --nn-error-bg: #fae2df;
+  --nn-error: #d13b2f;
+  --nn-error-ink: #82170f;
+
+  --nn-display: 'Familjen Grotesk', 'Arial Narrow', sans-serif;
+  --nn-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --nn-mono: 'Fragment Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--nn-ground);
+  --page-fg: var(--nn-ink);
+  --page-muted: var(--nn-muted);
+  --page-accent: var(--nn-red);
+  --page-rule: var(--nn-line);
+
+  --font-display: var(--nn-display);
+  --font-body: var(--nn-body);
+  --font-mono: var(--nn-mono);
+
+  /* ---------- Menu: uma coluna branca colada à janela, com uma linha ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--nn-paper);
+  --menu-fg: var(--nn-ink);
+  --menu-muted: var(--nn-muted);
+  --menu-accent: var(--nn-ink);
+  --menu-border: 0;
+  --menu-divider: 1px solid var(--nn-line);
+  --menu-radius: 0;
+  --menu-shadow: 1px 0 0 var(--nn-line);
+  --menu-blur: none;
+  --menu-font: var(--nn-body);
+
+  scrollbar-color: #aab3bc var(--nn-ground);
+}
+
+[data-concept='avisos-e-notificacoes'] :is(a, button, input):focus-visible {
+  outline: 3px solid var(--nn-info);
+  outline-offset: 2px;
+}
+
+/* ================================================================
+   Os contadores do menu
+   O número desta tela, quando o bloco 01 manda; e, na página barulhenta,
+   números vermelhos espalhados pelo menu, como num app que quer atenção.
+   ================================================================ */
+
+[data-concept='avisos-e-notificacoes'] #menu a[aria-current='page']::after,
+[data-concept='avisos-e-notificacoes'] [aria-controls='menu']::after,
+[data-concept='avisos-e-notificacoes'][data-nn-volume='barulhenta'] #menu li li:nth-child(3n + 2) a::after {
+  content: var(--nn-badge);
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  margin-left: 0.45rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--nn-red);
+  color: #fff;
+  font: 700 0.72rem/1 var(--nn-body);
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.1em;
+  animation: nn-badge-pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+[data-concept='avisos-e-notificacoes'] [aria-controls='menu'] {
+  position: relative;
+}
+
+[data-concept='avisos-e-notificacoes'] [aria-controls='menu']::after {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  margin: 0;
+}
+
+/* Na página barulhenta, os números do menu não dependem de nada que a
+   pessoa fez: aparecem sozinhos. */
+[data-concept='avisos-e-notificacoes'][data-nn-volume='barulhenta'] #menu li li:nth-child(3n + 2) a::after {
+  content: '2';
+}
+
+[data-concept='avisos-e-notificacoes'][data-nn-volume='barulhenta'] #menu li li:nth-child(6n + 5) a::after {
+  content: '9+';
+}
+
+[data-concept='avisos-e-notificacoes'][data-nn-volume='barulhenta'] #menu a[aria-current='page']::after,
+[data-concept='avisos-e-notificacoes'][data-nn-volume='barulhenta'] [aria-controls='menu']::after {
+  content: var(--nn-badge, '3');
+}
+
+@keyframes nn-badge-pop {
+  from {
+    transform: scale(0.3);
+  }
+}

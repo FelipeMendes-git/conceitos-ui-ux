@@ -1,0 +1,228 @@
+/* A abertura e o laboratório. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: end;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 5.5rem) var(--gutter) 0;
+}
+
+@container (max-width: 56rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  color: var(--nn-muted);
+  font-family: var(--nn-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 0.6rem;
+  font-family: var(--nn-display);
+  font-size: clamp(2.9rem, 8.4cqi, 6.2rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 1.3rem;
+  color: var(--nn-muted);
+  font-size: clamp(1.1rem, 1.9cqi, 1.3rem);
+  line-height: 1.5;
+}
+
+/* ---------- O contador: um contador vermelho de verdade, grande ---------- */
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(1.6rem, 5vh, 2.6rem);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-width: clamp(4.2rem, 10cqi, 5.6rem);
+  height: clamp(4.2rem, 10cqi, 5.6rem);
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--nn-red);
+  color: #fff;
+  font-family: var(--nn-display);
+  font-size: clamp(2.1rem, 5cqi, 2.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  box-shadow:
+    0 0 0 5px var(--nn-ground),
+    0 0 0 6px color-mix(in srgb, var(--nn-red) 40%, transparent);
+  animation: pop 0.4s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* Sem nenhum aviso ainda, o contador fica apagado. */
+.badge[data-zero='true'] {
+  background: transparent;
+  color: var(--nn-muted);
+  box-shadow: inset 0 0 0 2px var(--nn-line);
+  animation: none;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.75);
+  }
+}
+
+.counterCap {
+  color: var(--nn-muted);
+  font-family: var(--nn-mono);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.2rem, 3cqi, 1.8rem);
+  border: 1px solid var(--nn-line);
+  border-radius: 14px;
+  background: var(--nn-paper);
+}
+
+.labTitle {
+  margin-top: -0.6rem;
+  font-family: var(--nn-display);
+  font-size: clamp(1.5rem, 3cqi, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dial {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@container (max-width: 26rem) {
+  .dial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.option {
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.8rem 0.8rem 0.9rem;
+  border: 1px solid var(--nn-line);
+  border-radius: 10px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.option:hover .face {
+  border-color: var(--nn-ink);
+}
+
+.option input:checked + .face {
+  border-color: var(--nn-night);
+  background: var(--nn-night);
+  color: #fff;
+}
+
+.option input:focus-visible + .face {
+  outline: 3px solid var(--nn-info);
+  outline-offset: 2px;
+}
+
+/* Três barrinhas, como as de volume: nenhuma, duas ou todas acesas. */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.bars i {
+  width: 5px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.bars i:nth-child(1) {
+  height: 40%;
+}
+
+.bars i:nth-child(2) {
+  height: 70%;
+}
+
+.bars i:nth-child(3) {
+  height: 100%;
+}
+
+.option:nth-child(2) .bars i:nth-child(-n + 2),
+.option:nth-child(3) .bars i {
+  opacity: 1;
+}
+
+.option:nth-child(3) .bars i {
+  background: var(--nn-red);
+}
+
+.optionName {
+  font-family: var(--nn-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.optionCap {
+  color: var(--nn-muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.option input:checked + .face .optionCap {
+  color: #c4ccd4;
+}
+
+.status {
+  min-height: 3em;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--nn-line);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}

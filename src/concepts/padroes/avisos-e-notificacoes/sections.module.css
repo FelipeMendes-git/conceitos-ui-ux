@@ -1,0 +1,401 @@
+/* As seções da página. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 64rem) {
+  .grid4,
+  .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Folhas brancas com uma linha fina, sem sombra: a sombra é só dos avisos
+   que flutuam. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.2rem 1.2rem 1.3rem;
+  border: 1px solid var(--nn-line);
+  border-radius: 12px;
+  background: var(--nn-paper);
+}
+
+.tag {
+  color: var(--nn-muted);
+  font-family: var(--nn-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--nn-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.text {
+  color: var(--nn-muted);
+  line-height: 1.5;
+}
+
+.text strong {
+  color: var(--nn-ink);
+  font-weight: 700;
+}
+
+/* ---------- 01 Os quatro avisos ---------- */
+
+/* Cada cartão leva, no topo, um traço na cor do tom do aviso que solta. */
+.card[data-kind] {
+  border-top: 4px solid var(--kind);
+}
+
+.card[data-kind='toast'] {
+  --kind: var(--nn-ok);
+}
+
+.card[data-kind='banner'] {
+  --kind: var(--nn-info);
+}
+
+.card[data-kind='inline'] {
+  --kind: var(--nn-warn);
+}
+
+.card[data-kind='badge'] {
+  --kind: var(--nn-red);
+}
+
+.rule {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--nn-line);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.miniBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--nn-red);
+  color: #fff;
+  font: 700 0.75rem/1 var(--nn-body);
+}
+
+.try {
+  align-self: stretch;
+  margin-top: auto;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--nn-night);
+  color: #fff;
+  font: 700 0.95rem/1.2 var(--nn-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.try:hover {
+  background: #39424c;
+}
+
+.inlineSlot {
+  margin-top: 1rem;
+  animation: chega 0.3s ease-out;
+}
+
+@keyframes chega {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+/* ---------- 02 As peças e o tempo ---------- */
+
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5cqi, 4rem);
+  align-items: center;
+}
+
+@container (max-width: 52rem) {
+  .anatomy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O aviso parado sobre um fundo quadriculado fino, como numa prancheta. */
+.specimen {
+  display: grid;
+  place-items: center;
+  padding: clamp(2.2rem, 6cqi, 3.5rem) clamp(1.4rem, 4cqi, 2.6rem);
+  border: 1px solid var(--nn-line);
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--nn-ground) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--nn-ground) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--nn-paper);
+}
+
+.specimen > div[data-variant] {
+  width: min(100%, 24rem);
+  overflow: visible;
+}
+
+/* A barra de tempo parada no meio, com o número 5. */
+.frozenTimer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 58%;
+  height: 4px;
+  border-bottom-left-radius: 12px;
+  background: var(--tone);
+}
+
+.frozenTimer > span {
+  top: -0.6rem;
+  right: -0.7rem;
+}
+
+.parts {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.parts .name {
+  font-size: 1.1rem;
+}
+
+.pinNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--nn-red);
+  color: #fff;
+  font: 400 0.78rem/1 var(--nn-mono);
+}
+
+.times {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: clamp(1.5rem, 4vh, 2.2rem);
+  padding: clamp(1.1rem, 3cqi, 1.6rem);
+  border: 1px solid var(--nn-line);
+  border-radius: 12px;
+  background: var(--nn-paper);
+}
+
+.timesLabel {
+  font-family: var(--nn-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.timesRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@container (max-width: 30rem) {
+  .timesRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Cada botão mostra, numa barra cheia, quanto tempo o aviso vai durar. */
+.timeBtn {
+  position: relative;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--nn-ink);
+  border-radius: 8px;
+  background: none;
+  color: var(--nn-ink);
+  font: 700 1rem/1.2 var(--nn-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeBtn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--nn-ok);
+}
+
+.timeBtn:nth-child(1)::after {
+  width: 20%;
+  background: var(--nn-error);
+}
+
+.timeBtn:nth-child(2)::after {
+  width: 80%;
+}
+
+.timeBtn:nth-child(3)::after {
+  width: 100%;
+  background: var(--nn-ink);
+}
+
+.timeBtn:hover {
+  background: var(--nn-ground);
+}
+
+.timeVal {
+  position: relative;
+}
+
+.timesNote {
+  max-width: 50rem;
+  color: var(--nn-muted);
+  line-height: 1.5;
+}
+
+/* ---------- 03 Onde aplicar ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 4cqi, 3rem);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--nn-line);
+}
+
+@container (max-width: 52rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--nn-display);
+  font-size: clamp(1.4rem, 2.9cqi, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.saysList {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.saysList dt {
+  font-family: var(--nn-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.saysList dd {
+  margin: 0.15rem 0 0;
+  color: var(--nn-muted);
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.verdict[data-verdict='ok'] {
+  color: var(--nn-ok-ink);
+}
+
+.verdict[data-verdict='warn'] {
+  color: var(--nn-warn-ink);
+}
+
+.verdict[data-verdict='avoid'] {
+  color: var(--nn-error-ink);
+}
+
+/* ---------- 04 Quanto custa ---------- */
+
+.figure {
+  font-family: var(--nn-display);
+  font-size: clamp(1.7rem, 3.4cqi, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* ---------- Para ir além ---------- */
+
+.beyond {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5rem) var(--gutter) 0;
+}
+
+.subhead {
+  margin-bottom: 1rem;
+  font-family: var(--nn-display);
+  font-size: clamp(1.5rem, 3cqi, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.related {
+  margin: 0;
+}
