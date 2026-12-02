@@ -18,6 +18,8 @@ const SPRING = 420 // firmeza da mola que segura cada letra no lugar
 const SPRING_DAMP = 11 // o freio da mola: baixo o bastante para passar do ponto
 const TURN_SPRING = 90 // a mola que desvira cada letra
 const TURN_DAMP = 9
+const SPIN_DRAG = 3 // o freio do giro: uma letra solta para de girar em um ou dois segundos
+const MAX_SPIN = 9 // o giro mais rápido permitido, em radianos por segundo (cerca de 1,4 volta)
 const AIR = 0.25 // o atrito do ar
 const FLOOR_GRIP = 5 // o atrito do chão
 const HONEY = 14 // o freio de quando a inércia está desligada
@@ -125,7 +127,7 @@ export function createWorld({ arena, onStats }) {
         const keep = Math.exp(-AIR * h)
         b.vx *= keep
         b.vy *= keep
-        b.spin *= keep
+        b.spin *= Math.exp(-SPIN_DRAG * h)
       }
       b.x += b.vx * h
       b.y += b.vy * h
@@ -157,6 +159,8 @@ export function createWorld({ arena, onStats }) {
           b.spin = b.vx / r
         }
       }
+      // Giro com teto: a letra pode rolar, mas nunca rodar como pião.
+      b.spin = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, b.spin))
       b.angle += b.spin * h
     }
   }
@@ -197,10 +201,13 @@ export function createWorld({ arena, onStats }) {
           b.vx += nx * impulse * shareB
           b.vy += ny * impulse * shareB
         }
-        // Um raspão faz girar.
+        // Um raspão forte faz girar um pouco. Os toques pequenos de uma
+        // pilha parada não contam, senão as letras giram sem motivo.
         const vt = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx
-        a.spin -= (vt / a.r) * 0.1
-        b.spin += (vt / b.r) * 0.1
+        if (Math.abs(vn) > 120) {
+          a.spin -= (vt / a.r) * 0.03
+          b.spin += (vt / b.r) * 0.03
+        }
       }
     }
   }
@@ -358,7 +365,7 @@ export function createWorld({ arena, onStats }) {
       for (const b of balls) {
         b.vx += (Math.random() - 0.5) * 1800
         b.vy -= 600 + Math.random() * 1000
-        b.spin += (Math.random() - 0.5) * 10
+        b.spin += (Math.random() - 0.5) * 6
       }
       wake()
     },
