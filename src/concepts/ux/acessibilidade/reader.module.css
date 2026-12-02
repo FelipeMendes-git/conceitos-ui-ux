@@ -1,0 +1,187 @@
+/* O leitor de tela: sem desenho nenhum, só a fila do que é dito. */
+
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.now {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px clamp(20px, 5vw, 80px) 130px;
+  overflow-y: auto;
+}
+
+.role {
+  color: #ffc61a;
+  font-size: 24px;
+}
+
+.said {
+  min-height: 3.6em;
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.buttons,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters {
+  margin-top: 8px;
+}
+
+.buttons button,
+.filters span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  background: #333333;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filters label span {
+  border: 2px solid #888888;
+  background: #000000;
+}
+
+.buttons button:hover,
+.filters label:hover span {
+  background: #555555;
+}
+
+.filters label {
+  position: relative;
+}
+
+.filters input {
+  position: absolute;
+  opacity: 0;
+}
+
+.filters label input:checked + span {
+  border-color: #ffc61a;
+  background: #ffc61a;
+  color: #000000;
+}
+
+.buttons button:focus-visible,
+.filters input:focus-visible + span {
+  outline: 4px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.hint {
+  margin-top: 16px;
+}
+
+.list {
+  position: relative;
+  min-height: 0;
+  padding: 24px 24px 130px;
+  overflow-y: auto;
+  border-left: 2px solid #555555;
+  scrollbar-color: #888888 #000000;
+}
+
+.reader .list:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: -6px;
+  box-shadow: none;
+}
+
+.list li {
+  padding: 8px 12px;
+  color: #d0d0d0;
+  cursor: pointer;
+}
+
+.list li span {
+  display: block;
+  color: #a8a8a8;
+  font-size: 15px;
+}
+
+.list li[data-kind='titulo'] {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.list li[data-kind='titulo'] span {
+  font-weight: 400;
+}
+
+.list li[aria-selected='true'],
+.list li[aria-selected='true'] span {
+  background: #ffc61a;
+  color: #000000;
+}
+
+@media (max-width: 800px) {
+  .reader {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    font-size: 16px;
+  }
+
+  .now {
+    padding: 16px 16px 12px;
+  }
+
+  .role {
+    font-size: 18px;
+  }
+
+  .said {
+    height: 3.6em;
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 24px;
+  }
+
+  .buttons,
+  .filters {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .buttons button,
+  .filters span {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .hint {
+    margin-top: 8px;
+  }
+
+  .list {
+    padding: 8px 8px 140px;
+    border-top: 2px solid #555555;
+    border-left: 0;
+  }
+}

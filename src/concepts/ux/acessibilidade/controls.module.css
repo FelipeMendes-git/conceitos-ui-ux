@@ -1,0 +1,208 @@
+/*
+ * O que fica por cima da página. Tudo aqui tem medida fixa: o controle não
+ * cresce com a letra da página nem passa por baixo dos véus. Ele é uma faixa no
+ * pé da janela, ao lado do menu, para não pousar no meio do texto.
+ */
+
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: var(--menu-width);
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 8px clamp(12px, 3vw, 64px);
+  border-top: 3px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:global([data-ac-mode='leitor']) .bar {
+  left: 0;
+}
+
+.row,
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* O que observar agora, ao lado dos botões: quem chegou aqui pelos "Sentir a
+   falta" está longe do laboratório. */
+.tell {
+  flex: 1 1 260px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.bar :is(button, select) {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: #333333;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bar :is(button, select):hover {
+  background: #555555;
+}
+
+.bar .back {
+  background: #ffc61a;
+  color: #000000;
+}
+
+.bar .back:hover {
+  background: #ffe07a;
+}
+
+.bar kbd {
+  margin-left: 4px;
+  padding: 1px 5px;
+  border: 2px solid;
+  font: inherit;
+  font-size: 13px;
+}
+
+.bar :is(button, select):focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Os véus ---------- */
+
+.blur,
+.tunnel,
+.map {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* A catarata também amarela e lava as cores. */
+.blur {
+  background: rgb(226 200 140 / 0.2);
+  -webkit-backdrop-filter: blur(3.2px) contrast(0.75) brightness(1.06);
+  backdrop-filter: blur(3.2px) contrast(0.75) brightness(1.06);
+}
+
+.tunnel {
+  --r: clamp(95px, 11vw, 150px);
+
+  background: radial-gradient(
+    circle at var(--ac-x, 50%) var(--ac-y, 45%),
+    transparent calc(var(--r) * 0.72),
+    rgb(0 0 0 / 0.9) var(--r),
+    #000000 calc(var(--r) * 1.25)
+  );
+}
+
+/* ---------- O mapa do teclado ---------- */
+
+.map {
+  overflow: hidden;
+}
+
+.map > :is(b, i) {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.map > b {
+  min-width: 26px;
+  padding: 2px 5px;
+  border: 2px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  font: 700 14px/1.2 var(--font-body);
+  text-align: center;
+}
+
+.map > b[data-on='true'] {
+  z-index: 1;
+  border-color: #000000;
+  background: #ffc61a;
+  color: #000000;
+  font-size: 24px;
+}
+
+.map > [hidden] {
+  display: none;
+}
+
+/* A moldura de bolinhas: o miolo é vazado para não cobrir a parada. */
+.map > i {
+  padding: 11px;
+  outline: 4px solid #000000;
+  background: #ffc61a;
+  background-image: var(--ac-dome);
+  background-size: 11px 11px;
+  -webkit-mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box;
+  mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box;
+}
+
+@media (max-width: 900px) {
+  .bar {
+    left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .row,
+  .keys {
+    gap: 6px;
+  }
+
+  .bar {
+    gap: 6px;
+  }
+
+  .row,
+  .keys {
+    width: 100%;
+  }
+
+  .tell {
+    order: -1;
+    flex-basis: 100%;
+    font-size: 14px;
+  }
+
+  .row > *,
+  .keys > button {
+    flex: 1 1 auto;
+  }
+
+  .row select {
+    width: 100%;
+  }
+
+  .bar :is(button, select) {
+    padding: 0 8px;
+  }
+
+  .bar kbd {
+    display: none;
+  }
+}

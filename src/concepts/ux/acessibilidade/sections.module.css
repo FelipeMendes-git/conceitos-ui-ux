@@ -1,0 +1,406 @@
+/*
+ * Os blocos. Cada um começa com uma placa de bolinhas no caminho; o conteúdo
+ * fica à direita dele. Em janelas estreitas o caminho vira uma faixa deitada.
+ *
+ * Os limites de largura em rem acompanham a letra: com ela em dobro, as
+ * colunas se empilham mais cedo.
+ */
+
+.block {
+  --top: clamp(44px, 8vh, 80px);
+
+  position: relative;
+  padding: var(--top) 0 0 calc(var(--lane) + clamp(24px, 4cqi, 56px));
+}
+
+.block::before {
+  content: '';
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: var(--lane);
+  height: 128px;
+  border-block: 2px solid rgb(0 0 0 / 0.5);
+  background: var(--ac-tile);
+  background-image: var(--ac-dome);
+  background-size: 21.33px 20.67px;
+}
+
+.block:last-child {
+  padding-bottom: var(--top);
+}
+
+.h2 {
+  max-width: 22ch;
+  max-height: var(--ac-cut-2);
+  overflow: var(--ac-over);
+  font-size: var(--ac-fs-h2);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.h3 {
+  max-height: var(--ac-cut-3);
+  overflow: var(--ac-over);
+  font-size: var(--ac-fs-h3);
+  font-weight: 700;
+  line-height: 1.25;
+  hyphens: auto;
+}
+
+.body {
+  margin-top: 1.25rem;
+}
+
+.body p:not(.h3) {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.body > * + * {
+  margin-top: 1.5rem;
+}
+
+.body a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.body .big:not(.h3) {
+  max-width: 50ch;
+  font-size: var(--ac-fs-big);
+  line-height: 1.4;
+}
+
+.big small {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--ac-fs-s);
+}
+
+/* ---------- Sempre, por um tempo, agora ---------- */
+
+.situations {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.situations :is(th, td) {
+  padding: 0.9rem 1rem;
+  border: 3px solid var(--ac-black);
+  text-align: left;
+  vertical-align: top;
+}
+
+.situations thead th {
+  background: var(--ac-black);
+  color: var(--ac-white);
+}
+
+.situations thead td {
+  border: 0;
+}
+
+.situations tbody th {
+  background: var(--ac-yellow);
+}
+
+/* ---------- Cem páginas ---------- */
+
+.million {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(20px, 4cqi, 48px);
+  align-items: center;
+}
+
+.hundred {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  background: var(--ac-tile);
+}
+
+/* As 96 gastas são marcas rasas; as quatro em relevo estão sobre preto. */
+.hundred > span {
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(90 60 0 / 0.32) 0 30%, transparent 33%);
+}
+
+.hundred > [data-up='true'] {
+  background: var(--ac-dome), var(--ac-black);
+}
+
+/* ---------- Os pedidos ---------- */
+
+.requests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4cqi, 56px);
+}
+
+.requests > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 4px solid var(--ac-black);
+}
+
+/* A folga acima do botão é a da moldura do teclado. */
+.requests > li > p:nth-child(2) {
+  padding-bottom: 0.6rem;
+}
+
+.feel {
+  min-height: 48px;
+  margin-top: auto;
+  padding: 0.5rem 1.25rem;
+  background: var(--ac-black);
+  color: var(--ac-white);
+  font-weight: 700;
+}
+
+.feel:hover {
+  background: #ffc61a;
+  color: var(--ac-black);
+  box-shadow: inset 0 0 0 3px var(--ac-black);
+}
+
+/* ---------- Onde funciona ---------- */
+
+.verdicts > li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 12rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-top: 2px solid var(--ac-black);
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+/* A forma diz o mesmo que a palavra: cheio ou meio cheio. */
+.verdict > span {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  border: 3px solid;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.verdict > [data-verdict='warn'] {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+/* ---------- Quanto custa ---------- */
+
+.phases {
+  --u: clamp(12px, 1.75cqi, 20px);
+}
+
+.phases > li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  padding: 0.4rem 0;
+}
+
+.phases strong {
+  display: inline-block;
+  margin-left: 0.75rem;
+}
+
+.domes {
+  display: inline-block;
+  width: calc(var(--u) * var(--times));
+  max-width: 100%;
+  height: calc(var(--u) * 2);
+  background: var(--ac-tile);
+  background-image: var(--ac-dome);
+  background-size: var(--u) var(--u);
+  vertical-align: middle;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(24px, 4cqi, 56px);
+}
+
+.pair p:last-child {
+  margin-top: 0.5rem;
+}
+
+.contract {
+  padding: clamp(20px, 4cqi, 40px);
+  background: var(--ac-yellow);
+}
+
+.contract > * + * {
+  margin-top: 0.75rem;
+}
+
+.contract .big:not(.h3) {
+  max-width: 54ch;
+}
+
+/* ---------- No mundo real ---------- */
+
+.cases > li {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.2rem 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 4px solid var(--ac-black);
+}
+
+.link {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0.4rem 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.body a:hover,
+.link:hover {
+  background: #ffc61a;
+}
+
+/* ---------- Para ir além ---------- */
+
+.related > li > * {
+  color: var(--ac-black);
+  font-size: var(--ac-fs);
+}
+
+.related a {
+  padding: 0.3rem 0;
+}
+
+.vague > li {
+  padding: 0.5rem 0;
+}
+
+/* ---------- Janelas estreitas ---------- */
+
+@container (max-width: 56rem) {
+  .verdicts > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O caminho deitado: bolinhas no começo, barras até a borda da janela. */
+@container (max-width: 700px) {
+  .block {
+    padding: calc(var(--top) + 60px) 0 0;
+  }
+
+  .block::before {
+    width: 80px;
+    height: 40px;
+    border-block: 0;
+    border-right: 2px solid rgb(0 0 0 / 0.5);
+    background: var(--ac-tile);
+    background-image: var(--ac-dome);
+    background-size: 19.5px 20px;
+  }
+
+  .block::after {
+    content: '';
+    position: absolute;
+    top: var(--top);
+    right: calc(var(--side) * -1);
+    left: 80px;
+    height: 40px;
+    background:
+      var(--ac-bars-flat) 0 0 / 100% 13.33px,
+      var(--ac-tile);
+  }
+
+  .phases {
+    --u: 2.2cqi;
+  }
+}
+
+@container (max-width: 44rem) {
+  .million,
+  .requests,
+  .pair,
+  .phases > li,
+  .cases > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .link {
+    grid-column: 1;
+  }
+
+  /* A tabela vira três fichas, cada resposta com o nome da coluna. */
+  .situations thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .situations :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .situations tbody :is(th, td) {
+    padding-block: 0.6rem;
+    border-bottom-width: 0;
+  }
+
+  .situations tbody tr:last-child td:last-child {
+    border-bottom-width: 3px;
+  }
+
+  .situations tbody td::before {
+    content: attr(data-col) ': ';
+    font-weight: 700;
+  }
+}
+
+/* ---------- A página mal feita ----------
+   Cada bloco começa num lugar e os botões fogem para longe do texto. */
+
+:global([data-ac-made='mal']) .block:nth-child(even) {
+  text-align: center;
+}
+
+:global([data-ac-made='mal']) .block:nth-child(even) :is(p, .hundred) {
+  margin-inline: auto;
+}
+
+:global([data-ac-made='mal']) .block:nth-child(3n) {
+  text-align: right;
+}
+
+:global([data-ac-made='mal']) .block:nth-child(3n) p {
+  margin-left: auto;
+}
+
+:global([data-ac-made='mal']) .feel {
+  align-self: flex-end;
+  min-height: 22px;
+  padding: 2px 8px;
+}
+
+:global([data-ac-made='mal']) .link {
+  justify-self: end;
+}

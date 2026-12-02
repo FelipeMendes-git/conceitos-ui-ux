@@ -1,0 +1,179 @@
+/*
+ * Pele da tela "Acessibilidade".
+ *
+ * Piso tátil: o amarelo das placas, preto e branco. As barras de direção e as
+ * bolinhas de alerta são o material da página: formam o caminho que desce por
+ * ela, marcam cada começo de seção e cercam a parada atual do teclado.
+ *
+ * O laboratório (lab.js) escreve no elemento raiz quem usa a página
+ * (data-ac-mode) e se ela foi bem ou mal feita (data-ac-made). Quase todo
+ * tamanho de letra é uma variável daqui, em medida que acompanha a letra
+ * pedida pela pessoa; na página mal feita, as medidas são fixas.
+ *
+ * Andika, desenhada para quem está aprendendo a ler: cada letra é bem diferente
+ * das vizinhas. Preto sobre o amarelo passa de 13:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap');
+
+[data-concept='acessibilidade'] {
+  --ac-yellow: #ffc61a;
+  --ac-light: #ffe07a;
+  --ac-black: #000000;
+  --ac-white: #ffffff;
+
+  /* As peças do piso (bolinha, barra em pé, barra deitada), com a luz vindo do
+     alto à esquerda. Desenhadas aqui, sem imagem baixada. */
+  --ac-dome:
+    radial-gradient(circle at 42% 40%, #fff3c4 0 6%, #ffe07a 18%, #ffc61a 36%, #cf9400 46%, transparent 49%),
+    radial-gradient(circle at 58% 60%, rgb(90 60 0 / 0.6) 0 36%, transparent 56%);
+  --ac-bars: linear-gradient(
+    90deg,
+    transparent 22%,
+    #fff0b5 25%,
+    #ffe07a 36%,
+    #ffc61a 56%,
+    #cf9400 70%,
+    rgb(90 60 0 / 0.55) 74%,
+    transparent 88%
+  );
+  --ac-bars-flat: linear-gradient(
+    180deg,
+    transparent 22%,
+    #fff0b5 25%,
+    #ffe07a 36%,
+    #ffc61a 56%,
+    #cf9400 70%,
+    rgb(90 60 0 / 0.55) 74%,
+    transparent 88%
+  );
+  --ac-tile: var(--ac-yellow);
+
+  /* Tamanhos de letra. */
+  --ac-fs: 1.25rem;
+  --ac-fs-s: 1.0625rem;
+  --ac-fs-big: 1.625rem;
+  --ac-fs-h2: 3.125rem;
+  --ac-fs-h3: 1.5rem;
+  --ac-cut-2: none;
+  --ac-cut-3: none;
+  --ac-over: visible;
+
+  --page-bg: var(--ac-white);
+  --page-fg: var(--ac-black);
+  --page-muted: #333333;
+  --page-accent: var(--ac-black);
+  --page-rule: var(--ac-black);
+
+  --font-display: 'Andika', 'Verdana', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-bg: var(--ac-dome), var(--ac-yellow);
+  --menu-fg: var(--ac-black);
+  --menu-muted: var(--ac-black);
+  --menu-accent: var(--ac-black);
+  --menu-divider: 6px solid var(--ac-black);
+  --menu-font: var(--font-body);
+
+  scrollbar-color: var(--ac-black) var(--ac-yellow);
+  /* O foco do teclado nunca para atrás do controle fixo no pé da janela. */
+  scroll-padding: 80px 0 150px;
+}
+
+/* Uma fileira de bolinhas na borda do menu. */
+[data-concept='acessibilidade'] #menu {
+  background-position: 4px 0;
+  background-repeat: repeat-y;
+  background-size: 15px 15px;
+}
+
+@media (max-width: 900px) {
+  [data-concept='acessibilidade'] {
+    --ac-fs: 1.125rem;
+    --ac-fs-s: 1rem;
+    --ac-fs-big: 1.375rem;
+    --ac-fs-h2: 2.125rem;
+    --ac-fs-h3: 1.375rem;
+    --menu-bg: var(--ac-yellow);
+  }
+}
+
+/* ---------- A letra pedida pela pessoa ---------- */
+
+[data-concept='acessibilidade'][data-ac-mode='embacada'][data-ac-made='bem'] {
+  font-size: 135%;
+  --menu-width: 17rem;
+}
+
+[data-concept='acessibilidade'][data-ac-mode='dobro'][data-ac-made='bem'] {
+  font-size: 200%;
+  --menu-width: min(12.5rem, 40vw);
+}
+
+/* No celular, a barra do topo também dobra: quebra em duas linhas e deixa de
+   acompanhar a rolagem, para não tomar a janela. */
+@media (max-width: 900px) {
+  [data-concept='acessibilidade'][data-ac-mode='dobro'][data-ac-made='bem'] header:has(> [aria-controls='menu']) {
+    position: static;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- A página mal feita ----------
+   O piso foi arrancado: ficam o cimento e a letra miúda, presa. */
+
+[data-concept='acessibilidade'][data-ac-made='mal'] {
+  --ac-dome: linear-gradient(transparent 0 0);
+  --ac-bars: linear-gradient(transparent 0 0);
+  --ac-bars-flat: linear-gradient(transparent 0 0);
+  --ac-tile: #c9cccd;
+  --ac-yellow: #dfe1e2;
+
+  --ac-fs: 13px;
+  --ac-fs-s: 12px;
+  --ac-fs-big: 15px;
+  --ac-fs-h2: 30px;
+  --ac-fs-h3: 17px;
+
+  --menu-divider: 1px solid #a9adaf;
+}
+
+[data-concept='acessibilidade'][data-ac-mode='dobro'][data-ac-made='mal'] {
+  --ac-h1: 1.7;
+  --ac-fs-h2: 60px;
+  --ac-fs-h3: 34px;
+  --ac-cut-2: 46px;
+  --ac-cut-3: 27px;
+  --ac-over: hidden;
+}
+
+/* ---------- Foco ----------
+   Preto por dentro e amarelo por fora: aparece sobre qualquer fundo da
+   página. Na mal feita, some de tudo, menos do laboratório. */
+
+[data-concept='acessibilidade'] ::selection {
+  background: var(--ac-black);
+  color: #ffc61a;
+}
+
+[data-concept='acessibilidade'] :focus-visible {
+  outline: 4px solid var(--ac-black);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 12px #ffc61a;
+}
+
+[data-concept='acessibilidade'] main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+[data-concept='acessibilidade'][data-ac-made='mal'] #root :focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+[data-concept='acessibilidade'][data-ac-mode='teclado'] #root * {
+  cursor: none !important;
+}

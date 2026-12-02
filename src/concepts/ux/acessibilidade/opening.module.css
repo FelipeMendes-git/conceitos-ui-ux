@@ -1,0 +1,260 @@
+/* A abertura: o nome em braille, em relevo, e o painel do laboratório. */
+
+.opening {
+  /* Um pixel sobre a placa do título, para não abrir um fio entre as duas. */
+  margin-top: -1px;
+  padding: clamp(16px, 3vh, 32px) var(--side) clamp(28px, 5vh, 56px);
+  background: var(--ac-yellow);
+}
+
+/* ---------- O nome em braille ---------- */
+
+.braille {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 2.2%;
+}
+
+.cell {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cell > span {
+  aspect-ratio: 1;
+  /* O ponto que não sobe fica como marca rasa no ladrilho. */
+  background: radial-gradient(circle, rgb(90 60 0 / 0.2) 0 11%, transparent 14%);
+}
+
+.cell > [data-up='true'] {
+  background: var(--ac-dome);
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  margin-top: clamp(16px, 3vh, 32px);
+  padding: clamp(16px, 3cqi, 32px);
+  background: var(--ac-black);
+  color: var(--ac-white);
+}
+
+.modes,
+.made {
+  min-width: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.lab input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.labTitle {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0.4rem 0.7rem;
+  background: #2b2b2b;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mode:hover {
+  background: #474747;
+}
+
+.mode:has(:checked) {
+  background: #ffc61a;
+  color: var(--ac-black);
+}
+
+.mode:has(:focus-visible),
+.made label:has(:focus-visible) span {
+  outline: 5px solid var(--ac-white);
+  outline-offset: 3px;
+}
+
+.modeName {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* A amostra: o "Aa" visto por cada pessoa, sempre em preto sobre branco. */
+.sample {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ac-white);
+  color: var(--ac-black);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sample::before {
+  content: 'Aa';
+}
+
+.sample[data-sample='embacada']::before {
+  filter: blur(4px);
+}
+
+.sample[data-sample='campo']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 36% 48%, transparent 13px, #000 19px);
+}
+
+.sample[data-sample='dobro']::before {
+  font-size: 62px;
+}
+
+.sample[data-sample='teclado']::before {
+  content: 'Tab';
+  padding: 9px 7px;
+  border: 3px solid;
+  border-bottom-width: 7px;
+  border-radius: 5px;
+  font-size: 18px;
+}
+
+/* A voz do leitor de tela, em barras. */
+.sample[data-sample='leitor']::before {
+  content: '';
+  width: 46px;
+  height: 40px;
+  background:
+    linear-gradient(#000 0 0) 0 50% / 6px 12px,
+    linear-gradient(#000 0 0) 10px 50% / 6px 28px,
+    linear-gradient(#000 0 0) 20px 50% / 6px 40px,
+    linear-gradient(#000 0 0) 30px 50% / 6px 22px,
+    linear-gradient(#000 0 0) 40px 50% / 6px 10px;
+  background-repeat: no-repeat;
+}
+
+.made {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.made legend {
+  float: left;
+  margin-right: 0.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.made label {
+  position: relative;
+  cursor: pointer;
+}
+
+.made label > span {
+  display: block;
+  min-height: 48px;
+  padding: 0.5rem 1.4rem;
+  border: 3px solid var(--ac-white);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.made label:hover > span {
+  background: #474747;
+}
+
+.made input:checked + span {
+  border-color: #ffc61a;
+  background: #ffc61a;
+  color: var(--ac-black);
+}
+
+.captions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.caption {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.note {
+  font-size: 1.0625rem;
+}
+
+/* Seis, três, duas ou uma por linha: nunca sobra buraco no fim. */
+@container (max-width: 58rem) {
+  .modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 30rem) {
+  .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 14rem) {
+  .modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 44rem) {
+  .captions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 480px) {
+  .mode {
+    padding-top: 0.6rem;
+  }
+
+  .sample {
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+  }
+}

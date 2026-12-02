@@ -1,0 +1,115 @@
+/*
+ * A moldura da tela: uma coluna só (--col), no meio da área ao lado do menu.
+ * O título fica sobre uma placa amarela de ponta a ponta.
+ */
+
+.page {
+  --col: 1152px;
+  --gutter: clamp(20px, 5cqi, 64px);
+  --side: max(var(--gutter), (100cqi - var(--col)) / 2);
+
+  container-type: inline-size;
+  max-width: none;
+  padding: 0;
+  font-size: var(--ac-fs);
+  line-height: 1.5;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+.header {
+  padding: clamp(24px, 4vh, 48px) var(--side) 0;
+  background: var(--ac-yellow);
+}
+
+.header > p:first-child {
+  color: var(--ac-black);
+  font-size: var(--ac-fs-s);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.header > h1 {
+  margin-top: 0;
+  font-size: calc(min(13.4cqi, 170px) * var(--ac-h1, 1));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* Letra em dobro na página mal feita: o nome cresce e a caixa dele, não. */
+:global([data-ac-mode='dobro'][data-ac-made='mal']) .header > h1 {
+  height: min(14cqi, 178px);
+  overflow: hidden;
+}
+
+.header > p:last-child {
+  max-width: none;
+  margin-top: 0.5rem;
+  font-size: var(--ac-fs-big);
+  line-height: 1.4;
+}
+
+/* O caminho: as barras descem por toda a página, do laboratório ao fim. */
+.walk {
+  --lane: 64px;
+
+  position: relative;
+  padding-inline: var(--side);
+}
+
+.walk::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--side);
+  width: var(--lane);
+  background:
+    linear-gradient(rgb(0 0 0 / 0.28) 0 2px, transparent 2px) 0 0 / 100% 64px,
+    var(--ac-bars) 0 0 / 16px 64px,
+    var(--ac-tile);
+}
+
+/* ---------- Os links "anterior" e "próxima" ----------
+   O pé tem folga para o controle fixo não cobrir os links. */
+
+.page > nav:last-child {
+  gap: 2rem;
+  margin: 0;
+  padding: 2rem var(--side) 170px;
+  border-top: 0;
+  background: var(--ac-black);
+  color: var(--ac-white);
+}
+
+.page > nav:last-child a {
+  padding: 0.5rem 0;
+  color: #ffc61a;
+  font-size: var(--ac-fs-h3);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.page > nav:last-child a > span:first-child {
+  color: var(--ac-white);
+  font-size: var(--ac-fs-s);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container (max-width: 700px) {
+  .walk::before {
+    display: none;
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page > nav:last-child a {
+    text-align: left;
+  }
+}
