@@ -1,0 +1,87 @@
+/*
+ * Pele da tela "Harmonias de cores".
+ *
+ * As cores da página não estão escritas aqui: o laboratório (harmony.js)
+ * calcula a receita e escreve no elemento raiz:
+ *
+ *   --hm-c0 … --hm-c3   as cores fortes da receita (placas, pinos, botões)
+ *   --hm-t0 … --hm-t3   os tons de fundo das faixas
+ *   --hm-ground         o fundo da janela e do menu (o tom da cor 1)
+ *   --hm-deep           a abertura: a cor de partida quase preta
+ *   --hm-action         botões e links: sempre a cor 2 da receita
+ *
+ * Os valores abaixo são os de saída (complementar a partir de um azul), para
+ * a página nunca aparecer sem cor.
+ *
+ * Letra: Red Hat Display nos títulos, larga e pesada, para os nomes das
+ * receitas terem peso de cartaz; Red Hat Text no corpo, da mesma família,
+ * desenhada para tamanhos pequenos.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600&display=swap');
+
+[data-concept='harmonias'] {
+  --hm-ink: #16141b;
+  --hm-ink-soft: #3a3642;
+  --hm-paper: #fdfcfa;
+
+  --hm-c0: oklch(0.45 0.16 262);
+  --hm-c1: oklch(0.8 0.16 82);
+  --hm-c2: oklch(0.45 0.16 262);
+  --hm-c3: oklch(0.8 0.16 82);
+  --hm-t0: oklch(0.915 0.05 262);
+  --hm-t1: oklch(0.915 0.035 82);
+  --hm-t2: oklch(0.915 0.05 262);
+  --hm-t3: oklch(0.915 0.035 82);
+  --hm-ground: var(--hm-t0);
+  --hm-deep: oklch(0.25 0.07 262);
+  --hm-action: var(--hm-c1);
+  --hm-on0: #fff;
+  --hm-on1: var(--hm-ink);
+  --hm-on2: #fff;
+  --hm-on3: var(--hm-ink);
+  --hm-on-action: var(--hm-ink);
+  --hm-action-ink: oklch(0.4 0.14 82);
+
+  --hm-display: 'Red Hat Display', 'Segoe UI', system-ui, sans-serif;
+  --hm-body: 'Red Hat Text', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--hm-ground);
+  --page-fg: var(--hm-ink);
+  --page-muted: var(--hm-ink-soft);
+  --page-accent: var(--hm-action-ink);
+  --page-rule: var(--hm-ink);
+
+  --font-display: var(--hm-display);
+  --font-body: var(--hm-body);
+  --font-mono: var(--hm-body);
+
+  /* ---------- Menu ----------
+     Um cartão de amostra de tinta: fundo na cor de partida, contorno de
+     tinta, e o destaque na cor de ação. Muda junto com a receita. */
+  --menu-inset: 12px;
+  --menu-bg: var(--hm-ground);
+  --menu-fg: var(--hm-ink);
+  --menu-muted: var(--hm-ink-soft);
+  --menu-accent: var(--hm-action-ink);
+  --menu-border: 3px solid var(--hm-ink);
+  --menu-divider: 2px solid var(--hm-ink);
+  --menu-radius: 4px;
+  --menu-shadow: 6px 6px 0 var(--hm-c0);
+  --menu-blur: none;
+  --menu-font: var(--hm-body);
+
+  caret-color: var(--hm-ink);
+  scrollbar-color: var(--hm-ink) var(--hm-ground);
+}
+
+[data-concept='harmonias'] ::selection {
+  background: var(--hm-action);
+  color: var(--hm-on-action);
+}
+
+[data-concept='harmonias'] :focus-visible {
+  outline: 3px solid var(--hm-ink);
+  outline-offset: 3px;
+}

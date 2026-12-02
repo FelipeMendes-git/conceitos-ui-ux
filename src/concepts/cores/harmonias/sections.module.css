@@ -1,0 +1,369 @@
+/*
+ * As seções. Tudo sobre o tom da faixa: papel branco com contorno de tinta
+ * para os cartões, e a cor de ação em tudo o que se clica.
+ */
+
+/* ---------- As seis receitas ---------- */
+
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2cqi, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem 1.25rem 1.35rem;
+  border: 3px solid var(--hm-ink);
+  background: var(--hm-paper);
+  transition: box-shadow 0.25s ease, translate 0.25s ease;
+}
+
+/* A receita que está pintando a página se destaca com a sombra cheia da
+   cor de ação. */
+.recipe[data-active] {
+  box-shadow: 8px 8px 0 var(--hm-action);
+  translate: -3px -3px;
+}
+
+.recipeName {
+  margin: 0;
+  font-family: var(--hm-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.recipeHow {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+.recipeSays {
+  margin: 0;
+  color: var(--hm-ink-soft);
+}
+
+.paint {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.55rem 0.85rem;
+  border: 2px solid var(--hm-ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--hm-ink);
+  font-family: var(--hm-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.paint:hover {
+  background: var(--hm-action);
+  color: var(--hm-on-action);
+}
+
+.paint[aria-pressed='true'] {
+  background: var(--hm-action);
+  border-color: var(--hm-action);
+  color: var(--hm-on-action);
+  cursor: default;
+}
+
+/* ---------- Uma cor manda ---------- */
+
+.dose {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 3px solid var(--hm-ink);
+  background: var(--hm-paper);
+}
+
+.doseButton {
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--hm-ink);
+  font-family: var(--hm-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.doseButton + .doseButton {
+  border-left: 3px solid var(--hm-ink);
+}
+
+.doseButton[aria-pressed='true'] {
+  background: var(--hm-action);
+  color: var(--hm-on-action);
+}
+
+.doseNote {
+  max-width: 40rem;
+  margin: 1rem 0 clamp(2rem, 5vh, 3rem);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3cqi, 2.25rem) clamp(1.5rem, 4cqi, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.rule p {
+  margin: 0;
+}
+
+.rule strong {
+  display: block;
+  font-family: var(--hm-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Uma amostra quadrada de cada cor da receita, como num leque de tintas. */
+.ruleMark {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid var(--hm-ink);
+  transition: background-color 0.5s ease;
+}
+
+/* ---------- Nos sites ---------- */
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3cqi, 2.25rem) clamp(1.25rem, 3cqi, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site {
+  min-width: 0;
+}
+
+.siteHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.siteName {
+  margin: 0;
+  font-family: var(--hm-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.siteRecipe {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* A barra: as cores do site, cada uma do tamanho da área que ocupa. */
+.bar {
+  display: flex;
+  height: 3.25rem;
+  margin: 0.6rem 0 0.5rem;
+  border: 3px solid var(--hm-ink);
+}
+
+.bar span {
+  flex-basis: 0;
+  min-width: 4px;
+}
+
+.bar span + span {
+  border-left: 2px solid var(--hm-ink);
+}
+
+.shares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.siteNote {
+  margin: 0.5rem 0 0;
+  color: var(--hm-ink-soft);
+}
+
+.finding {
+  max-width: 44rem;
+  margin: clamp(2rem, 5vh, 2.75rem) 0 0;
+  padding-left: 1rem;
+  border-left: 6px solid var(--hm-action);
+  font-family: var(--hm-display);
+  font-size: clamp(1.2rem, 1rem + 0.6cqi, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.verdicts {
+  padding: clamp(0.5rem, 2cqi, 1.25rem) clamp(1rem, 2.5cqi, 1.75rem);
+  border: 3px solid var(--hm-ink);
+  background: var(--hm-paper);
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3cqi, 2rem) clamp(1.5rem, 4cqi, 3rem);
+  margin: 0;
+}
+
+.cost dt {
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cost dd {
+  margin: 0;
+}
+
+.figure {
+  font-family: var(--hm-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.vibrate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(2rem, 5vh, 2.75rem);
+  border: 3px solid var(--hm-ink);
+}
+
+.vibrate p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+  font-family: var(--hm-display);
+  font-size: clamp(1.2rem, 1rem + 0.8cqi, 1.6rem);
+  font-weight: 800;
+}
+
+.vibrate p + p {
+  border-left: 3px solid var(--hm-ink);
+}
+
+/* ---------- O que não é ---------- */
+
+.notList {
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notList li {
+  padding-left: 1.25rem;
+  border-left: 6px solid var(--hm-ink);
+}
+
+.notList strong {
+  font-family: var(--hm-display);
+  font-weight: 800;
+}
+
+.origin {
+  max-width: 48rem;
+  margin: clamp(1.75rem, 4vh, 2.5rem) 0 0;
+  color: var(--hm-ink-soft);
+}
+
+.origin strong {
+  color: var(--hm-ink);
+}
+
+.subhead {
+  margin: clamp(2.25rem, 5vh, 3rem) 0 1rem;
+  font-family: var(--hm-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.related a {
+  color: var(--hm-action-ink);
+}
+
+/* ---------- Larguras ---------- */
+
+@container (max-width: 64rem) {
+  .recipes,
+  .sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .recipes,
+  .sites,
+  .rules,
+  .costs,
+  .vibrate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vibrate p + p {
+    border-left: 0;
+    border-top: 3px solid var(--hm-ink);
+  }
+
+  .doseButton {
+    flex: 1 1 100%;
+  }
+
+  .doseButton + .doseButton {
+    border-left: 0;
+    border-top: 3px solid var(--hm-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe,
+  .ruleMark {
+    transition: none;
+  }
+}

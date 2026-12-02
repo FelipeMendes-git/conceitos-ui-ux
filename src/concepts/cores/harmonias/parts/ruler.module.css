@@ -1,0 +1,163 @@
+/*
+ * A régua de matizes. Os pinos ficam acima da faixa, cada um com a cor
+ * forte da receita e o número dela.
+ */
+
+.ruler {
+  --pin-size: 1.6rem;
+  --track-h: 0.8rem;
+
+  position: relative;
+  padding-top: calc(var(--pin-size) + 0.55rem);
+}
+
+.large {
+  --pin-size: 2.4rem;
+  --track-h: 2.25rem;
+
+  padding-bottom: 1.6rem;
+}
+
+.track {
+  position: relative;
+  height: var(--track-h);
+  border: 2px solid var(--hm-ink);
+  border-radius: 2px;
+}
+
+/* Cada pino: uma placa com o número, e uma haste que desce até a faixa. */
+.pins {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--pin-size);
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--pin-size);
+  height: var(--pin-size);
+  translate: -50% 0;
+  border: 2px solid var(--hm-ink);
+  border-radius: 6px;
+  background: var(--pin);
+  color: var(--pin-on);
+  font-family: var(--hm-display);
+  font-size: calc(var(--pin-size) * 0.45);
+  font-weight: 800;
+  line-height: 1;
+  transition: left 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.45s;
+}
+
+.pin::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: calc(0.55rem + var(--track-h) / 2);
+  translate: -50% 0;
+  background: var(--hm-ink);
+}
+
+/* O controle é a própria faixa: o polegar é uma moldura vazia em volta do
+   pino 1. */
+.input {
+  position: absolute;
+  inset: -0.4rem -2px;
+  width: calc(100% + 4px);
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: calc(var(--track-h) + 0.8rem);
+  border: 3px solid var(--hm-ink);
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.input::-moz-range-thumb {
+  width: 1.1rem;
+  height: calc(var(--track-h) + 0.8rem);
+  border: 3px solid var(--hm-ink);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--hm-ink);
+  outline-offset: 6px;
+}
+
+/* Marcas de 30 em 30 graus, com o número só nas de 90. */
+.ticks {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5rem;
+}
+
+.ticks span {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  padding-top: 0.45rem;
+}
+
+.ticks span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 0.35rem;
+  background: var(--hm-ink);
+}
+
+.ticks .minor::before {
+  height: 0.22rem;
+  opacity: 0.6;
+}
+
+.ticks span:first-child {
+  translate: 0 0;
+}
+
+.ticks span:first-child::before {
+  left: 0;
+}
+
+.ticks span:last-child {
+  translate: -100% 0;
+}
+
+.ticks span:last-child::before {
+  left: auto;
+  right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin {
+    transition: none;
+  }
+}

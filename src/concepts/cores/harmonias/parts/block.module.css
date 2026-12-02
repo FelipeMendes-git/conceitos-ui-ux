@@ -1,0 +1,70 @@
+/*
+ * A faixa de uma seção. O fundo vai de ponta a ponta; o conteúdo entra na
+ * coluna comum (--col), centralizada.
+ *
+ * Entre uma faixa e a próxima, uma linha grossa da cor de tinta: as cores
+ * da receita se encostam como amostras num catálogo de tintas.
+ */
+
+.band {
+  background: var(--band);
+  border-top: 3px solid var(--hm-ink);
+  transition: background-color 0.5s ease;
+  scroll-margin-top: 1rem;
+}
+
+.column {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 5.5rem) var(--gutter);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(0.9rem, 2cqi, 1.5rem);
+  align-items: start;
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+}
+
+/* O número da seção: uma placa na cor forte da faixa. */
+.number {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  min-width: 3.2rem;
+  padding: 0.35rem 0.5rem;
+  border: 3px solid var(--hm-ink);
+  background: var(--mark);
+  color: var(--mark-on);
+  font-family: var(--hm-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  transition: background-color 0.5s ease;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--hm-display);
+  font-size: clamp(2rem, 1.2rem + 3cqi, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  color: var(--hm-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .number {
+    transition: none;
+  }
+}
