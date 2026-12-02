@@ -1,0 +1,68 @@
+/*
+ * Pele da tela "Cores e marca".
+ *
+ * Papel neutro e quente, tinta quase preta, e uma única cor de marca. Quem
+ * escreve a cor de marca é o laboratório (brand.js), no elemento raiz, para
+ * o menu mudar junto:
+ *
+ *   --cm-brand       a cor da marca
+ *   --cm-on-brand    a tinta que vai sobre ela (preta ou branca)
+ *   --cm-brand-text  a versão da cor que pode ser letra sobre o papel
+ *
+ * Os valores abaixo são os de saída, antes do primeiro cálculo.
+ *
+ * Letra: Familjen Grotesk, uma grotesca de manual de marca, firme no título
+ * grande e calma no texto. Nenhuma outra tela a usa.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap');
+
+[data-concept='cores-e-marca'] {
+  --cm-brand: #0d919a;
+  --cm-on-brand: #141414;
+  --cm-brand-text: #00666b;
+  --cm-paper: #f3f1ec;
+  --cm-paper-deep: #e7e4dc;
+  --cm-ink: #141414;
+  --cm-ink-soft: #4a4843;
+  --cm-font: 'Familjen Grotesk', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cm-paper);
+  --page-fg: var(--cm-ink);
+  --page-muted: var(--cm-ink-soft);
+  --page-accent: var(--cm-brand-text);
+  --page-rule: var(--cm-ink);
+
+  --font-display: var(--cm-font);
+  --font-body: var(--cm-font);
+  --font-mono: var(--cm-font);
+
+  /* ---------- Menu ----------
+     Papel, fio fino, e a cor da marca só no marcador da tela atual. */
+  --menu-inset: 0px;
+  --menu-bg: var(--cm-paper);
+  --menu-fg: var(--cm-ink);
+  --menu-muted: var(--cm-ink-soft);
+  --menu-accent: var(--cm-brand-text);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--cm-ink);
+  --menu-radius: 0;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--cm-font);
+
+  caret-color: var(--cm-brand-text);
+  scrollbar-color: var(--cm-ink-soft) var(--cm-paper);
+}
+
+/* O texto selecionado e o foco também são da marca: os detalhes contam. */
+[data-concept='cores-e-marca'] ::selection {
+  background: var(--cm-brand);
+  color: var(--cm-on-brand);
+}
+
+[data-concept='cores-e-marca'] :focus-visible {
+  outline: 3px solid var(--cm-brand-text);
+  outline-offset: 3px;
+}

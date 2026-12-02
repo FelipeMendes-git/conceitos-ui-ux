@@ -1,0 +1,291 @@
+/*
+ * A abertura: o campo de cor de ponta a ponta e a prateleira.
+ *
+ * O campo é a peça mais reconhecível de um manual de marca: uma área enorme
+ * só da cor, com o nome por cima. Aqui ele é a cor desta página e muda com
+ * o laboratório. A troca de cor é lenta de propósito, para o olho ver a
+ * página inteira mudar de uma vez.
+ */
+
+.opening {
+  --col: 70rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+}
+
+.field {
+  background: var(--cm-brand);
+  color: var(--cm-on-brand);
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+
+.fieldInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'eyebrow eyebrow'
+    'title title'
+    'lede swatch';
+  align-items: end;
+  column-gap: 2rem;
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  min-height: min(56vh, 32rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) clamp(1.75rem, 5vh, 3rem);
+  align-content: end;
+}
+
+.eyebrow {
+  grid-area: eyebrow;
+  margin: 0 0 auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  grid-area: title;
+  margin: 0 0 1.5rem;
+  font-size: clamp(3.25rem, 10vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  grid-area: lede;
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.swatchLabel {
+  grid-area: swatch;
+  display: grid;
+  justify-items: end;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.swatchLabel strong {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) 0;
+}
+
+.labHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem 3rem;
+  align-items: baseline;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--cm-ink);
+}
+
+.labTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.labLede {
+  margin: 0;
+  color: var(--cm-ink-soft);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+  margin-top: 1.5rem;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cm-ink-soft);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Botão de manual: retângulo, fio da tinta; escolhido, ganha a cor da marca. */
+.button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--cm-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cm-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+
+.button:hover {
+  background: var(--cm-paper-deep);
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--cm-brand);
+  background: var(--cm-brand);
+  color: var(--cm-on-brand);
+}
+
+/* ---------- A prateleira: tiras de cor, como amostras de tinta ---------- */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 0.15rem;
+  min-width: 0;
+  transition: opacity 0.4s ease;
+}
+
+.strip[data-out] {
+  opacity: 0.18;
+}
+
+.paint {
+  display: block;
+  height: clamp(6rem, 15vh, 9rem);
+  margin-bottom: 0.5rem;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.stripName {
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stripHex {
+  font-size: 0.75rem;
+  color: var(--cm-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A amostra desta página fica separada das marcas por um respiro e um fio. */
+.own {
+  padding-left: 0.5rem;
+  border-left: 1.5px solid var(--cm-ink);
+}
+
+.ownPaint {
+  background: var(--cm-brand);
+  transition: background-color 0.6s ease;
+}
+
+.reading {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 1000px) {
+  .shelf {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+
+  .paint {
+    height: 6rem;
+  }
+
+  .own {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .fieldInner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'eyebrow'
+      'title'
+      'lede'
+      'swatch';
+    row-gap: 1.5rem;
+    min-height: 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 3rem;
+  }
+
+  .title {
+    margin-bottom: 0;
+  }
+
+  .swatchLabel {
+    justify-items: start;
+  }
+
+  .labHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paint {
+    height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .button,
+  .strip,
+  .ownPaint {
+    transition: none;
+  }
+}

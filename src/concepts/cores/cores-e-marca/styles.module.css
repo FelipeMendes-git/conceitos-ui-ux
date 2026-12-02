@@ -1,0 +1,49 @@
+/*
+ * A moldura da tela de Cores e marca.
+ *
+ * A moldura comum perde a largura máxima e o recuo, para o campo de cor da
+ * abertura ir de ponta a ponta. Cada bloco entra de novo numa coluna única,
+ * centralizada, a mesma da abertura (70rem).
+ */
+
+.page {
+  --col: 70rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+
+  max-width: none;
+  padding: 0 0 2rem;
+  color: var(--cm-ink);
+  background: var(--cm-paper);
+  font-family: var(--cm-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.column {
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin-inline: auto;
+  margin-top: 4rem;
+  border-top: 1px solid var(--cm-ink);
+  width: calc(100% - var(--gutter) * 2);
+}
+
+.page > nav:last-child a {
+  color: var(--cm-brand-text);
+}
