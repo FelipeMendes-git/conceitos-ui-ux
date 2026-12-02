@@ -1,0 +1,80 @@
+/*
+ * A moldura da tela "Combinação de fontes".
+ *
+ * Uma coluna só (--col), com a mesma margem lateral (--gutter), sobre o
+ * verde. Toda letra da página sai de --cf-display e --cf-body (theme.css),
+ * então o laboratório troca tudo de uma vez.
+ */
+
+.page {
+  --col: 74rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--cf-ink);
+  font-family: var(--cf-body);
+  font-size: var(--cf-size);
+  font-weight: var(--cf-body-weight);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(3rem, 8vh, 4.5rem) auto 0;
+  padding: 0 var(--gutter) clamp(1.5rem, 5vh, 3rem);
+  border-top: 0;
+  gap: clamp(1rem, 2cqi, 1.5rem);
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--cf-rule);
+  background: var(--cf-panel);
+  color: var(--cf-ink);
+  font-family: var(--cf-display);
+  font-size: calc(1.4rem * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--cf-title-case);
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--cf-accent);
+  font-family: var(--cf-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    border-color: var(--cf-accent);
+  }
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

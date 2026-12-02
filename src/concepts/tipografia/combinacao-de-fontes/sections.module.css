@@ -1,0 +1,411 @@
+/* As seções da tela. Toda letra sai de --cf-display e --cf-body, exceto nos
+   cartões de "Seis relações", que vestem cada um o próprio par. */
+
+.grid3,
+.grid4 {
+  display: grid;
+  gap: clamp(0.75rem, 1.6cqi, 1.1rem);
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 60rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Seis relações ---------- */
+
+.card {
+  --tone: var(--cf-ok);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1rem, 2cqi, 1.4rem);
+  border: 1px solid var(--cf-rule);
+  border-top: 4px solid var(--tone);
+  background: var(--cf-panel);
+}
+
+.card[data-tone='warn'] {
+  --tone: var(--cf-warn);
+}
+
+.card[data-tone='bad'] {
+  --tone: var(--cf-bad);
+}
+
+.card[data-current='true'] {
+  border-color: var(--cf-accent);
+  border-top-color: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--cf-accent);
+}
+
+.tone {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--tone);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--cf-ground);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+
+.relName {
+  margin-top: 0.9rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.relText {
+  margin-top: 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.relPair {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--cf-accent);
+  font-size: 0.85rem;
+}
+
+.wear {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--cf-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cf-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.wear[aria-pressed='true'] {
+  border-color: var(--cf-accent);
+  background: var(--cf-accent);
+  color: var(--cf-ground);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .wear[aria-pressed='false']:hover {
+    background: var(--cf-ink);
+    color: var(--cf-ground);
+  }
+}
+
+/* ---------- Quem faz o quê ---------- */
+
+.roles {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--cf-rule);
+}
+
+.role {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.4rem clamp(1rem, 3cqi, 2.5rem);
+  align-items: baseline;
+  padding: clamp(0.9rem, 2.2vh, 1.3rem) 0;
+  border-bottom: 1px solid var(--cf-rule);
+}
+
+/* A parte da interface vem escrita na letra que cuida dela. */
+.rolePart {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.role[data-who='title'] .rolePart {
+  font-family: var(--cf-display);
+  font-size: calc(clamp(1.5rem, 3.2cqi, 2.2rem) * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  letter-spacing: var(--cf-title-track);
+  text-transform: var(--cf-title-case);
+}
+
+.roleFont {
+  display: grid;
+  color: var(--cf-accent);
+}
+
+.roleFont > span {
+  color: var(--cf-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.roleWhy {
+  color: var(--cf-muted);
+}
+
+@container (max-width: 44rem) {
+  .role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.note {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--cf-accent);
+}
+
+/* ---------- Seis sites medidos ---------- */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--cf-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--cf-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  font-family: var(--cf-display);
+  font-size: calc(1.3rem * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  letter-spacing: var(--cf-title-track);
+  line-height: 1.2;
+  text-transform: var(--cf-title-case);
+}
+
+.relTag {
+  display: block;
+  color: var(--cf-accent);
+}
+
+.siteNote {
+  display: block;
+  color: var(--cf-muted);
+  font-size: 0.92em;
+}
+
+/* No celular, cada site vira um bloco: nome em cima, o resto embaixo. */
+@container (max-width: 40rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--cf-rule);
+  }
+
+  .table th,
+  .table td {
+    padding: 0.2rem 0.75rem 0.2rem 0;
+    border: 0;
+  }
+
+  .table tbody th,
+  .table td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .table td:nth-child(2)::before,
+  .table td:nth-child(3)::before {
+    display: block;
+    color: var(--cf-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .table td:nth-child(2)::before {
+    content: 'Títulos';
+  }
+
+  .table td:nth-child(3)::before {
+    content: 'Texto';
+  }
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.fit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.25rem, 4cqi, 3rem);
+  margin: 0;
+}
+
+.fitRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--cf-rule);
+}
+
+.fitLabel {
+  font-family: var(--cf-display);
+  font-size: calc(1.35rem * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  letter-spacing: var(--cf-title-track);
+  line-height: 1.2;
+  text-transform: var(--cf-title-case);
+}
+
+.fitRel {
+  margin: 0;
+  color: var(--cf-accent);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.fitWhy {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--cf-muted);
+}
+
+@container (max-width: 48rem) {
+  .fit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Quanto custa ---------- */
+
+.cost {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 3px solid var(--cf-accent);
+}
+
+.costTerm {
+  color: var(--cf-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.costFigure {
+  margin-top: 0.4rem;
+  font-family: var(--cf-display);
+  font-size: calc(clamp(1.7rem, 3.4cqi, 2.4rem) * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  letter-spacing: var(--cf-title-track);
+  line-height: 1.05;
+  text-transform: var(--cf-title-case);
+}
+
+.costText {
+  margin-top: 0.5rem;
+  color: var(--cf-muted);
+}
+
+/* ---------- O fim ---------- */
+
+.not {
+  min-width: 0;
+  padding: clamp(1rem, 2cqi, 1.3rem);
+  border: 1px dashed var(--cf-rule);
+}
+
+.notTerm {
+  margin-bottom: 0.4rem;
+  font-family: var(--cf-display);
+  font-size: calc(1.3rem * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  letter-spacing: var(--cf-title-track);
+  line-height: 1.2;
+  text-transform: var(--cf-title-case);
+}
+
+.end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+
+@container (max-width: 48rem) {
+  .end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.subhead {
+  margin-bottom: 0.75rem;
+  color: var(--cf-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.origin {
+  max-width: 34rem;
+  font-family: var(--cf-display);
+  font-size: calc(clamp(1.25rem, 2.4cqi, 1.6rem) * var(--cf-title-scale));
+  line-height: 1.35;
+}
+
+.related {
+  margin: 0;
+}

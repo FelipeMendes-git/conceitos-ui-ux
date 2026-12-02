@@ -1,0 +1,101 @@
+/* Uma seção: fio fino em cima, número, título, frase e as etiquetas do par. */
+
+.block {
+  max-width: var(--col);
+  margin: clamp(3.5rem, 10vh, 6rem) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.9rem, 2.5cqi, 1.75rem);
+  align-items: start;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  padding-top: clamp(1rem, 2.5vh, 1.4rem);
+  border-top: 1px solid var(--cf-rule);
+}
+
+.number {
+  color: var(--cf-accent);
+  font-family: var(--cf-display);
+  font-size: clamp(1rem, 1.6cqi, 1.2rem);
+  font-weight: var(--cf-title-weight);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 2.2;
+}
+
+.title {
+  font-family: var(--cf-display);
+  font-size: calc(clamp(2rem, 5cqi, 3.4rem) * var(--cf-title-scale));
+  font-weight: var(--cf-title-weight);
+  letter-spacing: var(--cf-title-track);
+  line-height: 1.04;
+  text-transform: var(--cf-title-case);
+  overflow-wrap: break-word;
+}
+
+.lede {
+  max-width: 42rem;
+  margin-top: 0.7rem;
+  color: var(--cf-muted);
+  font-size: calc(var(--cf-size) * 1.06);
+  line-height: 1.5;
+}
+
+/* As etiquetas: o par anotado, como num esboço de layout. */
+.tags {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: end;
+  padding-top: 0.5rem;
+}
+
+.tag {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--cf-accent);
+  border-radius: 999px;
+  color: var(--cf-accent);
+  font-family: var(--cf-body);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tagRole {
+  color: var(--cf-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 52rem) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .tags {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-items: start;
+    padding-top: 0;
+  }
+}
+
+@container (max-width: 30rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tags {
+    grid-column: 1;
+  }
+
+  .number {
+    line-height: 1;
+  }
+}

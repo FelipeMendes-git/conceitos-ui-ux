@@ -1,0 +1,146 @@
+/*
+ * Pele da tela "Combinação de fontes".
+ *
+ * A página é um par de letras: uma para títulos, outra para o texto, e cada
+ * bloco anota em que letra está escrito. O fundo é verde-garrafa e a tinta é
+ * creme; o coral marca as anotações e o que está escolhido. A cor fica parada
+ * de propósito: o laboratório só troca as duas letras.
+ *
+ * O laboratório (pair.js) escreve no elemento raiz:
+ *   data-cf-title   a letra dos títulos
+ *   data-cf-body    a letra do texto
+ * e daqui saem:
+ *   --cf-display / --cf-body      as duas letras
+ *   --cf-title-weight / -case / -track / -scale   o ajuste de cada título
+ *   --cf-size / --cf-body-weight  o ajuste de cada letra de texto
+ *
+ * Contraste: creme (#f4ecd9) sobre o verde (#0f2d25) dá 12,9:1; o creme
+ * apagado (#bcc7b8), 8,4:1; o coral (#ff9a76), 7,2:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Oswald:wght@300..700&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Lora:wght@400..700&family=Source+Sans+3:wght@400..700&family=Work+Sans:wght@400..700&display=swap');
+
+[data-concept='combinacao-de-fontes'] {
+  --cf-ground: #0f2d25;
+  --cf-panel: #143a30;
+  --cf-deep: #0a211b;
+  --cf-ink: #f4ecd9;
+  --cf-muted: #bcc7b8;
+  --cf-accent: #ff9a76;
+  --cf-rule: rgb(244 236 217 / 0.2);
+  --cf-ok: #9be0a8;
+  --cf-warn: #ffd27a;
+  --cf-bad: #ff9a8a;
+
+  /* O par do começo: Playfair Display nos títulos, Source Sans no texto. */
+  --cf-display: 'Playfair Display', Didot, Georgia, serif;
+  --cf-title-weight: 700;
+  --cf-title-case: none;
+  --cf-title-track: -0.02em;
+  --cf-title-scale: 1;
+  --cf-body: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  --cf-size: 1.12rem;
+  --cf-body-weight: 400;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cf-ground);
+  --page-fg: var(--cf-ink);
+  --page-muted: var(--cf-muted);
+  --page-accent: var(--cf-accent);
+  --page-rule: var(--cf-rule);
+
+  --font-display: var(--cf-display);
+  --font-body: var(--cf-body);
+  --font-mono: var(--cf-body);
+
+  /* ---------- Menu: a mesma dupla, num verde mais fundo ---------- */
+  --menu-bg: var(--cf-deep);
+  --menu-fg: var(--cf-ink);
+  --menu-muted: var(--cf-muted);
+  --menu-accent: var(--cf-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--cf-rule);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--cf-body);
+
+  scrollbar-color: #3d6457 var(--cf-ground);
+}
+
+/* ---------- A letra dos títulos ---------- */
+
+[data-concept='combinacao-de-fontes'][data-cf-title='oswald'] {
+  --cf-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --cf-title-weight: 600;
+  --cf-title-case: uppercase;
+  --cf-title-track: 0;
+  --cf-title-scale: 1.05;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-title='source-serif'] {
+  --cf-display: 'Source Serif 4', Georgia, serif;
+  --cf-title-weight: 600;
+  --cf-title-track: -0.025em;
+  --cf-title-scale: 0.96;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-title='lora'] {
+  --cf-display: 'Lora', Georgia, serif;
+  --cf-title-weight: 600;
+  --cf-title-track: -0.025em;
+  --cf-title-scale: 0.94;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-title='source-sans'] {
+  --cf-display: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  --cf-title-weight: 700;
+  --cf-title-track: -0.03em;
+  --cf-title-scale: 1;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-title='work'] {
+  --cf-display: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+  --cf-title-weight: 600;
+  --cf-title-track: -0.04em;
+  --cf-title-scale: 0.9;
+}
+
+/* ---------- A letra do texto ---------- */
+
+[data-concept='combinacao-de-fontes'][data-cf-body='playfair'] {
+  --cf-body: 'Playfair Display', Didot, Georgia, serif;
+  --cf-size: 1.06rem;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-body='oswald'] {
+  --cf-body: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --cf-size: 1.08rem;
+  --cf-body-weight: 400;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-body='source-serif'] {
+  --cf-body: 'Source Serif 4', Georgia, serif;
+  --cf-size: 1.1rem;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-body='lora'] {
+  --cf-body: 'Lora', Georgia, serif;
+  --cf-size: 1.04rem;
+}
+
+[data-concept='combinacao-de-fontes'][data-cf-body='work'] {
+  --cf-body: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+  --cf-size: 1.02rem;
+}
+
+/* As partes que o navegador desenha também vestem a pele. */
+[data-concept='combinacao-de-fontes'] ::selection {
+  background: var(--cf-accent);
+  color: var(--cf-ground);
+}
+
+[data-concept='combinacao-de-fontes'] :focus-visible {
+  outline: 3px solid var(--cf-accent);
+  outline-offset: 3px;
+}
