@@ -1,0 +1,167 @@
+/* Uma seção da página e o vazio que toma o lugar dela. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: clamp(1.4rem, 4vh, 2rem);
+}
+
+/* O número da seção, em itálico, como uma nota de rodapé grande. */
+.number {
+  flex: none;
+  min-width: 2.2rem;
+  padding-top: 0.1rem;
+  color: var(--ev-coral);
+  font-family: var(--ev-display);
+  font-size: clamp(1.4rem, 3cqi, 1.8rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.title {
+  font-family: var(--ev-display);
+  font-size: clamp(1.9rem, 4.4cqi, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.lede {
+  max-width: 42rem;
+  margin-top: 0.6rem;
+  color: var(--ev-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+/* ================================================================
+   O vazio que orienta
+   Atrás, o contorno tracejado do que faltou; na frente, alinhado à
+   esquerda (como pede o sistema Carbon, da IBM), o recado.
+   ================================================================ */
+
+.empty {
+  position: relative;
+  display: grid;
+  min-height: 19rem;
+  animation: chega 0.4s ease both;
+}
+
+.ghosts {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--ghosts), minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ghost {
+  border: 2px dashed var(--ev-dash);
+  border-radius: 16px;
+  opacity: 0.55;
+}
+
+@container (max-width: 40rem) {
+  .ghosts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ghost:not(:first-child) {
+    display: none;
+  }
+}
+
+.message {
+  position: relative;
+  align-self: center;
+  max-width: 30rem;
+  margin: clamp(1rem, 4cqi, 2.5rem);
+  padding: clamp(1.3rem, 3cqi, 2rem);
+  border-radius: 16px;
+  background: var(--ev-paper);
+  box-shadow: 0 0 0 10px var(--ev-ground);
+}
+
+/* O zero grande: um número em itálico com a contagem ao lado. */
+.zero {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.digit {
+  color: transparent;
+  font-family: var(--ev-display);
+  font-size: clamp(4.5rem, 10cqi, 6.5rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.85;
+  -webkit-text-stroke: 1.5px var(--ev-ink);
+}
+
+[data-kind='feito'] .digit {
+  color: var(--ev-coral-soft);
+  -webkit-text-stroke-color: var(--ev-coral);
+}
+
+.zeroCap {
+  padding-bottom: 0.45rem;
+  color: var(--ev-muted);
+  font-family: var(--ev-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.emptyTitle {
+  font-family: var(--ev-display);
+  font-size: clamp(1.35rem, 3cqi, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.why {
+  margin: 0.5rem 0 1.2rem;
+  color: var(--ev-muted);
+  line-height: 1.55;
+}
+
+/* ================================================================
+   O vazio mudo
+   Uma frase cinza num espaço do mesmo tamanho, e nada mais.
+   ================================================================ */
+
+.mute {
+  display: grid;
+  min-height: 19rem;
+  align-content: start;
+  padding-top: 0.2rem;
+}
+
+.mute p {
+  color: #55665e;
+  font-size: 0.95rem;
+}
+
+@keyframes chega {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty {
+    animation: none;
+  }
+}

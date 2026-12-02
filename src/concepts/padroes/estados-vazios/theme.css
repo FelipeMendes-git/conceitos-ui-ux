@@ -1,0 +1,149 @@
+/*
+ * Pele da tela "Estados vazios".
+ *
+ * Um verde-água claro e calmo, como uma sala arrumada, tinta verde-escura e
+ * um coral escuro reservado às ações: num vazio, o botão é a única coisa que
+ * precisa chamar atenção. Os títulos usam uma serifa de livro, e o zero
+ * grande em itálico é a marca da tela.
+ *
+ * O laboratório escreve no elemento raiz:
+ *   data-ev-kind   o tipo de vazio da página inteira (sem ele, página cheia)
+ *   data-ev-voice  'orienta' ou 'muda'
+ * O menu fica fora da tela, por isso é esvaziado aqui, a partir deles.
+ *
+ * Contraste (WCAG 2): a tinta passa de 13:1 sobre o fundo; o texto de apoio,
+ * de 6:1; o branco sobre o coral, de 5:1; o coral como texto sobre o papel,
+ * de 5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,300..600&family=Be+Vietnam+Pro:wght@400;500;600&family=Azeret+Mono:wght@500&display=swap');
+
+[data-concept='estados-vazios'] {
+  --ev-ground: #e4eee8;
+  --ev-paper: #f7fbf8;
+  --ev-line: #c3d4ca;
+  --ev-dash: #8fa99c;
+  --ev-ink: #0f2a22;
+  --ev-muted: #43584f;
+  --ev-coral: #b4401c;
+  --ev-coral-h: #93330f;
+  --ev-coral-soft: #f6dccf;
+
+  --ev-display: 'Literata', Georgia, serif;
+  --ev-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --ev-mono: 'Azeret Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--ev-ground);
+  --page-fg: var(--ev-ink);
+  --page-muted: var(--ev-muted);
+  --page-accent: var(--ev-coral);
+  --page-rule: var(--ev-line);
+
+  --font-display: var(--ev-display);
+  --font-body: var(--ev-body);
+
+  /* ---------- Menu: uma folha clara, com contorno fino ---------- */
+  --menu-inset: 12px;
+  --menu-bg: var(--ev-paper);
+  --menu-fg: var(--ev-ink);
+  --menu-muted: var(--ev-muted);
+  --menu-accent: var(--ev-coral);
+  --menu-border: 1px solid var(--ev-line);
+  --menu-divider: 1px solid var(--ev-line);
+  --menu-radius: 18px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--ev-body);
+
+  scrollbar-color: #a9bfb3 var(--ev-ground);
+}
+
+/* ================================================================
+   O botão de ação de todo vazio desta página
+   ================================================================ */
+
+[data-concept='estados-vazios'] .ev-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ev-coral);
+  color: #fff;
+  font: 600 1rem/1.2 var(--ev-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+[data-concept='estados-vazios'] .ev-action::after {
+  content: '→';
+  transition: transform 0.15s ease;
+}
+
+[data-concept='estados-vazios'] .ev-action:hover {
+  background: var(--ev-coral-h);
+}
+
+[data-concept='estados-vazios'] .ev-action:hover::after {
+  transform: translateX(3px);
+}
+
+[data-concept='estados-vazios'] .ev-action:disabled {
+  background: var(--ev-line);
+  color: var(--ev-muted);
+  cursor: default;
+}
+
+[data-concept='estados-vazios'] .ev-action:disabled::after {
+  content: none;
+}
+
+[data-concept='estados-vazios'] .ev-action:focus-visible,
+[data-concept='estados-vazios'] :is(a, button, input):focus-visible {
+  outline: 3px solid var(--ev-ink);
+  outline-offset: 2px;
+}
+
+/* ================================================================
+   O menu também esvazia
+   A lista de telas some e, no lugar dela, fica o vazio do tipo escolhido:
+   na voz que orienta, o que houve e como voltar; na muda, só "Nenhum item".
+   ================================================================ */
+
+[data-concept='estados-vazios'][data-ev-kind] #menu > ul {
+  display: none;
+}
+
+[data-concept='estados-vazios'][data-ev-kind] #menu::after {
+  margin: 0.5rem 1.5rem 1.5rem;
+  padding: 1.4rem 1.2rem;
+  border: 2px dashed var(--ev-dash);
+  border-radius: 14px;
+  color: var(--ev-muted);
+  font: 400 0.98rem/1.5 var(--ev-body);
+  white-space: pre-line;
+}
+
+[data-concept='estados-vazios'][data-ev-kind='primeiro'] #menu::after {
+  content: '0 telas ainda\A\AO menu se enche conforme o guia cresce. Para voltar, use o laboratório no topo da página.';
+}
+
+[data-concept='estados-vazios'][data-ev-kind='busca'] #menu::after {
+  content: '0 telas para “planilha”\A\ANenhuma tela do guia fala disso. Para ver todas, use o laboratório no topo da página.';
+}
+
+[data-concept='estados-vazios'][data-ev-kind='feito'] #menu::after {
+  content: '0 telas por ler\A\AVocê já passou por todas. Para ver o menu de novo, use o laboratório no topo da página.';
+}
+
+[data-concept='estados-vazios'][data-ev-kind='erro'] #menu::after {
+  content: '0 telas carregadas\A\AO menu não carregou, e não foi nada que você fez. Para tentar de novo, use o laboratório no topo da página.';
+}
+
+[data-concept='estados-vazios'][data-ev-kind][data-ev-voice='muda'] #menu::after {
+  content: 'Nenhum item.';
+  border-color: transparent;
+}

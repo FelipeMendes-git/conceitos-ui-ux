@@ -1,0 +1,214 @@
+/* A abertura: o nome e o contador à esquerda, o laboratório à direita. */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4cqi, 3.5rem);
+  align-items: start;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 0;
+}
+
+@container (max-width: 58rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  color: var(--ev-muted);
+  font-family: var(--ev-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  padding: clamp(0.5rem, 3cqi, 2rem) 0;
+}
+
+.title {
+  font-family: var(--ev-display);
+  font-size: clamp(3rem, 9cqi, 6.2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 33rem;
+  color: var(--ev-muted);
+  font-size: clamp(1.1rem, 2.2cqi, 1.28rem);
+  line-height: 1.55;
+}
+
+/* O contador: quantos blocos desta página estão vazios agora. O número fica
+   vazado, só o contorno, enquanto é zero; ganha cor quando a página esvazia. */
+.counter {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.1rem;
+  margin-top: 0.6rem;
+}
+
+.digit {
+  color: transparent;
+  font-family: var(--ev-display);
+  font-size: clamp(8rem, 22cqi, 13rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.78;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: 2px var(--ev-ink);
+  transition: color 0.3s ease;
+}
+
+.digit[data-on='true'] {
+  color: var(--ev-coral);
+  -webkit-text-stroke-color: var(--ev-coral);
+}
+
+.counterCap {
+  padding-bottom: 0.6rem;
+  color: var(--ev-muted);
+  font-family: var(--ev-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.counterCap em {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ev-coral);
+  font-style: normal;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.3rem, 3cqi, 2rem);
+  border: 1px solid var(--ev-line);
+  border-radius: 22px;
+  background: var(--ev-paper);
+}
+
+.labTitle {
+  margin-top: -0.6rem;
+  font-family: var(--ev-display);
+  font-size: clamp(1.6rem, 3.4cqi, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.options,
+.options2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.option {
+  display: grid;
+  cursor: pointer;
+}
+
+/* Cada opção é um cartão de contorno tracejado, como os vazios da página;
+   a escolhida fica cheia. */
+.face {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px dashed var(--ev-dash);
+  border-radius: 12px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.option:hover .face {
+  border-color: var(--ev-ink);
+}
+
+.option input:checked + .face {
+  border-style: solid;
+  border-color: var(--ev-ink);
+  background: var(--ev-ink);
+  color: #fff;
+}
+
+.option input:checked + .face .optionCap {
+  color: #c9dcd2;
+}
+
+.option input:focus-visible + .face {
+  outline: 3px solid var(--ev-coral);
+  outline-offset: 2px;
+}
+
+.optionName {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.optionCap {
+  color: var(--ev-muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.status {
+  min-height: 3em;
+  color: var(--ev-muted);
+  line-height: 1.5;
+}
+
+.reset {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--ev-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ev-ink);
+  font: 600 0.98rem/1.2 var(--ev-body);
+  cursor: pointer;
+}
+
+.reset:hover:not(:disabled) {
+  background: var(--ev-ink);
+  color: #fff;
+}
+
+.reset:disabled {
+  border-color: var(--ev-line);
+  color: #6d7e76;
+  cursor: default;
+}

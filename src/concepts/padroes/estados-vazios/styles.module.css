@@ -1,0 +1,149 @@
+/*
+ * A moldura da tela de Estados vazios.
+ *
+ * As seções ficam numa coluna só (--col, no meio da área ao lado do menu),
+ * com a mesma margem lateral (--gutter), sobre um fundo verde-água que pinta
+ * a janela inteira, atrás do menu também.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1rem, 3.5cqi, 2.5rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--ev-ink);
+  font-family: var(--ev-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum continua na página para leitores de tela, mas
+   não aparece: o título desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ev-ground);
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: clamp(2.75rem, 8vh, 5rem) auto 0;
+  padding: 0 var(--gutter) 3rem;
+  border-top: 0;
+  gap: 1rem;
+}
+
+.page > nav:last-child a {
+  padding: 1.1rem 1.3rem;
+  border: 2px dashed var(--ev-dash);
+  border-radius: 16px;
+  color: var(--ev-ink);
+  font-family: var(--ev-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--ev-muted);
+  font-family: var(--ev-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.page > nav:last-child a:hover {
+  border-style: solid;
+  border-color: var(--ev-ink);
+  background: var(--ev-paper);
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- A barra fixa do laboratório ---------- */
+
+.bar {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ev-ink);
+  color: #fff;
+  transform: translateX(-50%);
+  animation: ev-bar-in 0.2s ease-out;
+}
+
+@media (min-width: 900px) {
+  /* Centrada na área ao lado do menu. */
+  .bar {
+    left: calc(50% + (var(--menu-width) + 2 * var(--menu-inset)) / 2);
+  }
+}
+
+.barText {
+  display: grid;
+  line-height: 1.2;
+}
+
+.barText span {
+  color: #c9dcd2;
+  font-family: var(--ev-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.barText strong {
+  font-family: var(--ev-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.bar :global(.ev-action) {
+  white-space: nowrap;
+}
+
+@keyframes ev-bar-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
