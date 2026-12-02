@@ -1,0 +1,426 @@
+/*
+ * Pele da tela "Padrões de navegação".
+ *
+ * A metáfora é a sinalização de aeroporto e metrô: concreto claro, tinta
+ * quase preta, e uma cor só para o que leva a algum lugar, o verde-placa.
+ * O menu do guia é a placa: verde, letra branca. O lugar onde você está é
+ * amarelo, no menu, na trilha, na placa da abertura e na aba atual.
+ *
+ * O laboratório (lab.js) escreve no elemento raiz:
+ *
+ *   data-nav  lateral | topo | gaveta | abas
+ *
+ * e este arquivo rearruma a casca e o menu a partir disso. A casca e o menu
+ * não sabem de nada: aqui eles são encontrados pela estrutura (o contêiner
+ * que tem o menu, o que tem o conteúdo), porque as classes deles são
+ * privadas.
+ *
+ * Contraste (WCAG 2): tinta sobre o concreto, 15:1; texto de apoio, 7:1;
+ * branco sobre o verde, 8,6:1; amarelo sobre o verde, 6:1; tinta sobre o
+ * amarelo, 12:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&family=Sometype+Mono:wght@500&display=swap');
+
+[data-concept='navegacao'] {
+  --nv-concrete: #e7e8e3;
+  --nv-sheet: #f5f5f1;
+  --nv-line: #cfd1ca;
+  --nv-line-strong: #a9ada5;
+  --nv-ink: #121614;
+  --nv-muted: #444b47;
+  --nv-green: #00573f;
+  --nv-green-deep: #003d2c;
+  --nv-yellow: #ffc81e;
+
+  --nv-display: 'Radio Canada Big', 'Radio Canada', system-ui, sans-serif;
+  --nv-body: 'Radio Canada', system-ui, sans-serif;
+  --nv-mono: 'Sometype Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--nv-concrete);
+  --page-fg: var(--nv-ink);
+  --page-muted: var(--nv-muted);
+  --page-accent: var(--nv-green);
+  --page-rule: var(--nv-line);
+
+  --font-display: var(--nv-display);
+  --font-body: var(--nv-body);
+  --font-mono: var(--nv-mono);
+
+  /* ---------- Menu: a placa verde ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--nv-green);
+  --menu-fg: #ffffff;
+  --menu-muted: rgb(255 255 255 / 0.74);
+  --menu-accent: var(--nv-yellow);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 0 solid transparent;
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--nv-body);
+
+  scrollbar-color: #9ea39b var(--nv-concrete);
+}
+
+/* ================================================================
+   "Você está aqui": a tela atual, em amarelo, em qualquer padrão
+   ================================================================ */
+
+[data-concept='navegacao'] #menu a[aria-current='page'] {
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
+  border-radius: 4px;
+  background: var(--nv-yellow);
+  color: var(--nv-ink);
+}
+
+/* O marcador da moldura do menu vira um ponto, como nos mapas. */
+[data-concept='navegacao'] #menu a[aria-current='page']::before {
+  left: -1.2rem;
+  border-radius: 50%;
+}
+
+[data-concept='navegacao'] #menu :focus-visible {
+  outline: 3px solid var(--nv-yellow);
+  outline-offset: 2px;
+}
+
+/* ================================================================
+   Gaveta e abas: o menu sai da lateral em qualquer largura
+   ================================================================ */
+
+[data-concept='navegacao']:is([data-nav='gaveta'], [data-nav='abas']) div:has(> main#conteudo) {
+  display: block;
+}
+
+[data-concept='navegacao']:is([data-nav='gaveta'], [data-nav='abas']) div:has(> #menu) {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  width: min(88vw, 22rem);
+  height: 100dvh;
+  visibility: hidden;
+  transform: translateX(-102%);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.3s;
+}
+
+[data-concept='navegacao']:is([data-nav='gaveta'], [data-nav='abas']) div:has(> #menu)[data-open='true'] {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* O fundo escurecido atrás da gaveta. */
+[data-concept='navegacao']:is([data-nav='gaveta'], [data-nav='abas'])
+  div:has(> main#conteudo)
+  > button[aria-hidden='true'] {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  display: block;
+  background: rgb(10 20 15 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+[data-concept='navegacao']:is([data-nav='gaveta'], [data-nav='abas'])
+  div:has(> main#conteudo)
+  > button[aria-hidden='true'][data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* A barra do alto com o botão "Menu", que no guia só existe no celular,
+   aparece em qualquer largura na gaveta. */
+[data-concept='navegacao'][data-nav='gaveta'] div:has(> main#conteudo) > header {
+  position: sticky;
+  top: 0;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem clamp(1.1rem, 3vw, 2rem);
+  background: var(--nv-green);
+  color: #fff;
+}
+
+[data-concept='navegacao'][data-nav='gaveta'] div:has(> main#conteudo) > header > a {
+  font-family: var(--nv-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+[data-concept='navegacao'][data-nav='gaveta'] div:has(> main#conteudo) > header > a span {
+  color: var(--nv-yellow);
+  font-family: var(--nv-mono);
+  font-size: 0.75rem;
+}
+
+[data-concept='navegacao'][data-nav='gaveta'] div:has(> main#conteudo) > header > button {
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  font-family: var(--nv-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Nas abas, a barra do alto some: a navegação está toda embaixo. */
+[data-concept='navegacao'][data-nav='abas'] div:has(> main#conteudo) > header {
+  display: none;
+}
+
+[data-concept='navegacao'][data-nav='abas'] main#conteudo {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}
+
+/* ================================================================
+   Barra no topo: os temas numa linha, cada um abre um painel
+   ================================================================ */
+
+[data-concept='navegacao'][data-nav='topo'] div:has(> main#conteudo) {
+  display: block;
+}
+
+[data-concept='navegacao'][data-nav='topo'] div:has(> main#conteudo) > :is(header, button[aria-hidden='true']) {
+  display: none;
+}
+
+[data-concept='navegacao'][data-nav='topo'] div:has(> #menu) {
+  position: sticky;
+  inset: 0 auto auto;
+  top: 0;
+  z-index: 30;
+  width: auto;
+  height: auto;
+  padding: 0;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu {
+  position: relative;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  height: auto;
+  padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+  overflow: visible;
+  box-shadow: 0 6px 18px -12px rgb(0 30 20 / 0.6);
+}
+
+/* A marca, mais curta. */
+[data-concept='navegacao'][data-nav='topo'] #menu > a:first-child {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem 0.75rem 0.5rem;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu > a:first-child > span:first-child {
+  font-size: 1.35rem;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu > a:first-child > span + span,
+[data-concept='navegacao'][data-nav='topo'] #menu > p {
+  display: none;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu > ul {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* O li fica estático: o painel se posiciona pela barra inteira, de ponta a
+   ponta, como os painéis largos das lojas. */
+[data-concept='navegacao'][data-nav='topo'] #menu > ul > li {
+  position: static;
+  border-top: 0;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  box-shadow: inset 0 -4px 0 transparent;
+  white-space: nowrap;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button > span:first-child,
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button > span:last-child {
+  display: none;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button > span {
+  font-size: 0.95rem;
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button[aria-expanded='true'] {
+  box-shadow: inset 0 -4px 0 var(--nv-yellow);
+}
+
+/* O tema desta tela, mesmo fechado, marcado: você está nele. */
+[data-concept='navegacao'][data-nav='topo'] #menu h2 > button[aria-controls='menu-padroes'] > span {
+  text-decoration: underline;
+  text-decoration-color: var(--nv-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+
+/* O painel de um tema: largo, por baixo da barra, em colunas. */
+[data-concept='navegacao'][data-nav='topo'] #menu > ul > li > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: min(70vh, 32rem);
+  padding: 1.25rem clamp(1.5rem, 4vw, 3rem) 1.75rem;
+  overflow-y: auto;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  background: var(--nv-green-deep);
+  columns: 3 13rem;
+  column-gap: 2.5rem;
+  box-shadow: 0 24px 40px -20px rgb(0 20 12 / 0.7);
+}
+
+[data-concept='navegacao'][data-nav='topo'] #menu > ul > li > ul > li {
+  break-inside: avoid;
+}
+
+/* No celular, a barra não fica presa ao alto: com oito temas, ela ocupa
+   três linhas e cobriria a leitura. */
+@media (max-width: 900px) {
+  [data-concept='navegacao'][data-nav='topo'] div:has(> #menu) {
+    position: relative;
+  }
+
+  [data-concept='navegacao'][data-nav='topo'] #menu h2 > button {
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+  }
+}
+
+/* ================================================================
+   As abas embaixo (TabBar.jsx)
+   ================================================================ */
+
+.nv-tabs {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+  background: var(--nv-green);
+  box-shadow: 0 -8px 24px -16px rgb(0 30 20 / 0.7);
+  animation: nv-tabs-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes nv-tabs-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.nv-tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 9rem;
+  min-height: 3.6rem;
+  padding: 0.3rem 0.25rem;
+  border-radius: 8px;
+  color: rgb(255 255 255 / 0.85);
+  font-family: var(--nv-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nv-tab[aria-current='page'] {
+  color: #fff;
+  font-weight: 700;
+}
+
+.nv-tab:focus-visible {
+  outline: 3px solid var(--nv-yellow);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  a.nv-tab:hover,
+  button.nv-tab:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+
+/* O desenho de cada aba, feito de formas. A aba atual ganha a pílula
+   amarela por trás do desenho. */
+.nv-glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 1.9rem;
+  border-radius: 999px;
+}
+
+.nv-tab[aria-current='page'] .nv-glyph {
+  background: var(--nv-yellow);
+  color: var(--nv-ink);
+}
+
+.nv-glyph::before {
+  content: '';
+  width: 1.2rem;
+  height: 1.2rem;
+  background: currentColor;
+}
+
+.nv-glyph[data-glyph='inicio']::before {
+  clip-path: polygon(50% 4%, 100% 46%, 86% 46%, 86% 96%, 14% 96%, 14% 46%, 0 46%);
+}
+
+.nv-glyph[data-glyph='temas']::before {
+  height: 0.9rem;
+  background: linear-gradient(currentColor 0 0) top / 100% 2.5px no-repeat,
+    linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat,
+    linear-gradient(currentColor 0 0) bottom / 100% 2.5px no-repeat;
+}
+
+.nv-glyph[data-glyph='aqui']::before {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--nv-yellow), 0 0 0 5px currentColor;
+}
+
+.nv-glyph[data-glyph='proxima']::before {
+  clip-path: polygon(0 38%, 55% 38%, 55% 10%, 100% 50%, 55% 90%, 55% 62%, 0 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-tabs {
+    animation: none;
+  }
+
+  [data-concept='navegacao'] div:has(> #menu) {
+    transition: none !important;
+  }
+}

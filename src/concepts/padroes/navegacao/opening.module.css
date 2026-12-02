@@ -1,0 +1,224 @@
+/*
+ * A abertura: trilha, título e a placa de sinalização.
+ *
+ * A placa imita as de aeroporto e metrô: fundo verde, letra branca, um filete
+ * branco por dentro da borda e uma seta grossa por linha. O "você está aqui"
+ * é o ponto amarelo, a mesma cor que marca esta tela no menu.
+ */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+}
+
+/* ---------- A trilha ---------- */
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--nv-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  color: var(--nv-muted);
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin: 0 0.6rem;
+  color: var(--nv-line-strong);
+}
+
+.crumbs a {
+  color: var(--nv-green);
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.crumbs [aria-current='page'] {
+  color: var(--nv-ink);
+  font-weight: 500;
+  box-shadow: inset 0 -0.35em 0 var(--nv-yellow);
+}
+
+/* ---------- Título e frase ---------- */
+
+.title {
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  font-family: var(--nv-display);
+  font-size: clamp(2.6rem, 1.4rem + 5.2cqi, 5.6rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  color: var(--nv-muted);
+  font-size: clamp(1.05rem, 1rem + 0.35cqi, 1.25rem);
+  line-height: 1.5;
+}
+
+/* ---------- A placa ---------- */
+
+.sign {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: clamp(2rem, 5vh, 3rem) 0 0;
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: var(--nv-green);
+  color: #fff;
+  list-style: none;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.25) inset,
+    0 22px 40px -26px rgb(0 40 28 / 0.75);
+}
+
+/* O filete branco por dentro da borda, como nas placas de rua. */
+.sign::before {
+  content: '';
+  position: absolute;
+  inset: 0.45rem;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 6rem;
+  padding: 1.1rem 1.4rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+/* Filetes entre as linhas: horizontal entre as fileiras, vertical no meio. */
+.row:nth-child(n + 3) {
+  border-top: 2px solid rgb(255 255 255 / 0.9);
+}
+
+.row:nth-child(odd) {
+  border-right: 2px solid rgb(255 255 255 / 0.9);
+}
+
+.rowText strong {
+  display: block;
+  font-family: var(--nv-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rowText {
+  color: rgb(255 255 255 / 0.86);
+}
+
+.rowText strong {
+  color: #fff;
+}
+
+/* A seta: um traço grosso, girado para onde a peça está. */
+.arrow {
+  --r: 0deg;
+  width: 3.25rem;
+  height: 3.25rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.5;
+  stroke-linecap: square;
+  transform: rotate(var(--r));
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.arrow[data-dir='left'] {
+  --r: 180deg;
+}
+
+.arrow[data-dir='up'] {
+  --r: -90deg;
+}
+
+.arrow[data-dir='down'] {
+  --r: 90deg;
+}
+
+.arrow[data-dir='up-right'] {
+  --r: -45deg;
+}
+
+/* No celular, o menu lateral e a gaveta são o botão "Menu" no alto, à
+   direita. */
+@media (max-width: 900px) {
+  :global(:is([data-nav='lateral'], [data-nav='gaveta'])) [data-note='menu'] .arrow {
+    --r: -45deg;
+  }
+}
+
+/* "Você está aqui": o ponto amarelo com um anel, como nos mapas. */
+.here {
+  justify-self: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--nv-yellow);
+  box-shadow:
+    0 0 0 0.4rem var(--nv-green),
+    0 0 0 0.62rem var(--nv-yellow);
+  animation: nv-here 2.4s ease-in-out infinite;
+}
+
+@keyframes nv-here {
+  50% {
+    box-shadow:
+      0 0 0 0.4rem var(--nv-green),
+      0 0 0 0.85rem rgb(255 200 30 / 0.35);
+  }
+}
+
+@container (max-width: 40rem) {
+  .sign {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    min-height: 0;
+  }
+
+  .row:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .row:nth-child(n + 2) {
+    border-top: 2px solid rgb(255 255 255 / 0.9);
+  }
+
+  .rowText strong {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+
+  .here {
+    animation: none;
+  }
+}

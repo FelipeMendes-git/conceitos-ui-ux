@@ -1,0 +1,114 @@
+/*
+ * A moldura da tela de Padrões de navegação.
+ *
+ * Uma coluna só (--col), no meio da área do conteúdo, com a mesma margem
+ * lateral (--gutter) em todos os blocos. Quando o laboratório tira o menu da
+ * lateral, a área do conteúdo passa a ser a janela inteira, e a coluna
+ * continua no meio dela.
+ */
+
+.page {
+  --col: 72rem;
+  --gutter: clamp(1.1rem, 4cqi, 3rem);
+
+  container-type: inline-size;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  color: var(--nv-ink);
+  font-family: var(--nv-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O cabeçalho da moldura comum fica para leitores de tela; o título
+   desenhado é o da abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--nv-concrete);
+}
+
+/* ---------- Anterior e próxima: a navegação em sequência ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 4rem;
+  border-top: 0;
+}
+
+.page > nav:last-child a {
+  border: 2px solid var(--nv-green);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: var(--nv-green);
+  font-family: var(--nv-display);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .page > nav:last-child a:hover {
+    background: var(--nv-green);
+    color: #fff;
+  }
+
+  .page > nav:last-child a:hover span {
+    color: var(--nv-yellow);
+  }
+}
+
+/* ---------- Voltar ao menu lateral ---------- */
+
+.reset {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 20;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--nv-ink);
+  border-radius: 999px;
+  background: var(--nv-yellow);
+  color: var(--nv-ink);
+  font-family: var(--nv-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgb(18 22 20 / 0.5);
+  animation: nv-pop 0.2s ease-out;
+}
+
+.reset:focus-visible {
+  outline: 3px solid var(--nv-ink);
+  outline-offset: 3px;
+}
+
+/* Com as abas embaixo, o botão sobe para não cobrir a barra. */
+:global([data-nav='abas']) .reset {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+@keyframes nv-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reset {
+    animation: none;
+  }
+}

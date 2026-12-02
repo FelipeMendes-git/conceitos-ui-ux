@@ -1,0 +1,442 @@
+/*
+ * As seções da tela de Padrões de navegação.
+ *
+ * O número de cada seção é uma plaquinha verde, como o número de uma saída
+ * de estrada. Nada de cartões com sombra: réguas finas e blocos de cor
+ * chapada.
+ */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) 0;
+  scroll-margin-top: 5rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--nv-ink);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 7px;
+  background: var(--nv-green);
+  box-shadow: inset 0 0 0 3px var(--nv-green), inset 0 0 0 5px #fff;
+  color: #fff;
+  font-family: var(--nv-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.title {
+  font-family: var(--nv-display);
+  font-size: clamp(1.75rem, 1.2rem + 2.2cqi, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  margin-top: 1rem;
+  color: var(--nv-muted);
+}
+
+.sub {
+  margin-top: 3rem;
+  font-family: var(--nv-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* ---------- O laboratório ---------- */
+
+.patterns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.pattern {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.25rem 1.2rem 1.4rem;
+  border: 2px solid var(--nv-line-strong);
+  border-radius: 12px;
+  background: var(--nv-sheet);
+  color: var(--nv-ink);
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .pattern:hover {
+    border-color: var(--nv-green);
+  }
+}
+
+.pattern:focus-visible {
+  outline: 3px solid var(--nv-ink);
+  outline-offset: 3px;
+}
+
+.pattern[aria-pressed='true'] {
+  border-color: var(--nv-green);
+  background: var(--nv-green);
+  color: #fff;
+}
+
+/* O pictograma: a janela, com a navegação pintada onde ela fica. */
+.picto {
+  position: relative;
+  width: 4.5rem;
+  height: 3.1rem;
+  margin-bottom: 0.75rem;
+  border: 2.5px solid currentColor;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.picto i {
+  position: absolute;
+  background: currentColor;
+  transition: background-color 0.2s ease;
+}
+
+.pattern[aria-pressed='true'] .picto i {
+  background: var(--nv-yellow);
+}
+
+.picto[data-picto='lateral'] i {
+  inset: 0 auto 0 0;
+  width: 32%;
+}
+
+.picto[data-picto='topo'] i {
+  inset: 0 0 auto;
+  height: 28%;
+}
+
+/* A gaveta: só o botão, no canto. */
+.picto[data-picto='gaveta'] i {
+  top: 18%;
+  right: 10%;
+  width: 0.75rem;
+  height: 0.5rem;
+  background: none;
+  border-block: 2px solid currentColor;
+}
+
+.picto[data-picto='gaveta'] i::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+}
+
+.pattern[aria-pressed='true'] .picto[data-picto='gaveta'] i {
+  background: none;
+  border-color: var(--nv-yellow);
+}
+
+.pattern[aria-pressed='true'] .picto[data-picto='gaveta'] i::after {
+  background: var(--nv-yellow);
+}
+
+.picto[data-picto='abas'] i {
+  inset: auto 0 0;
+  height: 26%;
+}
+
+.patternName {
+  font-family: var(--nv-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.patternLimit {
+  font-family: var(--nv-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--nv-green);
+}
+
+.pattern[aria-pressed='true'] .patternLimit {
+  color: var(--nv-yellow);
+}
+
+.patternText {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--nv-muted);
+}
+
+.pattern[aria-pressed='true'] .patternText {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.mobileNote {
+  display: none;
+  margin-top: 1rem;
+  color: var(--nv-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .mobileNote {
+    display: block;
+  }
+}
+
+/* ---------- Num site de verdade ---------- */
+
+.measured {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.measure {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 0.3rem;
+  padding: 0 1.25rem 0.5rem;
+  border-left: 2px solid var(--nv-line);
+}
+
+.measure:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.count {
+  font-family: var(--nv-display);
+  font-size: clamp(3rem, 2rem + 3cqi, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--nv-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.site {
+  font-family: var(--nv-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.items {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.how {
+  color: var(--nv-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.rules,
+.says,
+.notThis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.says {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+.notThis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+.rules > div,
+.says > div,
+.notThis > div {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--nv-line-strong);
+}
+
+.rules dt,
+.says dt,
+.notThis dt {
+  font-weight: 700;
+}
+
+.rules dd,
+.says dd,
+.notThis dd {
+  margin-top: 0.3rem;
+  color: var(--nv-muted);
+  font-size: 0.975rem;
+}
+
+.origin {
+  max-width: 62ch;
+  margin-top: 2rem;
+  color: var(--nv-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* ---------- Tabela de onde aplicar ---------- */
+
+.tableWrap {
+  margin-top: 2.25rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--nv-line-strong);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  padding-top: 0;
+  border-bottom: 2px solid var(--nv-ink);
+  color: var(--nv-muted);
+  font-family: var(--nv-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.table tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--nv-muted);
+}
+
+.table td.fitPattern {
+  color: var(--nv-green);
+  font-weight: 600;
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 1.75rem;
+}
+
+.cost {
+  padding-top: 0.9rem;
+  border-top: 4px solid var(--nv-green);
+}
+
+.cost dt {
+  font-family: var(--nv-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--nv-muted);
+}
+
+.cost dd {
+  margin-top: 0.4rem;
+  color: var(--nv-muted);
+  font-size: 0.95rem;
+}
+
+.cost strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--nv-ink);
+  font-family: var(--nv-display);
+  font-size: clamp(2.2rem, 1.6rem + 1.8cqi, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.related {
+  margin-top: 1rem;
+}
+
+.toPager {
+  margin-top: 2.5rem;
+  color: var(--nv-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Larguras menores ---------- */
+
+@container (max-width: 64rem) {
+  .patterns,
+  .measured,
+  .costs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .measure:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .measure:nth-child(n + 3) {
+    margin-top: 1.5rem;
+  }
+
+  .says,
+  .notThis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@container (max-width: 36rem) {
+  .patterns,
+  .costs,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table tbody th {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pattern,
+  .picto i {
+    transition: none;
+  }
+}
