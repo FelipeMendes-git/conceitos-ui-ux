@@ -1,0 +1,151 @@
+/*
+ * Pele da tela "Modo claro e modo escuro".
+ *
+ * A página inteira tem duas paletas, e cada cor da clara tem um par na
+ * escura. Os pares não são inversões: o fundo escuro é quase preto puxado
+ * para o violeta, o cartão escuro fica mais claro que o fundo (no escuro,
+ * o que está mais perto é mais claro), o laranja fica mais claro e menos
+ * saturado, a sombra dá lugar a um fio claro no alto.
+ *
+ * O modo vem do atributo data-cle-mode no elemento raiz (mode.js):
+ *   claro       a paleta clara
+ *   escuro      a paleta escura, feita à mão
+ *   invertido   a paleta clara com a página inteira invertida, como faz o
+ *               "inverter cores" do celular: o erro que a tela ensina a evitar
+ *
+ * Letra: Spline Sans, nenhuma outra tela a usa.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&display=swap');
+
+[data-concept='claro-e-escuro'] {
+  color-scheme: light;
+
+  /* ---------- Paleta clara ---------- */
+  --ce-bg: #f6f4ef;
+  --ce-surface: #ffffff;
+  --ce-text: #1c1a21;
+  --ce-muted: #5f5a68;
+  --ce-accent: #c2410c;
+  --ce-on-accent: #ffffff;
+  --ce-line: #dcd7cd;
+  --ce-shadow: 0 1px 2px rgb(60 40 20 / 0.08), 0 14px 34px -12px rgb(60 40 20 / 0.22);
+  --ce-lift: transparent;
+
+  /* A ilustração do alto, de dia. */
+  --sky-top: #8fb8e0;
+  --sky-bottom: #f7e6cc;
+  --orb: #f6a640;
+  --orb-glow: rgb(255 214 140 / 0.55);
+  --hill-far: #b9c6a4;
+  --hill-mid: #8ea47c;
+  --hill-near: #5d7455;
+  --house: #efe7d8;
+  --roof: #b5532a;
+  --window: #6f7f90;
+  --tree: #55704c;
+  --stars: 0;
+  --crater: transparent;
+
+  --ce-font: 'Spline Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --page-bg: var(--ce-bg);
+  --page-fg: var(--ce-text);
+  --page-muted: var(--ce-muted);
+  --page-accent: var(--ce-accent);
+  --page-rule: var(--ce-line);
+  --font-display: var(--ce-font);
+  --font-body: var(--ce-font);
+  --font-mono: var(--ce-font);
+
+  /* ---------- Menu: também tem par ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--ce-surface);
+  --menu-fg: var(--ce-text);
+  --menu-muted: var(--ce-muted);
+  --menu-accent: var(--ce-accent);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--ce-line);
+  --menu-radius: 0;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--ce-font);
+}
+
+/* ---------- Paleta escura: cada cor com o seu par ---------- */
+[data-concept='claro-e-escuro'][data-cle-mode='escuro'] {
+  color-scheme: dark;
+
+  --ce-bg: #16151b;
+  --ce-surface: #221f29;
+  --ce-text: #ebe8f0;
+  --ce-muted: #a7a1b3;
+  --ce-accent: #f2a36c;
+  --ce-on-accent: #1c1a21;
+  --ce-line: #38343f;
+  --ce-shadow: none;
+  --ce-lift: rgb(255 255 255 / 0.09);
+
+  /* A mesma ilustração, à noite: outra imagem, não a de dia escurecida. */
+  --sky-top: #0c0f22;
+  --sky-bottom: #2c2550;
+  --orb: #ece6d2;
+  --orb-glow: rgb(236 230 210 / 0.16);
+  --hill-far: #2e2d47;
+  --hill-mid: #23223a;
+  --hill-near: #18182a;
+  --house: #2b2840;
+  --roof: #3a2d3c;
+  --window: #f7c56e;
+  --tree: #1b1c30;
+  --stars: 1;
+  --crater: rgb(170 160 140 / 0.35);
+}
+
+/* ---------- Invertido: a página clara de cabeça para baixo ----------
+   No elemento raiz, o filtro inverte tudo, menu e ilustração incluídos,
+   sem atrapalhar o que fica fixo na tela. */
+[data-concept='claro-e-escuro'][data-cle-mode='invertido'] {
+  filter: invert(1);
+}
+
+[data-concept='claro-e-escuro'] ::selection {
+  background: var(--ce-accent);
+  color: var(--ce-on-accent);
+}
+
+[data-concept='claro-e-escuro'] :focus-visible {
+  outline: 3px solid var(--ce-accent);
+  outline-offset: 3px;
+}
+
+[data-concept='claro-e-escuro'] main a {
+  color: var(--ce-accent);
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- A troca: o novo modo varre a página na diagonal ----------
+   O navegador tira uma foto da página antes e outra depois; a nova entra
+   por cima da antiga, a partir do canto de cima. */
+[data-concept='claro-e-escuro']::view-transition-old(root) {
+  animation: none;
+}
+
+[data-concept='claro-e-escuro']::view-transition-new(root) {
+  animation: ce-sweep 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes ce-sweep {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 220% 0, 0 220%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='claro-e-escuro']::view-transition-new(root) {
+    animation: none;
+  }
+}
