@@ -154,7 +154,7 @@ export default function Glassmorphism() {
             é vidro.
           </p>
           <p>
-            Também não é neumorphism, que é opaco e simula relevo em uma única
+            Também não é neumorfismo, que é opaco e simula relevo em uma única
             superfície. E não funciona sobre fundo liso: sem cor ou forma atrás,
             não há o que desfocar.
           </p>

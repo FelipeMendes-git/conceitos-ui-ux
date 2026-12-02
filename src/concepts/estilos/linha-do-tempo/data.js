@@ -73,7 +73,7 @@ export const ERAS = [
   {
     era: 'neumorphism',
     year: 2019,
-    name: 'Neumorphism',
+    name: 'Neumorfismo',
     to: 'estilos/neumorphism',
     who: 'Um conceito de app de banco publicado no Dribbble',
     answered: 'A anos de tudo plano e parecido. Os designers queriam relevo de novo, mas macio e da cor do fundo.',
@@ -84,7 +84,7 @@ export const ERAS = [
   {
     era: 'glass',
     year: 2020,
-    name: 'Glassmorphism',
+    name: 'Glassmorfismo',
     to: 'estilos/glassmorphism',
     who: 'O macOS Big Sur, em novembro de 2020',
     answered: 'Ao relevo apagado. O vidro mantém a profundidade e separa as camadas pela cor que passa por trás.',
@@ -145,7 +145,7 @@ export const BRANCHES = [
     items: [
       { to: 'estilos/estetica-dark', year: '2018', text: 'O modo escuro chega ao computador e, em 2019, aos celulares.' },
       { to: 'estilos/aurora-e-gradientes', year: '2018', text: 'Manchas de cor no fundo das startups, par do vidro.' },
-      { to: 'estilos/claymorphism', year: '2022', text: 'Filho do neumorphism, com cor própria e cara de massinha.' },
+      { to: 'estilos/claymorphism', year: '2022', text: 'Filho do neumorfismo, com cor própria e cara de massinha.' },
       { to: 'estilos/bento-grid', year: '2023', text: 'Caixas de tamanhos diferentes, a arrumação das páginas de produto.' },
     ],
   },
@@ -186,7 +186,7 @@ export const COSTS = [
   {
     term: 'Quanto dura',
     figure: '2 a 3 anos',
-    text: 'É o auge típico das ondas desta linha: o neumorphism subiu em 2019 e já estava em queda em 2021.',
+    text: 'É o auge típico das ondas desta linha: o neumorfismo subiu em 2019 e já estava em queda em 2021.',
   },
   {
     term: 'Quanto custa trocar',

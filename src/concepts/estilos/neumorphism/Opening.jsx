@@ -24,7 +24,7 @@ export default function Opening({ lab }) {
     <div className={styles.opening}>
       <p className={styles.eyebrow}>Estilos visuais</p>
       <p className={styles.title} aria-hidden="true">
-        Neumorphism
+        Neumorfismo
       </p>
 
       <div className={styles.row}>

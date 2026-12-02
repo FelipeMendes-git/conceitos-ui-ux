@@ -112,7 +112,7 @@ export function Pendulum({ index, lab }) {
         <p className={styles.axisBottom}>Assume a tela: cor chapada, nada de sombra</p>
         <figcaption className="sr-only">
           De 2007 a 2025, os estilos sobem e descem entre imitar objetos e assumir a tela: o esqueumorfismo no alto,
-          o flat no chão, e depois uma subida aos poucos com o Material, o neumorphism e o vidro, uma descida com o
+          o flat no chão, e depois uma subida aos poucos com o Material, o neumorfismo e o vidro, uma descida com o
           neobrutalismo e uma nova subida com o Liquid Glass.
         </figcaption>
       </figure>

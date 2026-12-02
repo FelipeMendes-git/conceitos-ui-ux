@@ -223,7 +223,7 @@ export const MILESTONES = [
 
 export const NOT_THIS = [
   {
-    term: 'Não é neumorphism.',
+    term: 'Não é neumorfismo.',
     text: 'Lá só há luz sobre uma cor lisa. Aqui há material: textura, costura, metal.',
   },
   {

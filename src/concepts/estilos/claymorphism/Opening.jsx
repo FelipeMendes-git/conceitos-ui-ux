@@ -19,7 +19,7 @@ export default function Opening({ lab }) {
         <div className={styles.heroText}>
           <p className={styles.eyebrow}>Estilos visuais</p>
           <p className={styles.title} aria-hidden="true">
-            <span className={`${clay.clay} ${clay.t2} ${styles.titleClay}`}>Clay</span>morphism
+            <span className={`${clay.clay} ${clay.t2} ${styles.titleClay}`}>Clay</span>morfismo
           </p>
           <p className={styles.lede}>
             Peças de cores doces, bem arredondadas, com luz e sombra por dentro e uma sombra no chão. Tudo parece feito

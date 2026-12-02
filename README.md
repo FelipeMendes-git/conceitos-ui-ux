@@ -16,7 +16,7 @@ e é desenhada com ele.
 
 <br>
 
-<a href="https://conceitos-ui-ux.vercel.app/"><img src="docs/assets/tela-glassmorphism.jpg" alt="Tela de Glassmorphism: painéis de vidro fosco sobre círculos coloridos, com o menu lateral também em vidro" width="699"></a>
+<a href="https://conceitos-ui-ux.vercel.app/"><img src="docs/assets/tela-glassmorphism.jpg" alt="Tela de Glassmorfismo: painéis de vidro fosco sobre círculos coloridos, com o menu lateral também em vidro" width="699"></a>
 
 </div>
 
@@ -51,7 +51,7 @@ O guia está completo: 64 telas em 8 temas, cada uma desenhada no próprio conce
 
 | Tema | Telas |
 |---|---|
-| Estilos visuais | Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorphism; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos |
+| Estilos visuais | Glassmorfismo; Minimalismo; Maximalismo; Neumorfismo; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorfismo; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos |
 | 3D e efeitos | 3D na web; Partículas; Shaders e texturas vivas; Câmera guiada pela rolagem; Cursor e efeitos de mouse; Física na interface; Imagens que se distorcem |
 | Movimento | Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; Transições entre páginas; GSAP e sites premiados |
 | Cores | Círculo cromático; Harmonias de cores; Regra 60-30-10; Psicologia das cores; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes |

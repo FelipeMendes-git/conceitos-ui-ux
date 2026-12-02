@@ -227,16 +227,16 @@ export const WORLD = [
 
 /* O nome, em uma linha. */
 export const ORIGIN =
-  'O nome foi dado pelo designer polonês Michał Malewicz, do estúdio Hype4, que antes escreveu sobre neumorphism e glassmorphism. Em 2022 ele já era tendência.'
+  'O nome foi dado pelo designer polonês Michał Malewicz, do estúdio Hype4, que antes escreveu sobre neumorfismo e glassmorfismo. Em 2022 ele já era tendência.'
 
 /* ---------- O que não é ---------- */
 export const NOT_THIS = [
   {
-    term: 'Não é neumorphism.',
-    text: 'No neumorphism, a peça tem a cor do fundo e as duas sombras ficam do lado de fora. Na massinha, cada peça tem cor própria e flutua.',
+    term: 'Não é neumorfismo.',
+    text: 'No neumorfismo, a peça tem a cor do fundo e as duas sombras ficam do lado de fora. Na massinha, cada peça tem cor própria e flutua.',
   },
   {
-    term: 'Não é glassmorphism.',
+    term: 'Não é glassmorfismo.',
     text: 'O vidro é transparente e deixa ver o que está atrás. A massinha é opaca e cheia.',
   },
   {

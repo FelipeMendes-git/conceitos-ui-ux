@@ -217,7 +217,7 @@ export const COSTS = [
 
 /* ---------- 6. De onde veio ---------- */
 export const ORIGIN =
-  'A raiz é o esqueumorfismo, a interface que imita objetos de verdade. O neumorphism ficou com o relevo e jogou fora o material.'
+  'A raiz é o esqueumorfismo, a interface que imita objetos de verdade. O neumorfismo ficou com o relevo e jogou fora o material.'
 
 export const MILESTONES = [
   {
@@ -248,7 +248,7 @@ export const MILESTONES = [
 
 export const NOT_THIS = [
   {
-    term: 'Não é claymorphism.',
+    term: 'Não é claymorfismo.',
     text: 'Lá cada peça tem cor própria e flutua. Aqui a peça é o próprio fundo, empurrado para fora ou para dentro.',
   },
   {
