@@ -1,0 +1,323 @@
+/*
+ * Os quatro cartões. Fechados, ficam lado a lado; o aberto ocupa a linha
+ * inteira e os outros abrem espaço (a grade preenche os buracos).
+ */
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0 auto;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--pa-ink);
+  color: var(--pa-paper);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+/* O pulo do contador quando muda: atenção. */
+.count[data-bump] {
+  animation: bump var(--pa-mid) var(--pa-ease);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.45);
+    background: var(--pa-yellow);
+    color: var(--pa-ink);
+  }
+}
+
+:global([data-pa-modo='enfeite']) .count[data-bump] {
+  animation: bump-wild var(--pa-slow) var(--pa-ease);
+}
+
+@keyframes bump-wild {
+  30% {
+    transform: scale(1.8) rotate(-200deg);
+    background: var(--pa-orange);
+  }
+  70% {
+    transform: scale(0.7) rotate(160deg);
+    background: var(--pa-blue);
+  }
+}
+
+.pips {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pips span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--pa-ink);
+  border-radius: 50%;
+  transition: background var(--pa-fast) var(--pa-ease);
+}
+
+.pips span[data-on] {
+  background: var(--tone);
+}
+
+/* ---------- Os cartões ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  border-top: 0.55rem solid var(--tone);
+  background: var(--pa-paper-deep);
+}
+
+.card[data-open] {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  background: var(--pa-ink);
+  color: var(--pa-paper);
+}
+
+.cardHead {
+  margin: 0;
+  font: inherit;
+}
+
+.toggle {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 11rem;
+  padding: 1.1rem 1.2rem 2.8rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--pa-fast) var(--pa-ease);
+}
+
+.toggle:active {
+  transform: scale(0.97);
+}
+
+.name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.done {
+  color: var(--pa-ink-soft);
+}
+
+.card[data-open] .done {
+  color: var(--tone);
+}
+
+.question {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1rem + 1.2cqi, 2rem);
+  font-weight: 850;
+  font-stretch: 100%;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.card[data-open] .question {
+  font-size: clamp(2rem, 1.2rem + 3cqi, 3.4rem);
+  font-stretch: 118%;
+}
+
+/* O sinal de mais vira um xis ao abrir. */
+.plus {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  transition: transform var(--pa-mid) var(--pa-ease);
+}
+
+.plus::before,
+.plus::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: currentColor;
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.card[data-open] .plus {
+  transform: rotate(135deg);
+}
+
+.toggle:hover .plus {
+  transform: rotate(90deg);
+}
+
+.card[data-open] .toggle:hover .plus {
+  transform: rotate(135deg) scale(1.15);
+}
+
+.detail {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 1.2rem 1.4rem 1.5rem;
+}
+
+.detail[hidden] {
+  display: none;
+}
+
+.text {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.where {
+  margin: 0;
+  color: rgb(245 242 234 / 0.78);
+  font-size: 1rem;
+}
+
+.where strong {
+  color: var(--pa-paper);
+}
+
+/* O botão "Entendi": afunda ao apertar e desenha o sinal quando marca. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.5rem;
+  padding: 0.75rem 1.3rem 0.75rem 1rem;
+  border: 0;
+  background: var(--tone);
+  color: var(--pa-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform var(--pa-fast) var(--pa-ease),
+    background var(--pa-fast) var(--pa-ease);
+}
+
+.card:nth-child(2) .mark {
+  color: var(--pa-on-blue);
+}
+
+.mark:hover {
+  transform: translateY(-2px);
+}
+
+.mark:active {
+  transform: translateY(1px) scale(0.94);
+}
+
+.mark[data-marked] {
+  background: var(--pa-paper);
+  color: var(--pa-ink);
+  cursor: default;
+  transform: none;
+}
+
+.check {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.mark[data-marked] .check {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--pa-mid) var(--pa-ease);
+}
+
+/* O ponto que voa do botão ao contador. Vive fora da página, por cima de
+   tudo, para poder cruzar os blocos. */
+.flyer {
+  position: fixed;
+  z-index: 10;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--pa-ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Por enfeite, os cartões não param quietos. */
+:global([data-pa-modo='enfeite']) .card:not([data-open]) {
+  animation: jiggle 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.45s);
+}
+
+@keyframes jiggle {
+  0%,
+  100% {
+    transform: rotate(0) translateY(0);
+  }
+  25% {
+    transform: rotate(-1.6deg) translateY(-5px);
+  }
+  75% {
+    transform: rotate(1.4deg) translateY(3px);
+  }
+}
+
+@container (max-width: 52rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card[data-open] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toggle {
+    min-height: 9rem;
+  }
+}
+
+@container (max-width: 30rem) {
+  .counter {
+    margin-left: 0;
+    width: 100%;
+  }
+}

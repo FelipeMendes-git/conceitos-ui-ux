@@ -1,0 +1,234 @@
+/*
+ * A abertura: o título enorme e largo, as quatro perguntas e a dica do
+ * laboratório.
+ */
+
+.opening {
+  max-width: var(--pa-col);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 6rem) var(--pa-gutter) 0;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- O título ---------- */
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  /* "de animação" ocupa cerca de 7,9 vezes o tamanho da letra: o título
+     enche a coluna sem nunca passar dela. */
+  font-size: min(9.6rem, (min(100cqi, var(--pa-col)) - 2 * var(--pa-gutter)) / 8);
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+.letter[data-space] {
+  width: 0.24em;
+}
+
+/* A letra cai do alto, encolhe ao bater no chão e volta ao tamanho. Cada
+   uma sai um pouco depois da anterior: a palavra assenta em sequência. */
+.glyph {
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: drop var(--pa-slow) var(--pa-ease) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.7em) scale(0.9, 1.15);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.12, 0.82);
+  }
+  80% {
+    transform: translateY(-0.04em) scale(0.97, 1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* O rastro: duas cópias da letra, em cor, que ficam um instante para trás e
+   somem. Mostram o caminho que a letra fez. */
+.ghost {
+  position: absolute;
+  inset: 0;
+  color: var(--pa-blue);
+  opacity: 0;
+  pointer-events: none;
+  animation: trail var(--pa-slow) linear both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+.ghost[data-tone='orange'] {
+  color: var(--pa-orange);
+  animation-name: trail-near;
+}
+
+@keyframes trail {
+  0% {
+    opacity: 0.55;
+    transform: translateY(-0.5em);
+  }
+  60% {
+    opacity: 0.25;
+    transform: translateY(-0.12em);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes trail-near {
+  0% {
+    opacity: 0.6;
+    transform: translateY(-0.25em);
+  }
+  70% {
+    opacity: 0.2;
+    transform: translateY(-0.05em);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* Por enfeite, as letras não param de quicar, e o rastro fica. */
+:global([data-pa-modo='enfeite']) .glyph {
+  animation: bounce 1.4s var(--pa-ease) infinite;
+  animation-delay: calc(var(--i) * -90ms);
+}
+
+:global([data-pa-modo='enfeite']) .ghost {
+  animation: trail 1.4s linear infinite;
+  animation-delay: calc(var(--i) * -90ms);
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(-0.18em) rotate(-6deg) scale(1.05, 0.95);
+  }
+  70% {
+    transform: translateY(0.04em) rotate(4deg);
+  }
+}
+
+/* ---------- As quatro perguntas ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem clamp(2rem, 5cqi, 4.5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 5vh, 3.25rem);
+}
+
+.lede {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.9cqi, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada pergunta chega deslizando, uma depois da outra, na ordem de leitura. */
+.jobs li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem 0.9rem;
+  border-left: 0.45rem solid var(--tone);
+  background: var(--pa-paper-deep);
+  animation: slide-in var(--pa-mid) var(--pa-ease) both;
+  animation-delay: calc(var(--pa-slow) + var(--i) * 70ms);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+.jobName {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jobQuestion {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-stretch: 105%;
+  line-height: 1.1;
+}
+
+:global([data-pa-modo='enfeite']) .jobs li {
+  animation: float 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+.hint {
+  max-width: 40rem;
+  margin: clamp(1.75rem, 4vh, 2.5rem) 0 0;
+  color: var(--pa-ink-soft);
+  font-size: 1rem;
+}
+
+@container (max-width: 48rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 26rem) {
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

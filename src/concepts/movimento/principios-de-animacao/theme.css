@@ -1,0 +1,151 @@
+/*
+ * Pele da tela "Princípios de animação": papel claro, tinta quase preta e
+ * quatro cores fortes, uma para cada trabalho do movimento (retorno,
+ * orientação, continuidade e atenção). A cor de um movimento diz, em toda a
+ * página, que pergunta ele responde.
+ *
+ * A letra dos títulos é a Anybody, que estica e encolhe na largura: é ela que
+ * comprime e estica o título da abertura. O texto corrido é a Figtree.
+ *
+ * O laboratório escreve data-pa-modo no elemento raiz. As três durações da
+ * página (--pa-fast, --pa-mid, --pa-slow) e a curva mudam com ele; por
+ * enfeite, até o menu passa a balançar.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..700&display=swap');
+
+[data-concept='principios-de-animacao'] {
+  --pa-paper: #f5f2ea;
+  --pa-paper-deep: #ebe6da;
+  --pa-ink: #16161d;
+  --pa-ink-soft: #4b4a52;
+  --pa-orange: #ff5a1f;
+  --pa-blue: #2f55ff;
+  --pa-green: #00a173;
+  --pa-yellow: #ffc21a;
+  /* A letra sobre cada cor: só o azul pede branco. */
+  --pa-on-blue: #ffffff;
+
+  /* A largura que o menu ocupa ao lado do conteúdo (zero quando vira gaveta). */
+  --pa-menu: calc(var(--menu-width) + var(--menu-inset) * 2);
+
+  /* As durações e a curva: com propósito, curtas e decididas. */
+  --pa-fast: 120ms;
+  --pa-mid: 260ms;
+  --pa-slow: 460ms;
+  --pa-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --page-bg: var(--pa-paper);
+  --page-fg: var(--pa-ink);
+  --page-muted: var(--pa-ink-soft);
+  --page-accent: #c7350a;
+  --page-rule: rgb(22 22 29 / 0.16);
+
+  --font-display: 'Anybody', 'Arial Black', sans-serif;
+  --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  /* Menu: o mesmo papel, separado por um fio de tinta. */
+  --menu-inset: 0px;
+  --menu-bg: var(--pa-paper);
+  --menu-fg: var(--pa-ink);
+  --menu-muted: #3d3c44;
+  --menu-accent: #c7350a;
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid rgb(22 22 29 / 0.16);
+  --menu-radius: 0px;
+  --menu-shadow: inset -2px 0 0 var(--pa-ink);
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  caret-color: var(--pa-orange);
+  scrollbar-color: var(--pa-ink) var(--pa-paper);
+}
+
+@media (max-width: 900px) {
+  [data-concept='principios-de-animacao'] {
+    --pa-menu: 0px;
+  }
+}
+
+/* ---------- Por enfeite: lento, com sobra, e tudo balança ---------- */
+
+[data-concept='principios-de-animacao'][data-pa-modo='enfeite'] {
+  --pa-fast: 900ms;
+  --pa-mid: 1300ms;
+  --pa-slow: 1800ms;
+  /* Passa do ponto e volta, duas vezes: a curva do exagero. */
+  --pa-ease: cubic-bezier(0.6, -0.6, 0.3, 1.9);
+}
+
+[data-concept='principios-de-animacao'][data-pa-modo='enfeite'] #menu li li {
+  animation: pa-sway 2.4s ease-in-out infinite;
+}
+
+[data-concept='principios-de-animacao'][data-pa-modo='enfeite'] #menu li li:nth-child(2n) {
+  animation-delay: -0.8s;
+  animation-duration: 2s;
+}
+
+[data-concept='principios-de-animacao'][data-pa-modo='enfeite'] #menu li li:nth-child(3n) {
+  animation-delay: -1.5s;
+  animation-duration: 2.9s;
+}
+
+@keyframes pa-sway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(6px) rotate(-1.5deg);
+  }
+}
+
+/* ---------- Parada: nada se move, em lugar nenhum ---------- */
+
+[data-concept='principios-de-animacao'][data-pa-modo='parada'] {
+  --pa-fast: 0ms;
+  --pa-mid: 0ms;
+  --pa-slow: 0ms;
+}
+
+[data-concept='principios-de-animacao'][data-pa-modo='parada'] *,
+[data-concept='principios-de-animacao'][data-pa-modo='parada'] *::before,
+[data-concept='principios-de-animacao'][data-pa-modo='parada'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------- A troca dos cartões (a página guarda uma foto antes e depois e
+   o navegador anima a diferença) ---------- */
+
+[data-concept='principios-de-animacao']::view-transition-group(*) {
+  animation-duration: var(--pa-mid);
+  animation-timing-function: var(--pa-ease);
+}
+
+[data-concept='principios-de-animacao']::view-transition-old(*),
+[data-concept='principios-de-animacao']::view-transition-new(*) {
+  animation-duration: var(--pa-mid);
+  /* O conteúdo estica junto com o cartão, sem se deformar. */
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* A página em volta dos cartões não participa da troca: só eles se movem. */
+[data-concept='principios-de-animacao'] {
+  view-transition-name: none;
+}
+
+[data-concept='principios-de-animacao'] ::selection {
+  background: var(--pa-yellow);
+  color: var(--pa-ink);
+}
+
+[data-concept='principios-de-animacao'] :focus-visible {
+  outline: 3px solid var(--pa-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--pa-yellow);
+}

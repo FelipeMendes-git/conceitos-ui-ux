@@ -1,0 +1,322 @@
+/*
+ * Os cinco princípios, em linhas: palco, nome e frase. Cada palco é um
+ * quadrado de 88 px com formas simples; a cor gira entre as quatro da página.
+ */
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  --tone: var(--pa-orange);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.item:nth-child(4n + 2) {
+  --tone: var(--pa-blue);
+}
+
+.item:nth-child(4n + 3) {
+  --tone: var(--pa-green);
+}
+
+.item:nth-child(4n + 4) {
+  --tone: var(--pa-yellow);
+}
+
+/* A lista chega em sequência, na ordem de leitura. */
+.list[data-seen] .item {
+  animation: rise var(--pa-mid) var(--pa-ease) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.stage {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--pa-ink);
+  cursor: pointer;
+  transition: transform var(--pa-fast) var(--pa-ease);
+}
+
+.stage:active {
+  transform: scale(0.94);
+}
+
+/* O chão do palco. */
+.stage::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  left: 10px;
+  height: 2px;
+  background: rgb(245 242 234 / 0.25);
+}
+
+.run {
+  position: absolute;
+  inset: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 850;
+  font-stretch: 105%;
+  line-height: 1.05;
+}
+
+.text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.note {
+  max-width: 44rem;
+  margin: 2rem 0 0;
+  color: var(--pa-ink-soft);
+  font-size: 1rem;
+}
+
+/* ---------- As formas ---------- */
+
+.ball {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--tone);
+  transform-origin: 50% 100%;
+}
+
+/* As animações só rodam depois que a lista é vista (e a cada clique). */
+.list[data-seen] .run * {
+  animation-duration: calc(var(--pa-slow) * 2);
+  animation-timing-function: var(--pa-ease);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--pa-mid) + var(--i, 0) * 0ms);
+}
+
+/* Antecipação: recua, e só então dispara. */
+[data-trick='antecipacao'] .ball {
+  left: 72%;
+  border-radius: 11px;
+}
+
+.list[data-seen] [data-trick='antecipacao'] .ball {
+  animation-name: anticipate;
+}
+
+@keyframes anticipate {
+  0% {
+    left: 26%;
+    transform: none;
+  }
+  35% {
+    left: 18%;
+    transform: scale(1.2, 0.8);
+  }
+  50% {
+    left: 18%;
+    transform: scale(1.2, 0.8);
+  }
+  75% {
+    left: 76%;
+    transform: scale(1.5, 0.75);
+  }
+  100% {
+    left: 72%;
+    transform: none;
+  }
+}
+
+/* Comprimir e esticar: cai esticada, achata no chão, volta. */
+.list[data-seen] [data-trick='comprimir'] .ball {
+  animation-name: squash;
+  animation-timing-function: linear;
+}
+
+@keyframes squash {
+  0% {
+    transform: translateY(-58px) scale(0.85, 1.2);
+  }
+  40% {
+    transform: translateY(0) scale(0.85, 1.2);
+  }
+  50% {
+    transform: translateY(0) scale(1.45, 0.6);
+  }
+  62% {
+    transform: translateY(-22px) scale(0.92, 1.1);
+  }
+  78% {
+    transform: translateY(0) scale(1.15, 0.85);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Sequência: três barras que chegam uma depois da outra. */
+.bar {
+  position: absolute;
+  left: 14px;
+  width: 60px;
+  height: 10px;
+  background: var(--tone);
+  top: calc(20px + var(--n) * 18px);
+}
+
+.list[data-seen] .run .bar {
+  animation-name: settle;
+  animation-duration: calc(var(--pa-slow) * 1.3);
+  animation-delay: calc(var(--pa-mid) + var(--n) * var(--pa-fast));
+}
+
+@keyframes settle {
+  0% {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Uma coisa em cena: só o do meio cresce; os outros apagam. */
+.spot {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: rgb(245 242 234 / 0.35);
+  left: calc(12px + var(--n) * 24px);
+}
+
+.spot[data-lead] {
+  background: var(--tone);
+  transform: scale(1.6);
+}
+
+.list[data-seen] .run .spot {
+  animation-name: dim;
+}
+
+.list[data-seen] .run .spot[data-lead] {
+  animation-name: lead;
+}
+
+@keyframes dim {
+  0% {
+    background: var(--tone);
+  }
+}
+
+@keyframes lead {
+  0% {
+    background: var(--tone);
+    transform: none;
+  }
+  60% {
+    transform: scale(1.9);
+  }
+}
+
+/* Arcos: a bola faz curva, e as marcas mostram por onde ela passou. */
+.skin,
+[data-trick='arcos'] .ball {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  margin: 0;
+  offset-path: path('M 16 62 Q 44 -4 72 62');
+  offset-rotate: 0deg;
+}
+
+.skin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  opacity: 0.45;
+  offset-distance: calc(var(--t) * 100%);
+}
+
+[data-trick='arcos'] .ball {
+  width: 18px;
+  height: 18px;
+  offset-distance: 100%;
+}
+
+.list[data-seen] [data-trick='arcos'] .ball {
+  animation-name: arc;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes arc {
+  0% {
+    offset-distance: 0%;
+  }
+}
+
+/* Por enfeite, os cinco palcos rodam sem parar, todos ao mesmo tempo. */
+:global([data-pa-modo='enfeite']) .list[data-seen] .run * {
+  animation-iteration-count: infinite;
+  animation-delay: 0ms;
+}
+
+@container (max-width: 60rem) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item {
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 1rem;
+  }
+
+  .stage {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+}

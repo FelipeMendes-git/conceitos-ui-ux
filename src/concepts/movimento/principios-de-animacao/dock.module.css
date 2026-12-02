@@ -1,0 +1,190 @@
+/*
+ * O laboratório fixo: uma barra de tinta no pé da janela, no meio da área ao
+ * lado do menu. No celular, ocupa a largura toda.
+ */
+
+.dock {
+  position: fixed;
+  bottom: 1rem;
+  left: calc(var(--pa-menu) + (100vw - var(--pa-menu)) / 2);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: min(100vw - var(--pa-menu) - 2rem, 58rem);
+  padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+  background: var(--pa-ink);
+  color: var(--pa-paper);
+  font-family: var(--font-body);
+  box-shadow: 0 10px 30px -12px rgb(22 22 29 / 0.55);
+  transform: translateX(-50%);
+}
+
+.modes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(245 242 234 / 0.1);
+}
+
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A marca da opção escolhida, e as duas cópias que vêm atrás. */
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 3);
+  height: 100%;
+  background: var(--pa-yellow);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform var(--pa-mid) var(--pa-ease);
+}
+
+.thumb[data-ghost='1'] {
+  background: var(--pa-orange);
+  opacity: 0.55;
+  transition-delay: 45ms;
+}
+
+.thumb[data-ghost='2'] {
+  background: var(--pa-blue);
+  opacity: 0.4;
+  transition-delay: 90ms;
+}
+
+.mode {
+  position: relative;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--pa-fast) var(--pa-ease),
+    transform var(--pa-fast) var(--pa-ease);
+}
+
+/* O botão afunda quando é apertado: retorno. */
+.mode:active {
+  transform: scale(0.94);
+}
+
+.mode:has(:checked) {
+  color: var(--pa-ink);
+}
+
+.mode:has(:focus-visible) {
+  outline: 3px solid var(--pa-paper);
+  outline-offset: 2px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* O aviso: entra de baixo, com a cor do trabalho que o movimento fez. */
+.ticker {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  animation: ticker-in var(--pa-mid) var(--pa-ease) both;
+}
+
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+.job {
+  padding: 0.05rem 0.4rem;
+  background: var(--pa-paper);
+  color: var(--pa-ink);
+}
+
+.ticker[data-job='retorno'] .job {
+  background: var(--pa-orange);
+}
+
+.ticker[data-job='orientacao'] .job {
+  background: var(--pa-blue);
+  color: var(--pa-on-blue);
+}
+
+.ticker[data-job='continuidade'] .job {
+  background: var(--pa-green);
+}
+
+.ticker[data-job='atencao'] .job {
+  background: var(--pa-yellow);
+}
+
+.ticker[data-job='enfeite'] .job {
+  background: linear-gradient(90deg, var(--pa-orange), var(--pa-yellow), var(--pa-green), var(--pa-blue));
+  color: var(--pa-ink);
+}
+
+/* Por enfeite, a própria barra não para de flutuar. */
+:global([data-pa-modo='enfeite']) .dock {
+  animation: dock-float 2.8s ease-in-out infinite;
+}
+
+@keyframes dock-float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px) rotate(-0.6deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .dock {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    gap: 0.4rem;
+    padding: 0.55rem 0.75rem 0.7rem;
+    grid-template-columns: minmax(0, 1fr);
+    transform: none;
+  }
+
+  :global([data-pa-modo='enfeite']) .dock {
+    animation-name: dock-float-wide;
+  }
+
+  @keyframes dock-float-wide {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  .ticker {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .mode {
+    padding: 0.55rem 0.3rem;
+    font-size: 0.85rem;
+  }
+}

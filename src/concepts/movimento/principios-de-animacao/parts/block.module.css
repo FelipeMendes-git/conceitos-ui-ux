@@ -1,0 +1,137 @@
+/*
+ * Um bloco: a coluna comum, o número no círculo de quadro-chave, o título
+ * largo e pesado. A entrada acontece em sequência (círculo, número, título,
+ * frase, conteúdo), uma coisa de cada vez.
+ */
+
+.block {
+  max-width: var(--pa-col);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 9vh, 6rem) var(--pa-gutter) 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+}
+
+.number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-stretch: 80%;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 190;
+  stroke-dashoffset: 190;
+  transition: stroke-dashoffset var(--pa-slow) var(--pa-ease);
+}
+
+.title {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 3.4cqi, 3.6rem);
+  font-weight: 850;
+  /* Entra estreito e se alarga até a largura final. */
+  font-stretch: 70%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateX(-0.6em);
+  transition:
+    opacity var(--pa-mid) var(--pa-ease) calc(var(--pa-fast) * 1.5),
+    transform var(--pa-mid) var(--pa-ease) calc(var(--pa-fast) * 1.5),
+    font-stretch var(--pa-slow) var(--pa-ease) calc(var(--pa-fast) * 1.5);
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 1.1rem 0 0;
+  color: var(--pa-ink-soft);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity var(--pa-mid) var(--pa-ease) calc(var(--pa-fast) * 3);
+}
+
+.body {
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(1.2rem);
+  transition:
+    opacity var(--pa-mid) var(--pa-ease) calc(var(--pa-fast) * 4),
+    transform var(--pa-mid) var(--pa-ease) calc(var(--pa-fast) * 4);
+}
+
+/* Depois de visto: tudo no lugar. */
+.block[data-seen] .ring {
+  stroke-dashoffset: 0;
+}
+
+.block[data-seen] .title {
+  opacity: 1;
+  transform: none;
+  font-stretch: 125%;
+}
+
+.block[data-seen] :is(.lede, .body) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Parada: nada espera para aparecer. */
+:global([data-pa-modo='parada']) .ring {
+  stroke-dashoffset: 0;
+}
+
+:global([data-pa-modo='parada']) :is(.title, .lede, .body) {
+  opacity: 1;
+  transform: none;
+  font-stretch: 125%;
+}
+
+/* Por enfeite: o título balança e o círculo gira sem parar. */
+:global([data-pa-modo='enfeite']) .block[data-seen] .title {
+  animation: wobble 2.2s ease-in-out infinite;
+}
+
+:global([data-pa-modo='enfeite']) .block[data-seen] .number {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0) translateY(0);
+  }
+  30% {
+    transform: rotate(-2deg) translateY(-4px);
+  }
+  70% {
+    transform: rotate(1.5deg) translateY(3px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

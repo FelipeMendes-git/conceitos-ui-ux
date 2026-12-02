@@ -1,0 +1,107 @@
+/*
+ * As réguas de tempo: o número (que é o botão), o que cabe naquela duração e
+ * a faixa que se enche em ritmo constante.
+ */
+
+.rows {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--pa-ink);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--page-rule);
+}
+
+.play {
+  justify-self: start;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--pa-ink);
+  background: var(--pa-paper);
+  color: var(--pa-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform var(--pa-fast) var(--pa-ease),
+    background var(--pa-fast) var(--pa-ease);
+}
+
+.play:hover {
+  background: var(--pa-yellow);
+}
+
+.play:active {
+  transform: scale(0.94);
+}
+
+.ms {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 850;
+  font-stretch: 110%;
+  font-variant-numeric: tabular-nums;
+}
+
+.what {
+  display: grid;
+  min-width: 0;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.note {
+  color: var(--pa-ink-soft);
+  font-size: 0.95rem;
+}
+
+.track {
+  position: relative;
+  height: 1.1rem;
+  background: var(--pa-paper-deep);
+  overflow: hidden;
+}
+
+/* A faixa, do comprimento da duração (1.200 ms é a régua inteira). Ela se
+   enche em ritmo constante: todas andam na mesma velocidade, e a mais longa
+   é a que demora mais. */
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--w) * 100%);
+  background: var(--pa-green);
+  transform-origin: left;
+}
+
+.row[data-slow] .fill {
+  background: var(--pa-orange);
+}
+
+.fill[data-run] {
+  animation: fill var(--ms) linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@container (max-width: 44rem) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .track {
+    grid-column: 1 / -1;
+  }
+}

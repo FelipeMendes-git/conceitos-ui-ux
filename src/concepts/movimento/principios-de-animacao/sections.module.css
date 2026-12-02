@@ -1,0 +1,248 @@
+/*
+ * Os blocos curtos do fim. Toda lista entra em sequência quando o bloco é
+ * visto (o Block marca data-seen na seção).
+ */
+
+:global(section[data-seen]) :is(.says, .fit, .costs, .origin) > * {
+  animation: in var(--pa-mid) var(--pa-ease) both;
+  animation-delay: calc(var(--pa-mid) + var(--i) * 70ms);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.says > div {
+  padding-top: 0.9rem;
+  border-top: 0.4rem solid var(--pa-ink);
+}
+
+.says > div:nth-child(1) {
+  border-color: var(--pa-green);
+}
+
+.says > div:nth-child(2) {
+  border-color: var(--pa-blue);
+}
+
+.says > div:nth-child(3) {
+  border-color: var(--pa-orange);
+}
+
+.says dt {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 850;
+  font-stretch: 110%;
+}
+
+.says dd {
+  margin: 0.35rem 0 0;
+}
+
+/* ---------- Onde aplicar ---------- */
+
+.fit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit li {
+  padding: 1rem 1.1rem 1.15rem;
+  background: var(--pa-paper-deep);
+}
+
+.fitType {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 850;
+  font-stretch: 105%;
+}
+
+/* O veredito: um marcador cheio (funciona) ou pela metade (ressalvas),
+   sempre com a palavra ao lado. */
+.fitVerdict {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fitVerdict::before {
+  content: '';
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--pa-ink);
+  border-radius: 50%;
+  background: var(--pa-green);
+}
+
+[data-verdict='warn'] .fitVerdict::before {
+  background: linear-gradient(90deg, var(--pa-yellow) 50%, transparent 50%);
+}
+
+[data-verdict='avoid'] .fitVerdict::before {
+  background: transparent;
+}
+
+.fitWhy {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ---------- Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+}
+
+.costs dt {
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.costs dd {
+  margin: 0;
+}
+
+.figure {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2cqi, 3rem);
+  font-weight: 900;
+  font-stretch: 120%;
+  line-height: 1;
+}
+
+.costs > div:nth-child(1) .figure {
+  color: #c7350a;
+}
+
+.costs > div:nth-child(2) .figure {
+  color: var(--pa-blue);
+}
+
+.costs > div:nth-child(3) .figure {
+  color: #007653;
+}
+
+/* ---------- De onde veio ---------- */
+
+.origin {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+}
+
+/* O fio da linha do tempo, que se desenha de cima para baixo. */
+.origin::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0;
+  width: 3px;
+  background: var(--pa-ink);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform var(--pa-slow) var(--pa-ease) var(--pa-mid);
+}
+
+:global(section[data-seen]) .origin::before,
+:global([data-pa-modo='parada']) .origin::before {
+  transform: none;
+}
+
+.origin li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.when {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-stretch: 115%;
+}
+
+.origin p {
+  margin: 0;
+  max-width: 44rem;
+}
+
+/* ---------- Para ir além ---------- */
+
+.related {
+  max-width: 48rem;
+}
+
+.related a {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 110%;
+}
+
+/* Por enfeite, tudo o que é lista também balança. */
+:global([data-pa-modo='enfeite']) :global(section[data-seen]) :is(.says, .fit, .costs, .origin) > * {
+  animation: sway 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+
+@keyframes sway {
+  50% {
+    transform: translateY(-5px) rotate(-0.8deg);
+  }
+}
+
+@container (max-width: 52rem) {
+  .says,
+  .fit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 36rem) {
+  .says,
+  .fit,
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .origin li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
