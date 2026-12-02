@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-29_de_72-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-30_de_72-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -54,13 +54,13 @@ O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho 
 | Estilos visuais | 17 | 17 |
 | Cores | 9 | 3 |
 | 3D e efeitos | 7 | 4 |
-| Movimento | 7 | 2 |
+| Movimento | 7 | 3 |
 | Padrões de interface | 11 | 2 |
 | Tipografia | 6 | 1 |
 | Experiência do usuário | 10 | 0 |
 | Composição | 5 | 0 |
 
-**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
+**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Estilo suíço; Retrô e Y2K; Memphis; Brutalismo e neobrutalismo; Flat design; Material Design; Esqueumorfismo; Claymorphism; Bento grid; Modo escuro e estética dark; Aurora e gradientes; Editorial; Círculo cromático; Regra 60-30-10; Gradientes; 3D na web; Partículas; Câmera guiada pela rolagem; Física na interface; Ritmo do movimento; Animações de rolagem; GSAP e sites premiados; Skeleton; Estados de um botão; Personalidade das fontes.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
