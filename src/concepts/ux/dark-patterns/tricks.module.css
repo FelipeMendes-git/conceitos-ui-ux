@@ -1,0 +1,137 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem clamp(1.25rem, 3cqi, 2.25rem);
+}
+
+.item {
+  min-width: 0;
+}
+
+/* Altura fixa para a linha não pular quando a peça muda de estado. */
+.piece {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 15.5rem;
+  margin-bottom: 1.1rem;
+  padding: 1.5rem clamp(1.1rem, 2.5cqi, 2rem);
+  border-radius: var(--dp-radius);
+  background: var(--dp-card);
+  color: var(--dp-card-ink);
+}
+
+.name {
+  font-family: var(--dp-display);
+  font-size: 1.5rem;
+  font-weight: var(--dp-display-weight);
+  line-height: 1.2;
+  text-transform: var(--dp-case);
+}
+
+.name + p {
+  max-width: 36rem;
+  margin-top: 0.4rem;
+}
+
+.ask {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.yes,
+.no,
+.plain {
+  min-height: 3.1rem;
+  padding: 0.4rem 1.4rem;
+  border-radius: var(--dp-radius);
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 700;
+}
+
+.plain {
+  margin-top: 1rem;
+}
+
+.choice[data-tricky='true'] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.choice[data-tricky='true'] .yes {
+  min-height: 4rem;
+  padding: 0.4rem 1.8rem;
+  background: var(--dp-shout);
+  box-shadow: none;
+  color: var(--dp-ink);
+  font-family: var(--dp-display);
+  font-size: clamp(1.2rem, 2.6cqi, 1.65rem);
+  font-weight: 400;
+}
+
+/* Miúdo, mas com 24 px de altura e contraste de sobra: a lição é o
+   desequilíbrio, não deixar alguém preso. */
+.choice[data-tricky='true'] .no,
+.small {
+  min-height: 1.75rem;
+  padding: 0.1rem 0.25rem;
+  box-shadow: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.result {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+}
+
+.check {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--dp-card-ink);
+}
+
+.check[data-tricky='true'] {
+  align-items: flex-start;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.check[data-tricky='true'] input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.clock {
+  font-size: clamp(3.2rem, 8cqi, 5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+@container (max-width: 46rem) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

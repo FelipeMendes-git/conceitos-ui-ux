@@ -1,0 +1,60 @@
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vh, 3.5rem) var(--gutter) 0;
+}
+
+.theme {
+  font-weight: 600;
+}
+
+.title {
+  margin-top: 0.15em;
+  font-family: var(--dp-display);
+  font-size: clamp(3.1rem, var(--dp-title), 12.5rem);
+  font-weight: var(--dp-display-weight);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: var(--dp-case);
+}
+
+.under {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 5cqi, 4rem);
+  margin-top: clamp(1.5rem, 5vh, 2.75rem);
+}
+
+.lede {
+  font-size: clamp(1.25rem, 2.4cqi, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.status {
+  min-height: 3.2em;
+}
+
+.toggle {
+  min-height: 3.6rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.6rem;
+  border-radius: var(--dp-radius);
+  background: var(--dp-ink);
+  color: var(--dp-ground);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@container (max-width: 46rem) {
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

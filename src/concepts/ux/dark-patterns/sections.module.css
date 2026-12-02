@@ -1,0 +1,52 @@
+.name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 4cqi, 3rem);
+}
+
+.terms dd {
+  margin-top: 0.4rem;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.25rem clamp(1rem, 3cqi, 2.5rem);
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--dp-ink);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 5cqi, 4rem);
+}
+
+.figures p {
+  max-width: 36rem;
+}
+
+.figure {
+  display: block;
+  font-size: clamp(2.5rem, 6cqi, 4rem);
+  line-height: 1.15;
+}
+
+.further {
+  margin-top: 3rem;
+}
+
+@container (max-width: 46rem) {
+  .terms,
+  .place,
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

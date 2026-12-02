@@ -1,0 +1,81 @@
+/*
+ * Pele da tela "Dark patterns".
+ *
+ * Dois lados, escolhidos no laboratório (lab.js, data-dp-mode):
+ *   truque    laranja de liquidação, letra de cartaz, botão que grita
+ *   honesto   azul muito claro, letra comum, botões iguais
+ *
+ * Alfa Slab One nos títulos do truque; Hind no resto. As listras são fracas de
+ * propósito: incomodam, mas o texto continua acima de 4,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Hind:wght@400;500;600;700&display=swap');
+
+[data-concept='dark-patterns'] {
+  --dp-ground: #ff7a33;
+  --dp-panel: #ff9257;
+  --dp-ink: #210800;
+  --dp-card: #210800;
+  --dp-card-ink: #ffe9dc;
+  --dp-shout: #c8f31d;
+  --dp-radius: 0.4rem;
+  --dp-pattern: none;
+  --dp-display: 'Alfa Slab One', 'Rockwell Extra Bold', Rockwell, serif;
+  --dp-display-weight: 400;
+  --dp-title: 13.5cqi;
+  --dp-case: none;
+
+  --page-bg: var(--dp-ground);
+  --page-fg: var(--dp-ink);
+  --page-muted: var(--dp-ink);
+  --page-accent: var(--dp-ink);
+  --page-rule: var(--dp-ink);
+
+  --font-display: 'Hind', 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-bg: var(--dp-panel);
+  --menu-fg: var(--dp-ink);
+  --menu-muted: var(--dp-ink);
+  --menu-accent: var(--dp-ink);
+  --menu-divider: 2px solid var(--dp-ink);
+  --menu-font: var(--font-body);
+
+  scrollbar-color: var(--dp-ink) var(--dp-ground);
+}
+
+[data-concept='dark-patterns'][data-dp-mode='honesto'] {
+  --dp-ground: #eaf1f8;
+  --dp-panel: #dbe6f1;
+  --dp-ink: #10273d;
+  --dp-card: #ffffff;
+  --dp-card-ink: #10273d;
+  --dp-display: 'Hind', 'Segoe UI', system-ui, sans-serif;
+  --dp-display-weight: 700;
+  --dp-title: 15cqi;
+}
+
+[data-concept='dark-patterns'][data-dp-caps='true'] {
+  --dp-case: uppercase;
+}
+
+[data-concept='dark-patterns'][data-dp-stripes='true'] {
+  --dp-pattern: repeating-linear-gradient(
+    -45deg,
+    transparent 0 1.1rem,
+    color-mix(in srgb, var(--dp-ink) 20%, transparent) 1.1rem 2.2rem
+  );
+}
+
+[data-concept='dark-patterns'] ::selection {
+  background: var(--dp-ink);
+  color: var(--dp-ground);
+}
+
+/* O contorno de foco é duplo: aparece sobre o fundo e sobre as peças escuras. */
+[data-concept='dark-patterns'] :focus-visible {
+  outline: 3px solid var(--dp-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--dp-card-ink);
+}
