@@ -1,0 +1,181 @@
+/*
+ * Pele da tela "Estados de carregamento".
+ *
+ * Um instrumento de medir tempo: fundo grafite com grade de milímetros, letra
+ * de painel (Chivo) e números de cronômetro (Chivo Mono). Cada faixa de
+ * espera tem a sua cor, do cinza (nada) ao coral (porcentagem): quanto mais
+ * longa a espera, mais quente o sinal.
+ *
+ * O laboratório (loading.js) escreve no elemento raiz:
+ *   data-ld-busy    a página está carregando
+ *   data-ld-show    o indicador à vista: giro | topo | porcento
+ *   data-ld-finish  o indicador está se despedindo
+ *   data-ld-block   tudo | parte
+ *   data-ld-label   on | off
+ *
+ * Classes que este arquivo desenha:
+ *   .ld-part   uma parte da página que espera (esmaece enquanto carrega)
+ *   .ld-num    o número de uma seção (vira o ícone girando)
+ *   .ld-spin   o ícone que gira: doze traços num círculo, um aceso por vez
+ *
+ * Contraste (WCAG 2): a tinta passa de 16:1 sobre o grafite; o texto de
+ * apoio, de 7:1; o coral, de 6,9:1; a tinta escura sobre o coral dos botões,
+ * de 6,9:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700;800;900&family=Chivo+Mono:wght@400;500;600&display=swap');
+
+[data-concept='estados-de-carregamento'] {
+  --ld-ground: #0e1113;
+  --ld-panel: #151a1d;
+  --ld-panel-2: #1b2125;
+  --ld-line: #2a3237;
+  --ld-grid: rgb(255 255 255 / 0.028);
+  --ld-ink: #eef1ec;
+  --ld-muted: #9aa39f;
+  --ld-dark: #0e1113;
+
+  /* As quatro faixas de espera. */
+  --ld-b0: #6f7975;
+  --ld-b1: #7ee0b5;
+  --ld-b2: #ffc24b;
+  --ld-b3: #ff6a3d;
+  --ld-accent: var(--ld-b3);
+
+  --ld-display: 'Chivo', system-ui, sans-serif;
+  --ld-body: 'Chivo', system-ui, sans-serif;
+  --ld-mono: 'Chivo Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--ld-ground);
+  --page-fg: var(--ld-ink);
+  --page-muted: var(--ld-muted);
+  --page-accent: var(--ld-accent);
+  --page-rule: var(--ld-line);
+
+  --font-display: var(--ld-display);
+  --font-body: var(--ld-body);
+
+  /* ---------- Menu: um painel de instrumento ---------- */
+  --menu-inset: 12px;
+  --menu-bg: #121619;
+  --menu-fg: var(--ld-ink);
+  --menu-muted: var(--ld-muted);
+  --menu-accent: var(--ld-accent);
+  --menu-border: 1px solid var(--ld-line);
+  --menu-divider: 1px solid var(--ld-line);
+  --menu-radius: 6px;
+  --menu-shadow: 0 20px 40px rgb(0 0 0 / 0.35);
+  --menu-blur: none;
+  --menu-font: var(--ld-body);
+
+  color-scheme: dark;
+  scrollbar-color: #39434a var(--ld-ground);
+}
+
+[data-concept='estados-de-carregamento'] ::selection {
+  background: var(--ld-b2);
+  color: var(--ld-dark);
+}
+
+[data-concept='estados-de-carregamento'] :focus-visible {
+  outline: 2px solid var(--ld-b2);
+  outline-offset: 3px;
+}
+
+/* ---------- A página esmaece enquanto espera ----------
+   Só quando há um indicador à vista: sem indicador, nada muda, e é essa a
+   lição da opção "Nenhum". Na espera longa com a página livre, também
+   não: a porcentagem fica no canto e a leitura segue. */
+
+[data-concept='estados-de-carregamento'] .ld-part {
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+
+[data-concept='estados-de-carregamento'][data-ld-busy][data-ld-show]:not([data-ld-show='porcento'][data-ld-block='parte'])
+  .ld-part {
+  opacity: 0.38;
+  filter: saturate(0.4);
+}
+
+/* Durante a espera, o cursor diz "ocupado" sobre o que espera. */
+[data-concept='estados-de-carregamento'][data-ld-busy][data-ld-show] .ld-part,
+[data-concept='estados-de-carregamento'][data-ld-busy][data-ld-show][data-ld-block='tudo'] body {
+  cursor: progress;
+}
+
+/* ---------- O ícone que gira ----------
+   Doze traços num anel; um degradê em cone acende um traço e apaga os
+   outros aos poucos, e o conjunto gira em doze passos, como um relógio. */
+
+[data-concept='estados-de-carregamento'] .ld-spin {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 8%, currentColor 100%);
+  -webkit-mask:
+    radial-gradient(circle, transparent 0 46%, #000 47%),
+    repeating-conic-gradient(#000 0 14deg, transparent 14deg 30deg);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle, transparent 0 46%, #000 47%),
+    repeating-conic-gradient(#000 0 14deg, transparent 14deg 30deg);
+  mask-composite: intersect;
+  animation: ld-turn 0.9s steps(12) infinite;
+}
+
+@keyframes ld-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* O número de cada seção vira o ícone, na cor da faixa "gira no lugar". */
+[data-concept='estados-de-carregamento'] .ld-num {
+  position: relative;
+}
+
+[data-concept='estados-de-carregamento'][data-ld-busy][data-ld-show='giro'] .ld-num > span {
+  visibility: hidden;
+}
+
+[data-concept='estados-de-carregamento'][data-ld-busy][data-ld-show='giro'] .ld-num::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.6em;
+  height: 1.6em;
+  margin: -0.8em 0 0 -0.8em;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 8%, var(--ld-b1) 100%);
+  -webkit-mask:
+    radial-gradient(circle, transparent 0 46%, #000 47%),
+    repeating-conic-gradient(#000 0 14deg, transparent 14deg 30deg);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle, transparent 0 46%, #000 47%),
+    repeating-conic-gradient(#000 0 14deg, transparent 14deg 30deg);
+  mask-composite: intersect;
+  animation: ld-turn 0.9s steps(12) infinite;
+}
+
+/* ---------- Menos movimento ----------
+   O ícone para de girar e pulsa devagar: continua dizendo "ocupado" sem
+   rodar. A barra e a porcentagem seguem, porque informam. */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='estados-de-carregamento'] .ld-spin,
+  [data-concept='estados-de-carregamento'][data-ld-busy][data-ld-show='giro'] .ld-num::after {
+    animation: ld-breathe 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ld-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}

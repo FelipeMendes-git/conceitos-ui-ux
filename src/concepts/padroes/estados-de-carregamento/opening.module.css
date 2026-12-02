@@ -1,0 +1,332 @@
+/* A abertura: o nome em letra grande e o laboratório numa faixa logo abaixo. */
+
+.opening {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 6vh, 3.5rem) var(--gutter) 0;
+}
+
+.eyebrow {
+  color: var(--ld-muted);
+  font-family: var(--ld-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- O nome ---------- */
+
+.hero {
+  display: grid;
+  gap: 1.1rem;
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+/* O título enche da esquerda para a direita quando a página carrega com
+   porcentagem: ele vira a barra. */
+.title {
+  max-width: 14ch;
+  font-family: var(--ld-display);
+  font-size: clamp(2.9rem, 10cqi, 7.6rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+}
+
+.title[data-filling] {
+  background: linear-gradient(
+    90deg,
+    var(--ld-b3) calc(var(--p) * 100%),
+    rgb(238 241 236 / 0.22) calc(var(--p) * 100%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  max-width: 36rem;
+  color: var(--ld-muted);
+  font-size: clamp(1.1rem, 2.1cqi, 1.3rem);
+  line-height: 1.5;
+}
+
+/* ---------- O laboratório ---------- */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.4rem 2rem;
+  padding: clamp(1.1rem, 3cqi, 1.8rem);
+  border: 1px solid var(--ld-line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 40%),
+    var(--ld-panel);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+.labHead {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+}
+
+.labTitle {
+  font-family: var(--ld-display);
+  font-size: clamp(1.4rem, 3cqi, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.go,
+.status {
+  grid-column: 1 / -1;
+}
+
+@container (max-width: 52rem) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.6rem;
+  color: var(--ld-muted);
+  font-family: var(--ld-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.waits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@container (max-width: 30rem) {
+  .waits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* Cada espera leva no alto a cor da faixa em que cai. */
+.face {
+  display: grid;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.7rem 0.75rem 0.65rem;
+  border: 1px solid var(--ld-line);
+  border-radius: 6px;
+  background: var(--ld-panel-2);
+  box-shadow: inset 0 3px 0 var(--band, transparent);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.face[data-band='nada'] {
+  --band: var(--ld-b0);
+}
+.face[data-band='giro'] {
+  --band: var(--ld-b1);
+}
+.face[data-band='topo'] {
+  --band: var(--ld-b2);
+}
+.face[data-band='porcento'] {
+  --band: var(--ld-b3);
+}
+
+.time {
+  font-family: var(--ld-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.optionName {
+  color: var(--ld-muted);
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.small {
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+}
+
+.small .optionName {
+  color: var(--ld-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.auto .face {
+  border-style: dashed;
+}
+
+.option input:checked + .face {
+  border-color: var(--ld-ink);
+  background: #262e33;
+}
+
+.option input:checked + .face .optionName {
+  color: var(--ld-ink);
+}
+
+.option input:focus-visible + .face {
+  outline: 2px solid var(--ld-b2);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .option:hover .face {
+    border-color: #4a565d;
+  }
+}
+
+/* ---------- Carregar ---------- */
+
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  min-width: 13.5rem;
+  border: 0;
+  background: var(--ld-accent);
+  color: var(--ld-dark);
+  box-shadow: 0 3px 0 #a83a17;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    background-color 0.2s;
+}
+
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #a83a17;
+}
+
+/* O botão que espera: o ícone gira dentro dele e ele não aceita outro
+   clique. O ícone só ocupa espaço quando aparece; a largura mínima segura o
+   botão para ele não mudar de tamanho. */
+.btnSpin {
+  font-size: 1.15rem;
+}
+
+.primary:not([data-state='busy']) .btnSpin {
+  display: none;
+}
+
+.primary[data-state='busy'] {
+  background: #d9562f;
+  cursor: progress;
+}
+
+.primary[data-state='busy'] .btnSpin {
+  display: inline-block;
+}
+
+.secondary {
+  border: 1px solid var(--ld-line);
+  background: transparent;
+  color: var(--ld-ink);
+}
+
+.secondary:disabled {
+  color: #6c7672;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .secondary:not(:disabled):hover {
+    border-color: var(--ld-muted);
+  }
+}
+
+.status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 3em;
+  color: var(--ld-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--ld-b1);
+  transform: translateY(-0.05rem);
+}
+
+.dot[data-busy] {
+  background: var(--ld-b2);
+  animation: ld-blink 0.8s steps(2) infinite;
+}
+
+@keyframes ld-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.warn {
+  color: var(--ld-b2);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot[data-busy] {
+    animation: none;
+  }
+}

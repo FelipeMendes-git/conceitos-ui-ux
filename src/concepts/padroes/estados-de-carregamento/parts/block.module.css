@@ -1,0 +1,93 @@
+/* Uma seção da página. */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 5.5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1.1rem;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: 0.15rem;
+  border: 1px solid var(--ld-line);
+  border-radius: 50%;
+  color: var(--ld-b1);
+  font-family: var(--ld-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.headText {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--ld-display);
+  font-size: clamp(1.9rem, 4.6cqi, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 0.55rem;
+  color: var(--ld-muted);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* O fio sob o título: se desenha de novo, em coral, quando a página
+   termina de carregar. */
+.rule {
+  position: relative;
+  height: 1px;
+  margin: clamp(1.2rem, 3.5vh, 1.8rem) 0;
+  background: var(--ld-line);
+}
+
+.rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ld-b3);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+:global([data-ld-finish]) .rule::after {
+  /* Cabe no meio segundo em que a página se despede da espera. */
+  animation: ld-sweep 0.45s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+@keyframes ld-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-ld-finish]) .rule::after {
+    animation: none;
+  }
+}
