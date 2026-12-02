@@ -216,8 +216,18 @@ export class Stage {
       return m
     })
 
-    // A parede invisível: só a sombra aparece nela.
-    this.wallMaterial = new THREE.ShadowMaterial({ opacity: 0.3 })
+    // Os oito cantos do bloco de letras: placeWall() mede com eles até onde o
+    // título vai para trás quando gira.
+    const halfW = this.titleW / 2
+    const halfH = this.titleH / 2
+    this.titleCorners = [-halfW, halfW].flatMap((x) =>
+      [-halfH, halfH].flatMap((y) => [0, -(BASE_DEPTH + BEVEL * 2)].map((z) => new THREE.Vector3(x, y, z))),
+    )
+    this.corner = new THREE.Vector3()
+
+    // A parede invisível: só a sombra aparece nela. Ela não grava a
+    // profundidade, para nunca recortar um vidro desenhado depois dela.
+    this.wallMaterial = new THREE.ShadowMaterial({ opacity: 0.3, depthWrite: false })
     this.wall = new THREE.Mesh(new THREE.PlaneGeometry(this.titleW * 4, this.titleH * 5), this.wallMaterial)
     this.wall.receiveShadow = true
     this.title.add(this.letters, this.wall)
@@ -296,7 +306,6 @@ export class Stage {
     // Profundidade: de quase nada a quase três vezes a base.
     this.depthScale = 0.06 + (depth / 20) * 2.6
     this.letters.scale.z = this.depthScale
-    this.wall.position.z = -(BASE_DEPTH + BEVEL * 2) * this.depthScale - 0.06
 
     // Perspectiva
     this.camera = this.isOff('perspectiva') ? this.ortho : this.persp
@@ -327,6 +336,18 @@ export class Stage {
     this.ortho.updateProjectionMatrix()
   }
 
+  /* Encosta a parede no ponto mais fundo das letras. Inclinado, um lado do
+     título recua bem mais do que a espessura dele: com a parede parada, as
+     letras finas a atravessavam, o vidro sumia e a sombra se perdia. */
+  placeWall() {
+    this.letters.updateMatrix()
+    let back = 0
+    for (const c of this.titleCorners) {
+      back = Math.min(back, this.corner.copy(c).applyMatrix4(this.letters.matrix).z)
+    }
+    this.wall.position.z = back - 0.06
+  }
+
   /* Põe o título em cima da âncora e as formas nos seus lugares. */
   place(t) {
     const flat = this.camera === this.ortho
@@ -335,6 +356,7 @@ export class Stage {
     const scale = (r.width * unit) / (this.titleW * 1.04)
     this.title.position.set((r.left + r.width / 2 - this.w / 2) * unit, -(r.top + r.height / 2 - this.h / 2) * unit, 0)
     this.title.scale.setScalar(scale)
+    this.placeWall()
 
     // A luz principal segue o título, e a sombra cobre só ele.
     const reach = this.titleW * scale
