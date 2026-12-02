@@ -1,0 +1,127 @@
+/*
+ * A moldura: cada folha ocupa a área inteira ao lado do menu, de ponta a
+ * ponta e pelo menos da altura da janela, na cor dela. O conteúdo fica numa
+ * coluna só (--tp-col), no meio, com a mesma sobra dos dois lados.
+ */
+
+.page {
+  --tp-col: 70rem;
+  --tp-gutter: clamp(1.25rem, 5cqi, 4.5rem);
+
+  container-type: inline-size;
+  max-width: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O título da moldura comum fica para leitores de tela; o desenhado é o da
+   folha 1. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+.sheet {
+  min-height: 100svh;
+  background: var(--tp-bg);
+  color: var(--tp-fg);
+}
+
+.column {
+  max-width: var(--tp-col);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 6rem) var(--tp-gutter) 0;
+}
+
+/* Os links para a tela anterior e a próxima do guia só aparecem na última
+   folha: antes dela, o caminho é virar a página. */
+.page:not(:has([data-last])) > nav:last-child {
+  display: none;
+}
+
+.page > nav:last-child {
+  max-width: none;
+  margin: 0;
+  padding: 2.5rem max(var(--tp-gutter), calc((100cqi - var(--tp-col)) / 2 + var(--tp-gutter))) 4rem;
+  border-top: 1px solid var(--tp-line);
+  background: var(--tp-bg);
+}
+
+.page > nav:last-child a {
+  color: var(--tp-fg);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.35rem;
+  color: var(--tp-soft);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- Cortina ----------
+   Duas faixas fixas sobre a área do conteúdo (o motor acerta a borda
+   esquerda pela posição do menu). Fora da troca, ficam fora da tela. */
+
+.curtain {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.curtain[data-open] {
+  visibility: visible;
+}
+
+.curtainAccent,
+.curtainPage {
+  position: absolute;
+  inset: 0;
+  transform: translateX(101%);
+}
+
+.curtainAccent {
+  background: var(--tp-acc);
+}
+
+.curtainPage {
+  display: grid;
+  place-items: end start;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: var(--tp-bg);
+  color: var(--tp-fg);
+}
+
+.curtainNumber {
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 30vw, 26rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}

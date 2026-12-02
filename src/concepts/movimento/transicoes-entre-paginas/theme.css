@@ -1,0 +1,223 @@
+/*
+ * Pele da tela "Transições entre páginas": cinco folhas, cinco cores
+ * chapadas (papel, ultramar, tangerina, verde e vinho). Cada troca de folha
+ * troca a cor da área inteira ao lado do menu, para a passagem ser vista de
+ * longe. O menu é a única peça escura e fixa: fica igual em todas as folhas,
+ * como tudo o que não muda entre duas páginas de um site.
+ *
+ * Títulos em Dela Gothic One, pesada e larga, que aguenta o tamanho do fólio;
+ * texto em Golos Text. Nenhuma das duas foi usada antes no guia.
+ *
+ * O motor (turn.js) escreve no elemento raiz a folha aberta (data-tp-folha),
+ * o jeito de virar (data-tp-virada) e o sentido (data-tp-sentido). As regras
+ * da troca animada do navegador ficam aqui, no fim do arquivo.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400..800&display=swap');
+
+[data-concept='transicoes-entre-paginas'] {
+  --tp-paper: #f3eee3;
+  --tp-ink: #17161c;
+  --tp-ultra: #2234c4;
+  --tp-tangerine: #ff6b35;
+  --tp-green: #0b6b59;
+  --tp-wine: #5a1630;
+  --tp-yellow: #ffd23f;
+  --tp-salmon: #ff9b71;
+
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --font-body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  /* O menu: tinta escura, parada. */
+  --menu-inset: 0px;
+  --menu-bg: var(--tp-ink);
+  --menu-fg: var(--tp-paper);
+  --menu-muted: #aaa6b3;
+  --menu-accent: var(--tp-tangerine);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid rgb(243 238 227 / 0.14);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  --page-bg: var(--tp-bg);
+  --page-fg: var(--tp-fg);
+  --page-muted: var(--tp-soft);
+  --page-accent: var(--tp-acc);
+  --page-rule: var(--tp-line);
+
+  scrollbar-color: var(--tp-acc) var(--tp-bg);
+}
+
+/* As cinco cores. Valem para o elemento raiz (fundo da casca) e para cada
+   folha (que leva a própria cor quando é fotografada na troca). "--tp-acc"
+   é só para peças e enfeites; texto sempre em --tp-fg ou --tp-soft. */
+[data-concept='transicoes-entre-paginas'],
+[data-concept='transicoes-entre-paginas'][data-tp-folha='1'],
+[data-concept='transicoes-entre-paginas'] [data-folha='1'] {
+  --tp-bg: var(--tp-paper);
+  --tp-fg: var(--tp-ink);
+  --tp-soft: #4b4853;
+  --tp-acc: var(--tp-tangerine);
+  --tp-line: rgb(23 22 28 / 0.18);
+}
+
+[data-concept='transicoes-entre-paginas'][data-tp-folha='2'],
+[data-concept='transicoes-entre-paginas'] [data-folha='2'] {
+  --tp-bg: var(--tp-ultra);
+  --tp-fg: var(--tp-paper);
+  --tp-soft: #d3d6f4;
+  --tp-acc: var(--tp-yellow);
+  --tp-line: rgb(243 238 227 / 0.25);
+}
+
+[data-concept='transicoes-entre-paginas'][data-tp-folha='3'],
+[data-concept='transicoes-entre-paginas'] [data-folha='3'] {
+  --tp-bg: var(--tp-tangerine);
+  --tp-fg: var(--tp-ink);
+  --tp-soft: #3b1d12;
+  --tp-acc: var(--tp-ink);
+  --tp-line: rgb(23 22 28 / 0.25);
+}
+
+[data-concept='transicoes-entre-paginas'][data-tp-folha='4'],
+[data-concept='transicoes-entre-paginas'] [data-folha='4'] {
+  --tp-bg: var(--tp-green);
+  --tp-fg: var(--tp-paper);
+  --tp-soft: #cfe6de;
+  --tp-acc: var(--tp-yellow);
+  --tp-line: rgb(243 238 227 / 0.25);
+}
+
+[data-concept='transicoes-entre-paginas'][data-tp-folha='5'],
+[data-concept='transicoes-entre-paginas'] [data-folha='5'] {
+  --tp-bg: var(--tp-wine);
+  --tp-fg: var(--tp-paper);
+  --tp-soft: #ecccd5;
+  --tp-acc: var(--tp-salmon);
+  --tp-line: rgb(243 238 227 / 0.22);
+}
+
+[data-concept='transicoes-entre-paginas'] ::selection {
+  background: var(--tp-fg);
+  color: var(--tp-bg);
+}
+
+[data-concept='transicoes-entre-paginas'] :focus-visible {
+  outline: 3px solid var(--tp-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- A troca animada do navegador ----------
+   O resto da casca (menu e fundo) troca sem animação: só a folha se mexe. */
+
+[data-concept='transicoes-entre-paginas']::view-transition-old(root),
+[data-concept='transicoes-entre-paginas']::view-transition-new(root) {
+  animation: none;
+}
+
+/* Esmaecer: a antiga apaga inteira antes de a nova acender, para as duas
+   nunca aparecerem meio transparentes uma sobre a outra. */
+[data-tp-virada='esmaecer']::view-transition-old(tp-sai) {
+  animation: tp-fade-out 170ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+[data-tp-virada='esmaecer']::view-transition-new(tp-entra) {
+  animation: tp-fade-in 280ms cubic-bezier(0, 0, 0.2, 1) 150ms both;
+}
+
+/* Deslizar: a nova chega por cima, empurrando; a antiga recua um terço e
+   escurece. Voltar faz o caminho inverso, com a antiga saindo por cima. */
+[data-tp-virada='deslizar']::view-transition-old(tp-sai),
+[data-tp-virada='deslizar']::view-transition-new(tp-entra) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+[data-tp-virada='deslizar'][data-tp-sentido='frente']::view-transition-old(tp-sai) {
+  animation-name: tp-recede-left;
+}
+
+[data-tp-virada='deslizar'][data-tp-sentido='frente']::view-transition-new(tp-entra) {
+  animation-name: tp-enter-right;
+  box-shadow: -2rem 0 4rem rgb(0 0 0 / 0.3);
+}
+
+[data-tp-virada='deslizar'][data-tp-sentido='tras']::view-transition-group(tp-sai) {
+  z-index: 2;
+}
+
+[data-tp-virada='deslizar'][data-tp-sentido='tras']::view-transition-old(tp-sai) {
+  animation-name: tp-leave-right;
+  box-shadow: -2rem 0 4rem rgb(0 0 0 / 0.3);
+}
+
+[data-tp-virada='deslizar'][data-tp-sentido='tras']::view-transition-new(tp-entra) {
+  animation-name: tp-return-left;
+}
+
+/* Elemento compartilhado: o resto da folha esmaece depressa; o título
+   viaja do pé da folha antiga até o topo da nova, crescendo no caminho. */
+[data-tp-virada='compartilhado']::view-transition-old(tp-sai) {
+  animation: tp-fade-out 200ms ease-in both;
+}
+
+[data-tp-virada='compartilhado']::view-transition-new(tp-entra) {
+  animation: tp-fade-in 320ms ease-out 180ms both;
+}
+
+[data-tp-virada='compartilhado']::view-transition-group(tp-titulo) {
+  z-index: 3;
+  animation-duration: 720ms;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+[data-tp-virada='compartilhado']::view-transition-old(tp-titulo),
+[data-tp-virada='compartilhado']::view-transition-new(tp-titulo) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  animation-duration: 720ms;
+}
+
+@keyframes tp-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tp-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes tp-recede-left {
+  to {
+    transform: translateX(-30%);
+    filter: brightness(0.55);
+  }
+}
+
+@keyframes tp-enter-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tp-leave-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tp-return-left {
+  from {
+    transform: translateX(-30%);
+    filter: brightness(0.55);
+  }
+}

@@ -1,0 +1,622 @@
+/*
+ * O miolo das folhas. As cores vêm sempre da folha (--tp-bg, --tp-fg,
+ * --tp-soft, --tp-acc, --tp-line), então a mesma peça serve nas cinco.
+ *
+ * Tudo o que entra numa folha nova sobe em cascata: a ordem é --i, escrita
+ * no componente. Quem pede menos movimento recebe a folha já montada.
+ */
+
+/* ---------- Entrada em cascata ---------- */
+
+.folio > *,
+.times > li,
+.still,
+.ways > li,
+.moments > li,
+.subhead,
+.milestones > li,
+.fit > li,
+.costs > div,
+.related > li {
+  animation: tp-rise 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 65ms + 120ms);
+}
+
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* ---------- Fólio ---------- */
+
+.folio {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.number {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  overflow: hidden;
+  font-family: var(--font-display);
+  line-height: 0.85;
+  padding-bottom: 0.06em;
+  animation: none !important;
+}
+
+.numberRoll {
+  display: block;
+  color: var(--tp-acc);
+  font-size: clamp(5rem, 3rem + 10cqi, 11rem);
+  letter-spacing: -0.04em;
+  animation: tp-roll 720ms cubic-bezier(0.2, 0.8, 0.1, 1) 60ms both;
+}
+
+.numberOf {
+  padding-top: 0.6rem;
+  color: var(--tp-soft);
+  font-size: clamp(1.1rem, 0.8rem + 1cqi, 1.6rem);
+  animation: tp-rise 500ms ease-out 400ms both;
+}
+
+@keyframes tp-roll {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.display {
+  display: grid;
+  margin: 0.5rem 0 clamp(1.5rem, 5vh, 3rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 0.4rem + 7.6cqi, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  animation: none !important;
+}
+
+.display > span {
+  display: block;
+  overflow-wrap: anywhere;
+  animation: tp-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 160ms);
+}
+
+/* O terceiro verso entra deslocado, como uma página que ainda está a
+   caminho. */
+.display > span:nth-child(3) {
+  padding-left: clamp(1.5rem, 8cqi, 8rem);
+  color: var(--tp-acc);
+}
+
+.title {
+  --i: 1;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1rem + 4.2cqi, 4.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.title:focus {
+  outline: none;
+}
+
+/* No elemento compartilhado, o título chega pela viagem, não pela cascata. */
+:global([data-tp-virada='compartilhado']) .title {
+  animation: none;
+}
+
+.lede {
+  max-width: 44ch;
+  color: var(--tp-fg);
+  font-size: clamp(1.15rem, 1rem + 0.5cqi, 1.4rem);
+  line-height: 1.45;
+}
+
+/* A pilha das cinco folhas, no canto do fólio: a aberta na frente, as
+   próximas atrás, em leque. */
+.stack {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  width: clamp(5rem, 9cqi, 8rem);
+  aspect-ratio: 3 / 4;
+  animation: none !important;
+}
+
+.stack > span {
+  position: absolute;
+  inset: 0;
+  z-index: calc(10 - var(--d));
+  background: var(--tp-bg);
+  box-shadow:
+    0 0 0 1.5px rgb(23 22 28 / 0.55),
+    0.4rem 0.5rem 0 rgb(23 22 28 / 0.18);
+  transform: translate(calc(var(--d) * -0.7rem), calc(var(--d) * 0.55rem)) rotate(calc(var(--d) * -4deg));
+  transform-origin: 50% 100%;
+  animation: tp-fan 800ms cubic-bezier(0.2, 0.8, 0.1, 1) both;
+  animation-delay: calc(var(--d) * 50ms + 200ms);
+}
+
+/* Linhas de texto desenhadas em cada folha da pilha. */
+.stack > span::before {
+  content: '';
+  position: absolute;
+  inset: 22% 16% 30%;
+  background: repeating-linear-gradient(var(--tp-fg) 0 2px, transparent 2px 9px);
+  opacity: 0.35;
+}
+
+@keyframes tp-fan {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+@container (max-width: 40rem) {
+  .stack {
+    width: 3.6rem;
+    top: 0.25rem;
+  }
+}
+
+/* No celular, a pilha ficaria por cima do título: sai. */
+@container (max-width: 30rem) {
+  .stack {
+    display: none;
+  }
+}
+
+/* ---------- Folha 1: os três tempos ---------- */
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3cqi, 2.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.time {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tp-line);
+}
+
+/* A barra mostra a duração de cada tempo; a ponte é tracejada porque pode
+   não existir. */
+.timeBar {
+  display: block;
+  height: 0.9rem;
+  margin-bottom: 0.6rem;
+  background: var(--tp-acc);
+  transform-origin: left;
+  animation: tp-grow 900ms cubic-bezier(0.2, 0.8, 0.1, 1) both;
+  animation-delay: calc(var(--i) * 65ms + 380ms);
+}
+
+.time:nth-child(1) .timeBar {
+  width: 38%;
+}
+
+.time:nth-child(2) .timeBar {
+  width: 24%;
+  background: repeating-linear-gradient(90deg, var(--tp-acc) 0 0.7rem, transparent 0.7rem 1.1rem);
+}
+
+.time:nth-child(3) .timeBar {
+  width: 62%;
+}
+
+@keyframes tp-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.timeName {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.timeMeta {
+  color: var(--tp-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* "O que não se mexe" aponta para o menu, à esquerda. */
+.still {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  padding: 1.75rem 0 clamp(3rem, 8vh, 5rem);
+  border-top: 6px solid var(--tp-fg);
+}
+
+.stillTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.stillTitle::before {
+  content: '';
+  flex: none;
+  width: 0;
+  height: 0;
+  border-block: 0.6rem solid transparent;
+  border-right: 1rem solid var(--tp-acc);
+  animation: tp-nudge 1.6s ease-in-out 1s infinite;
+}
+
+@keyframes tp-nudge {
+  50% {
+    transform: translateX(-0.5rem);
+  }
+}
+
+.still p {
+  max-width: 58ch;
+}
+
+/* ---------- Folha 2: os cinco jeitos ---------- */
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1.25rem, 2.5cqi, 2rem);
+  padding: 0 0 clamp(3rem, 8vh, 5rem);
+  list-style: none;
+}
+
+.way {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+}
+
+.wayGlyph {
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+
+.way[data-chosen] .wayGlyph {
+  outline: 3px solid var(--tp-acc);
+  outline-offset: 4px;
+}
+
+.wayName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.chosen {
+  padding: 0.25rem 0.45rem 0.2rem;
+  background: var(--tp-acc);
+  color: var(--tp-bg);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wayTells {
+  font-weight: 600;
+}
+
+.waySeen {
+  color: var(--tp-soft);
+  font-size: 0.95rem;
+}
+
+.tag {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Folha 3: num site de verdade ---------- */
+
+.moments {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--tp-line);
+}
+
+.moment {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1rem, 3cqi, 2.5rem);
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--tp-line);
+}
+
+.momentName {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.use {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border: 2px solid var(--tp-fg);
+  background: transparent;
+  color: var(--tp-fg);
+  font: 700 0.9rem/1.1 var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms,
+    transform 160ms;
+}
+
+.use:hover {
+  transform: translateY(-2px);
+}
+
+.use[aria-pressed='true'] {
+  background: var(--tp-fg);
+  color: var(--tp-bg);
+}
+
+.useGlyph {
+  width: 2.6rem;
+}
+
+.subhead {
+  margin-top: clamp(2.5rem, 6vh, 3.5rem);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.milestones {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 0 0 clamp(3rem, 8vh, 5rem);
+  list-style: none;
+}
+
+.milestone {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--tp-fg);
+  font-size: 0.98rem;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---------- Folha 4: onde aplicar ---------- */
+
+.fit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.25rem, 3cqi, 2.5rem);
+  padding: 0 0 clamp(3rem, 8vh, 5rem);
+  list-style: none;
+}
+
+.fitItem {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tp-line);
+}
+
+.fitType {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.fitVerdict {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Três folhas pequenas: cheias conforme o veredito. */
+.meter {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.meter > span {
+  width: 0.7rem;
+  height: 0.95rem;
+  border: 2px solid var(--tp-fg);
+}
+
+.meter > span[data-on] {
+  background: var(--tp-acc);
+  border-color: var(--tp-acc);
+}
+
+.fitWhy {
+  color: var(--tp-soft);
+  font-size: 0.98rem;
+}
+
+/* ---------- Folha 5: quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.25rem, 3cqi, 2.5rem);
+}
+
+.cost {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tp-line);
+}
+
+.cost dt {
+  color: var(--tp-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cost dd {
+  font-size: 0.98rem;
+}
+
+.figure {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--tp-acc);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.2cqi, 2.2rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 0 0 clamp(3rem, 8vh, 5rem);
+  list-style: none;
+}
+
+.relatedLink {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--tp-fg);
+  color: var(--tp-soft);
+  text-decoration: none;
+}
+
+.relatedTitle {
+  color: var(--tp-fg);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  transition: transform 200ms;
+}
+
+.relatedLink:hover .relatedTitle {
+  transform: translateX(0.4rem);
+}
+
+/* ---------- Larguras ---------- */
+
+@container (max-width: 56rem) {
+  .fit,
+  .costs,
+  .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moment {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .momentText {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@container (max-width: 40rem) {
+  .times,
+  .fit,
+  .costs,
+  .milestones,
+  .related,
+  .still {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .moment {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .momentText {
+    grid-row: auto;
+  }
+
+  .use {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio > *,
+  .times > li,
+  .still,
+  .ways > li,
+  .moments > li,
+  .subhead,
+  .milestones > li,
+  .fit > li,
+  .costs > div,
+  .related > li,
+  .display > span,
+  .numberRoll,
+  .numberOf,
+  .stack > span,
+  .timeBar,
+  .stillTitle::before {
+    animation: none;
+  }
+}
