@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-54_de_64-c2361a?style=flat-square)
+![Guia completo](https://img.shields.io/badge/guia-completo-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -24,9 +24,9 @@ e é desenhada com ele.
 
 ## Sobre o projeto
 
-Estou desenvolvendo este projeto para estudar web design: estilos visuais, 3D e efeitos interativos, movimento, cores, padrões de interface, tipografia, experiência do usuário e composição. Em vez de anotar o que aprendo, construo. Cada conceito vira uma página, e a página é feita no próprio conceito.
+Desenvolvi este projeto para estudar web design: estilos visuais, 3D e efeitos interativos, movimento, cores, padrões de interface, tipografia, experiência do usuário e composição. Em vez de anotar o que aprendia, construí. Cada conceito virou uma página, e a página é feita no próprio conceito.
 
-A página sobre vidro fosco é feita de vidro fosco. A do minimalismo quase não tem nada. A de tipografia vai explicar cada fonte escrita nela mesma.
+A página sobre vidro fosco é feita de vidro fosco. A do minimalismo quase não tem nada. A de tipografia explica cada fonte escrita nela mesma.
 
 O guia é para quem quer entender design **sem precisar programar**: quem está começando na área, quem trabalha com marketing, quem vai encomendar um site e quer saber o que pedir.
 
@@ -45,24 +45,20 @@ O guia é para quem quer entender design **sem precisar programar**: quem está 
 
 Nenhuma página mostra código. Tudo é explicado pelo que se vê.
 
-## Andamento
+## O que tem no guia
 
-O guia está em construção. São 64 telas planejadas em 8 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
+O guia está completo: 64 telas em 8 temas, cada uma desenhada no próprio conceito.
 
-| Tema | Telas | Prontas |
-|---|:-:|:-:|
-| Estilos visuais | 17 | 17 |
-| 3D e efeitos | 7 | 7 |
-| Movimento | 6 | 6 |
-| Cores | 9 | 9 |
-| Padrões de interface | 11 | 11 |
-| Tipografia | 5 | 4 |
-| Experiência do usuário | 5 | 0 |
-| Composição | 4 | 0 |
-
-**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorphism; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos; 3D na web; Partículas; Shaders e texturas vivas; Câmera guiada pela rolagem; Cursor e efeitos de mouse; Física na interface; Imagens que se distorcem; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; Transições entre páginas; GSAP e sites premiados; Círculo cromático; Harmonias de cores; Regra 60-30-10; Psicologia das cores; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes; Skeleton; Estados de carregamento; Estados vazios; Estados de um botão; Chamada para ação; Avisos e notificações; Janelas sobrepostas; Formulários; Padrões de navegação; Cartões e listas; Microinterações; Anatomia da letra e famílias; Personalidade das fontes; Combinação de fontes; Legibilidade.
-
-O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
+| Tema | Telas |
+|---|---|
+| Estilos visuais | Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorphism; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos |
+| 3D e efeitos | 3D na web; Partículas; Shaders e texturas vivas; Câmera guiada pela rolagem; Cursor e efeitos de mouse; Física na interface; Imagens que se distorcem |
+| Movimento | Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; Transições entre páginas; GSAP e sites premiados |
+| Cores | Círculo cromático; Harmonias de cores; Regra 60-30-10; Psicologia das cores; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes |
+| Padrões de interface | Skeleton; Estados de carregamento; Estados vazios; Estados de um botão; Chamada para ação; Avisos e notificações; Janelas sobrepostas; Formulários; Padrões de navegação; Cartões e listas; Microinterações |
+| Tipografia | Anatomia da letra e famílias; Personalidade das fontes; Combinação de fontes; Legibilidade; Tipografia como imagem |
+| Experiência do usuário | Pistas de uso; Texto que orienta; Dark patterns; Design responsivo; Acessibilidade |
+| Composição | Hierarquia visual; Espaço em branco; Princípios da Gestalt; Primeira dobra |
 
 <div align="center">
 <br>
