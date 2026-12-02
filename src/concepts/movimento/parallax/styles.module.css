@@ -1,0 +1,66 @@
+/*
+ * A moldura da tela: a abertura vai de ponta a ponta; os blocos ficam numa
+ * coluna só (--px-col), no meio da área ao lado do menu, com a mesma margem
+ * dos dois lados. Embaixo sobra espaço para o seletor fixo no canto.
+ */
+
+.page {
+  --px-col: 72rem;
+  --px-gutter: clamp(1.25rem, 5cqi, 4rem);
+
+  container-type: inline-size;
+  max-width: none;
+  padding: 0 0 9rem;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* O título da moldura comum fica para leitores de tela; o desenhado é o da
+   abertura. */
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* Os links "anterior" e "próxima". */
+.page > nav:last-child {
+  max-width: var(--px-col);
+  margin: clamp(4rem, 10vh, 6rem) auto 0;
+  padding: 2rem var(--px-gutter) 0;
+  border-top: 0;
+}
+
+.page > nav:last-child a {
+  color: var(--px-ink);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.page > nav:last-child a > span:first-child {
+  margin-bottom: 0.3rem;
+  color: var(--px-rust);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 34rem) {
+  .page > nav:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}

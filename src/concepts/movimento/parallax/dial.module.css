@@ -1,0 +1,143 @@
+/*
+ * O seletor no canto de baixo, à direita: uma placa berinjela, a cor da
+ * camada mais perto de todas, porque é a peça que está na frente de tudo.
+ */
+
+.dial {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 30;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.8rem 0.8rem;
+  background: var(--px-ink);
+  color: var(--px-mist);
+  font-family: var(--font-body);
+  box-shadow: 0 0.9rem 2rem -1rem rgb(43 23 48 / 0.6);
+}
+
+.title {
+  margin: 0;
+  color: var(--px-l2);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.level,
+.show {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid rgb(244 234 220 / 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: var(--px-mist);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.level:hover,
+.show:hover {
+  border-color: var(--px-l2);
+}
+
+.level[aria-pressed='true'],
+.show[aria-pressed='true'] {
+  border-color: var(--px-l2);
+  background: var(--px-l2);
+  color: var(--px-ink);
+}
+
+/* As três tiras do botão: desencontradas na medida da dose. */
+.glyph {
+  display: grid;
+  gap: 2px;
+  width: 1.4rem;
+  flex: none;
+}
+
+.glyph span {
+  height: 0.28rem;
+  background: currentColor;
+}
+
+.glyph span:nth-child(1) {
+  translate: calc(var(--k) * -0.22rem) 0;
+  opacity: 0.45;
+}
+
+.glyph span:nth-child(2) {
+  translate: calc(var(--k) * -0.1rem) 0;
+  opacity: 0.7;
+}
+
+.check {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  border: 2px dashed currentColor;
+}
+
+.show[aria-pressed='true'] .check {
+  border-style: solid;
+  background: var(--px-ink);
+  box-shadow: inset 0 0 0 2px var(--px-l2);
+}
+
+@media (max-width: 560px) {
+  /* No celular: uma linha só, sem o título (o grupo continua nomeado para
+     leitores de tela), para cobrir o mínimo da página. */
+  .dial {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1.25fr);
+    gap: 0.3rem;
+    padding: 0.4rem;
+  }
+
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .level,
+  .show {
+    justify-content: center;
+    padding-inline: 0.25rem;
+    font-size: 0.82rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .glyph,
+  .check {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level,
+  .show {
+    transition: none;
+  }
+}

@@ -1,0 +1,59 @@
+/*
+ * Um bloco: a coluna comum, com o número gigante atrás do título, à direita.
+ * O número é enfeite de fundo: quase da cor do papel, para nunca brigar com
+ * o texto que passa na frente dele.
+ */
+
+.block {
+  position: relative;
+  max-width: var(--px-col);
+  margin: 0 auto;
+  padding: clamp(4.5rem, 12vh, 7.5rem) var(--px-gutter) 0;
+}
+
+.number {
+  position: absolute;
+  top: clamp(1rem, 4vh, 2.5rem);
+  right: var(--px-gutter);
+  z-index: 0;
+  color: var(--px-l1);
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 5rem + 14cqi, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.4rem + 4cqi, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lede {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  margin: 1.1rem 0 0;
+  color: var(--px-ink-soft);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.2rem;
+}

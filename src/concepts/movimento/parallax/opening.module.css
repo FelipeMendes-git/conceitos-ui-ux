@@ -1,0 +1,124 @@
+/*
+ * A abertura ocupa a largura toda da área ao lado do menu. O texto fica na
+ * coluna comum; a paisagem fica embaixo, numa faixa de altura própria
+ * (--land), para o texto nunca cair sobre as faixas escuras.
+ */
+
+.opening {
+  --land: clamp(15rem, 44vh, 28rem);
+
+  /* Acima dos blocos: os números de fundo, que atrasam, passam por baixo
+     da abertura em vez de por cima dela. */
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: clamp(3rem, 9vh, 6rem) var(--px-gutter) calc(var(--land) * 0.92);
+  overflow: clip;
+  background: linear-gradient(180deg, var(--px-mist) 0%, #f7e4d0 50%, #f3d3b8 100%);
+}
+
+.land {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--land);
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.band svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cada faixa um pouco mais baixa que a de trás, como num vale visto de
+   longe. Todas passam do pé da abertura, para nunca abrir um vão embaixo. */
+.b1 {
+  bottom: 28%;
+  height: 80%;
+}
+
+.b2 {
+  bottom: 8%;
+  height: 80%;
+}
+
+.b3 {
+  bottom: -10%;
+  height: 82%;
+}
+
+.b4 {
+  bottom: -28%;
+  height: 84%;
+}
+
+/* A faixa da frente é do papel da página e vai bem além do pé: ao subir mais
+   rápido que a rolagem, ela cobre a paisagem. */
+.front {
+  top: 80%;
+  height: 230%;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--px-col);
+  margin: 0 auto;
+}
+
+.kicker {
+  margin: 0 0 1rem;
+  color: var(--px-rust);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* O título: três cópias atrás e a face na frente. Paradas, as cópias ficam a
+   um degrau uma da outra; o motor das camadas abre a escada ao rolar. */
+.title {
+  position: relative;
+  /* O vão abaixo do título é do tamanho da escada aberta ao máximo. */
+  margin: 0 0 0.55em;
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 21cqi, 12.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--n) * 0.028em), calc(var(--n) * 0.05em));
+}
+
+.face {
+  position: relative;
+  display: block;
+  color: var(--px-ink);
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 0.5cqi, 1.4rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.hint {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  color: var(--px-ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}

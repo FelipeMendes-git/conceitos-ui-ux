@@ -1,0 +1,101 @@
+/*
+ * Pele da tela "Parallax": papel creme e uma paisagem de faixas em cinco
+ * tons, do pêssego claro ao berinjela. A cor segue a profundidade, como a
+ * névoa numa paisagem de verdade: o que está longe é mais claro, o que está
+ * perto é mais escuro. O texto usa o tom mais perto de todos.
+ *
+ * A letra dos títulos é a Tilt Warp, larga e arredondada, que ganha volume
+ * quando empilhada em cópias; o texto corrido é a Mona Sans.
+ *
+ * O laboratório escreve no elemento raiz a dose (data-px-nivel), se as
+ * camadas estão à mostra (data-px-camadas) e quanto as faixas do menu
+ * deslizaram (--px-drift).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tilt+Warp&family=Mona+Sans:wght@400..800&display=swap');
+
+[data-concept='parallax'] {
+  --px-mist: #f4eadc;
+  --px-l1: #ecd3bd;
+  --px-l2: #e3ad8c;
+  --px-l3: #c46a50;
+  --px-l4: #7e3346;
+  --px-l5: #2b1730;
+  --px-ink: #2b1730;
+  --px-ink-soft: #57405a;
+  --px-rust: #a03a2c;
+  --px-line: rgb(43 23 48 / 0.18);
+  --px-drift: 0px;
+
+  --page-bg: var(--px-mist);
+  --page-fg: var(--px-ink);
+  --page-muted: var(--px-ink-soft);
+  --page-accent: var(--px-rust);
+  --page-rule: var(--px-line);
+
+  --font-display: 'Tilt Warp', 'Arial Rounded MT Bold', sans-serif;
+  --font-body: 'Mona Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+
+  /* Menu: o mesmo papel, com duas faixas da paisagem no pé, que deslizam de
+     lado em velocidades diferentes enquanto a página rola. */
+  --menu-inset: 0px;
+  --menu-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 50'%3E%3Cpolygon fill='%23c46a50' points='0,50 0,26 70,26 92,12 160,12 180,30 240,30 262,26 300,26 300,50'/%3E%3C/svg%3E")
+      calc(var(--px-drift) * -1) 100% / 300px 50px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80'%3E%3Cpolygon fill='%23e3ad8c' points='0,80 0,38 60,38 84,22 150,22 172,44 250,44 276,14 330,14 352,38 400,38 400,80'/%3E%3C/svg%3E")
+      calc(var(--px-drift) * -0.35) 100% / 400px 80px repeat-x,
+    var(--px-mist);
+  --menu-fg: var(--px-ink);
+  --menu-muted: var(--px-ink-soft);
+  --menu-accent: var(--px-rust);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--px-line);
+  --menu-radius: 0px;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--font-body);
+
+  caret-color: var(--px-rust);
+  scrollbar-color: var(--px-l3) var(--px-l1);
+}
+
+/* O fim da lista do menu não fica atrás das faixas. */
+[data-concept='parallax'] #menu > :last-child {
+  padding-bottom: 5.5rem;
+}
+
+[data-concept='parallax'] ::selection {
+  background: var(--px-l3);
+  color: var(--px-mist);
+}
+
+[data-concept='parallax'] :focus-visible {
+  outline: 3px solid var(--px-rust);
+  outline-offset: 3px;
+}
+
+/* ---------- "Ver as camadas" ----------
+   Cada camada ganha um contorno tracejado e uma etiqueta com o nome e a
+   velocidade atual. A etiqueta é escrita pelo motor (data-depth-label). */
+
+[data-px-camadas] [data-depth] {
+  outline: 2px dashed var(--px-tag, var(--px-l4));
+  outline-offset: -2px;
+}
+
+[data-px-camadas] [data-depth]::after {
+  content: attr(data-depth-label);
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  z-index: 5;
+  padding: 0.3rem 0.5rem 0.25rem;
+  background: var(--px-tag, var(--px-l4));
+  color: var(--px-mist);
+  font: 650 0.72rem/1 var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}

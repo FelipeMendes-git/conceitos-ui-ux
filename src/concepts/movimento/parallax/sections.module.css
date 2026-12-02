@@ -1,0 +1,397 @@
+/*
+ * As seções da tela. Nada de cartão com sombra: as peças são separadas por
+ * fios e por faixas de cor da paisagem, e o volume vem só das camadas.
+ */
+
+/* ---------- A pilha de tiras (dose e veredito) ---------- */
+
+.stack {
+  display: inline-grid;
+  gap: 2px;
+  width: 1.6rem;
+  flex: none;
+}
+
+.strip {
+  height: 0.32rem;
+  border: 1.5px solid var(--px-l4);
+}
+
+.strip:nth-child(2) {
+  margin-inline: 0.18rem;
+}
+
+.strip:nth-child(1) {
+  margin-inline: 0.36rem;
+}
+
+.strip[data-on] {
+  background: var(--px-l4);
+}
+
+/* ---------- 01 · As quatro camadas ---------- */
+
+.layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A janela: um recorte do céu com uma faixa que anda na velocidade da
+   camada. A da frente fica parada em relação ao cartão; as outras não. */
+.window {
+  position: relative;
+  height: 9rem;
+  overflow: clip;
+  background: linear-gradient(180deg, #f8e9d9, var(--px-l1));
+  border-bottom: 3px solid var(--tone);
+}
+
+.windowBand {
+  position: absolute;
+  inset: 48% 0 auto;
+  height: calc(100% + 8rem);
+  background: var(--tone);
+  clip-path: polygon(0 1.1rem, 28% 1.1rem, 34% 0, 66% 0, 72% 1.5rem, 100% 1.5rem, 100% 100%, 0 100%);
+}
+
+.layerName {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.speed {
+  margin: 0.3rem 0 0;
+  color: var(--px-ink-soft);
+  font-size: 0.98rem;
+}
+
+.speed strong {
+  color: var(--px-rust);
+  font-size: 1.15rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.layerText {
+  margin: 0.7rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 60rem) {
+  .layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.75rem;
+  }
+}
+
+@container (max-width: 30rem) {
+  .layers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 02 · Num site de verdade ---------- */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--px-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 10rem) minmax(0, 1fr);
+  grid-template-areas:
+    'name dose text'
+    'name dose here';
+  gap: 0.35rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--px-line);
+}
+
+.rowName {
+  grid-area: name;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.dose {
+  grid-area: dose;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.rowText {
+  grid-area: text;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rowHere {
+  grid-area: here;
+  margin: 0;
+  color: var(--px-ink-soft);
+  font-size: 0.98rem;
+}
+
+.hereLabel {
+  color: var(--px-rust);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 52rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'name' 'dose' 'text' 'here';
+  }
+}
+
+/* ---------- 03 · O que comunica ---------- */
+
+.tones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Os três tons em três faixas da paisagem, do mais longe ao mais perto. */
+.tone {
+  padding: 1.4rem 1.4rem 1.5rem;
+  background: var(--px-l1);
+}
+
+.tone:nth-child(2) {
+  background: var(--px-l2);
+}
+
+.tone:nth-child(3) {
+  background: var(--px-l4);
+  color: var(--px-mist);
+}
+
+.tone p {
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+}
+
+.toneName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case {
+  padding-top: 1rem;
+  border-top: 2px solid var(--px-ink);
+}
+
+.caseYear {
+  color: var(--px-rust);
+  font-size: 0.85rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.caseName {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.caseText {
+  margin: 0.55rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 52rem) {
+  .tones,
+  .cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 04 · Onde aplicar ---------- */
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verdict {
+  padding-top: 1rem;
+  border-top: 2px solid var(--px-line);
+}
+
+.verdict[data-verdict='ok'] {
+  border-top-color: var(--px-l4);
+}
+
+.verdictType {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.verdictLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+}
+
+.verdict[data-verdict='avoid'] .verdictLabel {
+  color: var(--px-rust);
+}
+
+.verdictWhy {
+  margin: 0.45rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 56rem) {
+  .verdicts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 34rem) {
+  .verdicts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 05 · Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 3rem;
+  margin: 0;
+}
+
+.cost dt {
+  color: var(--px-rust);
+  font-size: 0.85rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cost dd {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.figure {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+@container (max-width: 40rem) {
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 06 · Para ir além ---------- */
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ao passar o mouse, o link ganha uma faixa de fundo que sobe por trás. */
+.relatedLink {
+  display: block;
+  height: 100%;
+  padding: 1.1rem 1.2rem 1.3rem;
+  border-top: 3px solid var(--px-ink);
+  background: linear-gradient(var(--px-l2), var(--px-l2)) bottom / 100% 0 no-repeat;
+  color: var(--px-ink);
+  text-decoration: none;
+  transition: background-size 260ms ease;
+}
+
+.relatedLink:hover {
+  background-size: 100% 100%;
+}
+
+.relatedTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.relatedText {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--px-ink-soft);
+  font-size: 1rem;
+}
+
+@container (max-width: 48rem) {
+  .related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relatedLink {
+    transition: none;
+  }
+}
