@@ -1,0 +1,49 @@
+/*
+ * A moldura da tela.
+ *
+ * A moldura comum perde a largura máxima e o recuo, para a escada da
+ * abertura ir de ponta a ponta. Cada bloco volta para uma coluna única,
+ * centralizada, a mesma da abertura (68rem).
+ */
+
+.page {
+  --col: 68rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+
+  max-width: none;
+  padding: 0 0 2rem;
+  color: var(--pal-n12);
+  background: var(--pal-n1);
+  font-family: var(--pal-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.column {
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.hiddenHeader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Os links "anterior" e "próxima" ---------- */
+
+.page > nav:last-child {
+  max-width: var(--col);
+  width: calc(100% - var(--gutter) * 2);
+  margin-inline: auto;
+  margin-top: 4rem;
+  border-top: 1px solid var(--pal-n6);
+}
+
+.page > nav:last-child a {
+  color: var(--pal-p11);
+}

@@ -1,0 +1,252 @@
+/*
+ * A abertura: a faixa clara da cor principal (tom 2), a escada de doze tons
+ * de ponta a ponta e, embaixo, os cinzas e as cores de aviso.
+ *
+ * As trocas de cor são lentas de propósito, para o olho ver a página inteira
+ * se refazer de uma vez. Quem pede menos movimento vê a troca na hora.
+ */
+
+.opening {
+  --col: 68rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+}
+
+.opening *,
+.opening {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease;
+}
+
+.band {
+  background: var(--pal-p2);
+}
+
+.inner {
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) clamp(2rem, 5vh, 3rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--pal-p11);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--pal-p12);
+  font-size: clamp(2.6rem, 7.5vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+  color: var(--pal-n12);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+/* ---------- A cor de partida ---------- */
+
+.seeds {
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.seedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Os botões de escolha usam os degraus 3, 4 e 5 (fundo parado, com o mouse
+   em cima e escolhido) e 7 e 8 (borda parada e com o mouse em cima). */
+.seed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+  border: 1px solid var(--pal-p7);
+  border-radius: 999px;
+  color: var(--pal-n12);
+  background: var(--pal-p3);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seed:hover {
+  border-color: var(--pal-p8);
+  background: var(--pal-p4);
+}
+
+.seed[aria-pressed='true'] {
+  border-color: var(--pal-p8);
+  background: var(--pal-p5);
+  box-shadow: inset 0 0 0 1px var(--pal-p8);
+}
+
+.seedChip {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+/* "Outra cor" é o botão cheio: degraus 9 e 10. O seletor de cor do sistema
+   fica por cima, transparente, para o clique cair nele. */
+.custom {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  color: var(--pal-on-solid);
+  background: var(--pal-p9);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.custom:hover {
+  background: var(--pal-p10);
+}
+
+.custom:focus-within {
+  outline: 3px solid var(--pal-p8);
+  outline-offset: 3px;
+}
+
+.customInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- A escada ---------- */
+
+.stairs {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  height: clamp(13rem, 34vh, 22rem);
+  background: var(--pal-p2);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--h);
+  padding: 0.6rem clamp(0.2rem, 0.8vw, 0.75rem);
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    height 0.6s ease;
+}
+
+.stepNumber {
+  font-size: clamp(0.9rem, 2.2vw, 1.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stepHex {
+  display: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+@media (min-width: 1100px) {
+  .stepHex {
+    display: block;
+  }
+}
+
+/* ---------- Os cinzas e as cores de aviso ---------- */
+
+.rest {
+  max-width: calc(var(--col) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+}
+
+.neutralRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.neutralRow li {
+  height: 2.5rem;
+}
+
+.stateRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stateRow li {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.reading {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--pal-n11);
+}
+
+.reading strong {
+  color: var(--pal-n12);
+}
+
+@media (max-width: 600px) {
+  .stateRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening *,
+  .opening,
+  .step {
+    transition: none;
+  }
+}
