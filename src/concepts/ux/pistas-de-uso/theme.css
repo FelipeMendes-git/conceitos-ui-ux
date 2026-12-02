@@ -1,0 +1,160 @@
+/*
+ * Pele da tela "Pistas de uso".
+ *
+ * Fundo verde-menta, tinta verde quase preta e uma cor de ação que só aparece
+ * no que reage. Cada pista é um grupo de variáveis; o laboratório (lab.js)
+ * desliga o grupo escrevendo o nome dele em data-pu-off, no elemento raiz.
+ *
+ * Contraste: tinta sobre o fundo, acima de 12:1; branco sobre as três cores de
+ * ação e as cores de ação sobre o fundo, acima de 4,5:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Signika:wght@400;600;700&display=swap');
+
+[data-concept='pistas-de-uso'] {
+  --pu-ground: #d3f0e2;
+  --pu-panel: #bfe6d3;
+  --pu-ink: #0c2f2a;
+  --pu-white: #ffffff;
+  --pu-rule: rgb(12 47 42 / 0.3);
+  --pu-act: #b23006;
+  --pu-act-deep: #6b1a00;
+
+  /* A força vai de 0 a 1 (lab.js) e engrossa borda, contorno e sublinhado. */
+  --pu-edge: calc(3px + 12px * var(--pu-force, 0.4));
+  --pu-line: calc(1.5px + 3.5px * var(--pu-force, 0.4));
+
+  /* Volume */
+  --pu-btn-bg: var(--pu-act);
+  --pu-btn-fg: var(--pu-white);
+  --pu-btn-edge: var(--pu-act-deep);
+  --pu-btn-pad: 0.7rem 1.3rem;
+  --pu-btn-weight: 700;
+
+  /* Cor e sublinhado */
+  --pu-link: var(--pu-act);
+  --pu-link-weight: 600;
+  --pu-link-line: underline;
+
+  /* Caixa vazia */
+  --pu-field-bg: var(--pu-white);
+  --pu-field-line: var(--pu-act);
+  --pu-type: text;
+
+  /* Puxador */
+  --pu-rail: var(--pu-panel);
+  --pu-rail-line: var(--pu-ink);
+  --pu-track: 6px;
+  --pu-grip-solid: var(--pu-act);
+  --pu-grip-bg: var(--pu-act);
+  --pu-grip-fg: var(--pu-white);
+  --pu-grip-marks: linear-gradient(90deg, #fff 0 20%, transparent 20% 40%, #fff 40% 60%, transparent 60% 80%, #fff 80%);
+  --pu-thumb-w: 3.2rem;
+  --pu-thumb-h: 3rem;
+
+  /* Ponta cortada */
+  --pu-peek: min(78cqi, 25rem);
+  --pu-peek-mini: 40%;
+  --pu-bar: auto;
+
+  /* Reação */
+  --pu-react: 1;
+  --pu-hand: pointer;
+  --pu-drag: grab;
+
+  --page-bg: var(--pu-ground);
+  --page-fg: var(--pu-ink);
+  --page-muted: var(--pu-ink);
+  --page-accent: var(--pu-act);
+  --page-rule: var(--pu-rule);
+
+  --font-display: 'Signika', 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+
+  --menu-bg: var(--pu-panel);
+  --menu-fg: var(--pu-ink);
+  --menu-muted: var(--pu-ink);
+  --menu-accent: var(--pu-act);
+  --menu-divider: 0 solid transparent;
+  --menu-font: var(--font-body);
+
+  scrollbar-color: var(--pu-ink) var(--pu-ground);
+}
+
+/* ---------- As cores de ação ---------- */
+
+[data-concept='pistas-de-uso'][data-pu-color='azul'] {
+  --pu-act: #1b49c9;
+  --pu-act-deep: #0c2470;
+}
+
+[data-concept='pistas-de-uso'][data-pu-color='rosa'] {
+  --pu-act: #a81068;
+  --pu-act-deep: #5c0437;
+}
+
+/* ---------- As pistas desligadas ---------- */
+
+[data-concept='pistas-de-uso'][data-pu-off~='volume'] {
+  --pu-btn-bg: transparent;
+  --pu-btn-fg: var(--pu-ink);
+  --pu-btn-edge: transparent;
+  --pu-btn-pad: 0;
+  --pu-btn-weight: 400;
+}
+
+[data-concept='pistas-de-uso'][data-pu-off~='link'] {
+  --pu-link: var(--pu-ink);
+  --pu-link-weight: 400;
+  --pu-link-line: none;
+  --menu-accent: var(--pu-ink);
+}
+
+[data-concept='pistas-de-uso'][data-pu-off~='caixa'] {
+  --pu-field-bg: transparent;
+  --pu-field-line: transparent;
+  --pu-type: default;
+}
+
+[data-concept='pistas-de-uso'][data-pu-off~='puxador'] {
+  --pu-rail: transparent;
+  --pu-rail-line: transparent;
+  --pu-grip-solid: var(--pu-ink);
+  --pu-grip-bg: transparent;
+  --pu-grip-fg: var(--pu-ink);
+  --pu-grip-marks: linear-gradient(transparent 0 0);
+  --pu-thumb-w: 0.7rem;
+  --pu-thumb-h: 0.7rem;
+}
+
+[data-concept='pistas-de-uso'][data-pu-off~='espiar'] {
+  --pu-peek: 100%;
+  --pu-peek-mini: 100%;
+  --pu-bar: none;
+}
+
+[data-concept='pistas-de-uso'][data-pu-off~='reacao'] {
+  --pu-react: 0;
+  --pu-hand: default;
+  --pu-drag: default;
+}
+
+/* Sem nenhuma pista, a página inteira perde a cor. */
+[data-concept='pistas-de-uso'][data-pu-off~='tudo'] {
+  --pu-ground: #ededeb;
+  --pu-panel: #e2e2df;
+  --pu-ink: #2b2b2a;
+  --pu-white: #ededeb;
+  --pu-rule: transparent;
+}
+
+[data-concept='pistas-de-uso'] ::selection {
+  background: var(--pu-ink);
+  color: var(--pu-ground);
+}
+
+[data-concept='pistas-de-uso'] :focus-visible {
+  outline: 3px solid var(--pu-ink);
+  outline-offset: 4px;
+}
