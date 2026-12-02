@@ -10,7 +10,7 @@ e é desenhada com ele.
 ![React](https://img.shields.io/badge/React-19-0d1330?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-0d1330?style=flat-square)
 ![CSS puro](https://img.shields.io/badge/CSS-puro-0d1330?style=flat-square)
-![Telas prontas](https://img.shields.io/badge/telas_prontas-42_de_72-c2361a?style=flat-square)
+![Telas prontas](https://img.shields.io/badge/telas_prontas-54_de_64-c2361a?style=flat-square)
 
 **[🌐 Ver o guia online: conceitos-ui-ux.vercel.app](https://conceitos-ui-ux.vercel.app/)**
 
@@ -47,20 +47,20 @@ Nenhuma página mostra código. Tudo é explicado pelo que se vê.
 
 ## Andamento
 
-O guia está em construção. São 72 telas planejadas em 8 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
+O guia está em construção. São 64 telas planejadas em 8 temas, e eu escolho a próxima pela vontade de aprender, não por ordem.
 
 | Tema | Telas | Prontas |
 |---|:-:|:-:|
 | Estilos visuais | 17 | 17 |
 | 3D e efeitos | 7 | 7 |
-| Movimento | 7 | 6 |
+| Movimento | 6 | 6 |
 | Cores | 9 | 9 |
-| Padrões de interface | 11 | 2 |
-| Tipografia | 6 | 1 |
-| Experiência do usuário | 10 | 0 |
-| Composição | 5 | 0 |
+| Padrões de interface | 11 | 11 |
+| Tipografia | 5 | 4 |
+| Experiência do usuário | 5 | 0 |
+| Composição | 4 | 0 |
 
-**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorphism; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos; 3D na web; Partículas; Shaders e texturas vivas; Câmera guiada pela rolagem; Cursor e efeitos de mouse; Física na interface; Imagens que se distorcem; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; Transições entre páginas; GSAP e sites premiados; Círculo cromático; Harmonias de cores; Regra 60-30-10; Psicologia das cores; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes; Skeleton; Estados de um botão; Personalidade das fontes.
+**Prontas:** Glassmorphism; Minimalismo; Maximalismo; Neumorphism; Brutalismo e neobrutalismo; Flat design; Esqueumorfismo; Material Design; Claymorphism; Bento grid; Aurora e gradientes; Estilo suíço; Editorial; Retrô e Y2K; Memphis; Modo escuro e estética dark; Linha do tempo dos estilos; 3D na web; Partículas; Shaders e texturas vivas; Câmera guiada pela rolagem; Cursor e efeitos de mouse; Física na interface; Imagens que se distorcem; Princípios de animação; Ritmo do movimento; Animações de rolagem; Parallax; Transições entre páginas; GSAP e sites premiados; Círculo cromático; Harmonias de cores; Regra 60-30-10; Psicologia das cores; Cores e marca; Construindo uma paleta; Contraste e leitura; Modo claro e modo escuro; Gradientes; Skeleton; Estados de carregamento; Estados vazios; Estados de um botão; Chamada para ação; Avisos e notificações; Janelas sobrepostas; Formulários; Padrões de navegação; Cartões e listas; Microinterações; Anatomia da letra e famílias; Personalidade das fontes; Combinação de fontes; Legibilidade.
 
 O mapa completo, com todas as telas planejadas, aparece na página inicial do guia.
 
