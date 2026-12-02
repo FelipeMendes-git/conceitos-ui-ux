@@ -1,0 +1,488 @@
+/*
+ * As seções da tela de Microinterações. O cabeçalho de cada uma: número em
+ * letra de máquina, título grande e, à direita, as duas microinterações
+ * reais da página, "Copiar link" e "Lida".
+ */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(4rem, 11vh, 6.5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--mi-line);
+  margin-bottom: clamp(1.4rem, 3.5vh, 2.1rem);
+}
+
+.number {
+  align-self: start;
+  padding-top: 0.35rem;
+  color: var(--mi-spark);
+  font: 600 0.9rem/1 var(--mi-mono);
+}
+
+.title {
+  font-family: var(--mi-display);
+  font-size: clamp(2.3rem, 5.6cqi, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+
+.tools {
+  display: flex;
+  gap: 0.4rem;
+}
+
+@container (max-width: 40rem) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .tools {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+}
+
+/* ---------- Os dois botões do cabeçalho ---------- */
+
+.copy,
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem 0 0.7rem;
+  border: 1px solid var(--mi-line);
+  border-radius: 999px;
+  background: var(--mi-panel);
+  color: var(--mi-ink);
+  font: 500 0.88rem/1 var(--mi-body);
+  cursor: pointer;
+  transition:
+    border-color var(--mi-fast) var(--mi-ease),
+    background-color var(--mi-fast) var(--mi-ease);
+}
+
+.copy:hover,
+.read:hover {
+  border-color: var(--mi-muted);
+}
+
+.copy:focus-visible,
+.read:focus-visible,
+.show:focus-visible {
+  outline: 2px solid var(--mi-spark);
+  outline-offset: 3px;
+}
+
+/* Copiar: os elos viram um traço de certo, e o rótulo troca no lugar. */
+.copyIcon {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.link {
+  transition:
+    opacity var(--mi-fast) var(--mi-ease),
+    scale var(--mi-fast) var(--mi-ease);
+  transform-origin: center;
+  transform-box: view-box;
+}
+
+.tick {
+  stroke: var(--mi-done);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--mi-slow) var(--mi-ease);
+}
+
+.copy[data-status='done'] .link {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.copy[data-status='done'] .tick {
+  stroke-dashoffset: 0;
+}
+
+.copyLabels {
+  display: grid;
+}
+
+.copyLabels > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--mi-fast) var(--mi-ease),
+    translate var(--mi-fast) var(--mi-ease);
+}
+
+.copyLabels > span:not([data-label='idle']) {
+  opacity: 0;
+  translate: 0 0.5em;
+}
+
+.copy[data-status='done'] [data-label='idle'],
+.copy[data-status='fail'] [data-label='idle'] {
+  opacity: 0;
+  translate: 0 -0.5em;
+}
+
+.copy[data-status='done'] [data-label='done'],
+.copy[data-status='fail'] [data-label='fail'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.copy[data-status='done'] {
+  border-color: var(--mi-done);
+}
+
+/* Nenhum: o link é copiado, mas o botão não diz nada. */
+:global([data-mi-feedback='nenhum']) .copy[data-status] [data-label='idle'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+:global([data-mi-feedback='nenhum']) .copy[data-status] :is([data-label='done'], [data-label='fail']) {
+  opacity: 0;
+}
+
+:global([data-mi-feedback='nenhum']) .copy[data-status] .link {
+  opacity: 1;
+  scale: 1;
+}
+
+:global([data-mi-feedback='nenhum']) .copy[data-status] .tick {
+  stroke-dashoffset: 1;
+}
+
+:global([data-mi-feedback='nenhum']) .copy {
+  border-color: var(--mi-line);
+}
+
+/* Exagerado: "Copiado" cresce, gira e berra. */
+:global([data-mi-feedback='exagerado']) .copy[data-status='done'] [data-label='done'] {
+  color: var(--mi-spark);
+  font-weight: 600;
+  animation: shout var(--mi-slow) var(--mi-ease);
+}
+
+@keyframes shout {
+  from {
+    scale: 2.6;
+    rotate: -14deg;
+  }
+}
+
+/* Lida: o anel se fecha e o certo se desenha por dentro. */
+.ring {
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: -90deg;
+}
+
+.ringBase {
+  stroke: var(--mi-line);
+  stroke-width: 2.5;
+}
+
+.ringFill {
+  stroke: var(--mi-done);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--mi-slow) var(--mi-ease);
+}
+
+.ringTick {
+  stroke: var(--mi-done);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  rotate: 90deg;
+  transform-origin: 16px 16px;
+  transition: stroke-dashoffset var(--mi-fast) var(--mi-ease);
+}
+
+.read[data-seen] .ringFill {
+  stroke-dashoffset: 0;
+}
+
+.read[data-seen] .ringTick {
+  stroke-dashoffset: 0;
+  transition-delay: calc(var(--mi-slow) * 0.6);
+}
+
+.read[data-seen] {
+  border-color: var(--mi-done);
+  color: var(--mi-done);
+}
+
+:global([data-mi-feedback='exagerado']) .read[data-seen] .ring {
+  animation: spin var(--mi-slow) var(--mi-ease);
+}
+
+@keyframes spin {
+  from {
+    rotate: -450deg;
+    scale: 2;
+  }
+}
+
+/* ---------- Texto de apoio ---------- */
+
+.lede {
+  max-width: 44rem;
+  margin-bottom: clamp(1.6rem, 4vh, 2.4rem);
+  color: var(--mi-muted);
+  font-size: 1.12rem;
+}
+
+.sub {
+  margin: clamp(2.5rem, 6vh, 3.25rem) 0 0.6rem;
+  font-family: var(--mi-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- 01 As quatro partes: quatro mostradores ---------- */
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  border: 1px solid var(--mi-line);
+  border-radius: 14px;
+  background: var(--mi-line);
+  overflow: hidden;
+  list-style: none;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.2rem 1.2rem 1.3rem;
+  background: var(--mi-panel);
+}
+
+.partNumber {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--mi-line);
+  border-radius: 50%;
+  color: var(--mi-muted);
+  font: 600 0.85rem/1 var(--mi-mono);
+  transition:
+    background-color var(--mi-fast) var(--mi-ease),
+    color var(--mi-fast) var(--mi-ease);
+}
+
+/* A parte acesa acende o próprio mostrador também. */
+:global([data-mi-show='gatilho']) .part[data-part='gatilho'] .partNumber,
+:global([data-mi-show='retorno']) .part[data-part='retorno'] .partNumber,
+:global([data-mi-show='ciclo']) .part[data-part='ciclo'] .partNumber {
+  border-color: var(--mi-spark);
+  background: var(--mi-spark);
+  color: var(--mi-spark-ink);
+}
+
+.partTerm {
+  font-family: var(--mi-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.partText {
+  flex: 1;
+  color: var(--mi-muted);
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.show {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--mi-spark);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mi-spark);
+  font: 500 0.88rem/1 var(--mi-body);
+  cursor: pointer;
+  transition:
+    background-color var(--mi-fast) var(--mi-ease),
+    color var(--mi-fast) var(--mi-ease);
+}
+
+.show[aria-pressed='true'] {
+  background: var(--mi-spark);
+  color: var(--mi-spark-ink);
+}
+
+.invisible {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--mi-muted);
+  font: 500 0.78rem/1.35 var(--mi-mono);
+}
+
+@container (max-width: 60rem) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 32rem) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 02 Os casos ---------- */
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 1.75rem;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--mi-spark);
+}
+
+.case dt {
+  font-family: var(--mi-display);
+  font-size: clamp(2.4rem, 4.5cqi, 3.3rem);
+  font-weight: 900;
+  line-height: 0.85;
+}
+
+.case dd {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.source {
+  color: var(--mi-muted);
+  font: 500 0.76rem/1.35 var(--mi-mono);
+}
+
+@container (max-width: 58rem) {
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.75rem;
+  }
+}
+
+@container (max-width: 32rem) {
+  .cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Listas de termo e explicação ---------- */
+
+.rules {
+  display: grid;
+  max-width: 52rem;
+}
+
+.rules > div {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--mi-line);
+}
+
+.rules dt {
+  font-weight: 500;
+}
+
+.rules dd {
+  margin: 0;
+  color: var(--mi-muted);
+}
+
+@container (max-width: 36rem) {
+  .rules > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.verdicts {
+  margin-top: 2.25rem;
+}
+
+/* ---------- 04 Quanto custa ---------- */
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+
+.cost {
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--mi-line);
+}
+
+.cost dt {
+  color: var(--mi-muted);
+  font: 600 0.78rem/1.4 var(--mi-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cost dd {
+  margin: 0.35rem 0 0;
+}
+
+.cost strong {
+  font-family: var(--mi-display);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+@container (max-width: 40rem) {
+  .costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.related {
+  max-width: 52rem;
+}

@@ -1,0 +1,207 @@
+/*
+ * Pele da tela "Microinterações".
+ *
+ * Um painel de instrumentos apagado: grafite, tinta clara e uma só cor de
+ * retorno, o verde-lima de um indicador que acende. Tudo o que é lima na
+ * página é resposta a um gesto; nada é lima só para enfeitar. O "feito" é
+ * água-marinha.
+ *
+ * O laboratório (lab.js) escreve no elemento raiz:
+ *
+ *   data-mi-feedback   nenhum | medida | exagerado   o retorno da página
+ *   data-mi-show       gatilho | retorno | ciclo     a parte acesa
+ *   data-mi-shake      on                             o tremor do exagerado
+ *
+ * Contraste (WCAG 2) sobre o grafite #131519: tinta #ecebe6, 16:1; texto de
+ * apoio #a7aab1, 8:1; lima #d4f54a, 15:1; água-marinha #5fdcc0, 11:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Readex+Pro:wght@300;400;500;600&family=Reddit+Mono:wght@500;600&display=swap');
+
+[data-concept='microinteracoes'] {
+  --mi-ground: #131519;
+  --mi-panel: #1b1e23;
+  --mi-line: #2e323a;
+  --mi-ink: #ecebe6;
+  --mi-muted: #a7aab1;
+  --mi-spark: #d4f54a;
+  --mi-spark-ink: #131519;
+  --mi-done: #5fdcc0;
+
+  /* O tempo do retorno. "Na medida": começa na hora e acaba rápido. */
+  --mi-fast: 0.16s;
+  --mi-slow: 0.25s;
+  --mi-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  --mi-display: 'Darker Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --mi-body: 'Readex Pro', system-ui, sans-serif;
+  --mi-mono: 'Reddit Mono', ui-monospace, monospace;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--mi-ground);
+  --page-fg: var(--mi-ink);
+  --page-muted: var(--mi-muted);
+  --page-accent: var(--mi-spark);
+  --page-rule: var(--mi-line);
+
+  --font-display: var(--mi-display);
+  --font-body: var(--mi-body);
+  --font-mono: var(--mi-mono);
+
+  /* ---------- Menu: o painel lateral do mesmo instrumento ---------- */
+  --menu-inset: 0px;
+  --menu-bg: var(--mi-panel);
+  --menu-fg: var(--mi-ink);
+  --menu-muted: var(--mi-muted);
+  --menu-accent: var(--mi-spark);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--mi-line);
+  --menu-radius: 0px;
+  --menu-shadow: 1px 0 0 var(--mi-line);
+  --menu-blur: none;
+  --menu-font: var(--mi-body);
+
+  color-scheme: dark;
+  scrollbar-color: #3a3f48 var(--mi-ground);
+}
+
+/* O menu também responde: o link desliza um pouco ao passar o mouse. */
+[data-concept='microinteracoes'] #menu li li > a {
+  transition:
+    translate var(--mi-fast) var(--mi-ease),
+    color var(--mi-fast) var(--mi-ease);
+}
+
+[data-concept='microinteracoes'] #menu li li > a:hover {
+  translate: 0.3rem 0;
+  color: var(--mi-spark);
+}
+
+/* ================================================================
+   Nenhum: os cliques funcionam, nada responde
+   ================================================================ */
+
+/* O lima some da página e do menu: sem retorno, não há o que acender. */
+[data-concept='microinteracoes'][data-mi-feedback='nenhum'] {
+  --mi-spark: var(--mi-muted);
+  --mi-done: var(--mi-muted);
+  --menu-accent: var(--mi-ink);
+  --page-accent: var(--mi-ink);
+}
+
+[data-concept='microinteracoes'][data-mi-feedback='nenhum'] *,
+[data-concept='microinteracoes'][data-mi-feedback='nenhum'] *::before,
+[data-concept='microinteracoes'][data-mi-feedback='nenhum'] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+[data-concept='microinteracoes'][data-mi-feedback='nenhum'] #menu li li > a:hover {
+  translate: none;
+  color: inherit;
+}
+
+/* ================================================================
+   Exagerado: tudo lento, com balanço
+   ================================================================ */
+
+[data-concept='microinteracoes'][data-mi-feedback='exagerado'] {
+  --mi-fast: 0.6s;
+  --mi-slow: 0.9s;
+  --mi-ease: cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+
+[data-concept='microinteracoes'][data-mi-feedback='exagerado'] #menu li li > a:hover {
+  translate: 1rem 0;
+  scale: 1.08;
+}
+
+/* O tremor da página a cada clique. */
+[data-concept='microinteracoes'][data-mi-shake='on'] main {
+  animation: mi-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes mi-shake {
+  15%,
+  75% {
+    translate: -6px 2px;
+  }
+  30%,
+  60% {
+    translate: 7px -2px;
+  }
+  45% {
+    translate: -5px 0;
+  }
+}
+
+/* As faíscas: pontos que saem do clique e se apagam. A camada é criada
+   pelo lab.js só no modo exagerado. */
+.mi-sparks {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.mi-sparks span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #d4f54a;
+  animation: mi-spark 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+.mi-sparks span[style*='--hue: 1'] {
+  background: #5fdcc0;
+}
+
+.mi-sparks span[style*='--hue: 2'] {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ff7a59;
+}
+
+@keyframes mi-spark {
+  to {
+    translate: var(--dx) var(--dy);
+    scale: 0.2;
+    rotate: 200deg;
+    opacity: 0;
+  }
+}
+
+/* ================================================================
+   A anatomia acesa na página
+   ================================================================ */
+
+[data-concept='microinteracoes'][data-mi-show='gatilho'] [data-mi-trigger],
+[data-concept='microinteracoes'][data-mi-show='retorno'] [data-mi-feedback-el],
+[data-concept='microinteracoes'][data-mi-show='ciclo'] [data-mi-loop] {
+  outline: 2px dashed var(--mi-spark);
+  outline-offset: 5px;
+  animation: mi-lit 1.4s ease-in-out infinite;
+}
+
+@keyframes mi-lit {
+  50% {
+    outline-offset: 9px;
+    outline-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-concept='microinteracoes'] #menu li li > a:hover {
+    translate: none;
+  }
+
+  [data-concept='microinteracoes'][data-mi-shake='on'] main,
+  [data-concept='microinteracoes'][data-mi-show] [data-mi-trigger],
+  [data-concept='microinteracoes'][data-mi-show] [data-mi-feedback-el],
+  [data-concept='microinteracoes'][data-mi-show] [data-mi-loop] {
+    animation: none;
+  }
+}
