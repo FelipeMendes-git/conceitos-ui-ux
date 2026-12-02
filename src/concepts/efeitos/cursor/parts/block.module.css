@@ -1,0 +1,55 @@
+/* Uma seção da página: o cabeçalho sobre o azul, em duas colunas no
+   computador (número e título à esquerda, a frase à direita). */
+
+.block {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 10vh, 6.5rem) var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: clamp(1.25rem, 3.5vh, 2rem);
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid var(--page-rule);
+}
+
+.number {
+  align-self: start;
+  padding-top: 0.4rem;
+  color: var(--cu-signal);
+  font-family: var(--cu-display);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  color: var(--cu-on-ground);
+  font-family: var(--cu-display);
+  font-size: clamp(2.1rem, 5cqi, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lede {
+  max-width: 30rem;
+  color: var(--cu-on-ground-muted);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+@container (max-width: 48rem) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .lede {
+    grid-column: 2;
+  }
+}

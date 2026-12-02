@@ -1,0 +1,153 @@
+/*
+ * As peças do cursor. A camada não cria um grupo próprio (display: contents):
+ * cada peça fica presa à janela por conta própria, acima do menu, para que a
+ * lente consiga misturar a cor dela com a da página inteira.
+ *
+ * Todas começam no canto (0, 0) e são levadas ao lugar pela propriedade
+ * "translate", escrita a cada quadro pelo Pointer.jsx.
+ */
+
+.layer {
+  display: contents;
+}
+
+.dot,
+.ring,
+.lens,
+.label,
+.trail span,
+.tap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: translate;
+}
+
+[data-show='false'] {
+  opacity: 0;
+}
+
+/* ---------- Ponto e anel ---------- */
+
+/* O ponto marca o lugar exato do clique: limão com contorno escuro, para
+   aparecer tanto no azul quanto no papel. */
+.dot {
+  z-index: 62;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 1.5px solid var(--cu-ink);
+  border-radius: 50%;
+  background: var(--cu-signal);
+  transition: opacity 0.15s ease;
+}
+
+/* O anel: dois traços, limão por dentro e escuro por fora, legível sobre
+   qualquer fundo da página. */
+.ring {
+  z-index: 61;
+  box-sizing: border-box;
+  border: 2px solid var(--cu-signal);
+  box-shadow:
+    0 0 0 1.5px var(--cu-ink),
+    inset 0 0 0 1.5px var(--cu-ink);
+  transition: opacity 0.2s ease;
+}
+
+/* ---------- Lente que inverte ----------
+   Um disco branco que, misturado "por diferença", inverte as cores do que
+   está embaixo: o azul vira amarelo, o papel vira preto, o texto preto vira
+   branco. */
+.lens {
+  z-index: 63;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  transition: opacity 0.2s ease;
+}
+
+/* ---------- Lanterna ----------
+   Uma camada escura com um furo redondo na posição do cursor. */
+.lantern {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--lx, 50%) var(--ly, 40%),
+    transparent 0,
+    transparent calc(var(--lr, 170px) * 0.55),
+    rgb(3 5 24 / 0.55) calc(var(--lr, 170px) * 0.85),
+    rgb(3 5 24 / 0.94) calc(var(--lr, 170px) * 1.25)
+  );
+  transition: opacity 0.35s ease;
+}
+
+/* ---------- Rótulo ---------- */
+
+.label {
+  z-index: 64;
+  padding: 0.3rem 0.65rem;
+  border: 1.5px solid var(--cu-ink);
+  border-radius: 999px;
+  background: var(--cu-signal);
+  color: var(--cu-ink);
+  font-family: var(--cu-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+/* ---------- Rastro ---------- */
+
+.trail {
+  transition: opacity 0.2s ease;
+}
+
+.trail span {
+  z-index: 59;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--cu-signal);
+  opacity: calc(0.9 - var(--i) * 0.07);
+  scale: calc(1 - var(--i) * 0.07);
+}
+
+/* ---------- Toque ---------- */
+
+.tap {
+  z-index: 62;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border: 2px solid var(--cu-signal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--cu-ink);
+  opacity: 0;
+}
+
+.tapGo {
+  animation: tap 0.6s ease-out;
+}
+
+@keyframes tap {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+  to {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapGo {
+    animation-duration: 0.01s;
+  }
+}

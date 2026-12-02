@@ -1,0 +1,278 @@
+/* As seções da página: grades de painéis de papel sobre o azul. */
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: clamp(0.75rem, 1.6cqi, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (max-width: 64rem) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.after {
+  margin-top: clamp(0.75rem, 1.6cqi, 1rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.4cqi, 1.5rem);
+}
+
+/* Peça desligada: o papel fica liso, a borda tracejada. */
+.card[data-on='false'] {
+  border-style: dashed;
+  border-color: var(--cu-muted);
+  background: var(--cu-paper);
+}
+
+.push {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.name {
+  font-family: var(--cu-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.label {
+  color: var(--cu-muted);
+  font-family: var(--cu-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.text {
+  color: var(--cu-muted);
+}
+
+.aside {
+  margin-top: 1rem;
+  color: var(--cu-on-ground-muted);
+}
+
+.figure {
+  color: var(--cu-accent);
+  font-family: var(--cu-display);
+  font-size: clamp(2.2rem, 4.4cqi, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Num site de verdade: uma tabela de linhas ---------- */
+
+.rows {
+  margin: 0;
+  padding: 0 clamp(1.15rem, 2.4cqi, 1.75rem);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) 8.5rem minmax(0, 1.5fr) minmax(0, 1.2fr);
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--cu-line);
+}
+
+@container (max-width: 64rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .row > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+
+.rowName {
+  font-family: var(--cu-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dose {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doseMark {
+  position: relative;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--cu-ink);
+  border-radius: 50%;
+}
+
+.doseMark[data-dose='cheia']::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--cu-ink);
+}
+
+.doseMark[data-dose='sem'] {
+  border-style: dashed;
+  border-color: var(--cu-muted);
+}
+
+.here {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.here > span {
+  color: var(--cu-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- O que comunica ---------- */
+
+.says {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.4rem, 3cqi, 2.25rem);
+}
+
+@container (max-width: 48rem) {
+  .says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saysBig {
+  font-family: var(--cu-display);
+  font-size: clamp(1.5rem, 3.2cqi, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.saysList {
+  display: grid;
+  gap: 1rem;
+}
+
+.saysList dt {
+  color: var(--cu-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.saysList dd {
+  margin: 0.2rem 0 0;
+  color: var(--cu-muted);
+}
+
+/* ---------- Veredito ---------- */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.mark {
+  color: var(--cu-accent);
+}
+
+.verdict[data-verdict='avoid'] .mark {
+  color: var(--cu-muted);
+}
+
+/* ---------- No mundo real ---------- */
+
+.year {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--cu-ink);
+  color: var(--cu-signal);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- Para ir além ---------- */
+
+.subhead {
+  margin: clamp(2rem, 5vh, 3rem) 0 1rem;
+  color: var(--cu-on-ground);
+  font-family: var(--cu-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* A lista comum usa as cores da página (feitas para o azul); dentro do
+   papel, ela recebe as cores do papel. */
+.related {
+  --page-fg: var(--cu-ink);
+  --page-muted: var(--cu-muted);
+  --page-accent: var(--cu-accent);
+  --page-rule: var(--cu-line);
+}
+
+.related ul {
+  margin: 0;
+}
+
+.related a {
+  color: var(--cu-ink);
+}
+
+/* Os dois painéis do fim não se esticam um pela altura do outro. */
+.top {
+  align-items: start;
+}

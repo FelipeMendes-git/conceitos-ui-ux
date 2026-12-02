@@ -1,0 +1,30 @@
+/* O título que sente o cursor. Cada letra recebe --near, de 0 (longe) a 1
+   (debaixo da mão), e o peso e a cor saem dessa conta. */
+
+.title {
+  color: var(--cu-on-ground);
+  font-family: var(--cu-display);
+  font-size: clamp(3.4rem, 13.5cqi, 11.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* A segunda linha entra um pouco para dentro: o título é uma composição, não
+   uma frase empilhada. */
+.line:nth-child(2) {
+  padding-left: 0.6em;
+}
+
+.letter {
+  --near: 0;
+
+  display: inline-block;
+  color: color-mix(in srgb, var(--cu-signal) calc(var(--near) * 100%), var(--cu-on-ground));
+  font-variation-settings: 'wght' calc(800 - 520 * var(--near));
+}

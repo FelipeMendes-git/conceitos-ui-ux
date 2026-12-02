@@ -1,0 +1,93 @@
+/*
+ * Pele da tela "Cursor e efeitos de mouse": azul-cobalto e limão.
+ *
+ * A página é um fundo cobalto chapado com painéis de papel quase branco. O
+ * limão é a cor do cursor e só dele (ponto, anel, rótulo, rastro, brilho):
+ * onde há limão, é a mão de quem visita. A letra é a Funnel, variável, o que
+ * deixa o título afinar letra a letra quando o cursor chega perto.
+ *
+ * O laboratório escreve no elemento raiz qual cursor está na página
+ * (data-cu-mode) e quais peças estão desligadas (data-cu-off). O Pointer.jsx
+ * escreve a posição da mão (--cu-x e --cu-y), que acende os painéis.
+ *
+ * Contraste (WCAG 2): branco sobre o cobalto, 8:1; texto de apoio sobre o
+ * cobalto, 5,3:1; tinta sobre o papel, 18:1; texto de apoio sobre o papel,
+ * 7,6:1; cobalto sobre o papel, 7,3:1.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@400;500;600&display=swap');
+
+[data-concept='cursor'] {
+  --cu-ground: #1f33e0;
+  --cu-on-ground: #ffffff;
+  --cu-on-ground-muted: #c9cffc;
+  --cu-paper: #f5f3ec;
+  --cu-ink: #0b0d1f;
+  --cu-muted: #4b4e64;
+  --cu-line: rgb(11 13 31 / 0.16);
+  --cu-accent: #1f33e0;
+  --cu-signal: #d6ff3d;
+
+  /* O brilho que segue a mão: a borda e o fundo acendem em limão. */
+  --cu-edge: var(--cu-signal);
+  --cu-glow: rgb(214 255 61 / 0.3);
+
+  /* Onde a mão está. Fora da janela até o primeiro movimento. */
+  --cu-x: -1000px;
+  --cu-y: -1000px;
+
+  --cu-display: 'Funnel Display', 'IBM Plex Sans', system-ui, sans-serif;
+  --cu-body: 'Funnel Sans', 'IBM Plex Sans', system-ui, sans-serif;
+  --cu-radius: 6px;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--cu-ground);
+  --page-fg: var(--cu-on-ground);
+  --page-muted: var(--cu-on-ground-muted);
+  --page-accent: var(--cu-signal);
+  --page-rule: rgb(255 255 255 / 0.25);
+
+  --font-display: var(--cu-display);
+  --font-body: var(--cu-body);
+
+  /* ---------- Menu: uma folha de papel sobre o azul ---------- */
+  --menu-inset: 14px;
+  --menu-bg: var(--cu-paper);
+  --menu-fg: var(--cu-ink);
+  --menu-muted: var(--cu-muted);
+  --menu-accent: var(--cu-accent);
+  --menu-border: 0;
+  --menu-divider: 1px solid var(--cu-line);
+  --menu-radius: var(--cu-radius);
+  --menu-shadow: none;
+  --menu-blur: none;
+
+  color-scheme: light;
+  scrollbar-color: var(--cu-on-ground-muted) var(--cu-ground);
+}
+
+/* Sem brilho: os painéis ficam lisos. */
+[data-concept='cursor'][data-cu-off~='brilho'] {
+  --cu-edge: transparent;
+  --cu-glow: transparent;
+}
+
+/* Com mouse e um cursor da página escolhido, a seta do sistema sai de cena
+   em toda a página, menu incluído. No toque não há o que esconder. */
+@media (hover: hover) and (pointer: fine) {
+  [data-concept='cursor']:is([data-cu-mode='ponto'], [data-cu-mode='lente'], [data-cu-mode='lanterna']),
+  [data-concept='cursor']:is([data-cu-mode='ponto'], [data-cu-mode='lente'], [data-cu-mode='lanterna']) * {
+    cursor: none !important;
+  }
+}
+
+[data-concept='cursor'] ::selection {
+  background: var(--cu-signal);
+  color: var(--cu-ink);
+}
+
+[data-concept='cursor'] :focus-visible {
+  outline: 3px solid var(--cu-signal);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--cu-ink);
+}
