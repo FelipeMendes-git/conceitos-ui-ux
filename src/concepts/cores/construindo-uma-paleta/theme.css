@@ -1,0 +1,63 @@
+/*
+ * Pele da tela "Construindo uma paleta".
+ *
+ * Esta pele não tem cor própria: todas as cores da página, menu incluído,
+ * saem da paleta que o laboratório calcula (palette.js) e escreve no
+ * elemento raiz:
+ *
+ *   --pal-p1 … --pal-p12   escala da cor principal, do mais claro ao mais escuro
+ *   --pal-n1 … --pal-n12   escala de cinzas, puxados para o matiz da principal
+ *   --pal-on-solid          a letra que vai sobre a cor cheia (branca ou escura)
+ *   --pal-ok-*, --pal-warn-*, --pal-err-*, --pal-info-*   as cores de aviso
+ *
+ * Os valores abaixo são só o ponto de partida, antes do primeiro cálculo.
+ *
+ * Letra: Rethink Sans, uma grotesca de interface, de números claros (a tela
+ * tem muitos). Nenhuma outra tela a usa.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+
+[data-concept='construindo-uma-paleta'] {
+  --pal-font: 'Rethink Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Página ---------- */
+  --page-bg: var(--pal-n1, #fcfbfa);
+  --page-fg: var(--pal-n12, #1d1b1a);
+  --page-muted: var(--pal-n11, #5c5754);
+  --page-accent: var(--pal-p11, #a8391a);
+  --page-rule: var(--pal-n6, #d6d1ce);
+
+  --font-display: var(--pal-font);
+  --font-body: var(--pal-font);
+  --font-mono: var(--pal-font);
+
+  /* ---------- Menu ----------
+     O menu é a faixa de cinza 2, com a linha discreta (6) e o texto
+     colorido (11) no marcador da tela atual: os mesmos papéis da página. */
+  --menu-inset: 0px;
+  --menu-bg: var(--pal-n2, #f6f4f2);
+  --menu-fg: var(--pal-n12, #1d1b1a);
+  --menu-muted: var(--pal-n11, #5c5754);
+  --menu-accent: var(--pal-p11, #a8391a);
+  --menu-border: 0 solid transparent;
+  --menu-divider: 1px solid var(--pal-n6, #d6d1ce);
+  --menu-radius: 0;
+  --menu-shadow: none;
+  --menu-blur: none;
+  --menu-font: var(--pal-font);
+
+  caret-color: var(--pal-p9);
+  scrollbar-color: var(--pal-n8) var(--pal-n2);
+}
+
+[data-concept='construindo-uma-paleta'] ::selection {
+  background: var(--pal-p5);
+  color: var(--pal-n12);
+}
+
+/* O foco de teclado é o degrau 8: borda forte. */
+[data-concept='construindo-uma-paleta'] :focus-visible {
+  outline: 3px solid var(--pal-p8);
+  outline-offset: 3px;
+}
